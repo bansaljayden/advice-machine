@@ -1,16 +1,21 @@
 """Step 2: an adviser that picks which questions to ask.
 
 The adviser does not know which customer it is talking to (A to H in
-matrix.py) or how patient they are. It starts with a belief: every customer
-type equally likely, and a 50% chance the person will answer 5 questions
-and a 50% chance they will answer 8. After each answer it updates the
+matrix.py) or how patient they are. It starts with a belief: each customer
+type as common as it is among cardholders, and a 50% chance the person will
+answer 5 questions and a 50% chance they will answer 8. After each answer it updates the
 belief with Bayes' rule. When the person stops answering, it recommends the
 card with the lowest expected loss under its belief.
 
 There are more questions than turns, and some questions are useless, so
 which questions it asks, and in what order, decides how good the advice is.
-People answer the narrow questions correctly 85% of the time and the one
-broad question 80% of the time.
+People answer spending questions correctly 85% of the time. Answers about
+debt lean low. Checked against credit records, people put their card
+balance in the right range 59% of the time, too low 26% and too high 16%
+(Akana and Lee 2025), and surveys catch only about half of card debt
+(Zinman 2009). The model also assumes 1 in 4 people who carry a balance say
+they pay in full every month. In the 2007 Survey of Consumer Finances, at
+least that share of people with a balance said they usually pay in full.
 
 The script prints the expected loss, in dollars a year, for several ways of
 choosing questions: none, random order, the best next question one step at
@@ -32,9 +37,13 @@ from matrix import CARDS, CUSTOMERS, loss_matrix
 LOSS = loss_matrix()
 TYPES = list(CUSTOMERS)
 CARD_NAMES = list(CARDS)
-PRIOR = {t: 1 / len(TYPES) for t in TYPES}
+PRIOR = {t: CUSTOMERS[t].share for t in TYPES}  # share of cardholders
 
-ACCURACY = 0.85            # chance an answer is right
+ACCURACY = 0.85            # spending questions: people report their charges well
+# Debt questions: people lean toward denying debt.
+CARRIER_SAYS_FULL = 0.25   # carries a balance but says they pay in full
+PAYER_CLAIMS_DEBT = 0.05   # never carries one but says they do
+RIGHT, TOO_LOW, TOO_HIGH = 0.59, 0.26, 0.15  # balance ranges (58.7/25.5/15.8, rounded)
 SHORT, LONG = 5, 8         # how many questions a person will answer
 P_LONG = 0.5               # prior chance the person answers 8
 TOL = 1e-9                 # dollar values closer than this count as a tie
@@ -58,6 +67,28 @@ def _noisy(true_answer, answers):
     return {a: ACCURACY if a == true_answer else wrong for a in answers}
 
 
+def _leans_low(true_answer, answers):
+    """Answers ordered from no debt to most debt. Someone with no debt rarely
+    claims some. Someone with debt gives the right answer 59% of the time,
+    one step too low 26% and one step too high 15% (the top answer keeps
+    the too-high share)."""
+    i = answers.index(true_answer)
+    p = {a: 0.0 for a in answers}
+    if i == 0:
+        p[answers[0]], p[answers[1]] = 1 - PAYER_CLAIMS_DEBT, PAYER_CLAIMS_DEBT
+        return p
+    p[true_answer] += RIGHT
+    p[answers[i - 1]] += TOO_LOW
+    p[answers[min(i + 1, len(answers) - 1)]] += TOO_HIGH
+    return p
+
+
+def _full(t):
+    carries = CUSTOMERS[t].months != "none"
+    yes = CARRIER_SAYS_FULL if carries else 1 - PAYER_CLAIMS_DEBT
+    return {"yes": yes, "no": 1 - yes}
+
+
 # Each question: (wording, answers, likelihood(customer type) -> {answer: probability})
 QUESTIONS = {}
 
@@ -67,18 +98,21 @@ def _add_direct(key, wording, answers, attribute):
                       lambda t: _noisy(_attributes(CUSTOMERS[t])[attribute], answers))
 
 
-_add_direct("full", "Do you pay your full bill every month?", ("yes", "no"), "full")
-_add_direct("months", "In the last year, how many months did you carry a balance?",
-            ("none", "a few", "most"), "months")
+QUESTIONS["full"] = ("Do you pay your full bill every month?", ("yes", "no"), _full)
+MONTHS = ("none", "a few", "most")
+QUESTIONS["months"] = ("In the last year, how many months did you carry a balance?", MONTHS,
+                       lambda t: _leans_low(CUSTOMERS[t].months, MONTHS))
 _add_direct("spend", "About how much do you put on cards each month?",
             ("under $1,000", "$1,000 to $3,000", "over $3,000"), "spend")
 _add_direct("food", "Is more than half your spending on groceries and dining?", ("yes", "no"), "food")
 _add_direct("travel", "Do you travel often?", ("yes", "no"), "travel")
-_add_direct("size", "When you carry a balance, about how big does it get?",
-            ("none", "under $3,000", "over $3,000"), "size")
+SIZES = ("none", "under $3,000", "over $3,000")
+QUESTIONS["size"] = ("When you carry a balance, about how big does it get?", SIZES,
+                     lambda t: _leans_low(_attributes(CUSTOMERS[t])["size"], SIZES))
 
 # One broad question: covers more ground in one turn, but people pick the
-# wrong description more often (80% right instead of 85%).
+# wrong description more often: 80% right for people who pay in full, and
+# people who carry a balance pick a pay-in-full answer 25% of the time.
 BROAD_ANSWERS = ("I pay in full, mostly everyday spending",
                  "I pay in full, a lot on food or travel",
                  "I sometimes or often carry a balance")
@@ -86,13 +120,12 @@ BROAD_ANSWERS = ("I pay in full, mostly everyday spending",
 
 def _broad(t):
     c = CUSTOMERS[t]
+    everyday, food_travel, carry = BROAD_ANSWERS
     if c.months != "none":
-        true_answer = BROAD_ANSWERS[2]
-    elif c.mix["food"] >= 0.5 or c.mix["travel"] >= 0.2:
-        true_answer = BROAD_ANSWERS[1]
-    else:
-        true_answer = BROAD_ANSWERS[0]
-    return {a: 0.8 if a == true_answer else 0.1 for a in BROAD_ANSWERS}
+        return {everyday: 0.20, food_travel: 0.05, carry: 1 - CARRIER_SAYS_FULL}
+    if c.mix["food"] >= 0.5 or c.mix["travel"] >= 0.2:
+        return {everyday: 0.15, food_travel: 0.80, carry: PAYER_CLAIMS_DEBT}
+    return {everyday: 0.80, food_travel: 0.15, carry: PAYER_CLAIMS_DEBT}
 
 
 QUESTIONS["broad"] = ("Which of these sounds most like you?", BROAD_ANSWERS, _broad)
@@ -425,6 +458,12 @@ def main():
     worse, tied, better = patience_check(USEFUL)
     print(f"Asking about patience before question 5, against the best card question: "
           f"worse at {worse:,} points, tied at {tied:,}, better at {better:,}")
+
+    print("\nLoss by customer type, 50/50 plan (stops at 5 / answers 8):")
+    for t in TYPES:
+        s5 = expected_loss(lambda p: plan_mixed.choose, t, SHORT)
+        s8 = expected_loss(lambda p: plan_mixed.choose, t, LONG)
+        print(f"  {t}. {CUSTOMERS[t].label}: {money(s5)} / {money(s8)}")
 
     print("\nIf the adviser could ask only one question:")
     for q in sorted(USEFUL, key=lambda q: bayes_risk((q,))):
