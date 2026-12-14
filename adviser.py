@@ -1,4 +1,4 @@
-"""Step 2, first version: an adviser that picks which questions to ask.
+"""Step 2: an adviser that picks which questions to ask.
 
 The adviser does not know which customer it is talking to (A to H in
 matrix.py) or how patient they are. It starts with a belief: every customer
@@ -12,15 +12,20 @@ which questions it asks, and in what order, decides how good the advice is.
 People answer the narrow questions correctly 85% of the time and the one
 broad question 80% of the time.
 
-The script compares ways of choosing questions and prints the expected loss
-in dollars a year. All numbers are made up for illustration.
+The script prints the expected loss, in dollars a year, for several ways of
+choosing questions: none, random order, the best next question one step at
+a time, the best plan for people who answer 8, and the best plan for the
+50/50 chance. When several questions are equally good, a rule's result can
+depend on which one it picks, so the script reports the lowest and highest
+result over every way of breaking those ties. Everything is computed
+exactly, with no simulation. All numbers are assumptions for illustration.
 
-Run: python adviser.py
+Run: python adviser.py   (takes about 15 seconds)
 """
 
 import itertools
-import random
 from functools import lru_cache
+from types import SimpleNamespace
 
 from matrix import CARDS, CUSTOMERS, loss_matrix
 
@@ -32,6 +37,7 @@ PRIOR = {t: 1 / len(TYPES) for t in TYPES}
 ACCURACY = 0.85            # chance an answer is right
 SHORT, LONG = 5, 8         # how many questions a person will answer
 P_LONG = 0.5               # prior chance the person answers 8
+TOL = 1e-9                 # dollar values closer than this count as a tie
 
 
 def _attributes(c):
@@ -116,16 +122,26 @@ PATIENCE_LIK = {LONG: {"a few minutes": 0.8, "a quick answer": 0.2},
                 SHORT: {"a few minutes": 0.2, "a quick answer": 0.8}}
 
 LIK = {q: {t: QUESTIONS[q][2](t) for t in TYPES} for q in QUESTIONS}
+ORDER = {q: i for i, q in enumerate(list(QUESTIONS) + [PATIENCE_Q])}
 USEFUL = [q for q in QUESTIONS if q not in ("has_card", "score", "online")]
 
 
 # ---------- beliefs ----------
 
+def first_best(items, key):
+    """The first item, in the order given, whose key is within TOL of the
+    smallest, and that smallest value. Ties are broken by this fixed order, so
+    results never depend on floating-point noise or Python's hash seed."""
+    scored = [(key(x), x) for x in items]
+    best = min(v for v, _ in scored)
+    return next(x for v, x in scored if v <= best + TOL), best
+
+
 @lru_cache(maxsize=None)
 def type_belief(history):
     """P(customer type | answers so far). history = frozenset of (question, answer)."""
     w = dict(PRIOR)
-    for q, a in history:
+    for q, a in sorted(history, key=lambda qa: ORDER[qa[0]]):
         if q != PATIENCE_Q:
             for t in TYPES:
                 w[t] *= LIK[q][t][a]
@@ -146,7 +162,7 @@ def p_long(history, p_prior=P_LONG):
 def recommend(history):
     """The card with the lowest expected loss, and that loss."""
     b = type_belief(history)
-    return min(((sum(b[t] * LOSS[t][c] for t in TYPES), c) for c in CARD_NAMES))[::-1]
+    return first_best(CARD_NAMES, lambda c: sum(b[t] * LOSS[t][c] for t in TYPES))
 
 
 @lru_cache(maxsize=None)
@@ -166,7 +182,8 @@ def make_planner(pool, horizon):
 
     horizon is SHORT or LONG when the planner treats the person's patience as
     known, or None for the 50/50 case, where the person may stop after SHORT.
-    Returns choose(history, past_short) -> question.
+    Returns choose(history, past_short) -> next question, or None to stop
+    and recommend, plus value, q_value and options for analysis.
     """
     pool = tuple(pool)
 
@@ -195,10 +212,13 @@ def make_planner(pool, horizon):
         return out
 
     def choose(history, past_short):
+        limit = horizon if horizon is not None else LONG
         options = _options(history, past_short)
-        return min(options, key=lambda q: q_value(history, q, past_short))
+        if len(history) >= limit or not options:
+            return None
+        return first_best(options, lambda q: q_value(history, q, past_short))[0]
 
-    return choose, value
+    return SimpleNamespace(choose=choose, value=value, q_value=q_value, options=_options)
 
 
 # ---------- scoring ----------
@@ -231,31 +251,124 @@ def score(choose_for):
     return by_patience[SHORT], by_patience[LONG], average
 
 
-def score_random(draws=200_000, seed=1):
-    """Asking in a random order (the baseline). Monte Carlo."""
-    rng = random.Random(seed)
-    pool = [q for q in QUESTIONS]
-    totals = {SHORT: [0.0, 0], LONG: [0.0, 0]}
-    for _ in range(draws):
-        t = rng.choice(TYPES)
-        patience = SHORT if rng.random() > P_LONG else LONG
-        history = set()
-        for q in rng.sample(pool, patience):
-            probs = LIK[q][t]
-            history.add((q, rng.choices(list(probs), weights=list(probs.values()))[0]))
-        loss = LOSS[t][recommend(frozenset(history))[0]]
-        totals[patience][0] += loss
-        totals[patience][1] += 1
-    short = totals[SHORT][0] / totals[SHORT][1]
-    long_ = totals[LONG][0] / totals[LONG][1]
+def bayes_risk(questions):
+    """Expected loss after asking every question in `questions`, averaged over
+    customer types and their answers. Exact."""
+    questions = tuple(q for q in questions if informative(q))
+    return _bayes_risk(questions)
+
+
+@lru_cache(maxsize=None)
+def _bayes_risk(questions):
+    def walk(i, weights):
+        if i == len(questions):
+            return min(sum(w * LOSS[t][c] for w, t in zip(weights, TYPES)) for c in CARD_NAMES)
+        q = questions[i]
+        return sum(walk(i + 1, [w * LIK[q][t][a] for w, t in zip(weights, TYPES)])
+                   for a in QUESTIONS[q][1])
+    return walk(0, [PRIOR[t] for t in TYPES])
+
+
+def informative(q):
+    """False for a question whose answers are equally likely for every type."""
+    return len({tuple(LIK[q][t].values()) for t in TYPES}) > 1
+
+
+def random_order(pool):
+    """Asking questions from `pool` in a random order: (loss at 5, at 8, average).
+
+    Order does not change the final belief, so a person who answers k questions
+    ends up with a random set of k questions. This averages the loss over every
+    such set. Exact, no simulation."""
+    def at(k):
+        sets = list(itertools.combinations(pool, k))
+        return sum(bayes_risk(qs) for qs in sets) / len(sets)
+    short, long_ = at(SHORT), at(LONG)
     return short, long_, (1 - P_LONG) * short + P_LONG * long_
 
 
-def first_questions(choose, past_short=False, steps=3):
+def greedy_ties(pool):
+    """Questions that most lower the loss of the recommendation right after
+    their answer, looking one step ahead only."""
+    def tied(history):
+        asked = {q for q, _ in history}
+        options = [q for q in pool if q not in asked]
+        if not options:
+            return []
+        vals = {q: sum(p * recommend(history | {(q, a)})[1]
+                       for a, p in answer_probs(history, q).items() if p > 0)
+                for q in options}
+        best = min(vals.values())
+        return [q for q in options if vals[q] <= best + TOL]
+    return tied
+
+
+def plan_ties(plan):
+    """Questions that are best for a planner, counting every tie."""
+    def tied(history):
+        options = plan.options(history, False)
+        if not options:
+            return []
+        vals = {q: plan.q_value(history, q, False) for q in options}
+        best = min(vals.values())
+        return [q for q in options if vals[q] <= best + TOL]
+    return tied
+
+
+def loss_range(tied):
+    """Many policies pick only among the `tied` questions at every point but
+    break ties differently. Over all of them, the lowest and highest expected
+    loss: ((at 5), (at 8), (average)), each as (low, high). Exact."""
+    @lru_cache(maxsize=None)
+    def bounds(history, horizon):
+        if len(history) == horizon:
+            r = recommend(history)[1]
+            return r, r
+        qs = tied(history)
+        if not qs:
+            r = recommend(history)[1]
+            return r, r
+        sums = [[sum(p * bounds(history | {(q, a)}, horizon)[i]
+                     for a, p in answer_probs(history, q).items() if p > 0) for i in (0, 1)]
+                for q in qs]
+        return min(x[0] for x in sums), max(x[1] for x in sums)
+
+    @lru_cache(maxsize=None)
+    def average(history):
+        if len(history) == SHORT:
+            r = recommend(history)[1]
+            lo, hi = bounds(history, LONG)
+            return (1 - P_LONG) * r + P_LONG * lo, (1 - P_LONG) * r + P_LONG * hi
+        qs = tied(history)
+        sums = [[sum(p * average(history | {(q, a)})[i]
+                     for a, p in answer_probs(history, q).items() if p > 0) for i in (0, 1)]
+                for q in qs]
+        return min(x[0] for x in sums), max(x[1] for x in sums)
+
+    root = frozenset()
+    return bounds(root, SHORT), bounds(root, LONG), average(root)
+
+
+def patience_check(pool):
+    """At every possible point before question 5, compare asking about patience
+    with the best card question. Returns counts (worse, tied, better)."""
+    plan = make_planner(list(pool) + [PATIENCE_Q], None)
+    counts = [0, 0, 0]
+    for k in range(SHORT):
+        for qs in itertools.combinations(pool, k):
+            for answers in itertools.product(*(QUESTIONS[q][1] for q in qs)):
+                h = frozenset(zip(qs, answers))
+                ask = plan.q_value(h, PATIENCE_Q, False)
+                best = min(plan.q_value(h, q, False) for q in pool if q not in qs)
+                counts[0 if ask > best + TOL else 2 if ask < best - TOL else 1] += 1
+    return tuple(counts)
+
+
+def first_questions(plan, past_short=False, steps=3):
     """The question it opens with, and what it asks next after the most likely answer."""
     history, out = frozenset(), []
     for _ in range(steps):
-        q = choose(history, past_short)
+        q = plan.choose(history, past_short)
         if q is None:
             break
         probs = answer_probs(history, q)
@@ -265,35 +378,62 @@ def first_questions(choose, past_short=False, steps=3):
     return ", ".join(out)
 
 
+def money(x):
+    return f"${x:,.2f}"
+
+
 def main():
-    no_questions = min(sum(PRIOR[t] * LOSS[t][c] for t in TYPES) for c in CARD_NAMES)
+    no_questions = bayes_risk(())
+    plan_short = make_planner(USEFUL, SHORT)
+    plan_long = make_planner(USEFUL, LONG)
+    plan_mixed = make_planner(USEFUL, None)
+    plan_option = make_planner(USEFUL + [PATIENCE_Q], None)
 
-    plan_short, _ = make_planner(USEFUL, SHORT)
-    plan_long, _ = make_planner(USEFUL, LONG)
-    plan_mixed, _ = make_planner(USEFUL, None)
-    plan_option, _ = make_planner(USEFUL + [PATIENCE_Q], None)
-
-    rows = [
-        ("Ask nothing, same card for everyone", (no_questions,) * 3),
-        ("Random order (the baseline)", score_random()),
-        ("Plans as if everyone answers 8", score(lambda p: plan_long)),
-        ("Plans as if everyone answers 5", score(lambda p: plan_short)),
-        ("Plans for the 50/50 chance of 5 or 8", score(lambda p: plan_mixed)),
-        ("Same, and may ask \"do you have a few minutes?\"", score(lambda p: plan_option)),
-        ("Knows each person's patience (best case)",
-         score(lambda p: plan_short if p == SHORT else plan_long)),
+    ranges = [
+        ("Picks the best next question, one step at a time", loss_range(greedy_ties(USEFUL))),
+        ("Best plan for people who answer 8", loss_range(plan_ties(plan_long))),
     ]
+    mixed = score(lambda p: plan_mixed.choose)
+    option = score(lambda p: plan_option.choose)
+    oracle = score(lambda p: (plan_short if p == SHORT else plan_long).choose)
+
     print("Expected loss, dollars a year per customer\n")
     print("| How the adviser picks questions | Person answers 5 | Person answers 8 | Average |")
     print("|---|---:|---:|---:|")
+    rows = [
+        ("Ask nothing, same card for everyone", (no_questions,) * 3),
+        (f"Random order, all {len(QUESTIONS)} questions", random_order(list(QUESTIONS))),
+        (f"Random order, the {len(USEFUL)} useful questions", random_order(USEFUL)),
+    ]
     for name, (s, l, avg) in rows:
-        print(f"| {name} | ${s:,.0f} | ${l:,.0f} | ${avg:,.0f} |")
+        print(f"| {name} | {money(s)} | {money(l)} | {money(avg)} |")
+    def span(lohi):
+        lo, hi = lohi
+        return money(lo) if hi - lo < 0.005 else f"{money(lo)} to {money(hi)}"
+    for name, (s5, l8, avg) in ranges:
+        print(f"| {name} | {span(s5)} | {span(l8)} | {span(avg)} |")
+    for name, (s, l, avg) in [
+        ("Best plan for the 50/50 chance of 5 or 8", mixed),
+        ('Same, and may ask "do you have a few minutes?"', option),
+        ("Knows each person's patience (best case)", oracle),
+    ]:
+        print(f"| {name} | {money(s)} | {money(l)} | {money(avg)} |")
+
+    print(f"\nBest possible for people who stop at 5: {money(plan_short.value(frozenset(), False))}")
+    print(f"50/50 plan minus the best case: {mixed[2] - oracle[2]:.6f} dollars")
+    print(f"Patience option minus 50/50 plan: {option[2] - mixed[2]:.6f} dollars")
+    worse, tied, better = patience_check(USEFUL)
+    print(f"Asking about patience before question 5, against the best card question: "
+          f"worse at {worse:,} points, tied at {tied:,}, better at {better:,}")
+
+    print("\nIf the adviser could ask only one question:")
+    for q in sorted(USEFUL, key=lambda q: bayes_risk((q,))):
+        print(f"  {money(bayes_risk((q,)))}  {QUESTIONS[q][0]}")
 
     print("\nOpening questions (following the most likely answer):")
-    print("  plans for 5:      ", first_questions(plan_short))
-    print("  plans for 8:      ", first_questions(plan_long))
-    print("  plans for 50/50:  ", first_questions(plan_mixed))
-    print("  with the option:  ", first_questions(plan_option))
+    print("  best plan for 5:      ", first_questions(plan_short))
+    print("  best plan for 50/50:  ", first_questions(plan_mixed))
+    print("  with the option:      ", first_questions(plan_option))
 
 
 if __name__ == "__main__":
