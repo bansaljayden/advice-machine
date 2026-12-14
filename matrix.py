@@ -49,14 +49,14 @@ class Customer:
 
 
 CUSTOMERS = {
-    "A": Customer("Light spender, pays in full", 800, EVERYDAY, "none", 0),
-    "B": Customer("Everyday spender, pays in full", 2000, EVERYDAY, "none", 0),
-    "C": Customer("Spends mostly on food, pays in full", 2000, MOSTLY_FOOD, "none", 0),
-    "D": Customer("Big traveler, pays in full", 5000, LOTS_OF_TRAVEL, "none", 0),
-    "E": Customer("Everyday spender, short a few months a year", 2000, EVERYDAY, "a few", 2000),
-    "F": Customer("Big traveler, short a few months a year", 5000, LOTS_OF_TRAVEL, "a few", 5000),
-    "G": Customer("Light spender, carries $2,500 all year", 800, EVERYDAY, "most", 2500),
-    "H": Customer("Everyday spender, carries $8,000 all year", 2000, EVERYDAY, "most", 8000),
+    "A": Customer("$800 a month, pays in full", 800, EVERYDAY, "none", 0),
+    "B": Customer("$2,000 a month, pays in full", 2000, EVERYDAY, "none", 0),
+    "C": Customer("$2,000 a month, mostly food, pays in full", 2000, MOSTLY_FOOD, "none", 0),
+    "D": Customer("$5,000 a month, lots of travel, pays in full", 5000, LOTS_OF_TRAVEL, "none", 0),
+    "E": Customer("$2,000 a month, short a few months a year", 2000, EVERYDAY, "a few", 2000),
+    "F": Customer("$5,000 a month, lots of travel, short a few months a year", 5000, LOTS_OF_TRAVEL, "a few", 5000),
+    "G": Customer("$800 a month, carries $2,500 all year", 800, EVERYDAY, "most", 2500),
+    "H": Customer("$2,000 a month, carries $8,000 all year", 2000, EVERYDAY, "most", 8000),
 }
 
 
