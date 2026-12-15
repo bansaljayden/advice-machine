@@ -6,7 +6,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 
 - [x] a. Tests for `matrix.py` and `adviser.py`: Bayes updates against brute force, exact scores against simulation, tie ranges.
 - [x] b. Does "asking about patience never helps" survive other answer accuracies, other splits than 50/50, other horizons (3 or 6, 4 or 8, 5 or 10) and other customer shares? Find where it flips. Done: it never flips in this model (see the log).
-- [ ] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change? Part 1 done (both kinds put off by hard questions in the same proportion). Left: kinds that mind hard questions differently.
+- [x] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change? Done: the order changes, and asking about patience pays only in a narrow corner (see the log).
 - [ ] d. A chain of questions that only pays off when finished: a several-question statement check that is exact but worthless if the person leaves partway. When does asking about patience first pay?
 - [ ] e. Not knowing which answers to trust: a hidden reporter type (accurate, or understates debt) plus a check question that reveals it. Does the adviser learn to ask it, and when?
 - [ ] f. A 0% balance-transfer card as a fifth card, over two years.
@@ -270,3 +270,93 @@ What it shows:
 - Against people who leave this way, the 5-or-8 plan loses $3.98 a year more than the best plan ($37.11 against $33.12). Its first question costs $2.32 of that, its second $1.08, its third $0.32 and its fourth $0.26. Stopping at 8 questions costs a tenth of a cent.
 
 Left for c: here the two kinds differ only in how often they leave. Next, kinds that mind hard questions differently (hard questions put hurried people off much more than patient people), so the best order can differ by kind. That is where asking about patience has a chance to pay.
+
+### 2026-12-14. c, part 2: when hard questions put hurried people off much more. Item c done.
+
+In part 1 both kinds were put off by hard questions in the same proportion. Here they aren't. Patient people leave 3% of the time before every question, hard or not. Hurried people leave 10% of the time before a yes/no question, `hard` times as often before a debt question or the broad question, and halfway between before the spending amount. At hard x10 a hurried person never answers a hard question. Half the people are hurried and the patience answer is right 80% of the time, unless a row says otherwise. Code: `experiments/quitting_flip.py`. The model in `experiments/quitting.py` now lets each kind have its own difficulties; part 1's numbers don't change.
+
+Checks. Every loss in the tables is worked out backward from beliefs and forward type by type for each kind, and the planners' own values too. They agree to 1e-7 in every row (the script stops if not). Where asking about patience gains, separate simulations of each plan are too noisy to see a gain of a few tens of cents. So I simulated 150,000 people of each kind who each meet both plans, with the same answers and the same moments they would leave. Every simulated gain is within 1.6 standard errors of the exact gain. No disagreements.
+
+The first question column gives the first question of the plan that may ask, then of the best plans for a known hurried person and a known patient person. "time" is the patience question.
+
+How much hard questions put hurried people off:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | First question |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| hard x1 | $28.13 | $28.13 | $28.13 | $0.0000 | $0.0000 | $2.80 | 0 of 2,364 | months / months / months |
+| hard x2 | $31.01 | $31.01 | $31.01 | $0.0000 | $0.0000 | $2.51 | 0 of 2,363 | months / months / months |
+| hard x4 | $36.34 | $36.34 | $36.34 | $0.0001 | $0.0000 | $1.98 | 0 of 2,360 | months / months / months |
+| hard x6 | $40.04 | $40.81 | $40.81 | $0.7752 | $0.0000 | $1.23 | 0 of 2,298 | spend / full / months |
+| hard x8 | $42.59 | $43.52 | $43.52 | $0.9330 | $0.0000 | $1.14 | 0 of 2,304 | spend / full / months |
+| hard x10 | $44.68 | $45.62 | $45.62 | $0.9429 | $0.0000 | $1.00 | 0 of 2,304 | spend / full / months |
+
+How often the patience answer is right, at hard x10:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | First question |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| hard x10, patience question 90% right | $44.68 | $45.62 | $45.62 | $0.9429 | $0.0000 | $0.71 | 0 of 2,304 | spend / full / months |
+| hard x10, patience question 95% right | $44.68 | $45.62 | $45.62 | $0.9429 | $0.0000 | $0.46 | 0 of 2,304 | spend / full / months |
+| hard x10, patience question 100% right | $44.68 | $45.62 | $45.62 | $0.9429 | $0.0000 | $0.20 | 0 of 2,304 | spend / full / months |
+
+Hurried people who never answer a hard question, but leave less or more often before an easy one:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | First question |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| hurried leave 2% before a yes/no question, never answer a hard one | $43.59 | $44.71 | $44.71 | $1.1167 | $0.0000 | $0.56 | 0 of 2,263 | full / full / months |
+| hurried leave 5% before a yes/no question, never answer a hard one | $44.02 | $45.13 | $45.13 | $1.1125 | $0.0000 | $0.68 | 0 of 2,263 | full / full / months |
+| hurried leave 20% before a yes/no question, never answer a hard one | $45.82 | $46.51 | $46.51 | $0.6915 | $0.0000 | $1.33 | 0 of 2,304 | spend / full / months |
+
+More or fewer hurried people, at hard x10:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | First question |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| hard x10, 25% hurried | $35.17 | $36.33 | $36.33 | $1.1584 | $0.0000 | $0.81 | 0 of 2,342 | spend / full / months |
+| hard x10, 75% hurried | $54.19 | $54.76 | $54.76 | $0.5622 | $0.0000 | $0.90 | 0 of 2,221 | full / full / months |
+
+Patient people who leave less or more often, at hard x10:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | First question |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| hard x10, patient people leave 1% | $43.94 | $44.33 | $44.33 | $0.3895 | $0.0000 | $0.61 | 0 of 2,221 | full / full / months |
+| hard x10, patient people leave 6% | $45.76 | $47.33 | $47.33 | $1.5726 | $0.0000 | $1.41 | 0 of 2,304 | spend / full / months |
+
+Where it flips, and the edges around it:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | First question |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| hurried leave 2%, never answer a hard one; patience question 100% right | $43.59 | $44.71 | $44.41 | $1.1167 | $0.3023 | $0.00 | 1 of 2,263 (up to $0.3023) | time / full / months |
+| hurried leave 2%, never answer a hard one; patience question 98% right | $43.59 | $44.71 | $44.54 | $1.1167 | $0.1720 | $0.00 | 1 of 2,263 (up to $0.1720) | time / full / months |
+| hurried leave 2%, never answer a hard one; patience question 95% right | $43.59 | $44.71 | $44.71 | $1.1167 | $0.0000 | $0.02 | 0 of 2,263 | full / full / months |
+| hurried leave 2%, never answer a hard one; patience question 90% right | $43.59 | $44.71 | $44.71 | $1.1167 | $0.0000 | $0.35 | 0 of 2,263 | full / full / months |
+| hurried leave 5%, never answer a hard one; patience question 100% right | $44.02 | $45.13 | $44.98 | $1.1125 | $0.1538 | $0.00 | 1 of 2,263 (up to $0.1538) | time / full / months |
+| hurried leave 7.5%, never answer a hard one; patience question 100% right | $44.36 | $45.39 | $45.39 | $1.0264 | $0.0000 | $0.03 | 0 of 2,304 | spend / full / months |
+| hard x10; patient people leave 6%; patience question 100% right | $45.76 | $47.33 | $47.33 | $1.5726 | $0.0000 | $0.21 | 0 of 2,304 | spend / full / months |
+| hurried leave 2%, never answer a hard one; patient people leave 6% | $44.68 | $46.55 | $46.55 | $1.8730 | $0.0000 | $1.06 | 0 of 2,304 | spend / full / months |
+| hurried leave 2%, never answer a hard one; patient people leave 6%; patience question 100% right | $44.68 | $46.55 | $46.13 | $1.8730 | $0.4196 | $0.00 | 3 of 2,304 (up to $0.4174) | time / full / months |
+
+Where it gains, with 150,000 simulated people of each kind meeting both plans:
+
+| Setting | Kind | Plans for the mix | May ask | Gain, exact | Gain, simulated |
+|---|---|---:|---:|---:|---:|
+| hurried leave 2%, never answer a hard one; patience question 100% right | hurried | $61.60 | $61.75 | $-0.1546 | $-0.1547 ± 0.0287 |
+| hurried leave 2%, never answer a hard one; patience question 100% right | patient | $27.82 | $27.06 | $0.7592 | $0.7026 ± 0.1137 |
+| hurried leave 2%, never answer a hard one; patience question 100% right | average | $44.71 | $44.41 | $0.3023 | $0.2740 ± 0.0586 |
+| hurried leave 2%, never answer a hard one; patience question 98% right | hurried | $61.60 | $61.97 | $-0.3716 | $-0.3783 ± 0.0396 |
+| hurried leave 2%, never answer a hard one; patience question 98% right | patient | $27.82 | $27.11 | $0.7156 | $0.7546 ± 0.1154 |
+| hurried leave 2%, never answer a hard one; patience question 98% right | average | $44.71 | $44.54 | $0.1720 | $0.1882 ± 0.0610 |
+| hurried leave 5%, never answer a hard one; patience question 100% right | hurried | $62.44 | $62.90 | $-0.4516 | $-0.4828 ± 0.0401 |
+| hurried leave 5%, never answer a hard one; patience question 100% right | patient | $27.82 | $27.06 | $0.7592 | $0.6504 ± 0.1146 |
+| hurried leave 5%, never answer a hard one; patience question 100% right | average | $45.13 | $44.98 | $0.1538 | $0.0838 ± 0.0607 |
+| hurried leave 2%, never answer a hard one; patient people leave 6%; patience question 100% right | hurried | $62.64 | $61.75 | $0.8841 | $0.8393 ± 0.0758 |
+| hurried leave 2%, never answer a hard one; patient people leave 6%; patience question 100% right | patient | $30.46 | $30.50 | $-0.0448 | $0.1771 ± 0.1446 |
+| hurried leave 2%, never answer a hard one; patient people leave 6%; patience question 100% right | average | $46.55 | $46.13 | $0.4196 | $0.5082 ± 0.0816 |
+
+What it shows:
+
+- Once hard questions put hurried people off 6 or more times as much as a yes/no question (at 4 times they still don't), the two kinds want different first questions: a yes/no question for hurried people and a debt question for patient people. The plan for the mix has to favor one of them, so knowing each person's kind is now worth up to $1.87 a year. In part 1 it was worth $0.000005.
+- Asking about patience still doesn't pay in most of these settings. It uses a turn, and an answer that is right 80% of the time isn't enough to change the order on.
+- It does pay in a narrow corner: hurried people who never answer a hard question but almost never leave before an easy one (2% to 5%), and a patience answer that is right at least 98% of the time. There the adviser opens with "do you have a few minutes?" and gains $0.15 to $0.42 a year per customer. It stops paying at 95% (with 2% hurried) and at 7.5% hurried (with an answer that is always right). At those two edges, asking first costs only $0.02 and $0.03.
+- Who gains depends on which kind the plan without the question favors. With patient people leaving 3%, that plan opens with a yes/no question for the hurried people's sake. Asking lets patient people get the debt question first: they gain $0.76, and hurried people lose $0.15 for the extra turn. With patient people leaving 6%, that plan opens with spending, which hurried people leave before 51% of the time, so hurried people gain $0.88 instead.
+- This is the first setting in these notes where asking about patience pays. It doesn't change item b or part 1. In item b the order barely mattered to patient people, and in part 1 both kinds wanted the same order. It does correct the guess at the end of item b that a flip "would need questions whose value depends on finishing a set of them". Here a flip comes from somewhere else: the two kinds want different first questions, and a cheap, reliable question can tell them apart.
+
+Item c is done. With quitting, the best order changes (debt first in part 1, a different first question for each kind in part 2), and asking about patience gains value only in the narrow corner above.

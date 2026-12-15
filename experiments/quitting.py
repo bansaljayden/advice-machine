@@ -60,11 +60,15 @@ def mean_se(xs):
 
 class Quitting:
     def __init__(self, card_model=None, hurried=0.12, patient=0.03, p_patient=0.5,
-                 difficulty=None, patience_accuracy=0.8):
+                 difficulty=None, patience_accuracy=0.8, patient_difficulty=None):
+        """difficulty applies to both kinds unless patient_difficulty is given,
+        in which case hurried people use difficulty and patient people use
+        patient_difficulty."""
         self.m = card_model or Model()
         self.rate = {"hurried": hurried, "patient": patient}
         self.p0 = p_patient
-        self.d = difficulty or DIFFICULTY
+        d = difficulty or DIFFICULTY
+        self.d = {"hurried": d, "patient": patient_difficulty or d}
         self.pa = patience_accuracy
         self._pp = {}
 
@@ -72,7 +76,7 @@ class Quitting:
 
     def leave(self, kind, q):
         """Chance this kind of person leaves instead of answering q."""
-        return min(1.0, self.rate[kind] * self.d[q])
+        return min(1.0, self.rate[kind] * self.d[kind][q])
 
     def patience_answer(self, kind, a):
         few = self.pa if kind == "patient" else 1 - self.pa
@@ -254,6 +258,36 @@ class Quitting:
             counts.append(len(h))
         return mean_se(losses), mean_se(counts)
 
+    def person(self, kind, rng):
+        """One simulated person of this kind: a customer type, their answer to
+        every question, and whether they would leave before each question.
+        Drawing it all up front gives the same chances as drawing as you go,
+        and lets two plans meet exactly the same person."""
+        t = draw(self.m.prior, rng)
+        answers = {q: draw(self.answers_of(t, kind, q), rng) for q in ANSWERS}
+        leaves = {q: rng.random() < self.leave(kind, q) for q in ANSWERS}
+        return t, answers, leaves
+
+    def follow(self, choose, person):
+        """(loss, number of answers) when `choose` meets this person."""
+        t, answers, leaves = person
+        h = ROOT
+        while True:
+            q = choose(h)
+            if q is None or leaves[q]:
+                break
+            h = h | {(q, answers[q])}
+        return self.m.loss[t][self.m.recommend(h)[0]], len(h)
+
+    def simulate_gain(self, choose_a, choose_b, kind, n, rng):
+        """Mean and standard error of loss under a minus loss under b, over n
+        simulated people of this kind who each meet both plans."""
+        diffs = []
+        for _ in range(n):
+            p = self.person(kind, rng)
+            diffs.append(self.follow(choose_a, p)[0] - self.follow(choose_b, p)[0])
+        return mean_se(diffs)
+
 
 def same(choose):
     """The same policy for both kinds."""
@@ -296,6 +330,30 @@ def reachable(choose, answer_probs):
             out.append(h)
             todo += [h | {(q, a)} for a, p in answer_probs(h, q).items() if p > 0]
     return out
+
+
+def patience_vs_cards(qm, option, points, pool=USEFUL):
+    """At each of the points (with card questions left), compare asking about
+    patience with the best card question, both followed by the best plan that
+    may ask. Counts the points where it is worse, tied or better, the ties
+    where nothing left to ask can lower the expected loss (settled), and the
+    largest gain (top)."""
+    vs = dict(worse=0, tied=0, better=0, settled=0, top=0.0)
+    for h in points:
+        asked = {q for q, _ in h}
+        cards = [q for q in pool if q not in asked]
+        if cards and PATIENCE_Q not in asked:
+            card = min(option.q_value(h, q) for q in cards)
+            gap = card - option.q_value(h, PATIENCE_Q)
+            if gap > TOL:
+                vs["better"] += 1
+                vs["top"] = max(vs["top"], gap)
+            elif gap < -TOL:
+                vs["worse"] += 1
+            else:
+                vs["tied"] += 1
+                vs["settled"] += abs(card - qm.m.recommend(h)[1]) <= TOL
+    return vs
 
 
 def compare(**settings):
@@ -359,25 +417,8 @@ def compare(**settings):
     blend = {k: two_ways(qm, same(lambda h, k=k: fixed_choose(h) if len(h) < k else best.choose(h)))
              for k in (1, 2, 3, 4, 8)}
 
-    # at every point with card questions left, does asking about patience
-    # beat the best card question?
-    vs = dict(worse=0, tied=0, better=0, settled=0)
-    for h in reachable(option.choose, qm.answer_probs):
-        asked = {q for q, _ in h}
-        cards = [q for q in USEFUL if q not in asked]
-        if cards and PATIENCE_Q not in asked:
-            card = min(option.q_value(h, q) for q in cards)
-            gap = card - option.q_value(h, PATIENCE_Q)
-            if gap > TOL:
-                vs["better"] += 1
-            elif gap < -TOL:
-                vs["worse"] += 1
-            else:
-                vs["tied"] += 1
-                # settled: no remaining question can change the card
-                vs["settled"] += abs(card - qm.m.recommend(h)[1]) <= TOL
-
-    points = reachable(best.choose, qm.answer_probs)
+    points = reachable(best.choose, qm.answer_probs)  # the plan without the patience question
+    vs = patience_vs_cards(qm, option, points)
     return SimpleNamespace(
         patience_vs_cards=vs,
         qm=qm, rows=rows, openings=openings, blend=blend,

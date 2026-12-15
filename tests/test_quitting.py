@@ -6,6 +6,10 @@
 - With nobody leaving, the order of questions can't matter.
 - Asking never raises the expected loss.
 - If both kinds leave equally often, knowing the kind is worth nothing.
+- People drawn up front (for the paired simulation) give the exact loss too.
+- Where hurried people never answer a hard question, rarely leave before an
+  easy one and always answer the patience question truthfully, the best plan
+  opens with the patience question.
 
 Run from the repo folder: python -m unittest discover tests
 """
@@ -21,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT_DIR, "experiments"))
 
 import model as M  # noqa: E402
 import quitting as Q  # noqa: E402
+import quitting_flip as F  # noqa: E402
 
 SMALL = ["full", "months", "spend", "travel", "size"]
 OTHER = dict(hurried=0.25, patient=0.05, p_patient=0.3, patience_accuracy=0.9,
@@ -104,6 +109,31 @@ class QuittingTests(unittest.TestCase):
                 self.assertTrue(set(SMALL) <= {q for q, _ in h})
         knows = [qm.planner(SMALL, kind=k).value(Q.ROOT) for k in Q.KINDS]
         self.assertAlmostEqual(0.5 * knows[0] + 0.5 * knows[1], option.value(Q.ROOT), places=9)
+
+    def test_each_kind_can_have_its_own_difficulty(self):
+        qm = Q.Quitting(hurried=0.1, patient=0.03, difficulty=F.steep(10), patient_difficulty=F.FLAT)
+        self.assertEqual(qm.leave("hurried", "months"), 1.0)
+        self.assertAlmostEqual(qm.leave("hurried", "spend"), 0.55)
+        self.assertAlmostEqual(qm.leave("hurried", "full"), 0.10)
+        self.assertAlmostEqual(qm.leave("patient", "months"), 0.03)
+        self.assertAlmostEqual(qm.leave("patient", M.PATIENCE_Q), 0.03)
+        self.assertEqual(qm.p_patient(frozenset({("months", "none")})), 1.0)
+
+    def test_people_drawn_up_front_give_the_exact_loss(self):
+        qm, choose = self.qm, self.best.choose
+        loss = qm.score(Q.same(choose))
+        rng = random.Random(15)
+        for i, k in enumerate(Q.KINDS):
+            m, se = Q.mean_se([qm.follow(choose, qm.person(k, rng))[0] for _ in range(20_000)])
+            self.assertLess(abs(m - loss[i]), 4 * se, k)
+
+    def test_asking_about_patience_pays_in_the_corner(self):
+        qm = Q.Quitting(**F.settings(hard=50, hurried=0.02, patience_accuracy=1.0))
+        best, option = qm.planner(M.USEFUL), qm.planner(M.USEFUL + [M.PATIENCE_Q])
+        self.assertEqual(option.choose(Q.ROOT), M.PATIENCE_Q)
+        self.assertEqual(best.choose(Q.ROOT), "full")
+        self.assertAlmostEqual(Q.two_ways(qm, Q.same(option.choose))[2], option.value(Q.ROOT), places=9)
+        self.assertAlmostEqual(best.value(Q.ROOT) - option.value(Q.ROOT), 0.3023, delta=1e-4)
 
 
 if __name__ == "__main__":
