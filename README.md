@@ -20,6 +20,14 @@ python adviser.py
 
 `adviser.py` takes about 15 seconds. Every result is computed exactly, with no simulation.
 
+To run the checks (about 40 seconds):
+
+```
+python -m unittest discover tests
+```
+
+They compare each result with a second way of getting it: Bayes updates against brute force over every combination of answers, exact losses against 100,000 simulated people, and tie ranges against policies that break ties at random. `NOTES.md` has the working notes.
+
 ## The loss matrix
 
 Yearly cost of a card = interest + fee − rewards. Each cell is that cost minus the cost of the customer's best card.
@@ -31,7 +39,7 @@ Yearly cost of a card = interest + fee − rewards. Each cell is that cost minus
 | C. $2,000 a month, mostly food, pays in full | 7% | $504 | $24 | best | $208 |
 | D. $5,000 a month, lots of travel, pays in full | 8% | $1,345 | $145 | $505 | best |
 | E. $2,000 a month, short a few months a year | 15% | $430 | best | $144 | $191 |
-| F. $1,000 a month, a $2,500 balance a few months a year | 8% | $177 | best | $72 | $143 |
+| F. $1,000 a month, a $2,500 balance a few months a year | 8% | $178 | best | $72 | $143 |
 | G. $500 a month, carries $3,100 all year | 15% | best | $190 | $226 | $309 |
 | H. $1,500 a month, carries $8,000 all year | 7% | best | $440 | $548 | $607 |
 
@@ -50,7 +58,7 @@ Card terms, December 2026:
 
 - It starts out believing each type is as common as its share, with a 50% chance the person will answer 5 questions and a 50% chance they'll answer 8.
 - It can ask 12 questions. 6 are direct (paying in full, months with a balance, balance size, spending, groceries and dining, travel). 1 is broad ("Which of these sounds most like you?"). 2 are weak hints, and 3 say nothing about which card fits. There's also one about patience: "Do you have a few minutes for questions, or do you want a quick answer?"
-- People answer spending questions correctly 85% of the time. Answers about debt lean low. Checked against credit records, people put their card balance in the right range 59% of the time, too low 26% and too high 16% (Akana and Lee 2025). The model also assumes 1 in 4 people who carry a balance say they pay in full every month.
+- People answer spending questions correctly 85% of the time. Answers about debt lean low. Checked against credit records, people put their card balance in the right range 59% of the time, too low 26% and too high 16% (Akana and Lee 2025). The model uses 15% for too high, so the three add up to 100%. It also assumes 1 in 4 people who carry a balance say they pay in full every month.
 - It plans by backward induction over every possible sequence of answers.
 
 ## Results

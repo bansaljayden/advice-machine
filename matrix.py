@@ -100,13 +100,19 @@ def loss_matrix():
     return rows
 
 
+def dollars(x):
+    """Whole dollars, half dollars rounded up. Rounding to cents first keeps
+    floating-point error (177.4999...) from moving a cell."""
+    return f"${int(round(x, 2) + 0.5):,}"
+
+
 def main():
     rows = loss_matrix()
     cards = list(CARDS)
     print("| Customer | Share | " + " | ".join(cards) + " |")
     print("|---|---:|" + "---:|" * len(cards))
     for key, losses in rows.items():
-        cells = ["best" if losses[c] < 0.5 else f"${losses[c]:,.0f}" for c in cards]
+        cells = ["best" if losses[c] < 0.5 else dollars(losses[c]) for c in cards]
         c = CUSTOMERS[key]
         print(f"| {key}. {c.label} | {c.share:.0%} | " + " | ".join(cells) + " |")
     spend = sum(c.share * c.monthly for c in CUSTOMERS.values())
