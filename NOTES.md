@@ -6,7 +6,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 
 - [x] a. Tests for `matrix.py` and `adviser.py`: Bayes updates against brute force, exact scores against simulation, tie ranges.
 - [x] b. Does "asking about patience never helps" survive other answer accuracies, other splits than 50/50, other horizons (3 or 6, 4 or 8, 5 or 10) and other customer shares? Find where it flips. Done: it never flips in this model (see the log).
-- [ ] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change?
+- [ ] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change? Part 1 done (both kinds put off by hard questions in the same proportion). Left: kinds that mind hard questions differently.
 - [ ] d. A chain of questions that only pays off when finished: a several-question statement check that is exact but worthless if the person leaves partway. When does asking about patience first pay?
 - [ ] e. Not knowing which answers to trust: a hidden reporter type (accurate, or understates debt) plus a check question that reveals it. Does the adviser learn to ask it, and when?
 - [ ] f. A 0% balance-transfer card as a fifth card, over two years.
@@ -190,3 +190,83 @@ What item b found:
 - In all 50 table rows where it was worth anything, opening with the patience question cost at least 4.7 times as much as knowing patience was worth. The question uses up a turn, and a turn is worth more than the information.
 - The reason is the same everywhere. In this card problem, the order of the questions barely matters to patient people. So the adviser orders its questions for the impatient people, and the patient people lose almost nothing.
 - A flip would need questions whose value depends on finishing a set of them, so that the wrong order costs patient people a lot. That's item d: a check that only pays off when every part is answered.
+
+### 2026-12-14. c, part 1: people who may leave before any question
+
+In the 5-or-8 model everyone stops at a fixed point. Here nobody does. Before each question a person may leave, and is more likely to before a hard one:
+
+| Before | Hurried people leave | Patient people leave |
+|---|---:|---:|
+| a yes/no question | 12% | 3% |
+| the spending amount | 18% | 4.5% |
+| a debt question or the broad question | 24% | 6% |
+
+Half the people are hurried. The debt questions and the broad question count as hard because they take recall or reading. When someone leaves, the adviser recommends the best card for what it knows so far. It can't see who is hurried, but every answer makes "patient" more likely. Code: `experiments/quitting.py`. Tests: `tests/test_quitting.py`.
+
+Checks. Every loss is worked out two ways: backward from the adviser's beliefs, the way the planner works, and forward, following the plan for each customer type and kind of person through every answer and every point where they might leave. They agree to 1e-7 everywhere (the script stops if not). For questions in a random order, the loss for the mix of people also equals the average of the losses worked out for each kind separately. I also simulated 30,000 people of each kind under each plan. Every simulated loss is within 2.1 standard errors of the exact one, and every simulated number of answers within 2.2. No disagreements.
+
+Losses, in dollars a year per customer:
+
+| Policy | Hurried | Patient | Average |
+|---|---:|---:|---:|
+| Ask nothing | $72.58 | $72.58 | $72.58 |
+| Random order | $48.05 | $31.22 | $39.64 |
+| The 5-or-8 plan from adviser.py | $44.67 | $29.54 | $37.11 |
+| Best plan for quitting | $38.73 | $27.52 | $33.12 |
+| Same, may ask about patience | $38.73 | $27.52 | $33.12 |
+| Opens with the patience question | $42.79 | $28.87 | $35.83 |
+| Knows each person's kind (best case) | $38.73 | $27.52 | $33.12 |
+
+Hurried people answer 3.68 questions on average under the best plan, and patient people 7.20.
+
+Simulated against exact:
+
+| Policy | Kind | Exact | Simulated | Exact answers | Simulated answers |
+|---|---|---:|---:|---:|---:|
+| Ask nothing | hurried | $72.58 | $71.64 ± 0.71 | 0.000 | 0.000 ± 0.000 |
+| Ask nothing | patient | $72.58 | $72.23 ± 0.72 | 0.000 | 0.000 ± 0.000 |
+| Random order | hurried | $48.05 | $47.41 ± 0.63 |  | 3.996 ± 0.019 |
+| Random order | patient | $31.22 | $30.39 ± 0.54 |  | 7.335 ± 0.016 |
+| The 5-or-8 plan from adviser.py | hurried | $44.67 | $44.88 ± 0.62 | 3.645 | 3.678 ± 0.017 |
+| The 5-or-8 plan from adviser.py | patient | $29.54 | $29.89 ± 0.54 | 6.568 | 6.549 ± 0.015 |
+| Best plan for quitting | hurried | $38.73 | $38.20 ± 0.58 | 3.682 | 3.687 ± 0.019 |
+| Best plan for quitting | patient | $27.52 | $26.45 ± 0.51 | 7.198 | 7.217 ± 0.017 |
+| Same, may ask about patience | hurried | $38.73 | $38.31 ± 0.58 | 3.849 | 3.827 ± 0.021 |
+| Same, may ask about patience | patient | $27.52 | $27.63 ± 0.53 | 7.859 | 7.902 ± 0.020 |
+| Opens with the patience question | hurried | $42.79 | $41.91 ± 0.59 | 4.120 | 4.077 ± 0.020 |
+| Opens with the patience question | patient | $28.87 | $28.98 ± 0.53 | 7.953 | 7.993 ± 0.019 |
+| Knows each person's kind (best case) | hurried | $38.73 | $39.33 ± 0.59 | 3.682 | 3.703 ± 0.019 |
+| Knows each person's kind (best case) | patient | $27.52 | $28.57 ± 0.53 | 7.198 | 7.201 ± 0.017 |
+
+The extra loss for each first question, when the best plan follows:
+
+| First question | Extra loss |
+|---|---:|
+| months | $0.0000 |
+| size | $0.0000 |
+| travel | $2.1101 |
+| spend | $2.3150 |
+| points | $2.6033 |
+| full | $2.6698 |
+| food | $2.6717 |
+| savings | $2.7061 |
+| broad | $4.5882 |
+
+Where the 5-or-8 plan loses: its choices for the first questions, then the best plan.
+
+| From the 5-or-8 plan | Hurried | Patient | Average |
+|---|---:|---:|---:|
+| first 1 | $42.17 | $28.71 | $35.44 |
+| first 2 | $43.87 | $29.17 | $36.52 |
+| first 3 | $44.31 | $29.37 | $36.84 |
+| first 4 | $44.66 | $29.54 | $37.10 |
+| first 8 | $44.67 | $29.54 | $37.10 |
+
+What it shows:
+
+- Asking about patience still doesn't help. The plan that may ask it only asks after every card question is done, when it can't change anything. At 2,260 of the 2,363 points the best plan can reach, nothing left to ask can lower the expected loss. At the other 103, the patience question is worse than the best card question every time. Opening with it costs $2.71 a year.
+- Knowing each person's kind in advance is worth $0.000005 a year. The best plans for the two kinds differ at 1 of the 2,363 points. Here the kinds differ only in how often they leave, by the same factor (4 to 1) before every question, so the same question is best for both.
+- The order does change. The 5-or-8 plan opens with spending. Here the best first question is about debt (months or size, which tie), even though those are the hardest questions. Anyone might leave after one answer, so the first answer has to be useful on its own, and a debt answer is the most useful one alone. Opening with spending costs $2.32 a year, and opening with the broad question $4.59.
+- Against people who leave this way, the 5-or-8 plan loses $3.98 a year more than the best plan ($37.11 against $33.12). Its first question costs $2.32 of that, its second $1.08, its third $0.32 and its fourth $0.26. Stopping at 8 questions costs a tenth of a cent.
+
+Left for c: here the two kinds differ only in how often they leave. Next, kinds that mind hard questions differently (hard questions put hurried people off much more than patient people), so the best order can differ by kind. That is where asking about patience has a chance to pay.
