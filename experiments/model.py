@@ -264,6 +264,14 @@ class Model:
             "mixed": self.score(lambda p: mixed.choose)[2],
             "option": self.score(lambda p: option.choose)[2],
         }
+        # The plans never ask about patience, so the checks above never touch
+        # it. Check its value too: open with it, then follow the best plan.
+        values["ask_first"] = option.q_value(root, PATIENCE_Q, False)
+
+        def ask_first(patience):
+            return lambda h, past_short: PATIENCE_Q if not h else option.choose(h, past_short)
+
+        scored["ask_first"] = self.score(ask_first)[2]
         for k in values:
             if abs(values[k] - scored[k]) > 1e-7:
                 raise AssertionError(f"{k}: planner {values[k]!r} but scoring {scored[k]!r}")

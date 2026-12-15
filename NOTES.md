@@ -5,7 +5,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 ## Next
 
 - [x] a. Tests for `matrix.py` and `adviser.py`: Bayes updates against brute force, exact scores against simulation, tie ranges.
-- [ ] b. Does "asking about patience never helps" survive other answer accuracies, other splits than 50/50, other horizons (3 or 6, 4 or 8, 5 or 10) and other customer shares? Find where it flips. Horizons and splits done; answer accuracies and customer shares left.
+- [x] b. Does "asking about patience never helps" survive other answer accuracies, other splits than 50/50, other horizons (3 or 6, 4 or 8, 5 or 10) and other customer shares? Find where it flips. Done: it never flips in this model (see the log).
 - [ ] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change?
 - [ ] d. A chain of questions that only pays off when finished: a several-question statement check that is exact but worthless if the person leaves partway. When does asking about patience first pay?
 - [ ] e. Not knowing which answers to trust: a hidden reporter type (accurate, or understates debt) plus a check question that reveals it. Does the adviser learn to ask it, and when?
@@ -110,4 +110,83 @@ Worth knowing each person's patience, in cents a year per customer, for every pa
 
 Knowing patience is worth the most when patient people answer only 4 or 5 questions, because then the order matters to them too and the plan has to compromise. With 3 or 4 questions and 75% answering 4, it's worth 22 cents.
 
-Left for b: other answer accuracies (spending answers, how far debt answers lean low, the patience question itself) and other customer shares.
+Left for b at this point: other answer accuracies and other customer shares (done in part 2).
+
+### 2026-12-14. b, part 2: answer accuracies, customer shares, a random search. Item b done.
+
+A gap in the checks, now closed. The plans never ask about patience, so checking their losses two ways never touched the patience question itself. The script now also scores "ask about patience first, then follow the best plan" both ways: by the planner's value, and by following it type by type. They agree in every setting below. I reran every setting from part 1 with this check, and no number changed. The new column, "Asking it first costs", is that loss minus the best plan's.
+
+Answer accuracies (answers 5 or 8, 50/50, unless the row says otherwise). "Debt answers honest" means nobody understates or overstates debt. "Lean lower" means 40% right, 45% too low, 15% too high, and 40% of people with a balance say they pay in full.
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | Opens with |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| spending answers 60% right | $30.14 | $30.14 | $30.14 | $0.0001 | $0.0000 | $0.11 | 0 of 5,806 | months |
+| spending answers 70% right | $28.34 | $28.34 | $28.34 | $0.0000 | $0.0000 | $0.29 | 0 of 5,806 | months |
+| spending answers 95% right | $18.50 | $18.50 | $18.50 | $0.0000 | $0.0000 | $0.11 | 0 of 5,806 | spend |
+| spending answers always right | $15.76 | $15.76 | $15.76 | $0.0000 | $0.0000 | $0.00 | 0 of 4,481 | full |
+| debt answers honest | $4.92 | $4.92 | $4.92 | $0.0000 | $0.0000 | $0.05 | 0 of 3,464 | spend |
+| debt answers lean lower | $23.81 | $23.81 | $23.81 | $0.0000 | $0.0000 | $0.39 | 0 of 5,806 | months |
+| patience question 60% right | $23.54 | $23.54 | $23.54 | $0.0000 | $0.0000 | $0.33 | 0 of 5,806 | spend |
+| patience question always right | $23.54 | $23.54 | $23.54 | $0.0000 | $0.0000 | $0.33 | 0 of 5,806 | spend |
+| 3 or 4, 75% answer 4, patience question always right | $24.48 | $24.70 | $24.70 | $0.2178 | $0.0000 | $1.49 | 0 of 237 | months |
+| 3 or 4, 75% answer 4, all answers always right | $0.00 | $0.00 | $0.00 | $0.0000 | $0.0000 | $0.42 | 0 of 186 | full |
+
+Customer shares. "More carry a balance" means 30% never, 35% sometimes, 35% most of the time, with the split inside each group kept the same.
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | Opens with |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| equal shares | $26.47 | $26.47 | $26.47 | $0.0005 | $0.0000 | $0.33 | 0 of 5,806 | travel |
+| more carry a balance (30/35/35) | $32.27 | $32.27 | $32.27 | $0.0000 | $0.0000 | $0.27 | 0 of 5,806 | months |
+| fewer carry a balance (80/10/10) | $15.23 | $15.23 | $15.23 | $0.0005 | $0.0000 | $0.33 | 0 of 5,806 | spend |
+| 3 or 4, 75% answer 4, equal shares | $27.96 | $28.40 | $28.40 | $0.4401 | $0.0000 | $2.07 | 0 of 237 | months |
+| 3 or 4, 75% answer 4, more carry a balance | $32.95 | $32.98 | $32.98 | $0.0309 | $0.0000 | $0.97 | 0 of 237 | months |
+| 3 or 4, 75% answer 4, fewer carry a balance | $16.26 | $16.63 | $16.63 | $0.3703 | $0.0000 | $1.81 | 0 of 237 | spend |
+
+A random search over 60 settings, changing everything at once:
+
+- limits from 1 to 4 questions or up to 6
+- 5% to 95% patient
+- spending answers 55% to 100% right
+- the patience question 60% to 100% right
+- debt answers 40% to 100% right
+- random customer shares
+
+Asking about patience helped in none of them. The five where knowing patience was worth the most:
+
+| Worth knowing | Gain from asking | Better at | Answers | Answer long | Spending right | Patience question right | Debt right / low / high |
+|---:|---:|---|---|---:|---:|---:|---|
+| $0.2918 | $0.0000 | 0 of 1 | 1 or 4 | 89% | 62% | 70% | 97% / 0% / 2% |
+| $0.2225 | $0.0000 | 0 of 237 | 3 or 4 | 32% | 80% | 71% | 51% / 31% / 18% |
+| $0.0889 | $0.0000 | 0 of 1445 | 4 or 5 | 42% | 74% | 63% | 85% / 2% / 13% |
+| $0.0822 | $0.0000 | 0 of 237 | 3 or 4 | 73% | 98% | 98% | 99% / 1% / 0% |
+| $0.0773 | $0.0000 | 0 of 1 | 1 or 5 | 73% | 81% | 70% | 59% / 39% / 2% |
+
+Every pair of limits where knowing patience is worth anything, with the full check:
+
+| Setting | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | Opens with |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| answers 1 or 4 | $32.41 | $32.55 | $32.55 | $0.1447 | $0.0000 | $16.24 | 0 of 1 | months |
+| answers 1 or 5 | $32.08 | $32.10 | $32.10 | $0.0176 | $0.0000 | $16.35 | 0 of 1 | months |
+| answers 2 or 4 | $27.02 | $27.17 | $27.17 | $0.1452 | $0.0000 | $5.58 | 0 of 23 | months |
+| answers 2 or 5 | $26.70 | $26.72 | $26.72 | $0.0176 | $0.0000 | $5.84 | 0 of 23 | months |
+| answers 2 or 6 | $26.61 | $26.61 | $26.61 | $0.0006 | $0.0000 | $5.49 | 0 of 23 | months |
+| answers 2 or 7 | $26.59 | $26.59 | $26.59 | $0.0004 | $0.0000 | $5.41 | 0 of 23 | months |
+| answers 3 or 4 | $24.65 | $24.80 | $24.80 | $0.1452 | $0.0000 | $2.57 | 0 of 237 | months |
+| answers 3 or 5 | $24.33 | $24.35 | $24.35 | $0.0181 | $0.0000 | $2.82 | 0 of 237 | months |
+| answers 3 or 6 | $24.24 | $24.24 | $24.24 | $0.0012 | $0.0000 | $2.47 | 0 of 237 | months |
+| answers 3 or 7 | $24.22 | $24.22 | $24.22 | $0.0004 | $0.0000 | $2.39 | 0 of 237 | months |
+| answers 4 or 5 | $23.98 | $24.01 | $24.01 | $0.0259 | $0.0000 | $0.79 | 0 of 1,445 | spend |
+| answers 4 or 6 | $23.90 | $23.90 | $23.90 | $0.0028 | $0.0000 | $0.45 | 0 of 1,445 | spend |
+| answers 4 or 7 | $23.87 | $23.87 | $23.87 | $0.0003 | $0.0000 | $0.37 | 0 of 1,445 | spend |
+| answers 5 or 6 | $23.57 | $23.57 | $23.57 | $0.0052 | $0.0000 | $0.42 | 0 of 5,806 | spend |
+| answers 5 or 7 | $23.55 | $23.55 | $23.55 | $0.0012 | $0.0000 | $0.35 | 0 of 5,806 | spend |
+| answers 6 or 7 | $23.46 | $23.46 | $23.46 | $0.0006 | $0.0000 | $0.12 | 0 of 16,248 | months |
+| answers 6 or 8 | $23.45 | $23.45 | $23.45 | $0.0001 | $0.0000 | $0.09 | 0 of 16,248 | months |
+
+What item b found:
+
+- It doesn't flip. In more than 100 settings with the full check, asking "do you have a few minutes?" never lowered the expected loss, and it never beat the best card question at any point before the short limit.
+- Knowing each person's patience in advance was worth at most 44 cents a year: 3 or 4 questions, 75% answer 4, all eight types equally common.
+- In all 50 table rows where it was worth anything, opening with the patience question cost at least 4.7 times as much as knowing patience was worth. The question uses up a turn, and a turn is worth more than the information.
+- The reason is the same everywhere. In this card problem, the order of the questions barely matters to patient people. So the adviser orders its questions for the impatient people, and the patient people lose almost nothing.
+- A flip would need questions whose value depends on finishing a set of them, so that the wrong order costs patient people a lot. That's item d: a check that only pays off when every part is answered.
