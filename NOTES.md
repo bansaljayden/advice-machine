@@ -7,7 +7,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] a. Tests for `matrix.py` and `adviser.py`: Bayes updates against brute force, exact scores against simulation, tie ranges.
 - [x] b. Does "asking about patience never helps" survive other answer accuracies, other splits than 50/50, other horizons (3 or 6, 4 or 8, 5 or 10) and other customer shares? Find where it flips. Done: it never flips in this model (see the log).
 - [x] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change? Done: the order changes, and asking about patience pays only in a narrow corner (see the log).
-- [ ] d. A chain of questions that only pays off when finished: a several-question statement check that is exact but worthless if the person leaves partway. When does asking about patience first pay?
+- [x] d. A chain of questions that only pays off when finished: a several-question statement check that is exact but worthless if the person leaves partway. When does asking about patience first pay? Done: only when the check is too long for people who answer 5, has to start by the second turn to fit people who answer 8, and the patience answer is right at least 95% to 97% of the time (see the log).
 - [ ] e. Not knowing which answers to trust: a hidden reporter type (accurate, or understates debt) plus a check question that reveals it. Does the adviser learn to ask it, and when?
 - [ ] f. A 0% balance-transfer card as a fifth card, over two years.
 - [ ] g. A small command-line demo (`python ask.py`) that asks the planned questions and recommends a card.
@@ -360,3 +360,125 @@ What it shows:
 - This is the first setting in these notes where asking about patience pays. It doesn't change item b or part 1. In item b the order barely mattered to patient people, and in part 1 both kinds wanted the same order. It does correct the guess at the end of item b that a flip "would need questions whose value depends on finishing a set of them". Here a flip comes from somewhere else: the two kinds want different first questions, and a cheap, reliable question can tell them apart.
 
 Item c is done. With quitting, the best order changes (debt first in part 1, a different first question for each kind in part 2), and asking about patience gains value only in the narrow corner above.
+
+### 2026-12-14. d: a statement check that is worth nothing unless finished. Item d done.
+
+A new question, the statement check: the person opens their last statements and reads off a few numbers. It gets the debt side exactly, which the ordinary debt questions often get wrong because people lean toward denying debt. In this customer set it sorts people into three groups: pays in full; carries a balance a few months, under $3,000; carries one most months, over $3,000. It says nothing about spending. It takes `k` turns, and someone who stops partway gives the adviser nothing from it. Everything else is the 5-or-8 model from `adviser.py`: half the people answer 5 questions and half answer 8, and the patience question takes a turn and is right 80% of the time, unless a row says otherwise. Code: `experiments/chain.py`. Tests: `tests/test_chain.py` (8 tests, about 25 seconds).
+
+Checks:
+
+- Every loss in the tables is worked out backward from beliefs and forward type by type. They agree to 1e-7 in every row (the script stops if not).
+- Without the check, the new planner gives exactly the old one's numbers. The "No check" column repeats item b's $23.54 (5 or 8, and 5 or 10) and $23.87 (4 or 8), and a test compares the two planners directly.
+- 60,000 simulated people per patience, for three plans and four check lengths: the largest gap is 1.9 standard errors.
+- Where asking about patience gains, the gain was found two more ways. Listing every combination of answers a person could give, with its chance, and letting both plans meet each one matches the exact gain to 1e-7 in all three rows tried, and it matches each kind's gain in the two rows quoted below. Simulating 600,000 people who each meet both plans lands within 0.2 standard errors in two rows and 2.3 in the third. Two reruns of the third with new seeds gave -0.7 and -1.7, and the three runs together average $0.057 ± 0.046 against an exact $0.0614. A gain of six cents is too small for the simulation to pin down, so the listed answers are the real check there. No disagreements.
+- Writing the tests found a quirk. When nothing else was left to ask, the planner could start a check that nobody had turns left to finish. That cost nothing, since it ends the same way as stopping, but it inflated the share of people counted as starting the check in the 5-or-10 rows (71% instead of 42% in the first). It no longer does that. No loss changed, and every other table came out the same.
+
+The columns: "No check" is the plan from `adviser.py`. "Knows" is the best plans when patience is known. "Plans for the mix" may use the check but doesn't ask about patience. "May ask" may also ask about patience. "Asking it first costs" compares opening with the patience question (then the best plan) against "May ask". "Better at" counts the points before the short limit on the mix plan's path where asking about patience beats the best other step. The next two columns give the share of people the plan that may ask asks about patience, and the share the mix plan starts the check for and the share who finish it. "First step" is for the plan that may ask, then the best plans for a known short and a known long conversation. "time" is the patience question and "statement" is the check.
+
+How long the check takes:
+
+| Setting | No check | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | May ask: asks about patience | Mix: asks for the check / finished | First step |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| check takes 2 | $23.54 | $4.71 | $4.71 | $4.71 | $0.0000 | $0.0000 | $0.40 | 0 of 42 | 0% | 50% / 50% | months / months / full |
+| check takes 3 | $23.54 | $4.75 | $4.76 | $4.76 | $0.0127 | $0.0000 | $0.63 | 0 of 42 | 0% | 41% / 41% | months / months / spend |
+| check takes 4 | $23.54 | $4.92 | $4.96 | $4.96 | $0.0467 | $0.0000 | $4.47 | 0 of 29 | 0% | 47% / 44% | months / months / spend |
+| check takes 5 | $23.54 | $8.96 | $9.44 | $9.44 | $0.4772 | $0.0000 | $5.68 | 0 of 1 | 0% | 100% / 100% | statement / statement / broad |
+| check takes 6 | $23.54 | $14.16 | $14.66 | $14.66 | $0.4932 | $0.0000 | $2.77 | 0 of 51 | 0% | 35% / 17% | months / spend / months |
+| check takes 7 | $23.54 | $14.36 | $18.77 | $18.77 | $4.4115 | $0.0000 | $5.10 | 0 of 29 | 0% | 42% / 21% | months / spend / months |
+| check takes 8 | $23.54 | $18.47 | $23.54 | $23.54 | $5.0719 | $0.0000 | $0.33 | 0 of 74 | 0% | 0% / 0% | spend / spend / statement |
+
+How often the patience answer is right:
+
+| Setting | No check | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | May ask: asks about patience | Mix: asks for the check / finished | First step |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| check takes 5, patience question 90% right | $23.54 | $8.96 | $9.44 | $9.44 | $0.4772 | $0.0000 | $5.62 | 0 of 1 | 0% | 100% / 100% | statement / statement / broad |
+| check takes 5, patience question 100% right | $23.54 | $8.96 | $9.44 | $9.44 | $0.4772 | $0.0000 | $5.06 | 0 of 1 | 0% | 100% / 100% | statement / statement / broad |
+| check takes 6, patience question 90% right | $23.54 | $14.16 | $14.66 | $14.66 | $0.4932 | $0.0000 | $1.40 | 0 of 51 | 0% | 35% / 17% | months / spend / months |
+| check takes 6, patience question 100% right | $23.54 | $14.16 | $14.66 | $14.40 | $0.4932 | $0.2619 | $0.29 | 2 of 51 (up to $1.1959) | 42% | 35% / 17% | months / spend / months |
+| check takes 7, patience question 90% right | $23.54 | $14.36 | $18.77 | $18.77 | $4.4115 | $0.0000 | $2.95 | 0 of 29 | 0% | 42% / 21% | months / spend / months |
+| check takes 7, patience question 100% right | $23.54 | $14.36 | $18.77 | $18.77 | $4.4115 | $0.0000 | $0.02 | 0 of 29 | 0% | 42% / 21% | months / spend / months |
+
+Fewer or more people who answer 8:
+
+| Setting | No check | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | May ask: asks about patience | Mix: asks for the check / finished | First step |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| check takes 5, 25% answer 8 | $23.60 | $11.12 | $11.36 | $11.36 | $0.2386 | $0.0000 | $8.80 | 0 of 1 | 0% | 100% / 100% | statement / statement / broad |
+| check takes 5, 75% answer 8 | $23.48 | $6.80 | $7.51 | $7.51 | $0.7157 | $0.0000 | $2.38 | 0 of 1 | 0% | 100% / 100% | statement / statement / broad |
+| check takes 6, 25% answer 8 | $23.60 | $18.91 | $19.65 | $19.65 | $0.7398 | $0.0000 | $2.12 | 0 of 51 | 0% | 35% / 9% | months / spend / months |
+| check takes 6, 75% answer 8 | $23.48 | $9.42 | $9.66 | $9.66 | $0.2466 | $0.0000 | $2.47 | 0 of 51 | 0% | 35% / 26% | months / spend / months |
+| check takes 7, 25% answer 8 | $23.60 | $19.01 | $23.60 | $23.60 | $4.5912 | $0.0000 | $0.49 | 0 of 74 | 0% | 0% / 0% | spend / spend / months |
+| check takes 7, 75% answer 8 | $23.48 | $9.71 | $11.91 | $11.91 | $2.2057 | $0.0000 | $8.06 | 0 of 29 | 0% | 42% / 31% | months / spend / months |
+
+Where it flips, and the edges around it:
+
+| Setting | No check | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | May ask: asks about patience | Mix: asks for the check / finished | First step |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| check takes 6, patience question 96% right | $23.54 | $14.16 | $14.66 | $14.66 | $0.4932 | $0.0000 | $0.58 | 0 of 51 | 0% | 35% / 17% | months / spend / months |
+| check takes 6, patience question 97% right | $23.54 | $14.16 | $14.66 | $14.60 | $0.4932 | $0.0589 | $0.50 | 1 of 51 (up to $0.2985) | 20% | 35% / 17% | months / spend / months |
+| check takes 6, patience question 100% right | $23.54 | $14.16 | $14.66 | $14.40 | $0.4932 | $0.2619 | $0.29 | 2 of 51 (up to $1.1959) | 42% | 35% / 17% | months / spend / months |
+| check takes 6, 25% answer 8, patience question 90% right | $23.60 | $18.91 | $19.65 | $19.65 | $0.7398 | $0.0000 | $0.98 | 0 of 51 | 0% | 35% / 9% | months / spend / months |
+| check takes 6, 25% answer 8, patience question 95% right | $23.60 | $18.91 | $19.65 | $19.53 | $0.7398 | $0.1178 | $0.53 | 1 of 51 (up to $0.5973) | 20% | 35% / 9% | months / spend / months |
+| check takes 6, 75% answer 8, patience question 100% right | $23.48 | $9.42 | $9.66 | $9.55 | $0.2466 | $0.1180 | $0.33 | 1 of 51 (up to $0.5980) | 20% | 35% / 26% | months / spend / months |
+| check takes 7, patience question 100% right | $23.54 | $14.36 | $18.77 | $18.77 | $4.4115 | $0.0000 | $0.02 | 0 of 29 | 0% | 42% / 21% | months / spend / months |
+
+Other limits than 5 or 8:
+
+| Setting | No check | Knows | Plans for the mix | May ask | Worth knowing | Gain from asking | Asking it first costs | Better at | May ask: asks about patience | Mix: asks for the check / finished | First step |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| answers 4 or 8, check takes 5, patience question 100% right | $23.87 | $14.47 | $14.63 | $14.63 | $0.1568 | $0.0000 | $0.21 | 0 of 37 | 0% | 35% / 17% | months / spend / broad |
+| answers 4 or 8, check takes 6, patience question 100% right | $23.87 | $14.49 | $15.11 | $14.87 | $0.6171 | $0.2360 | $0.16 | 1 of 24 (up to $1.1959) | 20% | 35% / 17% | months / spend / months |
+| answers 4 or 8, check takes 6, patience question 95% right | $23.87 | $14.49 | $15.11 | $15.11 | $0.6171 | $0.0000 | $0.60 | 0 of 24 | 0% | 35% / 17% | months / spend / months |
+| answers 4 or 8, check takes 7, patience question 100% right | $23.87 | $14.68 | $19.20 | $19.14 | $4.5184 | $0.0614 | $0.00 | 1 of 13 (up to $0.0614) | 100% | 42% / 21% | time / spend / months |
+| answers 5 or 10, check takes 6, patience question 100% right | $23.54 | $14.12 | $14.17 | $14.17 | $0.0564 | $0.0000 | $0.30 | 0 of 83 | 0% | 42% / 21% | months / spend / spend |
+| answers 5 or 10, check takes 7, patience question 100% right | $23.54 | $14.15 | $14.18 | $14.18 | $0.0328 | $0.0000 | $0.31 | 0 of 65 | 20% | 35% / 17% | months / spend / broad |
+| answers 5 or 10, check takes 8, patience question 100% right | $23.54 | $14.16 | $14.66 | $14.39 | $0.4932 | $0.2615 | $0.29 | 2 of 51 (up to $1.1959) | 42% | 35% / 17% | months / spend / months |
+
+Simulated people against the exact losses:
+
+| Check takes | Plan | Patience | Exact | Simulated (± one standard error) | Gap in standard errors |
+|---:|---|---:|---:|---:|---:|
+| 3 | Plans for the mix | 5 | $4.94 | $4.89 ± 0.10 | -0.5 |
+| 3 | Plans for the mix | 8 | $4.58 | $4.53 ± 0.10 | -0.6 |
+| 3 | May ask | 5 | $4.94 | $4.77 ± 0.10 | -1.6 |
+| 3 | May ask | 8 | $4.58 | $4.58 ± 0.10 | -0.0 |
+| 3 | Knows | 5 | $4.93 | $4.99 ± 0.10 | +0.5 |
+| 3 | Knows | 8 | $4.56 | $4.47 ± 0.10 | -1.0 |
+| 5 | Plans for the mix | 5 | $13.28 | $13.55 ± 0.16 | +1.7 |
+| 5 | Plans for the mix | 8 | $5.59 | $5.62 ± 0.12 | +0.3 |
+| 5 | May ask | 5 | $13.28 | $13.43 ± 0.16 | +0.9 |
+| 5 | May ask | 8 | $5.59 | $5.52 ± 0.12 | -0.6 |
+| 5 | Knows | 5 | $13.28 | $13.35 ± 0.16 | +0.4 |
+| 5 | Knows | 8 | $4.64 | $4.69 ± 0.10 | +0.5 |
+| 6 | Plans for the mix | 5 | $24.64 | $24.29 ± 0.35 | -1.0 |
+| 6 | Plans for the mix | 8 | $4.67 | $4.57 ± 0.10 | -1.1 |
+| 6 | May ask | 5 | $24.64 | $23.97 ± 0.34 | -1.9 |
+| 6 | May ask | 8 | $4.67 | $4.61 ± 0.10 | -0.6 |
+| 6 | Knows | 5 | $23.66 | $23.78 ± 0.35 | +0.3 |
+| 6 | Knows | 8 | $4.67 | $4.75 ± 0.10 | +0.8 |
+| 7 | Plans for the mix | 5 | $32.48 | $33.14 ± 0.40 | +1.7 |
+| 7 | Plans for the mix | 8 | $5.06 | $5.07 ± 0.11 | +0.1 |
+| 7 | May ask | 5 | $32.48 | $32.31 ± 0.39 | -0.4 |
+| 7 | May ask | 8 | $5.06 | $4.99 ± 0.10 | -0.6 |
+| 7 | Knows | 5 | $23.66 | $23.19 ± 0.35 | -1.3 |
+| 7 | Knows | 8 | $5.06 | $5.07 ± 0.10 | +0.1 |
+
+The gains, found two more ways:
+
+| Setting | Gain, exact | Gain, every answer listed | Gain, simulated (± one standard error) | Gap in standard errors |
+|---|---:|---:|---:|---:|
+| check takes 6, patience question 97% right | $0.0589 | $0.0589 | $0.0500 ± 0.0579 | -0.2 |
+| check takes 6, patience question 100% right | $0.2619 | $0.2619 | $0.2787 ± 0.0768 | +0.2 |
+| answers 4 or 8, check takes 7, patience question 100% right | $0.0614 | $0.0614 | $0.2453 ± 0.0793 | +2.3 |
+
+What it shows:
+
+- An exact debt check is worth a lot. A 2-turn check cuts the average loss from $23.54 to $4.71 a year, so most of the old loss came from noisy answers about debt.
+- With the usual 80% patience answer, asking about patience never pays: not for any check from 2 to 8 turns, and not with 25% or 75% of people answering 8.
+- The longer the check, the more it matters who will finish it. Knowing patience is worth nothing with a 2-turn check, 1 to 5 cents with 3 or 4 turns, about $0.48 at 5 or 6, and $4.41 and $5.07 at 7 and 8.
+- Asking about patience pays only when three things hold. The check is too long for people who answer 5. People who answer 8 can finish it only if it starts by the second turn, so no turn is spare. And the patience answer is right at least 97% of the time (with a quarter of people answering 8, 95% is enough and 90% isn't). Then the adviser first asks how many months the person carried a balance. Only if they say some does it ask about patience, and it starts the check only for people who say they have a few minutes. It gains $0.06 a year at 97%, $0.26 at 100%, and $0.59 at 100% when a quarter of people answer 8.
+- At 100% with half the people answering 8, people who answer 5 gain $0.91: they answer three more ordinary questions instead of stopping partway through a check. People who answer 8 lose $0.39 for the extra turn.
+- The same three conditions hold at other limits: 4 or 8 with a 6-turn check gains $0.24, and 5 or 10 with an 8-turn check gains $0.26. With a turn to spare (4 or 8 with a 5-turn check, 5 or 10 with a 6- or 7-turn check), the plan starts the check late instead, so people who answer 5 lose only their last turns, and asking about patience doesn't pay. In the 5-or-10 row with a 7-turn check, the plan that may ask does ask about patience, 20% of the time, but it's a tie: the loss is exactly the same as without the question, and the tie goes to the question listed first.
+- Opening with the patience question paid in only one row: 4 or 8 questions, a 7-turn check, and an answer that is always right. The patience question and the check then fill all 8 turns. It gains $0.06: people who answer 4 gain $8.34, and people who answer 8 lose $8.22, because everyone who says "a few minutes" does the check, even people with no debt, which leaves no turn for spending questions. In every other row, opening with it costs between $0.02 and $8.80 a year.
+- This bears out the guess at the end of item b: questions that only pay off as a set can make asking about patience pay (item c found a second route). As in item c, it also needs a patience answer that is nearly always right. Nothing here contradicts an earlier result.
+
+Item d is done.
