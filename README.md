@@ -8,6 +8,7 @@ People won't answer every question. Some will answer 5 and some will answer 8, a
 
 - `matrix.py` builds the loss matrix. Rows are kinds of customers and columns are kinds of cards. Each cell is how many dollars a year that customer loses with that card instead of the best card for them.
 - `adviser.py` is the adviser. It keeps a belief about which customer it's talking to and how patient they are, and updates it with Bayes' rule after every answer. When the person stops, it recommends the card with the lowest expected loss. The script compares several ways of choosing questions.
+- `experiments/` holds follow-up experiments, and `NOTES.md` has what they found.
 
 ## Run it
 
@@ -20,7 +21,7 @@ python adviser.py
 
 `adviser.py` takes about 15 seconds. Every result is computed exactly, with no simulation.
 
-To run the checks (about 40 seconds):
+To run the checks (about a minute):
 
 ```
 python -m unittest discover tests
