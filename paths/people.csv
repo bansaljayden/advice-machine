@@ -1,0 +1,2001 @@
+policy,person,type,patience,answered,card,best_card,right,loss
+random_order,1,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,2,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,3,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,4,G,8,8,Low rate,Low rate,1,0.00
+random_order,5,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,6,B,8,8,3% on food,Flat 2% back,0,144.00
+random_order,7,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,8,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,9,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,10,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,11,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,12,G,5,5,Low rate,Low rate,1,0.00
+random_order,13,G,5,5,Low rate,Low rate,1,0.00
+random_order,14,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,15,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,16,H,8,8,Low rate,Low rate,1,0.00
+random_order,17,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,18,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,19,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,20,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,21,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,22,A,5,5,Low rate,Flat 2% back,0,120.00
+random_order,23,G,8,8,Low rate,Low rate,1,0.00
+random_order,24,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,25,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,26,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,27,H,8,8,Low rate,Low rate,1,0.00
+random_order,28,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,29,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,30,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,31,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,32,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,33,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,34,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,35,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,36,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,37,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,38,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,39,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,40,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,41,G,8,8,Low rate,Low rate,1,0.00
+random_order,42,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,43,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,44,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,45,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,46,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,47,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,48,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,49,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,50,G,8,8,Low rate,Low rate,1,0.00
+random_order,51,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,52,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,53,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,54,A,8,8,Travel ($95 fee),Flat 2% back,0,119.00
+random_order,55,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,56,G,5,5,Low rate,Low rate,1,0.00
+random_order,57,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,58,G,5,5,Low rate,Low rate,1,0.00
+random_order,59,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,60,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,61,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,62,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,63,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,64,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,65,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,66,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,67,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,68,G,8,8,Low rate,Low rate,1,0.00
+random_order,69,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,70,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,71,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,72,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,73,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,74,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,75,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,76,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,77,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,78,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,79,G,8,8,Low rate,Low rate,1,0.00
+random_order,80,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,81,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,82,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,83,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,84,G,5,5,Low rate,Low rate,1,0.00
+random_order,85,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,86,G,8,8,Low rate,Low rate,1,0.00
+random_order,87,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,88,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,89,G,5,5,Low rate,Low rate,1,0.00
+random_order,90,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,91,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,92,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,93,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,94,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,95,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,96,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,97,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,98,G,5,5,Low rate,Low rate,1,0.00
+random_order,99,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,100,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,101,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,102,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,103,B,8,8,Travel ($95 fee),Flat 2% back,0,191.00
+random_order,104,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,105,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,106,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,107,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,108,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,109,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,110,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,111,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,112,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,113,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,114,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,115,G,8,8,Low rate,Low rate,1,0.00
+random_order,116,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,117,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,118,A,5,5,Low rate,Flat 2% back,0,120.00
+random_order,119,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,120,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,121,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,122,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,123,A,5,5,Low rate,Flat 2% back,0,120.00
+random_order,124,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,125,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,126,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,127,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,128,H,8,8,Low rate,Low rate,1,0.00
+random_order,129,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,130,G,5,5,Low rate,Low rate,1,0.00
+random_order,131,G,5,5,Low rate,Low rate,1,0.00
+random_order,132,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,133,H,5,5,Low rate,Low rate,1,0.00
+random_order,134,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,135,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,136,F,8,8,Low rate,Flat 2% back,0,177.50
+random_order,137,G,5,5,Low rate,Low rate,1,0.00
+random_order,138,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,139,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,140,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,141,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,142,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,143,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,144,G,5,5,Low rate,Low rate,1,0.00
+random_order,145,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,146,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,147,F,5,5,Low rate,Flat 2% back,0,177.50
+random_order,148,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,149,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,150,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,151,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,152,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,153,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,154,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,155,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,156,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,157,G,5,5,Low rate,Low rate,1,0.00
+random_order,158,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,159,G,8,8,Low rate,Low rate,1,0.00
+random_order,160,H,5,5,Low rate,Low rate,1,0.00
+random_order,161,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,162,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,163,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,164,G,5,5,Low rate,Low rate,1,0.00
+random_order,165,B,5,5,Travel ($95 fee),Flat 2% back,0,191.00
+random_order,166,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,167,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,168,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,169,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,170,G,5,5,Low rate,Low rate,1,0.00
+random_order,171,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,172,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,173,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,174,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,175,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,176,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,177,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,178,G,8,8,Low rate,Low rate,1,0.00
+random_order,179,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,180,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,181,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,182,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,183,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,184,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,185,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,186,G,5,5,Low rate,Low rate,1,0.00
+random_order,187,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,188,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,189,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,190,C,8,8,3% on food,3% on food,1,0.00
+random_order,191,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,192,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,193,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,194,G,5,5,Low rate,Low rate,1,0.00
+random_order,195,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,196,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,197,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,198,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,199,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,200,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,201,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,202,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,203,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,204,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,205,G,8,8,Low rate,Low rate,1,0.00
+random_order,206,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,207,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,208,H,8,8,Low rate,Low rate,1,0.00
+random_order,209,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,210,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,211,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,212,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,213,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,214,G,5,5,Low rate,Low rate,1,0.00
+random_order,215,G,5,5,Low rate,Low rate,1,0.00
+random_order,216,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,217,G,8,8,Low rate,Low rate,1,0.00
+random_order,218,G,8,8,Low rate,Low rate,1,0.00
+random_order,219,G,8,8,Low rate,Low rate,1,0.00
+random_order,220,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,221,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,222,G,5,5,Low rate,Low rate,1,0.00
+random_order,223,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,224,H,8,8,Low rate,Low rate,1,0.00
+random_order,225,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,226,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,227,B,8,8,Travel ($95 fee),Flat 2% back,0,191.00
+random_order,228,G,8,8,Low rate,Low rate,1,0.00
+random_order,229,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,230,G,8,8,Low rate,Low rate,1,0.00
+random_order,231,G,8,8,Low rate,Low rate,1,0.00
+random_order,232,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,233,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,234,G,8,8,Low rate,Low rate,1,0.00
+random_order,235,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,236,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,237,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,238,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,239,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,240,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,241,G,5,5,Low rate,Low rate,1,0.00
+random_order,242,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,243,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,244,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,245,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,246,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,247,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,248,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,249,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,250,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,251,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,252,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,253,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,254,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,255,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,256,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,257,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,258,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,259,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,260,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,261,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,262,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,263,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,264,G,5,5,Low rate,Low rate,1,0.00
+random_order,265,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,266,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,267,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,268,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,269,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,270,G,8,8,Low rate,Low rate,1,0.00
+random_order,271,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,272,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,273,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,274,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,275,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,276,G,5,5,Low rate,Low rate,1,0.00
+random_order,277,G,5,5,Low rate,Low rate,1,0.00
+random_order,278,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,279,H,8,8,Low rate,Low rate,1,0.00
+random_order,280,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,281,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,282,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,283,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,284,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,285,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,286,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,287,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,288,H,5,5,Low rate,Low rate,1,0.00
+random_order,289,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,290,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,291,G,5,5,Low rate,Low rate,1,0.00
+random_order,292,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,293,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,294,C,8,8,3% on food,3% on food,1,0.00
+random_order,295,H,5,5,Low rate,Low rate,1,0.00
+random_order,296,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,297,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,298,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,299,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,300,F,5,5,Low rate,Flat 2% back,0,177.50
+random_order,301,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,302,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,303,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,304,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,305,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,306,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,307,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,308,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,309,G,8,8,Low rate,Low rate,1,0.00
+random_order,310,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,311,G,8,8,Low rate,Low rate,1,0.00
+random_order,312,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,313,B,8,8,Travel ($95 fee),Flat 2% back,0,191.00
+random_order,314,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,315,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,316,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,317,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,318,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,319,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,320,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,321,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,322,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,323,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,324,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,325,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,326,H,5,5,Low rate,Low rate,1,0.00
+random_order,327,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,328,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,329,H,5,5,Low rate,Low rate,1,0.00
+random_order,330,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,331,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,332,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,333,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,334,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,335,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,336,G,5,5,Low rate,Low rate,1,0.00
+random_order,337,H,8,8,Low rate,Low rate,1,0.00
+random_order,338,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,339,H,5,5,Low rate,Low rate,1,0.00
+random_order,340,F,5,5,Travel ($95 fee),Flat 2% back,0,143.00
+random_order,341,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,342,G,5,5,Low rate,Low rate,1,0.00
+random_order,343,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,344,G,8,8,Low rate,Low rate,1,0.00
+random_order,345,H,5,5,Low rate,Low rate,1,0.00
+random_order,346,G,8,8,Low rate,Low rate,1,0.00
+random_order,347,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,348,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,349,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,350,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,351,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,352,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,353,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,354,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,355,H,5,5,Low rate,Low rate,1,0.00
+random_order,356,H,5,5,Low rate,Low rate,1,0.00
+random_order,357,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,358,H,5,5,Low rate,Low rate,1,0.00
+random_order,359,H,5,5,Low rate,Low rate,1,0.00
+random_order,360,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,361,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,362,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,363,H,5,5,Low rate,Low rate,1,0.00
+random_order,364,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,365,G,8,8,Low rate,Low rate,1,0.00
+random_order,366,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,367,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,368,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,369,C,8,8,3% on food,3% on food,1,0.00
+random_order,370,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,371,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,372,G,8,8,Low rate,Low rate,1,0.00
+random_order,373,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,374,G,8,8,Low rate,Low rate,1,0.00
+random_order,375,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,376,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,377,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,378,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,379,G,8,8,Low rate,Low rate,1,0.00
+random_order,380,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,381,C,8,8,3% on food,3% on food,1,0.00
+random_order,382,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,383,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,384,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,385,B,5,5,Travel ($95 fee),Flat 2% back,0,191.00
+random_order,386,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,387,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,388,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,389,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,390,G,8,8,Low rate,Low rate,1,0.00
+random_order,391,C,8,8,3% on food,3% on food,1,0.00
+random_order,392,G,5,5,Low rate,Low rate,1,0.00
+random_order,393,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,394,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,395,G,8,8,Low rate,Low rate,1,0.00
+random_order,396,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,397,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,398,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,399,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,400,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,401,G,8,8,Low rate,Low rate,1,0.00
+random_order,402,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,403,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,404,H,5,5,Low rate,Low rate,1,0.00
+random_order,405,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,406,G,8,8,Low rate,Low rate,1,0.00
+random_order,407,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,408,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,409,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,410,G,5,5,Low rate,Low rate,1,0.00
+random_order,411,E,5,5,Low rate,Flat 2% back,0,430.00
+random_order,412,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,413,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,414,G,5,5,Low rate,Low rate,1,0.00
+random_order,415,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,416,C,8,8,3% on food,3% on food,1,0.00
+random_order,417,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,418,G,8,8,Low rate,Low rate,1,0.00
+random_order,419,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,420,C,8,8,3% on food,3% on food,1,0.00
+random_order,421,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,422,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,423,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,424,G,8,8,Low rate,Low rate,1,0.00
+random_order,425,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,426,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,427,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,428,G,5,5,Low rate,Low rate,1,0.00
+random_order,429,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,430,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,431,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,432,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,433,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,434,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,435,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,436,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,437,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,438,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,439,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,440,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,441,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,442,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,443,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,444,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,445,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,446,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,447,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,448,G,5,5,Low rate,Low rate,1,0.00
+random_order,449,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,450,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,451,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,452,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,453,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,454,G,8,8,Low rate,Low rate,1,0.00
+random_order,455,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,456,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,457,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,458,C,8,8,3% on food,3% on food,1,0.00
+random_order,459,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,460,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,461,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,462,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,463,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,464,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,465,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,466,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,467,C,5,5,3% on food,3% on food,1,0.00
+random_order,468,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,469,H,5,5,Low rate,Low rate,1,0.00
+random_order,470,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,471,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,472,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,473,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,474,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,475,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,476,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,477,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,478,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,479,E,5,5,Low rate,Flat 2% back,0,430.00
+random_order,480,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,481,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,482,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,483,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,484,B,5,5,Travel ($95 fee),Flat 2% back,0,191.00
+random_order,485,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,486,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,487,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,488,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,489,C,8,8,3% on food,3% on food,1,0.00
+random_order,490,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,491,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,492,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,493,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,494,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,495,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,496,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,497,C,8,8,3% on food,3% on food,1,0.00
+random_order,498,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,499,G,8,8,Low rate,Low rate,1,0.00
+random_order,500,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,501,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,502,G,5,5,Low rate,Low rate,1,0.00
+random_order,503,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,504,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,505,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,506,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,507,G,5,5,Low rate,Low rate,1,0.00
+random_order,508,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,509,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,510,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,511,H,5,5,Low rate,Low rate,1,0.00
+random_order,512,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,513,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,514,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,515,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,516,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,517,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,518,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,519,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,520,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,521,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,522,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,523,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,524,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,525,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,526,G,5,5,Low rate,Low rate,1,0.00
+random_order,527,G,8,8,Low rate,Low rate,1,0.00
+random_order,528,G,5,5,Low rate,Low rate,1,0.00
+random_order,529,G,8,8,Low rate,Low rate,1,0.00
+random_order,530,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,531,E,5,5,Low rate,Flat 2% back,0,430.00
+random_order,532,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,533,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,534,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,535,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,536,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,537,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,538,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,539,A,5,5,Travel ($95 fee),Flat 2% back,0,119.00
+random_order,540,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,541,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,542,G,5,5,Low rate,Low rate,1,0.00
+random_order,543,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,544,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,545,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,546,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,547,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,548,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,549,G,8,8,Low rate,Low rate,1,0.00
+random_order,550,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,551,G,5,5,Low rate,Low rate,1,0.00
+random_order,552,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,553,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,554,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,555,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,556,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,557,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,558,A,5,5,Low rate,Flat 2% back,0,120.00
+random_order,559,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,560,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,561,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,562,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,563,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,564,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,565,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,566,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,567,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,568,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,569,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,570,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,571,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,572,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,573,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,574,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,575,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,576,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,577,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,578,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,579,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,580,G,5,5,Low rate,Low rate,1,0.00
+random_order,581,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,582,G,5,5,Low rate,Low rate,1,0.00
+random_order,583,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,584,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,585,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,586,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,587,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,588,H,5,5,Low rate,Low rate,1,0.00
+random_order,589,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,590,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,591,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,592,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,593,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,594,B,8,8,3% on food,Flat 2% back,0,144.00
+random_order,595,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,596,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,597,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,598,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,599,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,600,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,601,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,602,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,603,H,5,5,Low rate,Low rate,1,0.00
+random_order,604,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,605,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,606,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,607,G,5,5,Low rate,Low rate,1,0.00
+random_order,608,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,609,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,610,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,611,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,612,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,613,G,5,5,Low rate,Low rate,1,0.00
+random_order,614,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,615,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,616,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,617,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,618,G,8,8,Low rate,Low rate,1,0.00
+random_order,619,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,620,G,8,8,Low rate,Low rate,1,0.00
+random_order,621,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,622,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,623,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,624,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,625,G,8,8,Low rate,Low rate,1,0.00
+random_order,626,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,627,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,628,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,629,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,630,G,5,5,Low rate,Low rate,1,0.00
+random_order,631,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,632,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,633,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,634,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,635,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,636,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,637,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,638,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,639,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,640,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,641,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,642,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,643,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,644,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,645,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,646,G,5,5,Low rate,Low rate,1,0.00
+random_order,647,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,648,C,8,8,3% on food,3% on food,1,0.00
+random_order,649,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,650,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,651,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,652,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,653,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,654,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,655,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,656,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,657,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,658,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,659,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,660,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,661,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,662,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,663,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,664,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,665,G,5,5,Low rate,Low rate,1,0.00
+random_order,666,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,667,H,8,8,Low rate,Low rate,1,0.00
+random_order,668,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,669,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,670,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,671,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,672,H,8,8,Low rate,Low rate,1,0.00
+random_order,673,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,674,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,675,G,5,5,Low rate,Low rate,1,0.00
+random_order,676,G,8,8,Low rate,Low rate,1,0.00
+random_order,677,G,8,8,Low rate,Low rate,1,0.00
+random_order,678,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,679,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,680,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,681,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,682,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,683,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,684,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,685,G,5,5,Low rate,Low rate,1,0.00
+random_order,686,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,687,G,8,8,Low rate,Low rate,1,0.00
+random_order,688,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,689,H,8,8,Low rate,Low rate,1,0.00
+random_order,690,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,691,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,692,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,693,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,694,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,695,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,696,H,5,5,Low rate,Low rate,1,0.00
+random_order,697,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,698,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,699,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,700,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,701,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,702,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,703,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,704,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,705,G,8,8,Low rate,Low rate,1,0.00
+random_order,706,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,707,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,708,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,709,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,710,G,5,5,Low rate,Low rate,1,0.00
+random_order,711,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,712,C,8,8,3% on food,3% on food,1,0.00
+random_order,713,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,714,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,715,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,716,G,8,8,Low rate,Low rate,1,0.00
+random_order,717,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,718,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,719,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,720,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,721,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,722,G,8,8,Low rate,Low rate,1,0.00
+random_order,723,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,724,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,725,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,726,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,727,A,5,5,Low rate,Flat 2% back,0,120.00
+random_order,728,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,729,C,5,5,Travel ($95 fee),3% on food,0,207.80
+random_order,730,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,731,H,8,8,Low rate,Low rate,1,0.00
+random_order,732,G,5,5,Low rate,Low rate,1,0.00
+random_order,733,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,734,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,735,E,5,5,Low rate,Flat 2% back,0,430.00
+random_order,736,G,8,8,Low rate,Low rate,1,0.00
+random_order,737,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,738,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,739,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,740,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,741,H,8,8,Low rate,Low rate,1,0.00
+random_order,742,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,743,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,744,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,745,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,746,F,5,5,Low rate,Flat 2% back,0,177.50
+random_order,747,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,748,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,749,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,750,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,751,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,752,H,5,5,Low rate,Low rate,1,0.00
+random_order,753,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,754,G,5,5,Low rate,Low rate,1,0.00
+random_order,755,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,756,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,757,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,758,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,759,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,760,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,761,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,762,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,763,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,764,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,765,G,8,8,Low rate,Low rate,1,0.00
+random_order,766,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,767,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,768,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,769,G,8,8,Low rate,Low rate,1,0.00
+random_order,770,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,771,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,772,G,8,8,Low rate,Low rate,1,0.00
+random_order,773,G,8,8,Low rate,Low rate,1,0.00
+random_order,774,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,775,H,8,8,Low rate,Low rate,1,0.00
+random_order,776,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,777,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,778,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,779,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,780,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,781,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,782,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,783,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,784,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,785,G,8,8,Low rate,Low rate,1,0.00
+random_order,786,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,787,G,8,8,Low rate,Low rate,1,0.00
+random_order,788,G,8,8,Low rate,Low rate,1,0.00
+random_order,789,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,790,G,5,5,Low rate,Low rate,1,0.00
+random_order,791,G,5,5,Low rate,Low rate,1,0.00
+random_order,792,H,8,8,Low rate,Low rate,1,0.00
+random_order,793,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,794,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,795,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,796,G,8,8,Low rate,Low rate,1,0.00
+random_order,797,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,798,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,799,G,5,5,Low rate,Low rate,1,0.00
+random_order,800,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,801,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,802,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,803,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,804,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,805,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,806,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,807,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,808,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,809,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,810,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,811,H,5,5,Low rate,Low rate,1,0.00
+random_order,812,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,813,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,814,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,815,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,816,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,817,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,818,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,819,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,820,G,8,8,Low rate,Low rate,1,0.00
+random_order,821,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,822,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,823,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,824,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,825,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,826,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,827,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,828,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,829,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,830,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,831,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,832,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,833,G,5,5,Low rate,Low rate,1,0.00
+random_order,834,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,835,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,836,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,837,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,838,G,8,8,Low rate,Low rate,1,0.00
+random_order,839,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,840,F,8,8,Low rate,Flat 2% back,0,177.50
+random_order,841,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,842,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,843,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,844,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,845,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,846,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,847,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,848,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,849,G,5,5,Low rate,Low rate,1,0.00
+random_order,850,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,851,C,8,8,3% on food,3% on food,1,0.00
+random_order,852,G,8,8,Low rate,Low rate,1,0.00
+random_order,853,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,854,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,855,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,856,G,8,8,Low rate,Low rate,1,0.00
+random_order,857,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,858,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,859,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,860,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,861,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,862,H,8,8,Low rate,Low rate,1,0.00
+random_order,863,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,864,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,865,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,866,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,867,G,8,8,Flat 2% back,Low rate,0,190.00
+random_order,868,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,869,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,870,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,871,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,872,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,873,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,874,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,875,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,876,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,877,C,8,8,3% on food,3% on food,1,0.00
+random_order,878,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,879,G,5,5,Low rate,Low rate,1,0.00
+random_order,880,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,881,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,882,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,883,H,8,8,Low rate,Low rate,1,0.00
+random_order,884,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,885,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,886,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,887,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,888,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,889,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,890,G,8,8,Low rate,Low rate,1,0.00
+random_order,891,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,892,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,893,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,894,G,5,5,Low rate,Low rate,1,0.00
+random_order,895,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,896,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,897,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,898,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,899,G,8,8,Low rate,Low rate,1,0.00
+random_order,900,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,901,G,5,5,Low rate,Low rate,1,0.00
+random_order,902,H,8,8,Flat 2% back,Low rate,0,440.00
+random_order,903,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,904,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,905,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,906,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,907,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,908,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,909,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,910,G,8,8,Low rate,Low rate,1,0.00
+random_order,911,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,912,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,913,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,914,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,915,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,916,G,5,5,Flat 2% back,Low rate,0,190.00
+random_order,917,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,918,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,919,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,920,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,921,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,922,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,923,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,924,G,8,8,Low rate,Low rate,1,0.00
+random_order,925,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,926,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,927,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,928,H,5,5,Flat 2% back,Low rate,0,440.00
+random_order,929,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,930,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,931,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,932,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,933,G,8,8,Low rate,Low rate,1,0.00
+random_order,934,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,935,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,936,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,937,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,938,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,939,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,940,C,5,5,Travel ($95 fee),3% on food,0,207.80
+random_order,941,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,942,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,943,H,5,5,Low rate,Low rate,1,0.00
+random_order,944,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,945,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,946,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,947,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,948,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,949,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,950,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,951,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,952,G,8,8,Low rate,Low rate,1,0.00
+random_order,953,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,954,G,5,5,Low rate,Low rate,1,0.00
+random_order,955,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,956,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,957,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,958,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,959,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,960,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,961,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,962,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,963,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,964,E,5,5,Low rate,Flat 2% back,0,430.00
+random_order,965,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,966,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,967,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,968,H,8,8,Low rate,Low rate,1,0.00
+random_order,969,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,970,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,971,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+random_order,972,G,8,8,Low rate,Low rate,1,0.00
+random_order,973,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,974,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,975,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,976,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,977,G,5,5,Low rate,Low rate,1,0.00
+random_order,978,G,8,8,Low rate,Low rate,1,0.00
+random_order,979,F,5,5,Low rate,Flat 2% back,0,177.50
+random_order,980,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,981,C,8,8,Flat 2% back,3% on food,0,24.00
+random_order,982,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,983,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,984,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,985,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,986,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,987,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,988,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,989,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,990,C,5,5,Flat 2% back,3% on food,0,24.00
+random_order,991,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+random_order,992,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,993,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,994,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+random_order,995,G,8,8,Low rate,Low rate,1,0.00
+random_order,996,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,997,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+random_order,998,G,5,5,Low rate,Low rate,1,0.00
+random_order,999,G,8,8,Low rate,Low rate,1,0.00
+random_order,1000,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,1,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,2,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,3,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,4,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,5,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,6,B,8,8,3% on food,Flat 2% back,0,144.00
+adviser_plan,7,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,8,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,9,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,10,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,11,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,12,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,13,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,14,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,15,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,16,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,17,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,18,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,19,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,20,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,21,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,22,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,23,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,24,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,25,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,26,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,27,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,28,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,29,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,30,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,31,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,32,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,33,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,34,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,35,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,36,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,37,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,38,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,39,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,40,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,41,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,42,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,43,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,44,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,45,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,46,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,47,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,48,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,49,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,50,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,51,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,52,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,53,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,54,A,8,8,Travel ($95 fee),Flat 2% back,0,119.00
+adviser_plan,55,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,56,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,57,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,58,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,59,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,60,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,61,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,62,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,63,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,64,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,65,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,66,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,67,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,68,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,69,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,70,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,71,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,72,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,73,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,74,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,75,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,76,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,77,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,78,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,79,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,80,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,81,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,82,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,83,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,84,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,85,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,86,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,87,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,88,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,89,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,90,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,91,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,92,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,93,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,94,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,95,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,96,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,97,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,98,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,99,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,100,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,101,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,102,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,103,B,8,8,Travel ($95 fee),Flat 2% back,0,191.00
+adviser_plan,104,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,105,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,106,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,107,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,108,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,109,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,110,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,111,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,112,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,113,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,114,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,115,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,116,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,117,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,118,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,119,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,120,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,121,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,122,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,123,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,124,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,125,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,126,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,127,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,128,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,129,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,130,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,131,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,132,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,133,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,134,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,135,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,136,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,137,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,138,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,139,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,140,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,141,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,142,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,143,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,144,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,145,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,146,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,147,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,148,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,149,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,150,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,151,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,152,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,153,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,154,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,155,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,156,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,157,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,158,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,159,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,160,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,161,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,162,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,163,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,164,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,165,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,166,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,167,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,168,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,169,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,170,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,171,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,172,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,173,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,174,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,175,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,176,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,177,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,178,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,179,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,180,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,181,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,182,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,183,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,184,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,185,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,186,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,187,B,5,5,3% on food,Flat 2% back,0,144.00
+adviser_plan,188,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,189,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,190,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,191,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,192,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,193,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,194,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,195,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,196,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,197,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,198,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,199,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,200,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,201,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,202,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,203,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,204,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,205,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,206,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,207,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,208,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,209,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,210,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,211,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,212,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,213,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,214,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,215,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,216,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,217,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,218,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,219,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,220,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,221,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,222,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,223,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,224,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,225,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,226,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,227,B,8,8,Travel ($95 fee),Flat 2% back,0,191.00
+adviser_plan,228,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,229,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,230,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,231,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,232,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,233,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,234,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,235,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,236,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,237,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,238,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,239,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,240,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,241,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,242,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,243,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,244,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,245,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,246,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,247,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,248,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,249,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,250,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,251,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,252,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,253,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,254,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,255,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,256,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,257,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,258,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,259,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,260,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,261,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,262,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,263,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,264,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,265,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,266,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,267,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,268,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,269,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,270,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,271,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,272,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,273,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,274,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,275,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,276,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,277,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,278,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,279,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,280,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,281,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,282,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,283,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,284,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,285,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,286,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,287,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,288,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,289,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,290,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,291,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,292,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,293,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,294,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,295,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,296,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,297,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,298,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,299,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,300,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,301,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,302,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,303,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,304,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,305,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,306,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,307,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,308,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,309,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,310,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,311,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,312,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,313,B,8,8,Travel ($95 fee),Flat 2% back,0,191.00
+adviser_plan,314,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,315,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,316,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,317,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,318,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,319,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,320,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,321,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,322,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,323,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,324,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,325,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,326,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,327,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,328,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,329,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,330,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,331,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,332,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,333,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,334,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,335,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,336,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,337,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,338,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,339,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,340,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,341,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,342,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,343,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,344,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,345,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,346,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,347,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,348,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,349,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,350,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,351,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,352,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,353,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,354,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,355,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,356,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,357,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,358,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,359,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,360,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,361,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,362,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,363,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,364,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,365,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,366,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,367,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,368,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,369,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,370,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,371,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,372,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,373,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,374,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,375,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,376,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,377,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,378,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,379,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,380,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,381,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,382,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,383,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,384,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,385,B,5,5,Travel ($95 fee),Flat 2% back,0,191.00
+adviser_plan,386,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,387,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,388,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,389,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,390,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,391,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,392,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,393,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,394,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,395,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,396,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,397,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,398,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,399,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,400,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,401,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,402,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,403,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,404,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,405,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,406,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,407,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,408,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,409,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,410,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,411,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,412,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,413,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,414,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,415,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,416,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,417,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,418,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,419,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,420,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,421,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,422,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,423,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,424,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,425,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,426,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,427,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,428,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,429,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,430,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,431,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,432,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,433,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,434,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,435,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,436,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,437,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,438,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,439,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,440,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,441,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,442,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,443,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,444,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,445,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,446,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,447,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,448,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,449,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,450,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,451,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,452,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,453,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,454,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,455,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,456,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,457,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,458,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,459,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,460,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,461,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,462,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,463,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,464,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,465,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,466,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,467,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,468,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,469,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,470,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,471,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,472,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,473,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,474,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,475,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,476,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,477,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,478,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,479,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,480,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,481,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,482,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,483,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,484,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,485,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,486,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,487,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,488,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,489,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,490,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,491,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,492,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,493,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,494,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,495,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,496,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,497,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,498,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,499,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,500,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,501,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,502,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,503,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,504,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,505,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,506,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,507,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,508,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,509,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,510,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,511,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,512,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,513,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,514,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,515,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,516,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,517,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,518,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,519,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,520,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,521,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,522,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,523,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,524,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,525,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,526,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,527,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,528,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,529,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,530,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,531,E,5,5,Low rate,Flat 2% back,0,430.00
+adviser_plan,532,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,533,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,534,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,535,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,536,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,537,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,538,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,539,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,540,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,541,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,542,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,543,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,544,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,545,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,546,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,547,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,548,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,549,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,550,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,551,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,552,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,553,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,554,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,555,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,556,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,557,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,558,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,559,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,560,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,561,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,562,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,563,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,564,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,565,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,566,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,567,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,568,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,569,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,570,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,571,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,572,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,573,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,574,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,575,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,576,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,577,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,578,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,579,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,580,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,581,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,582,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,583,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,584,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,585,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,586,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,587,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,588,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,589,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,590,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,591,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,592,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,593,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,594,B,8,8,3% on food,Flat 2% back,0,144.00
+adviser_plan,595,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,596,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,597,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,598,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,599,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,600,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,601,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,602,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,603,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,604,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,605,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,606,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,607,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,608,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,609,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,610,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,611,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,612,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,613,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,614,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,615,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,616,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,617,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,618,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,619,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,620,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,621,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,622,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,623,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,624,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,625,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,626,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,627,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,628,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,629,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,630,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,631,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,632,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,633,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,634,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,635,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,636,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,637,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,638,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,639,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,640,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,641,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,642,B,5,5,Travel ($95 fee),Flat 2% back,0,191.00
+adviser_plan,643,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,644,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,645,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,646,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,647,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,648,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,649,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,650,B,5,5,3% on food,Flat 2% back,0,144.00
+adviser_plan,651,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,652,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,653,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,654,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,655,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,656,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,657,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,658,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,659,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,660,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,661,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,662,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,663,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,664,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,665,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,666,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,667,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,668,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,669,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,670,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,671,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,672,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,673,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,674,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,675,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,676,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,677,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,678,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,679,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,680,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,681,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,682,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,683,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,684,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,685,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,686,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,687,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,688,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,689,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,690,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,691,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,692,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,693,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,694,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,695,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,696,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,697,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,698,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,699,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,700,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,701,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,702,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,703,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,704,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,705,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,706,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,707,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,708,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,709,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,710,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,711,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,712,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,713,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,714,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,715,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,716,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,717,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,718,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,719,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,720,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,721,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,722,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,723,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,724,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,725,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,726,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,727,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,728,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,729,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,730,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,731,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,732,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,733,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,734,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,735,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,736,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,737,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,738,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,739,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,740,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,741,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,742,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,743,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,744,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,745,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,746,F,5,5,Low rate,Flat 2% back,0,177.50
+adviser_plan,747,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,748,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,749,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,750,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,751,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,752,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,753,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,754,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,755,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,756,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,757,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,758,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,759,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,760,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,761,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,762,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,763,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,764,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,765,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,766,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,767,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,768,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,769,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,770,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,771,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,772,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,773,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,774,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,775,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,776,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,777,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,778,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,779,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,780,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,781,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,782,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,783,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,784,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,785,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,786,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,787,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,788,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,789,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,790,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,791,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,792,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,793,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,794,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,795,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,796,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,797,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,798,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,799,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,800,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,801,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,802,C,8,8,Travel ($95 fee),3% on food,0,207.80
+adviser_plan,803,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,804,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,805,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,806,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,807,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,808,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,809,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,810,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,811,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,812,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,813,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,814,B,5,5,3% on food,Flat 2% back,0,144.00
+adviser_plan,815,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,816,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,817,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,818,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,819,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,820,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,821,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,822,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,823,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,824,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,825,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,826,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,827,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,828,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,829,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,830,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,831,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,832,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,833,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,834,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,835,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,836,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,837,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,838,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,839,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,840,F,8,8,Low rate,Flat 2% back,0,177.50
+adviser_plan,841,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,842,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,843,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,844,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,845,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,846,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,847,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,848,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,849,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,850,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,851,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,852,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,853,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,854,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,855,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,856,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,857,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,858,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,859,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,860,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,861,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,862,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,863,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,864,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,865,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,866,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,867,G,8,8,Flat 2% back,Low rate,0,190.00
+adviser_plan,868,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,869,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,870,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,871,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,872,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,873,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,874,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,875,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,876,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,877,C,8,8,3% on food,3% on food,1,0.00
+adviser_plan,878,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,879,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,880,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,881,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,882,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,883,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,884,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,885,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,886,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,887,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,888,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,889,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,890,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,891,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,892,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,893,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,894,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,895,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,896,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,897,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,898,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,899,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,900,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,901,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,902,H,8,8,Flat 2% back,Low rate,0,440.00
+adviser_plan,903,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,904,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,905,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,906,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,907,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,908,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,909,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,910,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,911,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,912,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,913,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,914,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,915,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,916,G,5,5,Flat 2% back,Low rate,0,190.00
+adviser_plan,917,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,918,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,919,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,920,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,921,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,922,H,5,5,Flat 2% back,Low rate,0,440.00
+adviser_plan,923,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,924,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,925,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,926,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,927,D,8,8,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,928,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,929,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,930,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,931,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,932,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,933,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,934,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,935,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,936,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,937,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,938,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,939,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,940,C,5,5,Flat 2% back,3% on food,0,24.00
+adviser_plan,941,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,942,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,943,H,5,5,Low rate,Low rate,1,0.00
+adviser_plan,944,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,945,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,946,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,947,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,948,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,949,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,950,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,951,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,952,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,953,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,954,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,955,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,956,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,957,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,958,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,959,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,960,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,961,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,962,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,963,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,964,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,965,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,966,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,967,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,968,H,8,8,Low rate,Low rate,1,0.00
+adviser_plan,969,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,970,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,971,D,5,5,Travel ($95 fee),Travel ($95 fee),1,0.00
+adviser_plan,972,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,973,F,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,974,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,975,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,976,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,977,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,978,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,979,F,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,980,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,981,C,8,8,Flat 2% back,3% on food,0,24.00
+adviser_plan,982,B,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,983,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,984,A,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,985,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,986,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,987,D,8,8,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,988,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,989,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,990,C,5,5,3% on food,3% on food,1,0.00
+adviser_plan,991,D,5,5,Flat 2% back,Travel ($95 fee),0,145.00
+adviser_plan,992,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,993,E,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,994,E,5,5,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,995,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,996,B,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,997,A,8,8,Flat 2% back,Flat 2% back,1,0.00
+adviser_plan,998,G,5,5,Low rate,Low rate,1,0.00
+adviser_plan,999,G,8,8,Low rate,Low rate,1,0.00
+adviser_plan,1000,H,5,5,Low rate,Low rate,1,0.00

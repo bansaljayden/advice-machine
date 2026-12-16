@@ -374,7 +374,7 @@ class ReadmeClaims(unittest.TestCase):
         rows = [line for line in out.getvalue().splitlines() if line.startswith("|")]
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = set(f.read().splitlines())
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), 17)  # the loss table and the best-card table
         for line in rows:
             self.assertIn(line, readme)
 

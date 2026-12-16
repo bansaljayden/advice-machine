@@ -11,6 +11,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] e. Not knowing which answers to trust: a hidden reporter type (accurate, or understates debt) plus a check question that reveals it. Does the adviser learn to ask it, and when?
 - [ ] f. A 0% balance-transfer card as a fifth card, over two years.
 - [ ] g. A small command-line demo (`python ask.py`) that asks the planned questions and recommends a card.
+- [x] h. The share of people who end up with their best card, and every question and answer saved in order for made-up people (`paths.py`). Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -482,3 +483,79 @@ What it shows:
 - This bears out the guess at the end of item b: questions that only pay off as a set can make asking about patience pay (item c found a second route). As in item c, it also needs a patience answer that is nearly always right. Nothing here contradicts an earlier result.
 
 Item d is done.
+
+### 2026-12-15. h: who ends up with their best card, and saved question paths. Item h done.
+
+Two things the plan for this project promised that the code didn't have yet: a count of how many people end up with the right card, and every question and answer saved in order. `adviser.py` now prints a second table, the share of people who end up with their best card, and `paths.py` saves the paths. Tests: `tests/test_paths.py` (10 tests, about 30 seconds). The README check in `tests/test_adviser.py` now covers both tables. The loss results are unchanged.
+
+A type's best card is the one with zero loss in the matrix. Each type has exactly one, and its next best card costs at least $24 a year more.
+
+Share of people who end up with their best card (exact):
+
+| How the adviser picks questions | Person answers 5 | Person answers 8 | Average |
+|---|---:|---:|---:|
+| Ask nothing, same card for everyone | 63.0% | 63.0% | 63.0% |
+| Random order, all 12 questions | 76.3% | 82.7% | 79.5% |
+| Random order, the 9 useful questions | 80.3% | 86.9% | 83.6% |
+| Best plan for the 50/50 chance of 5 or 8 | 88.3% | 88.6% | 88.5% |
+| Knows each person's patience (best case) | 88.3% | 88.6% | 88.5% |
+
+Who the plan still gets wrong (exact):
+
+| Type | Share of people | Best card | Plan gets it (answers 5 / 8) | Wrong card, share of all people |
+|---|---:|---|---:|---:|
+| A. $500 a month, pays in full | 20% | Flat 2% back | 98.6% / 98.5% | 0.29% |
+| B. $2,000 a month, pays in full | 20% | Flat 2% back | 97.6% / 97.1% | 0.52% |
+| C. $2,000 a month, mostly food, pays in full | 7% | 3% on food | 46.7% / 48.1% | 3.68% |
+| D. $5,000 a month, lots of travel, pays in full | 8% | Travel ($95 fee) | 78.2% / 81.5% | 1.61% |
+| E. $2,000 a month, short a few months a year | 15% | Flat 2% back | 94.8% / 94.9% | 0.78% |
+| F. $1,000 a month, a $2,500 balance a few months a year | 8% | Flat 2% back | 94.8% / 94.9% | 0.41% |
+| G. $500 a month, carries $3,100 all year | 15% | Low rate | 90.3% / 90.4% | 1.45% |
+| H. $1,500 a month, carries $8,000 all year | 7% | Low rate | 60.4% / 60.5% | 2.77% |
+| All | 100% | | 88.3% / 88.6% | 11.52% |
+
+The saved paths: `paths.py` makes 1,000 people from the model (seed 2026, set before the first run). Each has a type, drawn by its share, a patience (5 or 8, 50/50), and one answer to every question, drawn from the answer chances for that type. It asks each person two ways, in a random order from the 9 useful questions and with the 50/50 plan, so both ways meet the same people giving the same answers. `paths/people.csv` has 2,000 rows (one per person and way of asking) and `paths/questions.csv` has 12,952 (one per question asked). The README lists the columns.
+
+Checks:
+
+- The exact share for a set of questions, worked out answer by answer, against following the same questions as a fixed list: four lists of 5, one of them with the 3 useless questions. They agree to within 1e-9.
+- The same against brute force: for 28 sets of questions, from none to all 9 useful ones, adding up the chance of every combination of answers to all 9 useful questions (2,592 for each type) where the card picked from the asked ones is the person's best card. They agree to within 1e-9.
+- Exact numbers against 100,000 made-up people asked both ways. The test uses seed 99. Seeds 7 and 8, run by hand first:
+
+| Check | Exact | Seed 7 (± one standard error) | Gap | Seed 8 | Gap |
+|---|---:|---:|---:|---:|---:|
+| Random order, loss, answers 5 | $36.41 | $35.63 ± 0.44 | -1.75 | $36.57 ± 0.45 | +0.34 |
+| Random order, loss, answers 8 | $25.49 | $25.96 ± 0.40 | +1.19 | $25.22 ± 0.39 | -0.67 |
+| Random order, best card, answers 5 | 80.27% | 80.28% ± 0.18 | +0.09 | 80.47% ± 0.18 | +1.12 |
+| Random order, best card, answers 8 | 86.91% | 86.70% ± 0.15 | -1.37 | 86.85% ± 0.15 | -0.36 |
+| Plan, loss, answers 5 | $23.66 | $22.88 ± 0.38 | -2.05 | $23.45 ± 0.39 | -0.52 |
+| Plan, loss, answers 8 | $23.42 | $24.06 ± 0.39 | +1.65 | $23.39 ± 0.38 | -0.10 |
+| Plan, best card, answers 5 | 88.33% | 88.59% ± 0.14 | +1.81 | 88.54% ± 0.14 | +1.47 |
+| Plan, best card, answers 8 | 88.63% | 88.34% ± 0.14 | -2.03 | 88.62% ± 0.14 | -0.12 |
+| Random order minus the plan, same people | $7.41 | $7.28 ± 0.24 | -0.54 | $7.46 ± 0.25 | +0.22 |
+
+- The saved files against the code: rebuilt and compared row by row. Then every saved path replayed through the adviser one answer at a time: each question is the one the plan picks (or the next one in that person's random order), each answer is that person's own, the belief that the person answers 8 is 50% through question 5 and 100% after, and each card is what the adviser recommends at that point. The same person has the same type and patience both ways.
+- Three planted bugs each made tests fail: counting wrong cards as right (4 failures), saving the wrong patience belief (1), and drawing type H's answers as if they were type B (6). The code was restored and compared byte for byte.
+- Writing the tests found one problem, in a test: an answer nobody of a type ever gives (people who carry $8,000 all year never say they had no balance) has a sample share of 0 with a standard error of 0, and the check asked for a gap below zero. It now allows an exact match.
+
+The 1,000-person sample, against the exact numbers:
+
+| | Exact | This sample (± one standard error) | Gap in standard errors |
+|---|---:|---:|---:|
+| Plan, loss | $23.54 | $26.43 ± 2.88 | +1.0 |
+| Random order, loss | $30.95 | $28.25 ± 2.82 | -1.0 |
+| Random order minus the plan, same people | $7.41 | $1.82 ± 2.27 | -2.5 |
+| Plan, best card | 88.5% | 87.2% ± 1.1 | -1.2 |
+| Random order, best card | 83.6% | 84.1% ± 1.2 | +0.4 |
+
+The gap between the two ways is 2.5 standard errors low in this sample. With 100,000 people the same code lands within 0.6 standard errors of the exact gap (table above), so this is an unlucky draw, not a bug. The seed stays as it was set. Losses are lopsided (most people lose $0, a few lose $440 or more), so 1,000 people can't pin the gap down.
+
+What it shows:
+
+- The plan gets the best card to 88.5% of people, random order over the same 9 questions to 83.6%, and giving everyone the flat 2% card to 63.0%.
+- Most of the plan's edge is for people who stop at 5: 88.3% against 80.3%. With 8 answers random order nearly catches up, 86.9% against 88.6%. In dollars it's the same story ($23.66 against $36.41 at 5, $23.42 against $25.49 at 8). Planning matters most when turns are scarce.
+- The plan aims at dollars, not at the right card. A third of its wrong cards (3.7% of all people) go to type C, who spend mostly on food: their best card is 3% on food, but the flat 2% card costs them only $24 a year, so the plan rarely spends a question telling them apart and gets 47% of them right. The costly misses are type H, who carry $8,000 all year and understate it: 2.8% of all people get the wrong card there, at $440 or more a year each.
+- Person by person, over 100,000 people (three seeds), the plan gives a cheaper card than random order to 7.1% to 7.2% of people and a dearer one to 2.1% to 2.2%. 90.7% to 90.8% get the same card either way.
+- The plan asks about spending first for everyone. Then it asks how many months the person carried a balance (865 of the 1,000 in the sample) or the broad question (135).
+
+Item h is done.

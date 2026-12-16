@@ -22,7 +22,8 @@ choosing questions: none, random order, the best next question one step at
 a time, the best plan for people who answer 8, and the best plan for the
 50/50 chance. When several questions are equally good, a rule's result can
 depend on which one it picks, so the script reports the lowest and highest
-result over every way of breaking those ties. Everything is computed
+result over every way of breaking those ties. A second table gives the
+share of people who end up with their best card. Everything is computed
 exactly, with no simulation. All numbers are assumptions for illustration.
 
 Run: python adviser.py   (takes about 15 seconds)
@@ -256,17 +257,18 @@ def make_planner(pool, horizon):
 
 # ---------- scoring ----------
 
-def expected_loss(choose_for, true_type, patience):
-    """Exact expected loss for one customer type and patience, over all answers."""
+def expected(choose_for, true_type, patience, value):
+    """Exact expected value of value(card), for the card recommended to one
+    customer type and patience, over all answers."""
     choose = choose_for(patience)
 
     def rec(history, prob):
         n = len(history)
         if n == patience:
-            return prob * LOSS[true_type][recommend(history)[0]]
+            return prob * value(recommend(history)[0])
         q = choose(history, n >= SHORT)
         if q is None:
-            return prob * LOSS[true_type][recommend(history)[0]]
+            return prob * value(recommend(history)[0])
         if q == PATIENCE_Q:
             probs = PATIENCE_LIK[patience]
         else:
@@ -274,6 +276,11 @@ def expected_loss(choose_for, true_type, patience):
         return sum(rec(history | {(q, a)}, prob * p) for a, p in probs.items() if p > 0)
 
     return rec(frozenset(), 1.0)
+
+
+def expected_loss(choose_for, true_type, patience):
+    """Exact expected loss for one customer type and patience, over all answers."""
+    return expected(choose_for, true_type, patience, lambda card: LOSS[true_type][card])
 
 
 def score(choose_for):
@@ -316,6 +323,55 @@ def random_order(pool):
     def at(k):
         sets = list(itertools.combinations(pool, k))
         return sum(bayes_risk(qs) for qs in sets) / len(sets)
+    short, long_ = at(SHORT), at(LONG)
+    return short, long_, (1 - P_LONG) * short + P_LONG * long_
+
+
+# ---------- how often the card is the right one ----------
+
+BEST = {t: first_best(CARD_NAMES, lambda c, t=t: LOSS[t][c])[0] for t in TYPES}
+
+
+def right_share(choose_for):
+    """Share of people who end up with their best card: (answers 5, answers 8,
+    average). Exact."""
+    by_patience = {}
+    for patience in (SHORT, LONG):
+        by_patience[patience] = sum(
+            PRIOR[t] * expected(choose_for, t, patience,
+                                lambda card, t=t: 1.0 if card == BEST[t] else 0.0)
+            for t in TYPES)
+    average = (1 - P_LONG) * by_patience[SHORT] + P_LONG * by_patience[LONG]
+    return by_patience[SHORT], by_patience[LONG], average
+
+
+def right_share_set(questions):
+    """Chance of ending up with the best card after asking every question in
+    `questions`, averaged over customer types and their answers. Exact."""
+    return _right_share_set(tuple(sorted((q for q in questions if informative(q)),
+                                         key=ORDER.get)))
+
+
+@lru_cache(maxsize=None)
+def _right_share_set(questions):
+    total = 0.0
+    for answers in itertools.product(*(QUESTIONS[q][1] for q in questions)):
+        card = recommend(frozenset(zip(questions, answers)))[0]
+        for t in TYPES:
+            if card == BEST[t]:
+                p = PRIOR[t]
+                for q, a in zip(questions, answers):
+                    p *= LIK[q][t][a]
+                total += p
+    return total
+
+
+def random_order_right(pool):
+    """Share who end up with their best card when questions from `pool` are
+    asked in a random order: (at 5, at 8, average). Exact, no simulation."""
+    def at(k):
+        sets = list(itertools.combinations(pool, k))
+        return sum(right_share_set(qs) for qs in sets) / len(sets)
     short, long_ = at(SHORT), at(LONG)
     return short, long_, (1 - P_LONG) * short + P_LONG * long_
 
@@ -451,6 +507,19 @@ def main():
         ("Knows each person's patience (best case)", oracle),
     ]:
         print(f"| {name} | {money(s)} | {money(l)} | {money(avg)} |")
+
+    print("\nShare of people who end up with their best card\n")
+    print("| How the adviser picks questions | Person answers 5 | Person answers 8 | Average |")
+    print("|---|---:|---:|---:|")
+    for name, (s, l, avg) in [
+        ("Ask nothing, same card for everyone", (right_share_set(()),) * 3),
+        (f"Random order, all {len(QUESTIONS)} questions", random_order_right(list(QUESTIONS))),
+        (f"Random order, the {len(USEFUL)} useful questions", random_order_right(USEFUL)),
+        ("Best plan for the 50/50 chance of 5 or 8", right_share(lambda p: plan_mixed.choose)),
+        ("Knows each person's patience (best case)",
+         right_share(lambda p: (plan_short if p == SHORT else plan_long).choose)),
+    ]:
+        print(f"| {name} | {s:.1%} | {l:.1%} | {avg:.1%} |")
 
     print(f"\nBest possible for people who stop at 5: {money(plan_short.value(frozenset(), False))}")
     print(f"50/50 plan minus the best case: {mixed[2] - oracle[2]:.6f} dollars")
