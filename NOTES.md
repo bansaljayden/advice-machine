@@ -627,3 +627,11 @@ What it shows is in the README. Two things that surprised: asking all nine quest
 ### 2026-12-22. k: which results survive. Item k done.
 
 1,000 random settings (seed 2026), all inputs moving at once. "Best guess first" beats both one tip for everyone and holding the advice until the end in 999 of 1,000. The exception is a setting where questions cost so much that the adviser asks none. "One tip beats asking all nine" holds in 879. The first question is less settled: the last bill in 73%, when they expect to pay it off in 14%, how they picked the amount in 9%.
+
+### 2026-12-22. More on item i: who makes each mistake, and what people get wrong about themselves.
+
+The table of 20 mistakes now says who makes each one most. Fifteen more rows from the same three surveys fill most of the gaps: spending more than income (NFCS), owing over 30% of the limit (SCF), and being turned down or offered less (SHED). The new rows match the published totals for the two that have one (a third of applicants, 26% of adults). Who closes old cards is still not known.
+
+Being turned down is a stand-in for applying too often, and spending more than income is a stand-in for charging more than you can repay. Neither is a count of the mistake itself.
+
+Two things about answers. When people's reports were matched to their credit files, 85% were right about having a card and 59% picked the right range for what they owe. The adviser doesn't ask for balances, so it avoids the worst of that. Its answer chances already allow for people who say "I always pay in full" and don't.

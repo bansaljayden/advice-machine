@@ -12,6 +12,7 @@ NFCS 2024,everyone with a card,bills somewhat hard to cover,0.3878,0.004,20571
 NFCS 2024,everyone with a card,bills not hard to cover,0.4906,0.0041,20571
 NFCS 2024,everyone with a card,two or more cards,0.7379,0.0036,20571
 NFCS 2024,everyone with a card,would like money advice from AI,0.202,0.0033,20571
+NFCS 2024,everyone with a card,spent more than their income,0.2542,0.0036,20571
 NFCS 2024,"no balance, no late fee",share of cardholders,0.4296,0.0041,20571
 NFCS 2024,"no balance, no late fee",says they always pay in full,0.9209,0.0033,9001
 NFCS 2024,"no balance, no late fee",carried a balance and paid interest,0.0,0.0,9001
@@ -25,6 +26,7 @@ NFCS 2024,"no balance, no late fee",bills somewhat hard to cover,0.2292,0.0052,9
 NFCS 2024,"no balance, no late fee",bills not hard to cover,0.7224,0.0056,9001
 NFCS 2024,"no balance, no late fee",two or more cards,0.7256,0.0055,9001
 NFCS 2024,"no balance, no late fee",would like money advice from AI,0.1639,0.0046,9001
+NFCS 2024,"no balance, no late fee",spent more than their income,0.1379,0.0043,9001
 NFCS 2024,"late fee, no balance",share of cardholders,0.0152,0.001,20571
 NFCS 2024,"late fee, no balance",says they always pay in full,0.7223,0.0323,282
 NFCS 2024,"late fee, no balance",carried a balance and paid interest,0.0,0.0,282
@@ -38,6 +40,7 @@ NFCS 2024,"late fee, no balance",bills somewhat hard to cover,0.4451,0.0359,282
 NFCS 2024,"late fee, no balance",bills not hard to cover,0.3931,0.0353,282
 NFCS 2024,"late fee, no balance",two or more cards,0.7659,0.0306,282
 NFCS 2024,"late fee, no balance",would like money advice from AI,0.266,0.0319,282
+NFCS 2024,"late fee, no balance",spent more than their income,0.3039,0.0332,282
 NFCS 2024,"owes, has 3 months of savings",share of cardholders,0.1825,0.0032,20571
 NFCS 2024,"owes, has 3 months of savings",says they always pay in full,0.3186,0.0091,3679
 NFCS 2024,"owes, has 3 months of savings",carried a balance and paid interest,0.8253,0.0074,3679
@@ -51,6 +54,7 @@ NFCS 2024,"owes, has 3 months of savings",bills somewhat hard to cover,0.4112,0.
 NFCS 2024,"owes, has 3 months of savings",bills not hard to cover,0.5778,0.0096,3679
 NFCS 2024,"owes, has 3 months of savings",two or more cards,0.7973,0.0078,3679
 NFCS 2024,"owes, has 3 months of savings",would like money advice from AI,0.2588,0.0086,3679
+NFCS 2024,"owes, has 3 months of savings",spent more than their income,0.2044,0.0079,3679
 NFCS 2024,"owes, very hard to cover bills",share of cardholders,0.0935,0.0024,20571
 NFCS 2024,"owes, very hard to cover bills",says they always pay in full,0.1741,0.0105,1887
 NFCS 2024,"owes, very hard to cover bills",carried a balance and paid interest,0.9011,0.0083,1887
@@ -64,6 +68,7 @@ NFCS 2024,"owes, very hard to cover bills",bills somewhat hard to cover,0.0,0.0,
 NFCS 2024,"owes, very hard to cover bills",bills not hard to cover,0.0,0.0,1887
 NFCS 2024,"owes, very hard to cover bills",two or more cards,0.6984,0.0128,1887
 NFCS 2024,"owes, very hard to cover bills",would like money advice from AI,0.2943,0.0127,1887
+NFCS 2024,"owes, very hard to cover bills",spent more than their income,0.6597,0.0132,1887
 NFCS 2024,"owes, no savings, paid only the minimum",share of cardholders,0.2187,0.0034,20571
 NFCS 2024,"owes, no savings, paid only the minimum",says they always pay in full,0.1644,0.0066,4437
 NFCS 2024,"owes, no savings, paid only the minimum",carried a balance and paid interest,0.8254,0.0068,4437
@@ -77,6 +82,7 @@ NFCS 2024,"owes, no savings, paid only the minimum",bills somewhat hard to cover
 NFCS 2024,"owes, no savings, paid only the minimum",bills not hard to cover,0.209,0.0073,4437
 NFCS 2024,"owes, no savings, paid only the minimum",two or more cards,0.7181,0.0081,4437
 NFCS 2024,"owes, no savings, paid only the minimum",would like money advice from AI,0.202,0.0072,4437
+NFCS 2024,"owes, no savings, paid only the minimum",spent more than their income,0.3445,0.0085,4437
 NFCS 2024,"owes, no savings, never only the minimum",share of cardholders,0.0606,0.002,20571
 NFCS 2024,"owes, no savings, never only the minimum",says they always pay in full,0.1683,0.0123,1285
 NFCS 2024,"owes, no savings, never only the minimum",carried a balance and paid interest,1.0,0.0,1285
@@ -90,7 +96,10 @@ NFCS 2024,"owes, no savings, never only the minimum",bills somewhat hard to cove
 NFCS 2024,"owes, no savings, never only the minimum",bills not hard to cover,0.3818,0.016,1285
 NFCS 2024,"owes, no savings, never only the minimum",two or more cards,0.7715,0.0138,1285
 NFCS 2024,"owes, no savings, never only the minimum",would like money advice from AI,0.1421,0.0115,1285
+NFCS 2024,"owes, no savings, never only the minimum",spent more than their income,0.2654,0.0145,1285
 NFCS 2024,says they always pay in full,but also carried a balance or paid only the minimum,0.2287,0.0048,10773
+NFCS 2024,under 35,spent more than their income,0.3323,0.0084,4609
+NFCS 2024,65 and over,spent more than their income,0.1719,0.0058,5471
 NFCS 2024,sure and right,share of cardholders,0.1497,0.0029,20571
 NFCS 2024,sure and right,carried a balance and paid interest,0.3078,0.0093,3384
 NFCS 2024,sure and right,paid only the minimum in some months,0.1926,0.0079,3384
@@ -198,6 +207,9 @@ SCF 2025,"owes, no missed payment, sometimes pays in full",median card rate,0.2,
 SCF 2025,"owes, no missed payment, sometimes pays in full",median new charges a month,450.0,,253
 SCF 2025,"owes, no missed payment, sometimes pays in full",median savings above their own emergency number,-5500.0,,253
 SCF 2025,says they almost always pay in full,but still owed after the last payment,0.2623,0.0126,2394
+SCF 2025,has a bank card,owed more than 30% of the limit after the last payment,0.2587,0.0099,3514
+SCF 2025,"has a bank card, income under $50,000",owed more than 30% of the limit after the last payment,0.3794,0.0263,541
+SCF 2025,"has a bank card, income over $100,000",owed more than 30% of the limit after the last payment,0.1902,0.0118,2190
 SCF 2025,owes,could pay it all and keep their own emergency number,0.2462,0.0132,1665
 SCF 2025,owes,could pay it all and keep one month of income,0.2927,0.0139,1665
 SCF 2025,owes,could pay it all and keep the larger of the two,0.2012,0.0122,1665
@@ -221,3 +233,6 @@ SHED 2025,carried a balance some of the time,share of cardholders,0.1786,0.0039,
 SHED 2025,carried a balance some of the time,3 months of savings,0.5307,0.0125,1830
 SHED 2025,carried a balance most or all of the time,share of cardholders,0.2177,0.0042,10757
 SHED 2025,carried a balance most or all of the time,3 months of savings,0.3019,0.0101,2318
+SHED 2025,applied for credit,turned down or offered less,0.3313,0.0077,4275
+SHED 2025,"applied for credit, income under $25,000",turned down or offered less,0.6068,0.0221,582
+SHED 2025,"applied for credit, income $100,000 or more",turned down or offered less,0.1733,0.0092,1866

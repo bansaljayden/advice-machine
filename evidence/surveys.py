@@ -83,9 +83,12 @@ def nfcs(path):
             "3 months of savings": savings, "bills very hard to cover": very,
             "bills somewhat hard to cover": some, "bills not hard to cover": easy,
             "two or more cards": d.F1.between(2, 6), "would like money advice from AI": d.B61 == 1,
+            "spent more than their income": d.J3 == 2,
         }.items():
             s.share(g, name, hit, m)
     s.share("says they always pay in full", "but also carried a balance or paid only the minimum", owes, card & full)
+    for g, ages in {"under 35": (1, 2), "65 and over": (6, 6)}.items():
+        s.share(g, "spent more than their income", d.J3 == 2, card & d.A3Ar_w.between(*ages))
     sure, right = d.M4.between(6, 7), quiz >= 5
     for g, m in {"sure and right": sure & right, "sure and wrong": sure & ~right,
                  "unsure and right": ~sure & right, "unsure and wrong": ~sure & ~right}.items():
@@ -100,7 +103,7 @@ def scf(full_path, summary_path):
     is in the file five times, once for each way of filling in missing answers."""
     missed = [f"x250{i:02d}" for i in range(8, 15)]
     d = pd.read_stata(full_path, convert_categoricals=False, columns=[
-        "y1", "x7973", "x7974", "x413", "x421", "x7132", "x432", "x412", "x420", "x7187", *missed])
+        "y1", "x7973", "x7974", "x413", "x421", "x414", "x7132", "x432", "x412", "x420", "x7187", *missed])
     extract = pd.read_csv(summary_path, usecols=["Y1", "WGT", "INCOME", "LIQ", "EDCL", "FINLIT"])
     d = d.merge(extract, left_on="y1", right_on="Y1", validate="1:1")
     s = Survey("SCF 2025", d, "WGT", copies=5)
@@ -136,6 +139,11 @@ def scf(full_path, summary_path):
         s.middle(g, "median new charges a month", spend, m)
         s.middle(g, "median savings above their own emergency number", extra, m)
     s.share("says they almost always pay in full", "but still owed after the last payment", owes, card & (d.x432 == 1))
+    limit = pos("x414")
+    for g, m in {"has a bank card": d.INCOME >= 0, "has a bank card, income under $50,000": d.INCOME < 50000,
+                 "has a bank card, income over $100,000": d.INCOME > 100000}.items():
+        s.share(g, "owed more than 30% of the limit after the last payment", pos("x413") > 0.3 * limit,
+                m & (d.x7973 == 1) & (limit > 0))
     debt = card & owes
     larger = np.maximum(need, d.INCOME.clip(lower=0) / 12)
     s.share("owes", "could pay it all and keep their own emergency number", extra >= owed, debt)
@@ -179,6 +187,11 @@ def shed(path):
         m = card & d.C4A.str.startswith(start)
         s.share(name, "share of cardholders", m, card)
         s.share(name, "3 months of savings", savings, m)
+    applied, refused = d.A0 == "Yes", (d.A1_a == "Yes") | (d.A1_b == "Yes")
+    income = d.inc_4cat_50k.str[:9]
+    for name, m in {"applied for credit": applied, "applied for credit, income under $25,000": applied & (income == "Less than"),
+                    "applied for credit, income $100,000 or more": applied & (income == "$100,000 ")}.items():
+        s.share(name, "turned down or offered less", refused, m)
 
 
 def main(nfcs_path, scf_full, scf_summary, shed_path):

@@ -29,30 +29,30 @@ The $14.2 billion is worked out from the Federal Reserve's 2025 Survey of Consum
 
 These families know more about money than other borrowers do. 47% got all three of the survey's money questions right, against 34% of the others who owe. Telling them may not be enough, though. In a trial with 125,328 customers of an Australian bank, messages about it barely changed what people repaid, and most of the people who did it said they already knew.
 
-Here are 20 mistakes. Who makes them, why, the question that catches each one, and the sources are in `evidence/mistakes.csv`. The last two are on no list, so their fixes come from research.
+Here are 20 mistakes. Why people make them, the question that catches each one, and the sources are in `evidence/mistakes.csv`. The last two are on no list, so their fixes come from research.
 
-| Mistake | Lists | How common | What it costs | The usual fix |
-|---|---:|---|---|---|
-| Paying late | 31 | 23% of cardholders were charged a late fee in the past year (2024) | $32 a fee; $17.0 billion in 2024 | Autopay |
-| Paying only the minimum | 25 | 15% of regular card accounts and 20% of store card accounts in a typical month (2024) | $2,000 at 29% takes almost 10 years and over $3,000 in interest | Pay more than the minimum. The three-year amount is printed on the bill |
-| Using too much of the limit | 22 | No good count found | A lower credit score, so higher rates later | Stay under 30% of the limit |
-| Not checking statements | 22 | About 10% of active accounts opened an online statement in a quarter (2015) | Errors, fees and fraud that go unnoticed | Read every bill |
-| Applying for too many cards | 18 | A third of people who applied for credit in 2025 were turned down or offered less | A lower credit score for a while | Apply only for a card you need, and space applications out |
-| Carrying a balance | 17 | 45% of cardholders at least once in the past year, 22% most or all of the time (2025) | $160 billion in interest in 2024 | Pay in full |
-| Closing old cards | 16 | No good count found | A lower credit score | Keep old cards open if they have no fee |
-| Charging more than you can pay back | 14 | A cause for 42% of one counseling agency's clients (2013) | Not counted | Follow a budget. Charge only what you can repay |
-| Not knowing the rate or the terms | 13 | 44% of cardholders don't know the rate on any of their cards (2026 online poll) | Not counted | Read the rate off the statement |
-| Taking a cash advance | 12 | 2.1% of accounts in a typical quarter of 2024 | $400 for a month costs about $30 | Use almost anything else |
-| Having the wrong card for how you borrow | 7 | At least one in five cardholders (2016) | People with scores under 660 lose about $65 a year on rewards cards, compared with plain ones | Match the card to how you spend or borrow |
-| Losing rewards | 7 | 2.8% of accounts lost some in the last quarter of 2024 | About $500 million in 2022 | Use them, or get a simpler card |
-| Not comparing cards | 6 | 56% did not compare cards from different companies for their latest one (2018) | $400 to $500 a year on a $5,000 balance at a big issuer instead of a small one, says the regulator. A bank trade group says far less | Compare several, including a credit union's |
-| Letting a "no interest" deal run out | 6 | 21% of the money on these deals was not paid off in time (2024) | About a quarter of the purchase price, added at once; $3.8 billion in 2024 | Split what's left into equal payments that finish before the end date |
-| Paying a yearly fee that isn't worth it | 4 | 16% of regular card accounts charge one (2024) | $127 a year on average | Keep the card only if the rewards beat the fee |
-| Leaving a balance on purpose to help your score | 4 | 22% of card users had done it (2018); 59% of cardholders believe it works (2026) | Every new purchase starts costing interest the day you make it | Pay in full. The score doesn't need a balance |
-| Waiting too long to ask for help | 3 | 15% of families with a card missed a minimum payment in the past year (2025) | One counseling agency cut its clients' card rates from 29% to 7% on average | Call the card company or a nonprofit credit counselor early |
-| Sending extra money to the wrong card | 2 | UK: only about 10% sent all their extra money to the card with the higher rate | UK, two cards: 65 pounds a year on average, 25 for the typical person | All of it to the highest rate |
-| Keeping spare savings next to card debt | 0 | 15% of families with a card (2025); 7% on the strictest count | About $440 a year in interest for the typical one; $14 billion in all | Pay the card from the savings you don't need |
-| Thinking the balance will be gone soon | 0 | UK: 19% of people who paid interest hadn't expected to. U.S.: 26% of families who say they almost always pay in full still owed after their last payment (2025) | Users of one payoff service planned to cut $2,482 in 90 days and cut $734 | Move it to a lower rate now |
+| Mistake | Lists | How common | Who makes it most | What it costs | The usual fix |
+|---|---:|---|---|---|---|
+| Paying late | 31 | 23% of cardholders were charged a late fee in the past year (2024) | Two groups: people short of cash, and people who had the money. Of people who had ever paid late, 60% said they forgot and 35% said they didn't have the money (2018) | $32 a fee; $17.0 billion in 2024 | Autopay |
+| Paying only the minimum | 25 | 15% of regular card accounts and 20% of store card accounts in a typical month (2024) | About a third of accounts with subprime or near-prime scores | $2,000 at 29% takes almost 10 years and over $3,000 in interest | Pay more than the minimum. The three-year amount is printed on the bill |
+| Using too much of the limit | 22 | 26% of families with a bank card owe more than 30% of their limit (2025) | Income under $50,000: 38%. Over $100,000: 19% | A lower credit score, so higher rates later | Stay under 30% of the limit |
+| Not checking statements | 22 | About 10% of active accounts opened an online statement in a quarter (2015) | People who go paperless. Most of them stop reading their statements, the regulator found (2015) | Errors, fees and fraud that go unnoticed | Read every bill |
+| Applying for too many cards | 18 | A third of people who applied for credit in 2025 were turned down or offered less | Applicants with income under $25,000: 61% were turned down or offered less. $100,000 or more: 17% | A lower credit score for a while | Apply only for a card you need, and space applications out |
+| Carrying a balance | 17 | 45% of cardholders at least once in the past year, 22% most or all of the time (2025) | Family income under $100,000: 50% to 57% did. Over $100,000: 37% | $160 billion in interest in 2024 | Pay in full |
+| Closing old cards | 16 | Not known. Records mix cards people close with cards the bank closes | Not known | A lower credit score | Keep old cards open if they have no fee |
+| Charging more than you can pay back | 14 | 25% of cardholders spent more than their income in the past year (2024) | Under 35: 33%. 65 and over: 17%. It was a cause for 42% of one counseling agency's clients (2013) | Not counted | Follow a budget. Charge only what you can repay |
+| Not knowing the rate or the terms | 13 | 44% of cardholders don't know the rate on any of their cards (2026 online poll) | 57% of baby boomers, 33% of Gen Z | Not counted | Read the rate off the statement |
+| Taking a cash advance | 12 | 2.1% of accounts in a typical quarter of 2024 | Lower credit scores | $400 for a month costs about $30 | Use almost anything else |
+| Having the wrong card for how you borrow | 7 | At least one in five cardholders (2016) | 72% of people with card debt still chase rewards (2025) | People with scores under 660 lose about $65 a year on rewards cards, compared with plain ones | Match the card to how you spend or borrow |
+| Losing rewards | 7 | 2.8% of accounts lost some in the last quarter of 2024 | Lower credit scores, more than twice as often | About $500 million in 2022 | Use them, or get a simpler card |
+| Not comparing cards | 6 | 56% did not compare cards from different companies for their latest one (2018) | People 55 and older compare least (29% did) | $400 to $500 a year on a $5,000 balance at a big issuer instead of a small one, says the regulator. A bank trade group says far less | Compare several, including a credit union's |
+| Letting a "no interest" deal run out | 6 | 21% of the money on these deals was not paid off in time (2024) | Subprime borrowers: 56% of the money was not paid in time | About a quarter of the purchase price, added at once; $3.8 billion in 2024 | Split what's left into equal payments that finish before the end date |
+| Paying a yearly fee that isn't worth it | 4 | 16% of regular card accounts charge one (2024) | People with the best credit scores, mostly to get the rewards | $127 a year on average | Keep the card only if the rewards beat the fee |
+| Leaving a balance on purpose to help your score | 4 | 22% of card users had done it (2018); 59% of cardholders believe it works (2026) | Income under $30,000: 67% believe it. Over $100,000: 53% | Every new purchase starts costing interest the day you make it | Pay in full. The score doesn't need a balance |
+| Waiting too long to ask for help | 3 | 15% of families with a card missed a minimum payment in the past year (2025) | People who find it very hard to cover their bills: 65% were charged a late fee (2024) | One counseling agency cut its clients' card rates from 29% to 7% on average | Call the card company or a nonprofit credit counselor early |
+| Sending extra money to the wrong card | 2 | UK: only about 10% sent all their extra money to the card with the higher rate | Nearly everyone with debt on two cards | UK, two cards: 65 pounds a year on average, 25 for the typical person | All of it to the highest rate |
+| Keeping spare savings next to card debt | 0 | 15% of families with a card (2025); 7% on the strictest count | People who know more than other borrowers: 47% got all three money questions right, against 34% | About $440 a year in interest for the typical one; $14 billion in all | Pay the card from the savings you don't need |
+| Thinking the balance will be gone soon | 0 | UK: 19% of people who paid interest hadn't expected to. U.S.: 26% of families who say they almost always pay in full still owed after their last payment (2025) | Rewards card holders most often (28% in the UK study) | Users of one payoff service planned to cut $2,482 in 90 days and cut $734 | Move it to a lower rate now |
 
 ### Who makes them
 
@@ -66,6 +66,12 @@ The 2024 survey of 20,571 cardholders has a seven-question money quiz and asks p
 | Unsure and wrong | 47% | 50% | 27% |
 
 The people who need advice most are also the most open to getting it from a machine. 29% of people who owe and find it very hard to cover their bills would like money advice from AI, against 16% of people with no balance and no late fee.
+
+### What today's tools ask
+
+As far as their public pages show (December 2026), card finders don't ask about mistakes. Chase's asks what type of card you want, which benefit matters most, how you'd use the rewards, and which feature matters most. Capital One's pre-approval starts with what's most important to you in a card. Bankrate's CardMatch asks what you're looking for in a card, then about your job, income and housing cost.
+
+Chat assistants rarely ask anything back. In logs of real chats, they asked for clarification a third as often as people did. In a test with questions about company filings that could mean two things, models were right more than 90% of the time when they were told which one was meant, and at most 28.9% of the time when they had to find out by asking.
 
 ### The people and the advice
 
@@ -95,9 +101,13 @@ Costs are card interest, fees and interest given up on savings, over the next th
 - Half the people are hurried and half are patient. Before an easy question a hurried person leaves 10% of the time and a patient one 2%. The chance is one and a half times as high for questions that take thought and two and a half times as high for private ones (savings, trouble with bills). About 10% more leave at the very first question. The adviser can't see who is hurried, but it gets more sure someone is patient every time they answer.
 - A question also has to be worth at least a dollar a year to the person ($2.50 for a private one).
 
+### Can it trust the answers?
+
+Some of them. When a 2023 survey of 1,750 adults was matched with their credit files, 85% were right about whether they have a regular credit card. Only 59% picked the right range for what they owe on it. 26% went too low and 16% too high. So the adviser never asks for a balance. It asks what people did and why.
+
 ### Results
 
-Dollars a year lost per cardholder, exact:
+Dollars a year lost per cardholder, exact. The time that questions take counts as a loss too.
 
 | What the adviser does | Loss a year | Mistakes fixed | Questions answered | Leave early |
 |---|---:|---:|---:|---:|
@@ -113,7 +123,7 @@ Dollars a year lost per cardholder, exact:
 - Asking everything is worse than asking nothing. An adviser that asks all nine questions first, like a form, does worse than one that gives everybody the same tip.
 - The best first question is about the last bill. Out of nine questions, the plan opens with "What did you do the last time you got your card bill?" The national network of nonprofit credit counselors has used that same question in its online check-up.
 - "Do you always pay in full?" is a poor question. In the 2025 survey, 26% of families who say they almost always pay in full still owed money after their last payment.
-- The plan almost never asks where extra money goes, so it never catches the person who sends it to the wrong card. That mistake is too cheap to be worth a question.
+- It catches the costly mistakes best. People with savings next to debt end with the right fix 88% of the time, minimum payers 70%, and people who can't keep up 62%. Rare or cheap mistakes slip through: 27% of people who forget a due date get the right fix, 25% with a store deal, and nobody who sends extra money to the wrong card.
 
 ### Two of the talks
 
@@ -335,6 +345,9 @@ Part 2:
 - National Foundation for Credit Counseling, [Sharpen Your Financial Focus evaluation](https://www.nfcc.org/wp-content/uploads/2019/04/134236_NFCC_WEB.pdf): the last-bill question and its answers. [2026 impact report](https://www.nfcc.org/wp-content/uploads/2026/12/NFCC_2026ImpactReport.pdf): people who started a debt plan.
 - Debt plan terms: [Cambridge Credit Counseling](https://www.cambridge-credit.org/) (rates cut to 7% on average) and [InCharge](https://www.incharge.org/debt-relief/debt-management/) (8.4%, $34 a month). These are the agencies' own numbers.
 - Savings rate: FDIC, [national rates](https://www.fdic.gov/national-rates-and-rate-caps), 0.43% in December 2026. Interest-free period: CFPB, [What is a grace period?](https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/)
+- Paperless statements: CFPB, [The Consumer Credit Card Market, 2015](https://files.consumerfinance.gov/f/201512_cfpb_report-the-consumer-credit-card-market.pdf), page 133.
+- What people get right about their own debt: Akana and Lee, [discussion paper](https://www.philadelphiafed.org/-/media/frbp/assets/consumer-finance/discussion-papers/dp25-01.pdf), Federal Reserve Bank of Philadelphia, 2025.
+- What tools ask: [Chase Card Finder](https://creditcards.chase.com/card-finder), [Capital One pre-approval](https://www.capitalone.com/learn-grow/money-management/capital-one-preapproval/) and [Bankrate CardMatch](https://www.bankrate.com/credit-cards/advice/what-is-cardmatch). Chat assistants: [Navigating Rifts in Human-LLM Grounding](https://arxiv.org/abs/2503.13975), 2025, and [FinInteract](https://arxiv.org/abs/2609.24002), 2026.
 - Leaving questionnaires: SurveyMonkey's [completion rates](https://www.surveymonkey.com/curiosity/tips-increasing-survey-completion-rates/), Zuko's [form fields](https://www.zuko.io/blog/which-form-fields-cause-the-biggest-ux-problems), and [Markstedt's](https://gup.ub.gu.se/file/171320) study of 52,551 people.
 - Average wage: Bureau of Labor Statistics, [Employment Situation](https://www.bls.gov/news.release/empsit.nr0.htm), November 2026 ($38.10 an hour).
 - Other markets: Bhargava, Loewenstein and Sydnor, [Choose to Lose](https://www.cmu.edu/dietrich/sds/docs/bhargava/BLS%20QJE%202017_Published.pdf), 2017; Bhutta, Fuster and Hizmo, [Paying Too Much?](https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/2024/wp24-11.pdf), 2024; Mueller and Yannelis, [Increasing Enrollment in Income-Driven Student Loan Repayment Plans](https://doi.org/10.1111/jofi.13088), 2022.

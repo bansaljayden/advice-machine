@@ -166,6 +166,11 @@ class TalkTests(unittest.TestCase):
         for row in rows:
             self.assertIn(row, readme)
 
+    def test_who_ends_with_the_right_fix(self):
+        by = self.base.follow(self.choices, True)
+        right = {p: round(100 * sum(self.base.kinds[k] * by[p, k][1] for k in self.base.kinds)) for p in self.base.people}
+        self.assertEqual(right, {"A": 81, "B": 27, "C": 45, "D": 88, "E": 70, "F": 0, "G": 53, "H": 62, "I": 25})
+
     def test_readme_talks(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = f.read()
