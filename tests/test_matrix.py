@@ -45,8 +45,9 @@ def printed_rows(main):
 
 
 def readme_lines():
+    """README.md from Part 1 on. Part 2 has a table of its own."""
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-        return f.read().splitlines()
+        return f.read().split("## Part 1:")[1].splitlines()
 
 
 class LossMatrix(unittest.TestCase):

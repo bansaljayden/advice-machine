@@ -12,6 +12,13 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] f. A 0% balance-transfer card as a fifth card, over two years.
 - [ ] g. A small command-line demo (`python ask.py`) that asks the planned questions and recommends a card.
 - [x] h. The share of people who end up with their best card, and every question and answer saved in order for made-up people (`paths.py`). Done (see the log).
+- [x] i. Start from real mistakes: a list of common credit card mistakes from professionals and from research, with who makes them, what they cost and how to fix them (`evidence/`). Done (see the log).
+- [x] j. Rebuild the model around those mistakes: people who each make one, a table of advice, and an adviser whose questions can make people leave (`mistakes.py`, `talk.py`). Done (see the log).
+- [x] k. Which results survive when every input changes at once (`experiments/what_if.py`). Done (see the log).
+- [ ] l. Why people keep savings next to card debt. Telling them doesn't work, so the adviser has to find the reason: a backup if the card gets cut off, money saved for something, or not trusting themselves with a paid-off card. Each reason needs its own advice.
+- [ ] m. People who make several mistakes at once.
+- [ ] n. A professional reads the nine talks and says which ones ring true.
+- [ ] o. The same method on a second market, starting with health plans.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -559,3 +566,64 @@ What it shows:
 - The plan asks about spending first for everyone. Then it asks how many months the person carried a balance (865 of the 1,000 in the sample) or the broad question (135).
 
 Item h is done.
+
+### 2026-12-22. i: real mistakes instead of made-up customers. Item i done.
+
+The first version's customers were made up. This starts from what goes wrong for real cardholders.
+
+**What professionals publish.** 34 lists of credit card mistakes, one per publisher, each page read to the end. `evidence/expert_lists.csv` has one row for every mistake on every list. The counts are computed from that file, and `tests/test_mistakes.py` checks them. Paying late is on 31 lists, paying only the minimum on 25. Not one list names keeping spare savings next to card debt. That zero was checked a second way: every page was fetched again and searched for "saving". The three lists that bring up savings next to debt say to build more of it. 11 of the 34 are tips pages, where the mistake is whatever the tip warns about. SoFi's first ten items follow Capital One's ten, so those two probably aren't independent.
+
+**What the surveys say.** `evidence/surveys.py` reads three public surveys and writes `evidence/survey_shares.csv`. Checks against published numbers: NFCS 53% always pay in full, 48% paid interest, 41% paid only the minimum, 21% late fee (the script gives 52.7%, 47.6%, 40.6%, 21.4%). SCF 44.7% of families owe, median $3,100 (the script counts bank and store cards only and gives 44.0% and $3,013). SHED 55%, 5%, 18% and 22% never, once, sometimes and mostly carry a balance (the script gives the same).
+
+**Savings next to card debt.** The SCF asks families how much they need in savings for emergencies. That gives each family its own yardstick instead of one picked here. Spare savings are cash accounts (checking included) minus that number. The cost is spare savings or the debt, whichever is smaller, times the card rate minus 0.4%. Families count if it's at least $50 a year.
+
+| What they keep back | Share of families with a card | Median a year | All families |
+|---|---:|---:|---:|
+| Their own emergency number (used in the model) | 15.2% | $436 | $14.2 billion |
+| One month of income | 16.8% | $472 | $19.1 billion |
+| The larger of the two | 11.2% | $452 | $11.5 billion |
+| Both together | 7.2% | $392 | $7.3 billion |
+
+The survey's replicate weights and five imputations give 15.2% a standard error of 0.8 points, the same as the simpler formula in the script. No published version of this number for 2016 or later turned up in the search.
+
+The typical cost here is a median of $436, while $3,900 at 20% is $780. Medians don't multiply: many families owe a lot with little to spare, or the other way round. The average is $846.
+
+What could make it less of a mistake: some of the cash is for bills a card can't pay, a paid-off card might be cut or closed, and some people keep the debt as a leash on their own spending. A trial with 125,328 customers of an Australian bank found that messages about it barely changed repayments, and 76% of the people who said they did it already knew.
+
+**Who.** People who owe are not all alike. Families with spare savings next to card debt got all three money questions right 47% of the time, against 34% for the others who owe and 64% for those who owe nothing.
+
+### 2026-12-22. j: an adviser that finds the mistake. Item j done.
+
+`mistakes.py` has nine people (one doing fine, eight with one mistake each), nine pieces of advice, and what each pair costs. `talk.py` asks up to nine questions. What's new against the first version:
+
+- Every question can make the person leave, and someone who leaves may get no advice. So the adviser has to decide when to stop, not only what to ask.
+- It can give its best guess before the first question and after every answer.
+- A question has to be worth a dollar.
+
+The two surveys asked different people and still agree on the groups: 43.0% and 44.1% with no balance and no trouble, 18.2% and 15.2% with savings and debt, 9.3% and 10.8% who can't keep up. People with savings and debt said "I always pay in full" 32% and 33% of the time.
+
+Typical or average? The people use medians. `evidence/surveys.py` also runs the same arithmetic on every real family in four of the groups and averages it. That gives bigger numbers for what the right advice saves (before the hour of time):
+
+| Person | Typical person in the model | Median family | Average family |
+|---|---:|---:|---:|
+| D. Savings next to debt | $918 | $666 | $1,134 |
+| E. Pays the minimum | $350 | $219 | $520 |
+| G. Thinks it'll be gone soon | $298 | $282 | $828 |
+| H. Can't keep up | $275 | $149 | $1,191 |
+
+The model's people sit between the median and the average family. `python experiments/what_if.py averages` runs everything with the averages. No advice costs $415 instead of $226, one tip $283, and the best adviser $123. It still asks about three questions and fixes 59% of the mistakes. It opens with "When do you expect to have the balance paid off?" instead of the last bill, so the first question does depend on whose balances you use.
+
+Checks, all in `tests/`:
+
+- Interest against closed formulas, and the two-card split against a second version of the arithmetic.
+- The planner's value against sending every kind of person through every point of the plan. They agree to 1e-9 for all four ways of asking, with and without early guesses, at two settings.
+- The best plan against all 244 plans that three yes-or-no questions allow.
+- The planner against a second one written with numpy (`experiments/what_if.py`), at the base setting and a random one. They agree to 1e-9.
+- 60,000 simulated people against the exact loss, share who leave and number of questions. All within 4 standard errors.
+- `paths/talks.csv` replayed one answer at a time.
+
+What it shows is in the README. Two things that surprised: asking all nine questions is worse than asking none ($146 against $126), and giving the best guess early is worth more than getting the order right ($103 down to $66, against $121 down to $103).
+
+### 2026-12-22. k: which results survive. Item k done.
+
+1,000 random settings (seed 2026), all inputs moving at once. "Best guess first" beats both one tip for everyone and holding the advice until the end in 999 of 1,000. The exception is a setting where questions cost so much that the adviser asks none. "One tip beats asking all nine" holds in 879. The first question is less settled: the last bill in 73%, when they expect to pay it off in 14%, how they picked the amount in 9%.

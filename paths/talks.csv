@@ -1,0 +1,3271 @@
+person,type,kind,step,question,answer,best_guess,right,loss
+1,A,patient,1,last,I paid all of it,nothing,1,0.00
+1,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+1,A,patient,3,full,Yes,nothing,1,0.00
+2,G,patient,1,last,I paid part of it,savings,0,298.40
+2,G,patient,2,savings,No,lower_rate,1,0.00
+2,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+2,G,patient,4,when,Within a year,lower_rate,1,0.00
+2,G,patient,5,bills,Not hard,lower_rate,1,0.00
+3,E,patient,1,last,I paid the minimum,three_year,1,0.00
+3,E,patient,2,savings,No,three_year,1,0.00
+3,E,patient,3,bills,Not hard,three_year,1,0.00
+3,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+3,E,patient,5,when,It'll take longer,three_year,1,0.00
+4,A,hurried,1,last,I paid all of it,nothing,1,0.00
+4,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+4,A,hurried,3,full,Yes,nothing,1,0.00
+5,A,hurried,1,last,I paid all of it,nothing,1,0.00
+5,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+5,A,hurried,3,full,Yes,nothing,1,0.00
+6,D,patient,1,last,I paid part of it,savings,1,0.00
+6,D,patient,2,savings,Yes,savings,1,0.00
+6,D,patient,3,why,I always pay it all,savings,1,0.00
+7,A,hurried,1,last,(left),savings,0,38.00
+8,E,patient,1,last,I paid the minimum,three_year,1,0.00
+8,E,patient,2,savings,No,three_year,1,0.00
+8,E,patient,3,bills,Not hard,three_year,1,0.00
+8,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+8,E,patient,5,when,It'll take longer,three_year,1,0.00
+9,I,patient,1,last,I paid the minimum,three_year,0,192.83
+9,I,patient,2,savings,No,three_year,0,192.83
+9,I,patient,3,bills,Somewhat hard,three_year,0,192.83
+9,I,patient,4,when,Within a year,three_year,0,192.83
+9,I,patient,5,deal,Yes,three_year,0,192.83
+9,I,patient,6,why,It was all I could pay,deadline,1,0.00
+9,I,patient,7,late,No,deadline,1,0.00
+10,D,hurried,1,last,I paid part of it,savings,1,0.00
+10,D,hurried,2,savings,Yes,savings,1,0.00
+10,D,hurried,3,why,It was all I could pay,savings,1,0.00
+10,D,hurried,4,late,No,savings,1,0.00
+11,G,hurried,1,last,I paid part of it,savings,0,298.40
+11,G,hurried,2,savings,No,lower_rate,1,0.00
+11,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+11,G,hurried,4,when,It'll take longer,counselor,0,298.40
+11,G,hurried,5,bills,Somewhat hard,lower_rate,1,0.00
+11,G,hurried,6,deal,(left),lower_rate,1,0.00
+12,A,hurried,1,last,(left),savings,0,38.00
+13,F,hurried,1,last,I paid all of it,nothing,0,8.72
+13,F,hurried,2,when,(left),nothing,0,8.72
+14,D,patient,1,last,I paid the minimum,three_year,0,573.87
+14,D,patient,2,savings,Yes,savings,1,0.00
+14,D,patient,3,when,It'll take longer,savings,1,0.00
+14,D,patient,4,bills,Not hard,savings,1,0.00
+15,A,hurried,1,last,I paid all of it,nothing,1,0.00
+15,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+15,A,hurried,3,full,Yes,nothing,1,0.00
+16,A,patient,1,last,I paid all of it,nothing,1,0.00
+16,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+16,A,patient,3,full,Yes,nothing,1,0.00
+17,G,patient,1,last,I paid part of it,savings,0,298.40
+17,G,patient,2,savings,No,lower_rate,1,0.00
+17,G,patient,3,why,I always pay it all,lower_rate,1,0.00
+17,G,patient,4,when,Within a year,lower_rate,1,0.00
+18,A,hurried,1,last,I paid all of it,nothing,1,0.00
+18,A,hurried,2,when,(left),nothing,1,0.00
+19,D,hurried,1,last,I paid part of it,savings,1,0.00
+19,D,hurried,2,savings,(left),savings,1,0.00
+20,H,patient,1,last,I paid part of it,savings,0,275.33
+20,H,patient,2,savings,No,lower_rate,0,275.33
+20,H,patient,3,why,It was all I could pay,lower_rate,0,275.33
+20,H,patient,4,when,Within a year,lower_rate,0,275.33
+20,H,patient,5,bills,Very hard,counselor,1,0.00
+20,H,patient,6,late,Yes,counselor,1,0.00
+21,D,patient,1,last,I paid the minimum,three_year,0,573.87
+21,D,patient,2,savings,Yes,savings,1,0.00
+21,D,patient,3,when,There's nothing to pay off,savings,1,0.00
+21,D,patient,4,why,It was all I could pay,savings,1,0.00
+22,D,patient,1,last,I paid the minimum,three_year,0,573.87
+22,D,patient,2,savings,Yes,savings,1,0.00
+22,D,patient,3,when,There's nothing to pay off,savings,1,0.00
+22,D,patient,4,why,It's what I usually pay,savings,1,0.00
+23,A,hurried,1,last,I paid all of it,nothing,1,0.00
+23,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+23,A,hurried,3,full,Yes,nothing,1,0.00
+24,G,patient,1,last,I paid part of it,savings,0,298.40
+24,G,patient,2,savings,No,lower_rate,1,0.00
+24,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+24,G,patient,4,when,Within a year,lower_rate,1,0.00
+24,G,patient,5,bills,Not hard,lower_rate,1,0.00
+25,H,hurried,1,last,(left),savings,0,275.33
+26,D,patient,1,last,I paid part of it,savings,1,0.00
+26,D,patient,2,savings,Yes,savings,1,0.00
+26,D,patient,3,why,It's what I usually pay,savings,1,0.00
+27,A,hurried,1,last,I paid all of it,nothing,1,0.00
+27,A,hurried,2,when,Within a year,savings,0,38.00
+27,A,hurried,3,why,I always pay it all,nothing,1,0.00
+27,A,hurried,4,full,Yes,nothing,1,0.00
+27,A,hurried,5,late,No,nothing,1,0.00
+27,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+28,G,hurried,1,last,I paid part of it,savings,0,298.40
+28,G,hurried,2,savings,(left),savings,0,298.40
+29,A,patient,1,last,I paid all of it,nothing,1,0.00
+29,A,patient,2,when,(left),nothing,1,0.00
+30,A,hurried,1,last,(left),savings,0,38.00
+31,E,patient,1,last,I paid the minimum,three_year,1,0.00
+31,E,patient,2,savings,No,three_year,1,0.00
+31,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+31,E,patient,4,when,Within a year,three_year,1,0.00
+31,E,patient,5,deal,No,three_year,1,0.00
+32,I,patient,1,last,I paid the minimum,three_year,0,192.83
+32,I,patient,2,savings,No,three_year,0,192.83
+32,I,patient,3,bills,Not hard,three_year,0,192.83
+32,I,patient,4,why,It was all I could pay,three_year,0,192.83
+32,I,patient,5,when,There's nothing to pay off,savings,0,192.83
+32,I,patient,6,full,No,lower_rate,0,192.83
+32,I,patient,7,late,No,lower_rate,0,192.83
+32,I,patient,8,which,I spread it around,savings,0,192.83
+32,I,patient,9,deal,Yes,deadline,1,0.00
+33,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+33,D,hurried,2,savings,(left),three_year,0,573.87
+34,D,hurried,1,last,(left),savings,1,0.00
+35,A,patient,1,last,I paid all of it,nothing,1,0.00
+35,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+35,A,patient,3,full,Yes,nothing,1,0.00
+36,A,hurried,1,last,(left),savings,0,38.00
+37,D,patient,1,last,I paid part of it,savings,1,0.00
+37,D,patient,2,savings,Yes,savings,1,0.00
+37,D,patient,3,why,I always pay it all,savings,1,0.00
+38,A,hurried,1,last,I paid all of it,nothing,1,0.00
+38,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+38,A,hurried,3,full,Yes,nothing,1,0.00
+39,E,patient,1,last,I paid the minimum,three_year,1,0.00
+39,E,patient,2,savings,No,three_year,1,0.00
+39,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+39,E,patient,4,when,(left),three_year,1,0.00
+40,I,hurried,1,last,I paid the minimum,three_year,0,192.83
+40,I,hurried,2,savings,No,three_year,0,192.83
+40,I,hurried,3,bills,Somewhat hard,three_year,0,192.83
+40,I,hurried,4,when,It'll take longer,three_year,0,192.83
+41,A,patient,1,last,I paid all of it,nothing,1,0.00
+41,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+41,A,patient,3,full,Yes,nothing,1,0.00
+42,G,patient,1,last,I paid part of it,savings,0,298.40
+42,G,patient,2,savings,No,lower_rate,1,0.00
+42,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+42,G,patient,4,when,Within a year,lower_rate,1,0.00
+42,G,patient,5,bills,Not hard,lower_rate,1,0.00
+43,A,hurried,1,last,I paid all of it,nothing,1,0.00
+43,A,hurried,2,when,It'll take longer,savings,0,38.00
+43,A,hurried,3,why,(left),savings,0,38.00
+44,A,patient,1,last,I paid all of it,nothing,1,0.00
+44,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+44,A,patient,3,full,Yes,nothing,1,0.00
+45,E,hurried,1,last,I paid part of it,savings,0,349.95
+45,E,hurried,2,savings,No,lower_rate,0,349.95
+45,E,hurried,3,why,It's what I usually pay,lower_rate,0,349.95
+45,E,hurried,4,when,It'll take longer,three_year,1,0.00
+45,E,hurried,5,deal,No,three_year,1,0.00
+45,E,hurried,6,bills,Somewhat hard,three_year,1,0.00
+46,I,hurried,1,last,I paid all of it,nothing,0,154.83
+46,I,hurried,2,when,Within a year,savings,0,192.83
+46,I,hurried,3,why,It was all I could pay,savings,0,192.83
+46,I,hurried,4,savings,No,lower_rate,0,192.83
+46,I,hurried,5,bills,Somewhat hard,lower_rate,0,192.83
+47,D,hurried,1,last,I paid part of it,savings,1,0.00
+47,D,hurried,2,savings,Yes,savings,1,0.00
+47,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+48,A,hurried,1,last,I paid all of it,nothing,1,0.00
+48,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+48,A,hurried,3,full,No,savings,0,38.00
+48,A,hurried,4,why,I always pay it all,nothing,1,0.00
+48,A,hurried,5,late,No,nothing,1,0.00
+49,D,patient,1,last,I paid the minimum,three_year,0,573.87
+49,D,patient,2,savings,Yes,savings,1,0.00
+49,D,patient,3,when,Within a year,savings,1,0.00
+50,C,patient,1,last,I paid part of it,savings,0,277.20
+50,C,patient,2,savings,Yes,savings,0,277.20
+50,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+50,C,patient,4,which,I only owe on one card,pay_all,1,0.00
+51,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+51,D,hurried,2,savings,Yes,savings,1,0.00
+51,D,hurried,3,when,It'll take longer,savings,1,0.00
+51,D,hurried,4,bills,(left),savings,1,0.00
+52,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+52,E,hurried,2,savings,No,three_year,1,0.00
+52,E,hurried,3,bills,(left),three_year,1,0.00
+53,F,patient,1,last,I paid part of it,savings,0,46.72
+53,F,patient,2,savings,No,lower_rate,0,46.72
+53,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+53,F,patient,4,when,It'll take longer,counselor,0,46.72
+53,F,patient,5,bills,Not hard,lower_rate,0,46.72
+53,F,patient,6,deal,No,lower_rate,0,46.72
+54,A,hurried,1,last,I paid all of it,nothing,1,0.00
+54,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+54,A,hurried,3,full,Yes,nothing,1,0.00
+55,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+55,H,patient,2,when,It'll take longer,counselor,1,0.00
+55,H,patient,3,bills,Very hard,counselor,1,0.00
+56,A,patient,1,last,I paid all of it,nothing,1,0.00
+56,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+56,A,patient,3,full,Yes,nothing,1,0.00
+57,A,patient,1,last,I paid all of it,nothing,1,0.00
+57,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+57,A,patient,3,full,Yes,nothing,1,0.00
+58,G,hurried,1,last,(left),savings,0,298.40
+59,A,hurried,1,last,I paid all of it,nothing,1,0.00
+59,A,hurried,2,when,(left),nothing,1,0.00
+60,E,patient,1,last,(left),savings,0,349.95
+61,A,hurried,1,last,(left),savings,0,38.00
+62,C,patient,1,last,I paid part of it,savings,0,277.20
+62,C,patient,2,savings,No,lower_rate,0,277.20
+62,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+62,C,patient,4,late,No,pay_all,1,0.00
+63,A,hurried,1,last,I paid the minimum,three_year,0,38.00
+63,A,hurried,2,savings,No,three_year,0,38.00
+63,A,hurried,3,bills,Not hard,three_year,0,38.00
+63,A,hurried,4,why,I always pay it all,savings,0,38.00
+63,A,hurried,5,when,There's nothing to pay off,nothing,1,0.00
+63,A,hurried,6,full,Yes,nothing,1,0.00
+63,A,hurried,7,late,No,nothing,1,0.00
+64,G,hurried,1,last,I paid part of it,savings,0,298.40
+64,G,hurried,2,savings,No,lower_rate,1,0.00
+64,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+64,G,hurried,4,when,(left),lower_rate,1,0.00
+65,A,hurried,1,last,I paid all of it,nothing,1,0.00
+65,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+65,A,hurried,3,full,Yes,nothing,1,0.00
+66,A,patient,1,last,I paid all of it,nothing,1,0.00
+66,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+66,A,patient,3,full,No,savings,0,38.00
+66,A,patient,4,why,I always pay it all,nothing,1,0.00
+66,A,patient,5,late,No,nothing,1,0.00
+67,H,patient,1,last,I paid part of it,savings,0,275.33
+67,H,patient,2,savings,No,lower_rate,0,275.33
+67,H,patient,3,why,It was all I could pay,lower_rate,0,275.33
+67,H,patient,4,when,It'll take longer,counselor,1,0.00
+67,H,patient,5,bills,Very hard,counselor,1,0.00
+68,A,patient,1,last,I paid all of it,nothing,1,0.00
+68,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+68,A,patient,3,full,Yes,nothing,1,0.00
+69,D,patient,1,last,I paid part of it,savings,1,0.00
+69,D,patient,2,savings,Yes,savings,1,0.00
+69,D,patient,3,why,It was all I could pay,savings,1,0.00
+69,D,patient,4,late,Yes,savings,1,0.00
+69,D,patient,5,when,There's nothing to pay off,savings,1,0.00
+70,G,patient,1,last,I paid part of it,savings,0,298.40
+70,G,patient,2,savings,No,lower_rate,1,0.00
+70,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+70,G,patient,4,when,Within a year,lower_rate,1,0.00
+70,G,patient,5,deal,No,lower_rate,1,0.00
+70,G,patient,6,late,No,lower_rate,1,0.00
+71,A,hurried,1,last,I paid all of it,nothing,1,0.00
+71,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+71,A,hurried,3,full,Yes,nothing,1,0.00
+72,E,hurried,1,last,(left),savings,0,349.95
+73,A,patient,1,last,I paid all of it,nothing,1,0.00
+73,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+73,A,patient,3,full,Yes,nothing,1,0.00
+74,G,hurried,1,last,I paid part of it,savings,0,298.40
+74,G,hurried,2,savings,(left),savings,0,298.40
+75,A,patient,1,last,I paid all of it,nothing,1,0.00
+75,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+75,A,patient,3,full,Yes,nothing,1,0.00
+76,E,patient,1,last,I paid the minimum,three_year,1,0.00
+76,E,patient,2,savings,No,three_year,1,0.00
+76,E,patient,3,bills,Not hard,three_year,1,0.00
+76,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+76,E,patient,5,when,It'll take longer,three_year,1,0.00
+77,D,hurried,1,last,(left),savings,1,0.00
+78,E,hurried,1,last,"I paid late, or not at all",counselor,0,349.95
+78,E,hurried,2,when,(left),counselor,0,349.95
+79,I,patient,1,last,I paid the minimum,three_year,0,192.83
+79,I,patient,2,savings,No,three_year,0,192.83
+79,I,patient,3,bills,(left),three_year,0,192.83
+80,D,patient,1,last,I paid part of it,savings,1,0.00
+80,D,patient,2,savings,Yes,savings,1,0.00
+80,D,patient,3,why,It was all I could pay,savings,1,0.00
+80,D,patient,4,late,No,savings,1,0.00
+81,D,patient,1,last,I paid part of it,savings,1,0.00
+81,D,patient,2,savings,Yes,savings,1,0.00
+81,D,patient,3,why,It's what I usually pay,savings,1,0.00
+82,G,patient,1,last,I paid part of it,savings,0,298.40
+82,G,patient,2,savings,Yes,savings,0,298.40
+82,G,patient,3,why,It's what I usually pay,savings,0,298.40
+83,H,patient,1,last,I paid the minimum,three_year,0,275.33
+83,H,patient,2,savings,No,three_year,0,275.33
+83,H,patient,3,bills,Very hard,counselor,1,0.00
+83,H,patient,4,why,It's what I usually pay,counselor,1,0.00
+83,H,patient,5,when,Within a year,three_year,0,275.33
+83,H,patient,6,late,Yes,three_year,0,275.33
+83,H,patient,7,which,I spread it around,counselor,1,0.00
+84,A,patient,1,last,I paid part of it,savings,0,38.00
+84,A,patient,2,savings,No,lower_rate,0,38.00
+84,A,patient,3,why,I always pay it all,lower_rate,0,38.00
+84,A,patient,4,when,There's nothing to pay off,lower_rate,0,38.00
+84,A,patient,5,full,Yes,nothing,1,0.00
+84,A,patient,6,late,No,nothing,1,0.00
+84,A,patient,7,which,I only owe on one card,nothing,1,0.00
+85,D,hurried,1,last,I paid part of it,savings,1,0.00
+85,D,hurried,2,savings,Yes,savings,1,0.00
+85,D,hurried,3,why,(left),savings,1,0.00
+86,H,hurried,1,last,(left),savings,0,275.33
+87,C,hurried,1,last,I paid part of it,savings,0,277.20
+87,C,hurried,2,savings,Yes,savings,0,277.20
+87,C,hurried,3,why,I always pay it all,savings,0,277.20
+88,D,patient,1,last,I paid part of it,savings,1,0.00
+88,D,patient,2,savings,Yes,savings,1,0.00
+88,D,patient,3,why,It's what I usually pay,savings,1,0.00
+89,A,hurried,1,last,(left),savings,0,38.00
+90,I,hurried,1,last,(left),savings,0,192.83
+91,A,hurried,1,last,I paid all of it,nothing,1,0.00
+91,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+91,A,hurried,3,full,Yes,nothing,1,0.00
+92,A,patient,1,last,I paid all of it,nothing,1,0.00
+92,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+92,A,patient,3,full,No,savings,0,38.00
+92,A,patient,4,why,I always pay it all,nothing,1,0.00
+92,A,patient,5,late,No,nothing,1,0.00
+93,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+93,H,patient,2,when,It'll take longer,counselor,1,0.00
+93,H,patient,3,bills,(left),counselor,1,0.00
+94,A,patient,1,last,I paid all of it,nothing,1,0.00
+94,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+94,A,patient,3,full,Yes,nothing,1,0.00
+95,E,patient,1,last,I paid the minimum,three_year,1,0.00
+95,E,patient,2,savings,No,three_year,1,0.00
+95,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+95,E,patient,4,when,It'll take longer,three_year,1,0.00
+96,A,hurried,1,last,I paid all of it,nothing,1,0.00
+96,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+96,A,hurried,3,full,Yes,nothing,1,0.00
+97,D,hurried,1,last,I paid part of it,savings,1,0.00
+97,D,hurried,2,savings,(left),savings,1,0.00
+98,A,hurried,1,last,I paid all of it,nothing,1,0.00
+98,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+98,A,hurried,3,full,Yes,nothing,1,0.00
+99,C,patient,1,last,I paid part of it,savings,0,277.20
+99,C,patient,2,savings,Yes,savings,0,277.20
+99,C,patient,3,why,(left),savings,0,277.20
+100,A,patient,1,last,I paid all of it,nothing,1,0.00
+100,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+100,A,patient,3,full,Yes,nothing,1,0.00
+101,D,patient,1,last,I paid part of it,savings,1,0.00
+101,D,patient,2,savings,Yes,savings,1,0.00
+101,D,patient,3,why,It was all I could pay,savings,1,0.00
+101,D,patient,4,late,No,savings,1,0.00
+102,D,patient,1,last,I paid the minimum,three_year,0,573.87
+102,D,patient,2,savings,Yes,savings,1,0.00
+102,D,patient,3,when,Within a year,savings,1,0.00
+103,H,patient,1,last,I paid the minimum,three_year,0,275.33
+103,H,patient,2,savings,No,three_year,0,275.33
+103,H,patient,3,bills,Very hard,counselor,1,0.00
+103,H,patient,4,why,It was all I could pay,counselor,1,0.00
+104,B,hurried,1,last,(left),savings,0,99.20
+105,D,hurried,1,last,I paid part of it,savings,1,0.00
+105,D,hurried,2,savings,Yes,savings,1,0.00
+105,D,hurried,3,why,(left),savings,1,0.00
+106,A,hurried,1,last,I paid all of it,nothing,1,0.00
+106,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+106,A,hurried,3,full,Yes,nothing,1,0.00
+107,A,hurried,1,last,(left),savings,0,38.00
+108,D,hurried,1,last,(left),savings,1,0.00
+109,E,patient,1,last,I paid the minimum,three_year,1,0.00
+109,E,patient,2,savings,No,three_year,1,0.00
+109,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+109,E,patient,4,when,It'll take longer,three_year,1,0.00
+110,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+110,E,hurried,2,savings,No,three_year,1,0.00
+110,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+110,E,hurried,4,when,Within a year,three_year,1,0.00
+110,E,hurried,5,deal,Yes,three_year,1,0.00
+110,E,hurried,6,why,It's what I usually pay,three_year,1,0.00
+111,A,hurried,1,last,I paid all of it,nothing,1,0.00
+111,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+111,A,hurried,3,full,(left),nothing,1,0.00
+112,A,hurried,1,last,I paid all of it,nothing,1,0.00
+112,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+112,A,hurried,3,full,Yes,nothing,1,0.00
+113,D,patient,1,last,I paid part of it,savings,1,0.00
+113,D,patient,2,savings,No,lower_rate,0,499.20
+113,D,patient,3,why,It was all I could pay,lower_rate,0,499.20
+113,D,patient,4,when,Within a year,lower_rate,0,499.20
+113,D,patient,5,bills,Somewhat hard,lower_rate,0,499.20
+114,A,patient,1,last,I paid all of it,nothing,1,0.00
+114,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+114,A,patient,3,full,Yes,nothing,1,0.00
+115,G,hurried,1,last,I paid part of it,savings,0,298.40
+115,G,hurried,2,savings,No,lower_rate,1,0.00
+115,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+115,G,hurried,4,when,There's nothing to pay off,lower_rate,1,0.00
+115,G,hurried,5,late,(left),lower_rate,1,0.00
+116,A,hurried,1,last,(left),savings,0,38.00
+117,D,patient,1,last,I paid part of it,savings,1,0.00
+117,D,patient,2,savings,Yes,savings,1,0.00
+117,D,patient,3,why,I always pay it all,savings,1,0.00
+118,A,hurried,1,last,(left),savings,0,38.00
+119,D,hurried,1,last,(left),savings,1,0.00
+120,G,patient,1,last,I paid part of it,savings,0,298.40
+120,G,patient,2,savings,No,lower_rate,1,0.00
+120,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+120,G,patient,4,when,Within a year,lower_rate,1,0.00
+120,G,patient,5,deal,No,lower_rate,1,0.00
+120,G,patient,6,late,No,lower_rate,1,0.00
+121,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+121,H,hurried,2,savings,No,three_year,0,275.33
+121,H,hurried,3,bills,(left),three_year,0,275.33
+122,C,patient,1,last,I paid part of it,savings,0,277.20
+122,C,patient,2,savings,Yes,savings,0,277.20
+122,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+122,C,patient,4,which,I only owe on one card,pay_all,1,0.00
+123,A,patient,1,last,I paid all of it,nothing,1,0.00
+123,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+123,A,patient,3,full,Yes,nothing,1,0.00
+124,A,patient,1,last,I paid all of it,nothing,1,0.00
+124,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+124,A,patient,3,full,Yes,nothing,1,0.00
+125,G,hurried,1,last,I paid part of it,savings,0,298.40
+125,G,hurried,2,savings,(left),savings,0,298.40
+126,A,hurried,1,last,I paid all of it,nothing,1,0.00
+126,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+126,A,hurried,3,full,Yes,nothing,1,0.00
+127,H,patient,1,last,I paid the minimum,three_year,0,275.33
+127,H,patient,2,savings,No,three_year,0,275.33
+127,H,patient,3,bills,Very hard,counselor,1,0.00
+127,H,patient,4,why,It was all I could pay,counselor,1,0.00
+128,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+128,D,hurried,2,savings,Yes,savings,1,0.00
+128,D,hurried,3,when,Within a year,savings,1,0.00
+129,C,hurried,1,last,(left),savings,0,277.20
+130,A,patient,1,last,I paid all of it,nothing,1,0.00
+130,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+130,A,patient,3,full,Yes,nothing,1,0.00
+131,A,hurried,1,last,I paid all of it,nothing,1,0.00
+131,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+131,A,hurried,3,full,Yes,nothing,1,0.00
+132,A,patient,1,last,I paid all of it,nothing,1,0.00
+132,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+132,A,patient,3,full,Yes,nothing,1,0.00
+133,E,hurried,1,last,(left),savings,0,349.95
+134,A,hurried,1,last,I paid all of it,nothing,1,0.00
+134,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+134,A,hurried,3,full,Yes,nothing,1,0.00
+135,D,patient,1,last,I paid part of it,savings,1,0.00
+135,D,patient,2,savings,Yes,savings,1,0.00
+135,D,patient,3,why,It was all I could pay,savings,1,0.00
+135,D,patient,4,late,Yes,savings,1,0.00
+135,D,patient,5,when,Within a year,savings,1,0.00
+136,A,hurried,1,last,I paid all of it,nothing,1,0.00
+136,A,hurried,2,when,(left),nothing,1,0.00
+137,F,hurried,1,last,I paid part of it,savings,0,46.72
+137,F,hurried,2,savings,No,lower_rate,0,46.72
+137,F,hurried,3,why,It was all I could pay,lower_rate,0,46.72
+137,F,hurried,4,when,It'll take longer,counselor,0,46.72
+137,F,hurried,5,bills,Somewhat hard,lower_rate,0,46.72
+137,F,hurried,6,deal,Yes,deadline,0,46.72
+138,C,patient,1,last,I paid part of it,savings,0,277.20
+138,C,patient,2,savings,No,lower_rate,0,277.20
+138,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+138,C,patient,4,late,No,pay_all,1,0.00
+139,A,patient,1,last,I paid all of it,nothing,1,0.00
+139,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+139,A,patient,3,full,Yes,nothing,1,0.00
+140,A,hurried,1,last,(left),savings,0,38.00
+141,A,hurried,1,last,I paid all of it,nothing,1,0.00
+141,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+141,A,hurried,3,full,Yes,nothing,1,0.00
+142,A,patient,1,last,I paid all of it,nothing,1,0.00
+142,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+142,A,patient,3,full,Yes,nothing,1,0.00
+143,A,hurried,1,last,I paid all of it,nothing,1,0.00
+143,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+143,A,hurried,3,full,Yes,nothing,1,0.00
+144,F,patient,1,last,I paid part of it,savings,0,46.72
+144,F,patient,2,savings,No,lower_rate,0,46.72
+144,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+144,F,patient,4,when,It'll take longer,counselor,0,46.72
+144,F,patient,5,bills,Not hard,lower_rate,0,46.72
+144,F,patient,6,deal,No,lower_rate,0,46.72
+145,H,patient,1,last,I paid the minimum,three_year,0,275.33
+145,H,patient,2,savings,No,three_year,0,275.33
+145,H,patient,3,bills,Very hard,counselor,1,0.00
+145,H,patient,4,why,It was all I could pay,counselor,1,0.00
+146,G,hurried,1,last,I paid part of it,savings,0,298.40
+146,G,hurried,2,savings,No,lower_rate,1,0.00
+146,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+146,G,hurried,4,when,Within a year,lower_rate,1,0.00
+146,G,hurried,5,bills,Not hard,lower_rate,1,0.00
+147,H,hurried,1,last,I paid part of it,savings,0,275.33
+147,H,hurried,2,savings,No,lower_rate,0,275.33
+147,H,hurried,3,why,It was all I could pay,lower_rate,0,275.33
+147,H,hurried,4,when,It'll take longer,counselor,1,0.00
+147,H,hurried,5,bills,Very hard,counselor,1,0.00
+148,A,patient,1,last,I paid all of it,nothing,1,0.00
+148,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+148,A,patient,3,full,Yes,nothing,1,0.00
+149,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+149,H,hurried,2,savings,No,three_year,0,275.33
+149,H,hurried,3,bills,Very hard,counselor,1,0.00
+149,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+150,G,hurried,1,last,I paid part of it,savings,0,298.40
+150,G,hurried,2,savings,No,lower_rate,1,0.00
+150,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+150,G,hurried,4,when,It'll take longer,counselor,0,298.40
+150,G,hurried,5,bills,Not hard,lower_rate,1,0.00
+150,G,hurried,6,deal,No,lower_rate,1,0.00
+151,A,hurried,1,last,I paid all of it,nothing,1,0.00
+151,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+151,A,hurried,3,full,Yes,nothing,1,0.00
+152,A,hurried,1,last,I paid all of it,nothing,1,0.00
+152,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+152,A,hurried,3,full,Yes,nothing,1,0.00
+153,B,hurried,1,last,I paid all of it,nothing,0,61.20
+153,B,hurried,2,when,(left),nothing,0,61.20
+154,A,hurried,1,last,(left),savings,0,38.00
+155,D,patient,1,last,I paid the minimum,three_year,0,573.87
+155,D,patient,2,savings,Yes,savings,1,0.00
+155,D,patient,3,when,Within a year,savings,1,0.00
+156,G,patient,1,last,I paid part of it,savings,0,298.40
+156,G,patient,2,savings,No,lower_rate,1,0.00
+156,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+156,G,patient,4,when,Within a year,lower_rate,1,0.00
+156,G,patient,5,deal,No,lower_rate,1,0.00
+156,G,patient,6,late,Yes,lower_rate,1,0.00
+156,G,patient,7,which,To the card with the highest rate,lower_rate,1,0.00
+156,G,patient,8,bills,Somewhat hard,lower_rate,1,0.00
+157,A,hurried,1,last,I paid all of it,nothing,1,0.00
+157,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+157,A,hurried,3,full,Yes,nothing,1,0.00
+158,D,patient,1,last,I paid part of it,savings,1,0.00
+158,D,patient,2,savings,Yes,savings,1,0.00
+158,D,patient,3,why,It was all I could pay,savings,1,0.00
+158,D,patient,4,late,No,savings,1,0.00
+159,D,hurried,1,last,(left),savings,1,0.00
+160,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+160,D,hurried,2,savings,Yes,savings,1,0.00
+160,D,hurried,3,when,Within a year,savings,1,0.00
+161,D,patient,1,last,I paid the minimum,three_year,0,573.87
+161,D,patient,2,savings,Yes,savings,1,0.00
+161,D,patient,3,when,There's nothing to pay off,savings,1,0.00
+161,D,patient,4,why,It's what I usually pay,savings,1,0.00
+162,A,patient,1,last,(left),savings,0,38.00
+163,D,hurried,1,last,"I paid late, or not at all",counselor,0,917.64
+163,D,hurried,2,when,(left),counselor,0,917.64
+164,A,hurried,1,last,(left),savings,0,38.00
+165,A,hurried,1,last,I paid all of it,nothing,1,0.00
+165,A,hurried,2,when,(left),nothing,1,0.00
+166,F,patient,1,last,I paid the minimum,three_year,0,46.72
+166,F,patient,2,savings,(left),three_year,0,46.72
+167,C,hurried,1,last,I paid the minimum,three_year,0,277.20
+167,C,hurried,2,savings,No,three_year,0,277.20
+167,C,hurried,3,bills,Somewhat hard,three_year,0,277.20
+167,C,hurried,4,when,Within a year,three_year,0,277.20
+167,C,hurried,5,deal,No,three_year,0,277.20
+168,A,hurried,1,last,(left),savings,0,38.00
+169,A,hurried,1,last,I paid all of it,nothing,1,0.00
+169,A,hurried,2,when,(left),nothing,1,0.00
+170,A,patient,1,last,(left),savings,0,38.00
+171,A,hurried,1,last,(left),savings,0,38.00
+172,B,hurried,1,last,I paid all of it,nothing,0,61.20
+172,B,hurried,2,when,There's nothing to pay off,nothing,0,61.20
+172,B,hurried,3,full,No,savings,0,99.20
+172,B,hurried,4,why,(left),savings,0,99.20
+173,I,hurried,1,last,(left),savings,0,192.83
+174,E,patient,1,last,I paid the minimum,three_year,1,0.00
+174,E,patient,2,savings,Yes,savings,0,349.95
+174,E,patient,3,when,It'll take longer,savings,0,349.95
+174,E,patient,4,bills,Somewhat hard,savings,0,349.95
+174,E,patient,5,late,Yes,savings,0,349.95
+174,E,patient,6,why,It's what I usually pay,three_year,1,0.00
+174,E,patient,7,full,No,three_year,1,0.00
+175,D,patient,1,last,I paid part of it,savings,1,0.00
+175,D,patient,2,savings,Yes,savings,1,0.00
+175,D,patient,3,why,It was all I could pay,savings,1,0.00
+175,D,patient,4,late,No,savings,1,0.00
+176,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+176,H,patient,2,when,It'll take longer,counselor,1,0.00
+176,H,patient,3,bills,Very hard,counselor,1,0.00
+177,A,patient,1,last,(left),savings,0,38.00
+178,A,patient,1,last,I paid all of it,nothing,1,0.00
+178,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+178,A,patient,3,full,No,savings,0,38.00
+178,A,patient,4,why,I always pay it all,nothing,1,0.00
+178,A,patient,5,late,No,nothing,1,0.00
+179,A,hurried,1,last,I paid the minimum,three_year,0,38.00
+179,A,hurried,2,savings,No,three_year,0,38.00
+179,A,hurried,3,bills,(left),three_year,0,38.00
+180,A,patient,1,last,I paid all of it,nothing,1,0.00
+180,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+180,A,patient,3,full,Yes,nothing,1,0.00
+181,E,patient,1,last,I paid all of it,nothing,0,311.95
+181,E,patient,2,when,It'll take longer,savings,0,349.95
+181,E,patient,3,why,It's what I usually pay,savings,0,349.95
+181,E,patient,4,savings,No,three_year,1,0.00
+181,E,patient,5,bills,Somewhat hard,three_year,1,0.00
+182,A,hurried,1,last,I paid the minimum,three_year,0,38.00
+182,A,hurried,2,savings,No,three_year,0,38.00
+182,A,hurried,3,bills,Not hard,three_year,0,38.00
+182,A,hurried,4,why,(left),three_year,0,38.00
+183,A,patient,1,last,I paid the minimum,three_year,0,38.00
+183,A,patient,2,savings,Yes,savings,0,38.00
+183,A,patient,3,when,(left),savings,0,38.00
+184,A,hurried,1,last,I paid all of it,nothing,1,0.00
+184,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+184,A,hurried,3,full,Yes,nothing,1,0.00
+185,A,patient,1,last,I paid all of it,nothing,1,0.00
+185,A,patient,2,when,It'll take longer,savings,0,38.00
+185,A,patient,3,why,It's what I usually pay,savings,0,38.00
+185,A,patient,4,savings,No,three_year,0,38.00
+185,A,patient,5,bills,Somewhat hard,three_year,0,38.00
+186,D,hurried,1,last,I paid part of it,savings,1,0.00
+186,D,hurried,2,savings,(left),savings,1,0.00
+187,A,patient,1,last,I paid all of it,nothing,1,0.00
+187,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+187,A,patient,3,full,Yes,nothing,1,0.00
+188,F,patient,1,last,I paid part of it,savings,0,46.72
+188,F,patient,2,savings,Yes,savings,0,46.72
+188,F,patient,3,why,It was all I could pay,savings,0,46.72
+188,F,patient,4,late,No,savings,0,46.72
+189,A,patient,1,last,I paid all of it,nothing,1,0.00
+189,A,patient,2,when,It'll take longer,savings,0,38.00
+189,A,patient,3,why,I always pay it all,nothing,1,0.00
+189,A,patient,4,full,Yes,nothing,1,0.00
+189,A,patient,5,late,No,nothing,1,0.00
+189,A,patient,6,which,I only owe on one card,nothing,1,0.00
+190,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+190,H,hurried,2,when,It'll take longer,counselor,1,0.00
+190,H,hurried,3,bills,(left),counselor,1,0.00
+191,A,hurried,1,last,I paid all of it,nothing,1,0.00
+191,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+191,A,hurried,3,full,Yes,nothing,1,0.00
+192,A,hurried,1,last,(left),savings,0,38.00
+193,H,patient,1,last,I paid the minimum,three_year,0,275.33
+193,H,patient,2,savings,No,three_year,0,275.33
+193,H,patient,3,bills,Very hard,counselor,1,0.00
+193,H,patient,4,why,It's what I usually pay,counselor,1,0.00
+193,H,patient,5,when,Within a year,three_year,0,275.33
+193,H,patient,6,late,No,three_year,0,275.33
+194,G,patient,1,last,I paid part of it,savings,0,298.40
+194,G,patient,2,savings,No,lower_rate,1,0.00
+194,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+194,G,patient,4,when,There's nothing to pay off,lower_rate,1,0.00
+194,G,patient,5,late,No,lower_rate,1,0.00
+195,E,patient,1,last,I paid the minimum,three_year,1,0.00
+195,E,patient,2,savings,No,three_year,1,0.00
+195,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+195,E,patient,4,when,It'll take longer,three_year,1,0.00
+196,H,patient,1,last,I paid the minimum,three_year,0,275.33
+196,H,patient,2,savings,Yes,savings,0,275.33
+196,H,patient,3,when,Within a year,savings,0,275.33
+197,G,patient,1,last,I paid part of it,savings,0,298.40
+197,G,patient,2,savings,No,lower_rate,1,0.00
+197,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+197,G,patient,4,when,Within a year,lower_rate,1,0.00
+197,G,patient,5,bills,Not hard,lower_rate,1,0.00
+198,D,hurried,1,last,I paid part of it,savings,1,0.00
+198,D,hurried,2,savings,Yes,savings,1,0.00
+198,D,hurried,3,why,It was all I could pay,savings,1,0.00
+198,D,hurried,4,late,No,savings,1,0.00
+199,A,patient,1,last,I paid all of it,nothing,1,0.00
+199,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+199,A,patient,3,full,Yes,nothing,1,0.00
+200,A,hurried,1,last,I paid all of it,nothing,1,0.00
+200,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+200,A,hurried,3,full,Yes,nothing,1,0.00
+201,A,patient,1,last,I paid all of it,nothing,1,0.00
+201,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+201,A,patient,3,full,Yes,nothing,1,0.00
+202,A,patient,1,last,I paid all of it,nothing,1,0.00
+202,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+202,A,patient,3,full,Yes,nothing,1,0.00
+203,G,patient,1,last,I paid part of it,savings,0,298.40
+203,G,patient,2,savings,Yes,savings,0,298.40
+203,G,patient,3,why,It was all I could pay,savings,0,298.40
+203,G,patient,4,late,No,savings,0,298.40
+204,A,hurried,1,last,(left),savings,0,38.00
+205,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+205,D,hurried,2,savings,Yes,savings,1,0.00
+205,D,hurried,3,when,Within a year,savings,1,0.00
+206,D,hurried,1,last,I paid part of it,savings,1,0.00
+206,D,hurried,2,savings,Yes,savings,1,0.00
+206,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+207,A,patient,1,last,I paid all of it,nothing,1,0.00
+207,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+207,A,patient,3,full,Yes,nothing,1,0.00
+208,A,hurried,1,last,I paid all of it,nothing,1,0.00
+208,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+208,A,hurried,3,full,Yes,nothing,1,0.00
+209,D,hurried,1,last,(left),savings,1,0.00
+210,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+210,D,hurried,2,savings,Yes,savings,1,0.00
+210,D,hurried,3,when,There's nothing to pay off,savings,1,0.00
+210,D,hurried,4,why,It's what I usually pay,savings,1,0.00
+211,A,patient,1,last,I paid all of it,nothing,1,0.00
+211,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+211,A,patient,3,full,Yes,nothing,1,0.00
+212,D,hurried,1,last,(left),savings,1,0.00
+213,A,patient,1,last,I paid all of it,nothing,1,0.00
+213,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+213,A,patient,3,full,No,savings,0,38.00
+213,A,patient,4,why,I always pay it all,nothing,1,0.00
+213,A,patient,5,late,No,nothing,1,0.00
+214,D,patient,1,last,(left),savings,1,0.00
+215,A,hurried,1,last,(left),savings,0,38.00
+216,B,hurried,1,last,I paid all of it,nothing,0,61.20
+216,B,hurried,2,when,There's nothing to pay off,nothing,0,61.20
+216,B,hurried,3,full,Yes,nothing,0,61.20
+217,A,patient,1,last,I paid all of it,nothing,1,0.00
+217,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+217,A,patient,3,full,Yes,nothing,1,0.00
+218,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+218,H,hurried,2,savings,(left),three_year,0,275.33
+219,A,hurried,1,last,(left),savings,0,38.00
+220,A,hurried,1,last,I paid all of it,nothing,1,0.00
+220,A,hurried,2,when,(left),nothing,1,0.00
+221,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+221,E,hurried,2,savings,No,three_year,1,0.00
+221,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+221,E,hurried,4,when,(left),three_year,1,0.00
+222,G,hurried,1,last,I paid the minimum,three_year,0,298.40
+222,G,hurried,2,savings,Yes,savings,0,298.40
+222,G,hurried,3,when,Within a year,savings,0,298.40
+223,A,patient,1,last,I paid all of it,nothing,1,0.00
+223,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+223,A,patient,3,full,Yes,nothing,1,0.00
+224,A,patient,1,last,I paid the minimum,three_year,0,38.00
+224,A,patient,2,savings,No,three_year,0,38.00
+224,A,patient,3,bills,Not hard,three_year,0,38.00
+224,A,patient,4,why,I always pay it all,savings,0,38.00
+224,A,patient,5,when,There's nothing to pay off,nothing,1,0.00
+224,A,patient,6,full,Yes,nothing,1,0.00
+224,A,patient,7,late,No,nothing,1,0.00
+225,D,patient,1,last,I paid the minimum,three_year,0,573.87
+225,D,patient,2,savings,No,three_year,0,573.87
+225,D,patient,3,bills,(left),three_year,0,573.87
+226,A,patient,1,last,I paid all of it,nothing,1,0.00
+226,A,patient,2,when,Within a year,savings,0,38.00
+226,A,patient,3,why,I always pay it all,nothing,1,0.00
+226,A,patient,4,full,Yes,nothing,1,0.00
+226,A,patient,5,late,No,nothing,1,0.00
+226,A,patient,6,which,I only owe on one card,nothing,1,0.00
+227,D,hurried,1,last,(left),savings,1,0.00
+228,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+228,E,hurried,2,savings,No,three_year,1,0.00
+228,E,hurried,3,bills,Not hard,three_year,1,0.00
+228,E,hurried,4,why,It's what I usually pay,three_year,1,0.00
+228,E,hurried,5,when,It'll take longer,three_year,1,0.00
+229,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+229,E,hurried,2,savings,(left),three_year,1,0.00
+230,A,hurried,1,last,I paid all of it,nothing,1,0.00
+230,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+230,A,hurried,3,full,Yes,nothing,1,0.00
+231,I,hurried,1,last,I paid the minimum,three_year,0,192.83
+231,I,hurried,2,savings,(left),three_year,0,192.83
+232,C,hurried,1,last,I paid all of it,nothing,0,239.20
+232,C,hurried,2,when,It'll take longer,savings,0,277.20
+232,C,hurried,3,why,I left some to help my score,pay_all,1,0.00
+232,C,hurried,4,which,I only owe on one card,pay_all,1,0.00
+232,C,hurried,5,full,No,pay_all,1,0.00
+232,C,hurried,6,bills,Somewhat hard,pay_all,1,0.00
+232,C,hurried,7,savings,Yes,savings,0,277.20
+233,A,patient,1,last,I paid all of it,nothing,1,0.00
+233,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+233,A,patient,3,full,Yes,nothing,1,0.00
+234,A,hurried,1,last,I paid all of it,nothing,1,0.00
+234,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+234,A,hurried,3,full,Yes,nothing,1,0.00
+235,E,patient,1,last,I paid the minimum,three_year,1,0.00
+235,E,patient,2,savings,No,three_year,1,0.00
+235,E,patient,3,bills,Not hard,three_year,1,0.00
+235,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+235,E,patient,5,when,Within a year,three_year,1,0.00
+235,E,patient,6,deal,No,three_year,1,0.00
+236,E,patient,1,last,I paid the minimum,three_year,1,0.00
+236,E,patient,2,savings,No,three_year,1,0.00
+236,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+236,E,patient,4,when,Within a year,three_year,1,0.00
+236,E,patient,5,deal,Yes,three_year,1,0.00
+236,E,patient,6,why,It's what I usually pay,three_year,1,0.00
+237,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+237,E,hurried,2,savings,No,three_year,1,0.00
+237,E,hurried,3,bills,(left),three_year,1,0.00
+238,I,hurried,1,last,I paid the minimum,three_year,0,192.83
+238,I,hurried,2,savings,No,three_year,0,192.83
+238,I,hurried,3,bills,Not hard,three_year,0,192.83
+238,I,hurried,4,why,It was all I could pay,three_year,0,192.83
+238,I,hurried,5,when,Within a year,lower_rate,0,192.83
+238,I,hurried,6,deal,Yes,deadline,1,0.00
+239,D,patient,1,last,I paid part of it,savings,1,0.00
+239,D,patient,2,savings,Yes,savings,1,0.00
+239,D,patient,3,why,I left some to help my score,pay_all,0,917.64
+239,D,patient,4,which,I only owe on one card,pay_all,0,917.64
+240,G,patient,1,last,I paid the minimum,three_year,0,298.40
+240,G,patient,2,savings,Yes,savings,0,298.40
+240,G,patient,3,when,Within a year,savings,0,298.40
+241,D,patient,1,last,I paid part of it,savings,1,0.00
+241,D,patient,2,savings,Yes,savings,1,0.00
+241,D,patient,3,why,It's what I usually pay,savings,1,0.00
+242,A,patient,1,last,I paid all of it,nothing,1,0.00
+242,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+242,A,patient,3,full,Yes,nothing,1,0.00
+243,A,hurried,1,last,I paid all of it,nothing,1,0.00
+243,A,hurried,2,when,Within a year,savings,0,38.00
+243,A,hurried,3,why,I always pay it all,nothing,1,0.00
+243,A,hurried,4,full,Yes,nothing,1,0.00
+243,A,hurried,5,late,No,nothing,1,0.00
+243,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+244,A,hurried,1,last,I paid all of it,nothing,1,0.00
+244,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+244,A,hurried,3,full,Yes,nothing,1,0.00
+245,A,patient,1,last,(left),savings,0,38.00
+246,C,patient,1,last,I paid part of it,savings,0,277.20
+246,C,patient,2,savings,No,lower_rate,0,277.20
+246,C,patient,3,why,It's what I usually pay,lower_rate,0,277.20
+246,C,patient,4,when,There's nothing to pay off,lower_rate,0,277.20
+246,C,patient,5,full,Yes,savings,0,277.20
+246,C,patient,6,which,I only owe on one card,savings,0,277.20
+246,C,patient,7,bills,(left),savings,0,277.20
+247,D,hurried,1,last,I paid part of it,savings,1,0.00
+247,D,hurried,2,savings,Yes,savings,1,0.00
+247,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+248,A,hurried,1,last,I paid all of it,nothing,1,0.00
+248,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+248,A,hurried,3,full,Yes,nothing,1,0.00
+249,I,hurried,1,last,I paid the minimum,three_year,0,192.83
+249,I,hurried,2,savings,No,three_year,0,192.83
+249,I,hurried,3,bills,Not hard,three_year,0,192.83
+249,I,hurried,4,why,It's what I usually pay,three_year,0,192.83
+249,I,hurried,5,when,Within a year,three_year,0,192.83
+249,I,hurried,6,deal,Yes,deadline,1,0.00
+249,I,hurried,7,late,No,deadline,1,0.00
+250,C,patient,1,last,I paid part of it,savings,0,277.20
+250,C,patient,2,savings,No,lower_rate,0,277.20
+250,C,patient,3,why,It was all I could pay,lower_rate,0,277.20
+250,C,patient,4,when,Within a year,lower_rate,0,277.20
+250,C,patient,5,bills,Not hard,lower_rate,0,277.20
+251,H,patient,1,last,I paid the minimum,three_year,0,275.33
+251,H,patient,2,savings,No,three_year,0,275.33
+251,H,patient,3,bills,Very hard,counselor,1,0.00
+251,H,patient,4,why,I always pay it all,counselor,1,0.00
+251,H,patient,5,when,Within a year,counselor,1,0.00
+251,H,patient,6,late,Yes,counselor,1,0.00
+252,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+252,D,hurried,2,savings,No,three_year,0,573.87
+252,D,hurried,3,bills,Somewhat hard,three_year,0,573.87
+252,D,hurried,4,when,It'll take longer,three_year,0,573.87
+253,D,patient,1,last,I paid part of it,savings,1,0.00
+253,D,patient,2,savings,Yes,savings,1,0.00
+253,D,patient,3,why,It's what I usually pay,savings,1,0.00
+254,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+254,H,patient,2,when,It'll take longer,counselor,1,0.00
+254,H,patient,3,bills,Very hard,counselor,1,0.00
+255,A,hurried,1,last,I paid all of it,nothing,1,0.00
+255,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+255,A,hurried,3,full,Yes,nothing,1,0.00
+256,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+256,H,hurried,2,when,Within a year,savings,0,275.33
+256,H,hurried,3,late,Yes,counselor,1,0.00
+256,H,hurried,4,savings,No,counselor,1,0.00
+256,H,hurried,5,why,It was all I could pay,counselor,1,0.00
+257,D,hurried,1,last,I paid all of it,nothing,0,879.64
+257,D,hurried,2,when,Within a year,savings,1,0.00
+257,D,hurried,3,why,It was all I could pay,savings,1,0.00
+257,D,hurried,4,savings,Yes,savings,1,0.00
+258,A,hurried,1,last,(left),savings,0,38.00
+259,G,patient,1,last,(left),savings,0,298.40
+260,I,patient,1,last,I paid part of it,savings,0,192.83
+260,I,patient,2,savings,No,lower_rate,0,192.83
+260,I,patient,3,why,It's what I usually pay,lower_rate,0,192.83
+260,I,patient,4,when,Within a year,lower_rate,0,192.83
+260,I,patient,5,deal,Yes,deadline,1,0.00
+261,D,hurried,1,last,I paid part of it,savings,1,0.00
+261,D,hurried,2,savings,Yes,savings,1,0.00
+261,D,hurried,3,why,I always pay it all,savings,1,0.00
+262,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+262,D,hurried,2,savings,(left),three_year,0,573.87
+263,G,hurried,1,last,I paid part of it,savings,0,298.40
+263,G,hurried,2,savings,(left),savings,0,298.40
+264,A,patient,1,last,I paid all of it,nothing,1,0.00
+264,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+264,A,patient,3,full,Yes,nothing,1,0.00
+265,A,hurried,1,last,I paid all of it,nothing,1,0.00
+265,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+265,A,hurried,3,full,Yes,nothing,1,0.00
+266,H,patient,1,last,I paid the minimum,three_year,0,275.33
+266,H,patient,2,savings,No,three_year,0,275.33
+266,H,patient,3,bills,Somewhat hard,three_year,0,275.33
+266,H,patient,4,when,It'll take longer,three_year,0,275.33
+267,F,hurried,1,last,I paid part of it,savings,0,46.72
+267,F,hurried,2,savings,No,lower_rate,0,46.72
+267,F,hurried,3,why,(left),lower_rate,0,46.72
+268,A,hurried,1,last,I paid all of it,nothing,1,0.00
+268,A,hurried,2,when,(left),nothing,1,0.00
+269,D,patient,1,last,(left),savings,1,0.00
+270,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+270,E,hurried,2,savings,(left),three_year,1,0.00
+271,F,patient,1,last,I paid part of it,savings,0,46.72
+271,F,patient,2,savings,No,lower_rate,0,46.72
+271,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+271,F,patient,4,when,Within a year,lower_rate,0,46.72
+271,F,patient,5,bills,Somewhat hard,lower_rate,0,46.72
+272,E,hurried,1,last,(left),savings,0,349.95
+273,A,hurried,1,last,I paid all of it,nothing,1,0.00
+273,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+273,A,hurried,3,full,Yes,nothing,1,0.00
+274,A,hurried,1,last,(left),savings,0,38.00
+275,D,patient,1,last,I paid part of it,savings,1,0.00
+275,D,patient,2,savings,Yes,savings,1,0.00
+275,D,patient,3,why,It's what I usually pay,savings,1,0.00
+276,A,patient,1,last,I paid part of it,savings,0,38.00
+276,A,patient,2,savings,Yes,savings,0,38.00
+276,A,patient,3,why,I always pay it all,savings,0,38.00
+277,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+277,E,hurried,2,savings,No,three_year,1,0.00
+277,E,hurried,3,bills,Very hard,counselor,0,349.95
+277,E,hurried,4,why,It was all I could pay,counselor,0,349.95
+278,A,patient,1,last,I paid all of it,nothing,1,0.00
+278,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+278,A,patient,3,full,Yes,nothing,1,0.00
+279,D,hurried,1,last,I paid part of it,savings,1,0.00
+279,D,hurried,2,savings,Yes,savings,1,0.00
+279,D,hurried,3,why,(left),savings,1,0.00
+280,A,hurried,1,last,I paid all of it,nothing,1,0.00
+280,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+280,A,hurried,3,full,No,savings,0,38.00
+280,A,hurried,4,why,I always pay it all,nothing,1,0.00
+280,A,hurried,5,late,No,nothing,1,0.00
+281,D,hurried,1,last,I paid part of it,savings,1,0.00
+281,D,hurried,2,savings,Yes,savings,1,0.00
+281,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+282,A,patient,1,last,I paid all of it,nothing,1,0.00
+282,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+282,A,patient,3,full,Yes,nothing,1,0.00
+283,A,hurried,1,last,I paid all of it,nothing,1,0.00
+283,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+283,A,hurried,3,full,Yes,nothing,1,0.00
+284,A,hurried,1,last,(left),savings,0,38.00
+285,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+285,D,hurried,2,savings,Yes,savings,1,0.00
+285,D,hurried,3,when,There's nothing to pay off,savings,1,0.00
+285,D,hurried,4,why,It was all I could pay,savings,1,0.00
+286,A,hurried,1,last,I paid all of it,nothing,1,0.00
+286,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+286,A,hurried,3,full,Yes,nothing,1,0.00
+287,A,hurried,1,last,I paid all of it,nothing,1,0.00
+287,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+287,A,hurried,3,full,Yes,nothing,1,0.00
+288,A,patient,1,last,I paid all of it,nothing,1,0.00
+288,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+288,A,patient,3,full,Yes,nothing,1,0.00
+289,I,patient,1,last,I paid part of it,savings,0,192.83
+289,I,patient,2,savings,No,lower_rate,0,192.83
+289,I,patient,3,why,It was all I could pay,lower_rate,0,192.83
+289,I,patient,4,when,Within a year,lower_rate,0,192.83
+289,I,patient,5,bills,Somewhat hard,lower_rate,0,192.83
+290,E,patient,1,last,I paid the minimum,three_year,1,0.00
+290,E,patient,2,savings,No,three_year,1,0.00
+290,E,patient,3,bills,Very hard,counselor,0,349.95
+290,E,patient,4,why,It's what I usually pay,counselor,0,349.95
+290,E,patient,5,when,Within a year,three_year,1,0.00
+290,E,patient,6,late,Yes,three_year,1,0.00
+290,E,patient,7,which,I only owe on one card,three_year,1,0.00
+291,B,hurried,1,last,I paid all of it,nothing,0,61.20
+291,B,hurried,2,when,(left),nothing,0,61.20
+292,A,patient,1,last,I paid all of it,nothing,1,0.00
+292,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+292,A,patient,3,full,Yes,nothing,1,0.00
+293,A,patient,1,last,I paid all of it,nothing,1,0.00
+293,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+293,A,patient,3,full,Yes,nothing,1,0.00
+294,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+294,H,hurried,2,when,It'll take longer,counselor,1,0.00
+294,H,hurried,3,bills,Very hard,counselor,1,0.00
+295,A,hurried,1,last,I paid all of it,nothing,1,0.00
+295,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+295,A,hurried,3,full,(left),nothing,1,0.00
+296,G,hurried,1,last,I paid part of it,savings,0,298.40
+296,G,hurried,2,savings,No,lower_rate,1,0.00
+296,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+296,G,hurried,4,when,It'll take longer,counselor,0,298.40
+296,G,hurried,5,bills,Somewhat hard,lower_rate,1,0.00
+296,G,hurried,6,deal,No,lower_rate,1,0.00
+296,G,hurried,7,late,(left),lower_rate,1,0.00
+297,A,hurried,1,last,I paid all of it,nothing,1,0.00
+297,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+297,A,hurried,3,full,Yes,nothing,1,0.00
+298,A,hurried,1,last,I paid all of it,nothing,1,0.00
+298,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+298,A,hurried,3,full,Yes,nothing,1,0.00
+299,A,patient,1,last,I paid all of it,nothing,1,0.00
+299,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+299,A,patient,3,full,No,savings,0,38.00
+299,A,patient,4,why,I always pay it all,nothing,1,0.00
+299,A,patient,5,late,No,nothing,1,0.00
+300,A,hurried,1,last,I paid all of it,nothing,1,0.00
+300,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+300,A,hurried,3,full,Yes,nothing,1,0.00
+301,D,patient,1,last,I paid the minimum,three_year,0,573.87
+301,D,patient,2,savings,No,three_year,0,573.87
+301,D,patient,3,bills,Somewhat hard,three_year,0,573.87
+301,D,patient,4,when,It'll take longer,three_year,0,573.87
+302,A,hurried,1,last,I paid all of it,nothing,1,0.00
+302,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+302,A,hurried,3,full,Yes,nothing,1,0.00
+303,A,hurried,1,last,(left),savings,0,38.00
+304,A,hurried,1,last,I paid all of it,nothing,1,0.00
+304,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+304,A,hurried,3,full,Yes,nothing,1,0.00
+305,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+305,H,hurried,2,savings,(left),three_year,0,275.33
+306,H,hurried,1,last,(left),savings,0,275.33
+307,A,hurried,1,last,(left),savings,0,38.00
+308,C,hurried,1,last,(left),savings,0,277.20
+309,A,hurried,1,last,I paid all of it,nothing,1,0.00
+309,A,hurried,2,when,It'll take longer,savings,0,38.00
+309,A,hurried,3,why,I always pay it all,nothing,1,0.00
+309,A,hurried,4,full,Yes,nothing,1,0.00
+309,A,hurried,5,late,No,nothing,1,0.00
+309,A,hurried,6,which,(left),nothing,1,0.00
+310,A,patient,1,last,(left),savings,0,38.00
+311,I,hurried,1,last,I paid the minimum,three_year,0,192.83
+311,I,hurried,2,savings,(left),three_year,0,192.83
+312,A,hurried,1,last,I paid all of it,nothing,1,0.00
+312,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+312,A,hurried,3,full,Yes,nothing,1,0.00
+313,A,patient,1,last,I paid all of it,nothing,1,0.00
+313,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+313,A,patient,3,full,Yes,nothing,1,0.00
+314,G,hurried,1,last,I paid part of it,savings,0,298.40
+314,G,hurried,2,savings,(left),savings,0,298.40
+315,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+315,D,hurried,2,savings,(left),three_year,0,573.87
+316,A,patient,1,last,(left),savings,0,38.00
+317,A,hurried,1,last,(left),savings,0,38.00
+318,D,patient,1,last,I paid part of it,savings,1,0.00
+318,D,patient,2,savings,Yes,savings,1,0.00
+318,D,patient,3,why,It's what I usually pay,savings,1,0.00
+319,D,patient,1,last,I paid part of it,savings,1,0.00
+319,D,patient,2,savings,No,lower_rate,0,499.20
+319,D,patient,3,why,(left),lower_rate,0,499.20
+320,E,patient,1,last,I paid the minimum,three_year,1,0.00
+320,E,patient,2,savings,Yes,savings,0,349.95
+320,E,patient,3,when,Within a year,savings,0,349.95
+321,E,hurried,1,last,(left),savings,0,349.95
+322,E,patient,1,last,I paid the minimum,three_year,1,0.00
+322,E,patient,2,savings,No,three_year,1,0.00
+322,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+322,E,patient,4,when,It'll take longer,three_year,1,0.00
+323,A,patient,1,last,I paid all of it,nothing,1,0.00
+323,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+323,A,patient,3,full,Yes,nothing,1,0.00
+324,G,hurried,1,last,I paid part of it,savings,0,298.40
+324,G,hurried,2,savings,(left),savings,0,298.40
+325,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+325,H,hurried,2,savings,No,three_year,0,275.33
+325,H,hurried,3,bills,Very hard,counselor,1,0.00
+325,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+326,A,hurried,1,last,I paid all of it,nothing,1,0.00
+326,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+326,A,hurried,3,full,Yes,nothing,1,0.00
+327,G,hurried,1,last,I paid part of it,savings,0,298.40
+327,G,hurried,2,savings,No,lower_rate,1,0.00
+327,G,hurried,3,why,(left),lower_rate,1,0.00
+328,D,patient,1,last,I paid part of it,savings,1,0.00
+328,D,patient,2,savings,Yes,savings,1,0.00
+328,D,patient,3,why,It's what I usually pay,savings,1,0.00
+329,F,patient,1,last,I paid part of it,savings,0,46.72
+329,F,patient,2,savings,No,lower_rate,0,46.72
+329,F,patient,3,why,It's what I usually pay,lower_rate,0,46.72
+329,F,patient,4,when,Within a year,lower_rate,0,46.72
+329,F,patient,5,deal,No,lower_rate,0,46.72
+329,F,patient,6,late,Yes,lower_rate,0,46.72
+329,F,patient,7,which,I spread it around,lower_rate,0,46.72
+329,F,patient,8,bills,Not hard,lower_rate,0,46.72
+329,F,patient,9,full,No,lower_rate,0,46.72
+330,D,hurried,1,last,I paid part of it,savings,1,0.00
+330,D,hurried,2,savings,Yes,savings,1,0.00
+330,D,hurried,3,why,(left),savings,1,0.00
+331,A,hurried,1,last,I paid all of it,nothing,1,0.00
+331,A,hurried,2,when,(left),nothing,1,0.00
+332,D,patient,1,last,I paid the minimum,three_year,0,573.87
+332,D,patient,2,savings,Yes,savings,1,0.00
+332,D,patient,3,when,It'll take longer,savings,1,0.00
+332,D,patient,4,bills,Not hard,savings,1,0.00
+333,A,hurried,1,last,(left),savings,0,38.00
+334,G,hurried,1,last,I paid part of it,savings,0,298.40
+334,G,hurried,2,savings,Yes,savings,0,298.40
+334,G,hurried,3,why,It was all I could pay,savings,0,298.40
+334,G,hurried,4,late,No,savings,0,298.40
+335,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+335,E,hurried,2,savings,No,three_year,1,0.00
+335,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+335,E,hurried,4,when,It'll take longer,three_year,1,0.00
+336,A,hurried,1,last,(left),savings,0,38.00
+337,E,hurried,1,last,I paid all of it,nothing,0,311.95
+337,E,hurried,2,when,There's nothing to pay off,nothing,0,311.95
+337,E,hurried,3,full,No,savings,0,349.95
+337,E,hurried,4,why,It's what I usually pay,savings,0,349.95
+337,E,hurried,5,late,No,savings,0,349.95
+338,A,hurried,1,last,I paid all of it,nothing,1,0.00
+338,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+338,A,hurried,3,full,(left),nothing,1,0.00
+339,I,hurried,1,last,I paid part of it,savings,0,192.83
+339,I,hurried,2,savings,(left),savings,0,192.83
+340,D,hurried,1,last,I paid all of it,nothing,0,879.64
+340,D,hurried,2,when,There's nothing to pay off,nothing,0,879.64
+340,D,hurried,3,full,No,savings,1,0.00
+340,D,hurried,4,why,It was all I could pay,savings,1,0.00
+340,D,hurried,5,savings,(left),savings,1,0.00
+341,C,patient,1,last,I paid part of it,savings,0,277.20
+341,C,patient,2,savings,No,lower_rate,0,277.20
+341,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+341,C,patient,4,late,No,pay_all,1,0.00
+342,A,hurried,1,last,I paid all of it,nothing,1,0.00
+342,A,hurried,2,when,(left),nothing,1,0.00
+343,A,hurried,1,last,I paid all of it,nothing,1,0.00
+343,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+343,A,hurried,3,full,Yes,nothing,1,0.00
+344,D,hurried,1,last,I paid part of it,savings,1,0.00
+344,D,hurried,2,savings,(left),savings,1,0.00
+345,A,hurried,1,last,I paid part of it,savings,0,38.00
+345,A,hurried,2,savings,(left),savings,0,38.00
+346,G,patient,1,last,I paid part of it,savings,0,298.40
+346,G,patient,2,savings,No,lower_rate,1,0.00
+346,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+346,G,patient,4,when,Within a year,lower_rate,1,0.00
+346,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+347,A,hurried,1,last,I paid all of it,nothing,1,0.00
+347,A,hurried,2,when,(left),nothing,1,0.00
+348,G,patient,1,last,I paid part of it,savings,0,298.40
+348,G,patient,2,savings,No,lower_rate,1,0.00
+348,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+348,G,patient,4,when,There's nothing to pay off,lower_rate,1,0.00
+348,G,patient,5,late,No,lower_rate,1,0.00
+349,H,hurried,1,last,I paid part of it,savings,0,275.33
+349,H,hurried,2,savings,(left),savings,0,275.33
+350,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+350,H,hurried,2,savings,No,three_year,0,275.33
+350,H,hurried,3,bills,Very hard,counselor,1,0.00
+350,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+351,A,hurried,1,last,I paid all of it,nothing,1,0.00
+351,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+351,A,hurried,3,full,Yes,nothing,1,0.00
+352,E,hurried,1,last,(left),savings,0,349.95
+353,A,patient,1,last,I paid all of it,nothing,1,0.00
+353,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+353,A,patient,3,full,Yes,nothing,1,0.00
+354,A,patient,1,last,I paid all of it,nothing,1,0.00
+354,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+354,A,patient,3,full,Yes,nothing,1,0.00
+355,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+355,H,hurried,2,when,Within a year,savings,0,275.33
+355,H,hurried,3,late,Yes,counselor,1,0.00
+355,H,hurried,4,savings,No,counselor,1,0.00
+355,H,hurried,5,why,It was all I could pay,counselor,1,0.00
+356,A,hurried,1,last,(left),savings,0,38.00
+357,A,hurried,1,last,I paid all of it,nothing,1,0.00
+357,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+357,A,hurried,3,full,Yes,nothing,1,0.00
+358,A,patient,1,last,I paid all of it,nothing,1,0.00
+358,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+358,A,patient,3,full,Yes,nothing,1,0.00
+359,H,hurried,1,last,(left),savings,0,275.33
+360,D,patient,1,last,I paid all of it,nothing,0,879.64
+360,D,patient,2,when,It'll take longer,savings,1,0.00
+360,D,patient,3,why,It's what I usually pay,savings,1,0.00
+360,D,patient,4,savings,Yes,savings,1,0.00
+361,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+361,H,hurried,2,when,It'll take longer,counselor,1,0.00
+361,H,hurried,3,bills,Very hard,counselor,1,0.00
+362,C,hurried,1,last,I paid part of it,savings,0,277.20
+362,C,hurried,2,savings,Yes,savings,0,277.20
+362,C,hurried,3,why,I left some to help my score,pay_all,1,0.00
+362,C,hurried,4,which,I only owe on one card,pay_all,1,0.00
+363,A,hurried,1,last,I paid all of it,nothing,1,0.00
+363,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+363,A,hurried,3,full,Yes,nothing,1,0.00
+364,D,patient,1,last,I paid part of it,savings,1,0.00
+364,D,patient,2,savings,Yes,savings,1,0.00
+364,D,patient,3,why,It's what I usually pay,savings,1,0.00
+365,A,hurried,1,last,I paid all of it,nothing,1,0.00
+365,A,hurried,2,when,Within a year,savings,0,38.00
+365,A,hurried,3,why,(left),savings,0,38.00
+366,A,hurried,1,last,I paid all of it,nothing,1,0.00
+366,A,hurried,2,when,(left),nothing,1,0.00
+367,A,hurried,1,last,I paid all of it,nothing,1,0.00
+367,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+367,A,hurried,3,full,Yes,nothing,1,0.00
+368,G,patient,1,last,I paid part of it,savings,0,298.40
+368,G,patient,2,savings,No,lower_rate,1,0.00
+368,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+368,G,patient,4,when,It'll take longer,counselor,0,298.40
+368,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+368,G,patient,6,deal,Yes,deadline,0,298.40
+369,A,hurried,1,last,I paid all of it,nothing,1,0.00
+369,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+369,A,hurried,3,full,Yes,nothing,1,0.00
+370,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+370,E,hurried,2,savings,No,three_year,1,0.00
+370,E,hurried,3,bills,Not hard,three_year,1,0.00
+370,E,hurried,4,why,It's what I usually pay,three_year,1,0.00
+370,E,hurried,5,when,It'll take longer,three_year,1,0.00
+371,H,patient,1,last,I paid part of it,savings,0,275.33
+371,H,patient,2,savings,No,lower_rate,0,275.33
+371,H,patient,3,why,It was all I could pay,lower_rate,0,275.33
+371,H,patient,4,when,It'll take longer,counselor,1,0.00
+371,H,patient,5,bills,Very hard,counselor,1,0.00
+372,D,hurried,1,last,I paid part of it,savings,1,0.00
+372,D,hurried,2,savings,(left),savings,1,0.00
+373,H,patient,1,last,I paid the minimum,three_year,0,275.33
+373,H,patient,2,savings,No,three_year,0,275.33
+373,H,patient,3,bills,Very hard,counselor,1,0.00
+373,H,patient,4,why,It's what I usually pay,counselor,1,0.00
+373,H,patient,5,when,It'll take longer,counselor,1,0.00
+373,H,patient,6,late,Yes,counselor,1,0.00
+374,F,hurried,1,last,(left),savings,0,46.72
+375,E,patient,1,last,I paid all of it,nothing,0,311.95
+375,E,patient,2,when,It'll take longer,savings,0,349.95
+375,E,patient,3,why,It was all I could pay,counselor,0,349.95
+375,E,patient,4,late,Yes,counselor,0,349.95
+375,E,patient,5,savings,No,counselor,0,349.95
+376,A,patient,1,last,I paid all of it,nothing,1,0.00
+376,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+376,A,patient,3,full,No,savings,0,38.00
+376,A,patient,4,why,I always pay it all,nothing,1,0.00
+376,A,patient,5,late,No,nothing,1,0.00
+377,A,hurried,1,last,I paid all of it,nothing,1,0.00
+377,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+377,A,hurried,3,full,Yes,nothing,1,0.00
+378,E,patient,1,last,I paid the minimum,three_year,1,0.00
+378,E,patient,2,savings,(left),three_year,1,0.00
+379,A,hurried,1,last,I paid all of it,nothing,1,0.00
+379,A,hurried,2,when,(left),nothing,1,0.00
+380,D,hurried,1,last,I paid part of it,savings,1,0.00
+380,D,hurried,2,savings,Yes,savings,1,0.00
+380,D,hurried,3,why,(left),savings,1,0.00
+381,A,hurried,1,last,I paid all of it,nothing,1,0.00
+381,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+381,A,hurried,3,full,Yes,nothing,1,0.00
+382,A,patient,1,last,I paid all of it,nothing,1,0.00
+382,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+382,A,patient,3,full,Yes,nothing,1,0.00
+383,D,patient,1,last,(left),savings,1,0.00
+384,G,hurried,1,last,I paid part of it,savings,0,298.40
+384,G,hurried,2,savings,No,lower_rate,1,0.00
+384,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+384,G,hurried,4,when,It'll take longer,counselor,0,298.40
+384,G,hurried,5,bills,Somewhat hard,lower_rate,1,0.00
+384,G,hurried,6,deal,Yes,deadline,0,298.40
+385,A,hurried,1,last,I paid all of it,nothing,1,0.00
+385,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+385,A,hurried,3,full,(left),nothing,1,0.00
+386,A,hurried,1,last,I paid all of it,nothing,1,0.00
+386,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+386,A,hurried,3,full,Yes,nothing,1,0.00
+387,H,patient,1,last,I paid the minimum,three_year,0,275.33
+387,H,patient,2,savings,No,three_year,0,275.33
+387,H,patient,3,bills,Very hard,counselor,1,0.00
+387,H,patient,4,why,It was all I could pay,counselor,1,0.00
+388,D,patient,1,last,I paid the minimum,three_year,0,573.87
+388,D,patient,2,savings,Yes,savings,1,0.00
+388,D,patient,3,when,Within a year,savings,1,0.00
+389,A,patient,1,last,I paid all of it,nothing,1,0.00
+389,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+389,A,patient,3,full,Yes,nothing,1,0.00
+390,F,patient,1,last,I paid part of it,savings,0,46.72
+390,F,patient,2,savings,No,lower_rate,0,46.72
+390,F,patient,3,why,It's what I usually pay,lower_rate,0,46.72
+390,F,patient,4,when,It'll take longer,three_year,0,46.72
+390,F,patient,5,deal,No,three_year,0,46.72
+390,F,patient,6,bills,Not hard,savings,0,46.72
+390,F,patient,7,late,No,savings,0,46.72
+391,D,hurried,1,last,(left),savings,1,0.00
+392,A,patient,1,last,I paid all of it,nothing,1,0.00
+392,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+392,A,patient,3,full,Yes,nothing,1,0.00
+393,G,patient,1,last,I paid the minimum,three_year,0,298.40
+393,G,patient,2,savings,No,three_year,0,298.40
+393,G,patient,3,bills,Not hard,three_year,0,298.40
+393,G,patient,4,why,It was all I could pay,three_year,0,298.40
+393,G,patient,5,when,Within a year,lower_rate,1,0.00
+393,G,patient,6,deal,No,lower_rate,1,0.00
+393,G,patient,7,late,Yes,three_year,0,298.40
+394,C,hurried,1,last,I paid part of it,savings,0,277.20
+394,C,hurried,2,savings,No,lower_rate,0,277.20
+394,C,hurried,3,why,I left some to help my score,pay_all,1,0.00
+394,C,hurried,4,late,No,pay_all,1,0.00
+395,A,patient,1,last,I paid all of it,nothing,1,0.00
+395,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+395,A,patient,3,full,Yes,nothing,1,0.00
+396,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+396,H,hurried,2,savings,No,three_year,0,275.33
+396,H,hurried,3,bills,Very hard,counselor,1,0.00
+396,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+397,A,hurried,1,last,I paid all of it,nothing,1,0.00
+397,A,hurried,2,when,(left),nothing,1,0.00
+398,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+398,H,hurried,2,when,(left),counselor,1,0.00
+399,A,hurried,1,last,(left),savings,0,38.00
+400,C,patient,1,last,I paid part of it,savings,0,277.20
+400,C,patient,2,savings,Yes,savings,0,277.20
+400,C,patient,3,why,It's what I usually pay,savings,0,277.20
+401,G,hurried,1,last,I paid part of it,savings,0,298.40
+401,G,hurried,2,savings,No,lower_rate,1,0.00
+401,G,hurried,3,why,(left),lower_rate,1,0.00
+402,D,patient,1,last,I paid the minimum,three_year,0,573.87
+402,D,patient,2,savings,Yes,savings,1,0.00
+402,D,patient,3,when,Within a year,savings,1,0.00
+403,D,hurried,1,last,I paid all of it,nothing,0,879.64
+403,D,hurried,2,when,(left),nothing,0,879.64
+404,A,hurried,1,last,(left),savings,0,38.00
+405,A,hurried,1,last,I paid part of it,savings,0,38.00
+405,A,hurried,2,savings,No,lower_rate,0,38.00
+405,A,hurried,3,why,I always pay it all,lower_rate,0,38.00
+405,A,hurried,4,when,There's nothing to pay off,lower_rate,0,38.00
+405,A,hurried,5,full,(left),lower_rate,0,38.00
+406,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+406,H,patient,2,when,It'll take longer,counselor,1,0.00
+406,H,patient,3,bills,Very hard,counselor,1,0.00
+407,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+407,H,hurried,2,savings,(left),three_year,0,275.33
+408,A,patient,1,last,I paid all of it,nothing,1,0.00
+408,A,patient,2,when,Within a year,savings,0,38.00
+408,A,patient,3,why,(left),savings,0,38.00
+409,I,patient,1,last,I paid part of it,savings,0,192.83
+409,I,patient,2,savings,No,lower_rate,0,192.83
+409,I,patient,3,why,It was all I could pay,lower_rate,0,192.83
+409,I,patient,4,when,It'll take longer,counselor,0,192.83
+409,I,patient,5,bills,Not hard,lower_rate,0,192.83
+409,I,patient,6,deal,Yes,deadline,1,0.00
+410,H,hurried,1,last,I paid part of it,savings,0,275.33
+410,H,hurried,2,savings,No,lower_rate,0,275.33
+410,H,hurried,3,why,It was all I could pay,lower_rate,0,275.33
+410,H,hurried,4,when,It'll take longer,counselor,1,0.00
+410,H,hurried,5,bills,Very hard,counselor,1,0.00
+411,D,hurried,1,last,I paid part of it,savings,1,0.00
+411,D,hurried,2,savings,Yes,savings,1,0.00
+411,D,hurried,3,why,I always pay it all,savings,1,0.00
+412,H,patient,1,last,I paid part of it,savings,0,275.33
+412,H,patient,2,savings,(left),savings,0,275.33
+413,A,patient,1,last,I paid all of it,nothing,1,0.00
+413,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+413,A,patient,3,full,Yes,nothing,1,0.00
+414,A,hurried,1,last,I paid all of it,nothing,1,0.00
+414,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+414,A,hurried,3,full,Yes,nothing,1,0.00
+415,B,patient,1,last,I paid all of it,nothing,0,61.20
+415,B,patient,2,when,Within a year,savings,0,99.20
+415,B,patient,3,why,(left),savings,0,99.20
+416,A,patient,1,last,I paid all of it,nothing,1,0.00
+416,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+416,A,patient,3,full,Yes,nothing,1,0.00
+417,A,patient,1,last,I paid all of it,nothing,1,0.00
+417,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+417,A,patient,3,full,Yes,nothing,1,0.00
+418,H,hurried,1,last,(left),savings,0,275.33
+419,D,patient,1,last,I paid part of it,savings,1,0.00
+419,D,patient,2,savings,Yes,savings,1,0.00
+419,D,patient,3,why,It was all I could pay,savings,1,0.00
+419,D,patient,4,late,Yes,savings,1,0.00
+419,D,patient,5,when,Within a year,savings,1,0.00
+420,E,hurried,1,last,(left),savings,0,349.95
+421,H,hurried,1,last,(left),savings,0,275.33
+422,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+422,H,hurried,2,savings,No,three_year,0,275.33
+422,H,hurried,3,bills,Very hard,counselor,1,0.00
+422,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+423,B,hurried,1,last,(left),savings,0,99.20
+424,D,patient,1,last,I paid part of it,savings,1,0.00
+424,D,patient,2,savings,Yes,savings,1,0.00
+424,D,patient,3,why,It's what I usually pay,savings,1,0.00
+425,I,hurried,1,last,I paid all of it,nothing,0,154.83
+425,I,hurried,2,when,Within a year,savings,0,192.83
+425,I,hurried,3,why,I left some to help my score,pay_all,0,192.83
+425,I,hurried,4,which,I spread it around,savings,0,192.83
+425,I,hurried,5,savings,(left),savings,0,192.83
+426,A,patient,1,last,I paid all of it,nothing,1,0.00
+426,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+426,A,patient,3,full,Yes,nothing,1,0.00
+427,D,patient,1,last,I paid part of it,savings,1,0.00
+427,D,patient,2,savings,No,lower_rate,0,499.20
+427,D,patient,3,why,It was all I could pay,lower_rate,0,499.20
+427,D,patient,4,when,Within a year,lower_rate,0,499.20
+427,D,patient,5,bills,Not hard,lower_rate,0,499.20
+428,F,patient,1,last,I paid part of it,savings,0,46.72
+428,F,patient,2,savings,No,lower_rate,0,46.72
+428,F,patient,3,why,It's what I usually pay,lower_rate,0,46.72
+428,F,patient,4,when,Within a year,lower_rate,0,46.72
+428,F,patient,5,deal,No,lower_rate,0,46.72
+428,F,patient,6,late,No,lower_rate,0,46.72
+429,D,hurried,1,last,I paid part of it,savings,1,0.00
+429,D,hurried,2,savings,(left),savings,1,0.00
+430,A,hurried,1,last,I paid all of it,nothing,1,0.00
+430,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+430,A,hurried,3,full,Yes,nothing,1,0.00
+431,H,patient,1,last,I paid part of it,savings,0,275.33
+431,H,patient,2,savings,No,lower_rate,0,275.33
+431,H,patient,3,why,It was all I could pay,lower_rate,0,275.33
+431,H,patient,4,when,It'll take longer,counselor,1,0.00
+431,H,patient,5,bills,Very hard,counselor,1,0.00
+432,A,hurried,1,last,I paid all of it,nothing,1,0.00
+432,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+432,A,hurried,3,full,Yes,nothing,1,0.00
+433,A,hurried,1,last,(left),savings,0,38.00
+434,D,patient,1,last,I paid the minimum,three_year,0,573.87
+434,D,patient,2,savings,No,three_year,0,573.87
+434,D,patient,3,bills,Not hard,three_year,0,573.87
+434,D,patient,4,why,It's what I usually pay,three_year,0,573.87
+434,D,patient,5,when,There's nothing to pay off,three_year,0,573.87
+434,D,patient,6,full,No,three_year,0,573.87
+435,A,patient,1,last,I paid all of it,nothing,1,0.00
+435,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+435,A,patient,3,full,Yes,nothing,1,0.00
+436,G,patient,1,last,I paid part of it,savings,0,298.40
+436,G,patient,2,savings,No,lower_rate,1,0.00
+436,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+436,G,patient,4,when,Within a year,lower_rate,1,0.00
+436,G,patient,5,bills,Not hard,lower_rate,1,0.00
+437,G,patient,1,last,I paid part of it,savings,0,298.40
+437,G,patient,2,savings,No,lower_rate,1,0.00
+437,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+437,G,patient,4,when,Within a year,lower_rate,1,0.00
+437,G,patient,5,bills,Not hard,lower_rate,1,0.00
+438,C,hurried,1,last,(left),savings,0,277.20
+439,F,patient,1,last,I paid part of it,savings,0,46.72
+439,F,patient,2,savings,No,lower_rate,0,46.72
+439,F,patient,3,why,It's what I usually pay,lower_rate,0,46.72
+439,F,patient,4,when,It'll take longer,three_year,0,46.72
+439,F,patient,5,deal,No,three_year,0,46.72
+439,F,patient,6,bills,Not hard,savings,0,46.72
+439,F,patient,7,late,No,savings,0,46.72
+440,G,hurried,1,last,I paid part of it,savings,0,298.40
+440,G,hurried,2,savings,(left),savings,0,298.40
+441,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+441,H,patient,2,when,It'll take longer,counselor,1,0.00
+441,H,patient,3,bills,Very hard,counselor,1,0.00
+442,F,hurried,1,last,(left),savings,0,46.72
+443,A,hurried,1,last,I paid all of it,nothing,1,0.00
+443,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+443,A,hurried,3,full,Yes,nothing,1,0.00
+444,D,patient,1,last,I paid part of it,savings,1,0.00
+444,D,patient,2,savings,Yes,savings,1,0.00
+444,D,patient,3,why,It's what I usually pay,savings,1,0.00
+445,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+445,D,hurried,2,savings,Yes,savings,1,0.00
+445,D,hurried,3,when,(left),savings,1,0.00
+446,D,hurried,1,last,I paid part of it,savings,1,0.00
+446,D,hurried,2,savings,Yes,savings,1,0.00
+446,D,hurried,3,why,(left),savings,1,0.00
+447,C,patient,1,last,I paid part of it,savings,0,277.20
+447,C,patient,2,savings,No,lower_rate,0,277.20
+447,C,patient,3,why,It was all I could pay,lower_rate,0,277.20
+447,C,patient,4,when,There's nothing to pay off,lower_rate,0,277.20
+447,C,patient,5,late,No,lower_rate,0,277.20
+448,A,patient,1,last,I paid all of it,nothing,1,0.00
+448,A,patient,2,when,It'll take longer,savings,0,38.00
+448,A,patient,3,why,I always pay it all,nothing,1,0.00
+448,A,patient,4,full,Yes,nothing,1,0.00
+448,A,patient,5,late,No,nothing,1,0.00
+448,A,patient,6,which,I only owe on one card,nothing,1,0.00
+449,A,hurried,1,last,I paid all of it,nothing,1,0.00
+449,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+449,A,hurried,3,full,Yes,nothing,1,0.00
+450,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+450,D,hurried,2,savings,(left),three_year,0,573.87
+451,E,patient,1,last,I paid the minimum,three_year,1,0.00
+451,E,patient,2,savings,No,three_year,1,0.00
+451,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+451,E,patient,4,when,It'll take longer,three_year,1,0.00
+452,B,hurried,1,last,"I paid late, or not at all",counselor,0,99.20
+452,B,hurried,2,when,There's nothing to pay off,savings,0,99.20
+452,B,hurried,3,late,Yes,autopay,1,0.00
+452,B,hurried,4,why,(left),autopay,1,0.00
+453,A,patient,1,last,I paid all of it,nothing,1,0.00
+453,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+453,A,patient,3,full,Yes,nothing,1,0.00
+454,A,hurried,1,last,I paid all of it,nothing,1,0.00
+454,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+454,A,hurried,3,full,Yes,nothing,1,0.00
+455,A,patient,1,last,(left),savings,0,38.00
+456,A,patient,1,last,I paid all of it,nothing,1,0.00
+456,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+456,A,patient,3,full,Yes,nothing,1,0.00
+457,E,patient,1,last,I paid the minimum,three_year,1,0.00
+457,E,patient,2,savings,No,three_year,1,0.00
+457,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+457,E,patient,4,when,Within a year,three_year,1,0.00
+457,E,patient,5,deal,No,three_year,1,0.00
+458,A,hurried,1,last,I paid all of it,nothing,1,0.00
+458,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+458,A,hurried,3,full,Yes,nothing,1,0.00
+459,A,patient,1,last,(left),savings,0,38.00
+460,D,patient,1,last,I paid all of it,nothing,0,879.64
+460,D,patient,2,when,It'll take longer,savings,1,0.00
+460,D,patient,3,why,It was all I could pay,counselor,0,917.64
+460,D,patient,4,late,No,savings,1,0.00
+460,D,patient,5,bills,Somewhat hard,savings,1,0.00
+460,D,patient,6,savings,Yes,savings,1,0.00
+461,A,patient,1,last,I paid all of it,nothing,1,0.00
+461,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+461,A,patient,3,full,Yes,nothing,1,0.00
+462,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+462,H,hurried,2,savings,No,three_year,0,275.33
+462,H,hurried,3,bills,(left),three_year,0,275.33
+463,A,patient,1,last,I paid all of it,nothing,1,0.00
+463,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+463,A,patient,3,full,Yes,nothing,1,0.00
+464,G,hurried,1,last,(left),savings,0,298.40
+465,C,patient,1,last,I paid part of it,savings,0,277.20
+465,C,patient,2,savings,Yes,savings,0,277.20
+465,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+465,C,patient,4,which,I only owe on one card,pay_all,1,0.00
+466,A,hurried,1,last,(left),savings,0,38.00
+467,A,hurried,1,last,I paid all of it,nothing,1,0.00
+467,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+467,A,hurried,3,full,Yes,nothing,1,0.00
+468,D,patient,1,last,I paid part of it,savings,1,0.00
+468,D,patient,2,savings,Yes,savings,1,0.00
+468,D,patient,3,why,It's what I usually pay,savings,1,0.00
+469,A,patient,1,last,I paid all of it,nothing,1,0.00
+469,A,patient,2,when,Within a year,savings,0,38.00
+469,A,patient,3,why,I always pay it all,nothing,1,0.00
+469,A,patient,4,full,Yes,nothing,1,0.00
+469,A,patient,5,late,No,nothing,1,0.00
+469,A,patient,6,which,I only owe on one card,nothing,1,0.00
+470,D,patient,1,last,I paid part of it,savings,1,0.00
+470,D,patient,2,savings,Yes,savings,1,0.00
+470,D,patient,3,why,It was all I could pay,savings,1,0.00
+470,D,patient,4,late,No,savings,1,0.00
+471,G,hurried,1,last,I paid part of it,savings,0,298.40
+471,G,hurried,2,savings,No,lower_rate,1,0.00
+471,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+471,G,hurried,4,when,Within a year,lower_rate,1,0.00
+471,G,hurried,5,bills,Not hard,lower_rate,1,0.00
+472,D,patient,1,last,I paid part of it,savings,1,0.00
+472,D,patient,2,savings,Yes,savings,1,0.00
+472,D,patient,3,why,It's what I usually pay,savings,1,0.00
+473,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+473,D,hurried,2,savings,Yes,savings,1,0.00
+473,D,hurried,3,when,It'll take longer,savings,1,0.00
+473,D,hurried,4,bills,Somewhat hard,savings,1,0.00
+473,D,hurried,5,late,No,savings,1,0.00
+474,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+474,E,hurried,2,savings,No,three_year,1,0.00
+474,E,hurried,3,bills,Not hard,three_year,1,0.00
+474,E,hurried,4,why,It's what I usually pay,three_year,1,0.00
+474,E,hurried,5,when,It'll take longer,three_year,1,0.00
+475,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+475,H,hurried,2,savings,No,three_year,0,275.33
+475,H,hurried,3,bills,Very hard,counselor,1,0.00
+475,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+476,G,patient,1,last,I paid part of it,savings,0,298.40
+476,G,patient,2,savings,No,lower_rate,1,0.00
+476,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+476,G,patient,4,when,Within a year,lower_rate,1,0.00
+476,G,patient,5,deal,No,lower_rate,1,0.00
+476,G,patient,6,late,No,lower_rate,1,0.00
+477,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+477,H,patient,2,when,It'll take longer,counselor,1,0.00
+477,H,patient,3,bills,Very hard,counselor,1,0.00
+478,A,hurried,1,last,I paid all of it,nothing,1,0.00
+478,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+478,A,hurried,3,full,(left),nothing,1,0.00
+479,F,hurried,1,last,I paid part of it,savings,0,46.72
+479,F,hurried,2,savings,No,lower_rate,0,46.72
+479,F,hurried,3,why,It was all I could pay,lower_rate,0,46.72
+479,F,hurried,4,when,It'll take longer,counselor,0,46.72
+479,F,hurried,5,bills,Not hard,lower_rate,0,46.72
+479,F,hurried,6,deal,No,lower_rate,0,46.72
+480,B,hurried,1,last,(left),savings,0,99.20
+481,B,patient,1,last,I paid all of it,nothing,0,61.20
+481,B,patient,2,when,There's nothing to pay off,nothing,0,61.20
+481,B,patient,3,full,No,savings,0,99.20
+481,B,patient,4,why,I always pay it all,nothing,0,61.20
+481,B,patient,5,late,Yes,autopay,1,0.00
+482,I,hurried,1,last,I paid part of it,savings,0,192.83
+482,I,hurried,2,savings,No,lower_rate,0,192.83
+482,I,hurried,3,why,It's what I usually pay,lower_rate,0,192.83
+482,I,hurried,4,when,There's nothing to pay off,lower_rate,0,192.83
+482,I,hurried,5,full,(left),lower_rate,0,192.83
+483,A,patient,1,last,I paid all of it,nothing,1,0.00
+483,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+483,A,patient,3,full,Yes,nothing,1,0.00
+484,I,patient,1,last,I paid part of it,savings,0,192.83
+484,I,patient,2,savings,No,lower_rate,0,192.83
+484,I,patient,3,why,It's what I usually pay,lower_rate,0,192.83
+484,I,patient,4,when,It'll take longer,three_year,0,192.83
+484,I,patient,5,deal,Yes,deadline,1,0.00
+484,I,patient,6,bills,Not hard,deadline,1,0.00
+485,A,hurried,1,last,I paid all of it,nothing,1,0.00
+485,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+485,A,hurried,3,full,Yes,nothing,1,0.00
+486,A,hurried,1,last,I paid all of it,nothing,1,0.00
+486,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+486,A,hurried,3,full,Yes,nothing,1,0.00
+487,C,patient,1,last,I paid part of it,savings,0,277.20
+487,C,patient,2,savings,Yes,savings,0,277.20
+487,C,patient,3,why,(left),savings,0,277.20
+488,D,patient,1,last,I paid part of it,savings,1,0.00
+488,D,patient,2,savings,Yes,savings,1,0.00
+488,D,patient,3,why,It's what I usually pay,savings,1,0.00
+489,D,hurried,1,last,(left),savings,1,0.00
+490,D,patient,1,last,I paid part of it,savings,1,0.00
+490,D,patient,2,savings,No,lower_rate,0,499.20
+490,D,patient,3,why,It's what I usually pay,lower_rate,0,499.20
+490,D,patient,4,when,It'll take longer,three_year,0,573.87
+490,D,patient,5,deal,No,three_year,0,573.87
+490,D,patient,6,bills,Not hard,savings,1,0.00
+490,D,patient,7,late,No,savings,1,0.00
+491,A,patient,1,last,I paid all of it,nothing,1,0.00
+491,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+491,A,patient,3,full,Yes,nothing,1,0.00
+492,B,patient,1,last,I paid all of it,nothing,0,61.20
+492,B,patient,2,when,There's nothing to pay off,nothing,0,61.20
+492,B,patient,3,full,Yes,nothing,0,61.20
+493,A,patient,1,last,I paid all of it,nothing,1,0.00
+493,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+493,A,patient,3,full,Yes,nothing,1,0.00
+494,A,patient,1,last,I paid all of it,nothing,1,0.00
+494,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+494,A,patient,3,full,Yes,nothing,1,0.00
+495,A,hurried,1,last,(left),savings,0,38.00
+496,A,hurried,1,last,I paid all of it,nothing,1,0.00
+496,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+496,A,hurried,3,full,Yes,nothing,1,0.00
+497,D,hurried,1,last,I paid part of it,savings,1,0.00
+497,D,hurried,2,savings,Yes,savings,1,0.00
+497,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+498,H,hurried,1,last,I paid part of it,savings,0,275.33
+498,H,hurried,2,savings,Yes,savings,0,275.33
+498,H,hurried,3,why,I left some to help my score,pay_all,0,275.33
+498,H,hurried,4,which,(left),pay_all,0,275.33
+499,A,hurried,1,last,I paid all of it,nothing,1,0.00
+499,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+499,A,hurried,3,full,(left),nothing,1,0.00
+500,A,hurried,1,last,I paid all of it,nothing,1,0.00
+500,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+500,A,hurried,3,full,(left),nothing,1,0.00
+501,D,hurried,1,last,I paid part of it,savings,1,0.00
+501,D,hurried,2,savings,Yes,savings,1,0.00
+501,D,hurried,3,why,(left),savings,1,0.00
+502,F,hurried,1,last,(left),savings,0,46.72
+503,D,patient,1,last,I paid part of it,savings,1,0.00
+503,D,patient,2,savings,Yes,savings,1,0.00
+503,D,patient,3,why,It was all I could pay,savings,1,0.00
+503,D,patient,4,late,No,savings,1,0.00
+504,E,hurried,1,last,(left),savings,0,349.95
+505,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+505,H,hurried,2,savings,No,three_year,0,275.33
+505,H,hurried,3,bills,(left),three_year,0,275.33
+506,A,hurried,1,last,(left),savings,0,38.00
+507,A,hurried,1,last,I paid all of it,nothing,1,0.00
+507,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+507,A,hurried,3,full,Yes,nothing,1,0.00
+508,D,hurried,1,last,I paid part of it,savings,1,0.00
+508,D,hurried,2,savings,Yes,savings,1,0.00
+508,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+509,E,patient,1,last,I paid the minimum,three_year,1,0.00
+509,E,patient,2,savings,No,three_year,1,0.00
+509,E,patient,3,bills,Not hard,three_year,1,0.00
+509,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+509,E,patient,5,when,Within a year,three_year,1,0.00
+509,E,patient,6,deal,No,three_year,1,0.00
+510,H,patient,1,last,I paid the minimum,three_year,0,275.33
+510,H,patient,2,savings,(left),three_year,0,275.33
+511,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+511,H,hurried,2,when,It'll take longer,counselor,1,0.00
+511,H,hurried,3,bills,(left),counselor,1,0.00
+512,A,hurried,1,last,I paid all of it,nothing,1,0.00
+512,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+512,A,hurried,3,full,Yes,nothing,1,0.00
+513,A,hurried,1,last,I paid all of it,nothing,1,0.00
+513,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+513,A,hurried,3,full,Yes,nothing,1,0.00
+514,A,hurried,1,last,I paid all of it,nothing,1,0.00
+514,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+514,A,hurried,3,full,Yes,nothing,1,0.00
+515,A,patient,1,last,I paid all of it,nothing,1,0.00
+515,A,patient,2,when,It'll take longer,savings,0,38.00
+515,A,patient,3,why,I always pay it all,nothing,1,0.00
+515,A,patient,4,full,Yes,nothing,1,0.00
+515,A,patient,5,late,No,nothing,1,0.00
+515,A,patient,6,which,(left),nothing,1,0.00
+516,A,patient,1,last,I paid all of it,nothing,1,0.00
+516,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+516,A,patient,3,full,Yes,nothing,1,0.00
+517,A,patient,1,last,I paid all of it,nothing,1,0.00
+517,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+517,A,patient,3,full,Yes,nothing,1,0.00
+518,C,hurried,1,last,(left),savings,0,277.20
+519,A,patient,1,last,I paid all of it,nothing,1,0.00
+519,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+519,A,patient,3,full,Yes,nothing,1,0.00
+520,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+520,D,hurried,2,savings,Yes,savings,1,0.00
+520,D,hurried,3,when,There's nothing to pay off,savings,1,0.00
+520,D,hurried,4,why,It was all I could pay,savings,1,0.00
+521,F,hurried,1,last,I paid part of it,savings,0,46.72
+521,F,hurried,2,savings,(left),savings,0,46.72
+522,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+522,E,hurried,2,savings,No,three_year,1,0.00
+522,E,hurried,3,bills,Not hard,three_year,1,0.00
+522,E,hurried,4,why,It's what I usually pay,three_year,1,0.00
+522,E,hurried,5,when,There's nothing to pay off,three_year,1,0.00
+522,E,hurried,6,full,No,three_year,1,0.00
+523,I,hurried,1,last,I paid part of it,savings,0,192.83
+523,I,hurried,2,savings,(left),savings,0,192.83
+524,B,patient,1,last,I paid part of it,savings,0,99.20
+524,B,patient,2,savings,No,lower_rate,0,99.20
+524,B,patient,3,why,(left),lower_rate,0,99.20
+525,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+525,D,hurried,2,savings,(left),three_year,0,573.87
+526,F,patient,1,last,I paid part of it,savings,0,46.72
+526,F,patient,2,savings,No,lower_rate,0,46.72
+526,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+526,F,patient,4,when,It'll take longer,counselor,0,46.72
+526,F,patient,5,bills,Somewhat hard,lower_rate,0,46.72
+526,F,patient,6,deal,No,lower_rate,0,46.72
+526,F,patient,7,late,No,lower_rate,0,46.72
+527,B,patient,1,last,I paid the minimum,three_year,0,99.20
+527,B,patient,2,savings,Yes,savings,0,99.20
+527,B,patient,3,when,There's nothing to pay off,savings,0,99.20
+527,B,patient,4,why,It's what I usually pay,savings,0,99.20
+528,E,patient,1,last,I paid the minimum,three_year,1,0.00
+528,E,patient,2,savings,No,three_year,1,0.00
+528,E,patient,3,bills,Not hard,three_year,1,0.00
+528,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+528,E,patient,5,when,Within a year,three_year,1,0.00
+528,E,patient,6,deal,No,three_year,1,0.00
+529,A,hurried,1,last,I paid all of it,nothing,1,0.00
+529,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+529,A,hurried,3,full,No,savings,0,38.00
+529,A,hurried,4,why,I always pay it all,nothing,1,0.00
+529,A,hurried,5,late,No,nothing,1,0.00
+530,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+530,H,hurried,2,savings,No,three_year,0,275.33
+530,H,hurried,3,bills,Very hard,counselor,1,0.00
+530,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+531,I,hurried,1,last,(left),savings,0,192.83
+532,E,patient,1,last,I paid the minimum,three_year,1,0.00
+532,E,patient,2,savings,No,three_year,1,0.00
+532,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+532,E,patient,4,when,It'll take longer,three_year,1,0.00
+533,B,hurried,1,last,I paid all of it,nothing,0,61.20
+533,B,hurried,2,when,There's nothing to pay off,nothing,0,61.20
+533,B,hurried,3,full,Yes,nothing,0,61.20
+534,A,hurried,1,last,(left),savings,0,38.00
+535,H,patient,1,last,I paid the minimum,three_year,0,275.33
+535,H,patient,2,savings,No,three_year,0,275.33
+535,H,patient,3,bills,Very hard,counselor,1,0.00
+535,H,patient,4,why,It was all I could pay,counselor,1,0.00
+536,H,patient,1,last,I paid the minimum,three_year,0,275.33
+536,H,patient,2,savings,No,three_year,0,275.33
+536,H,patient,3,bills,Very hard,counselor,1,0.00
+536,H,patient,4,why,It was all I could pay,counselor,1,0.00
+537,G,patient,1,last,I paid part of it,savings,0,298.40
+537,G,patient,2,savings,No,lower_rate,1,0.00
+537,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+537,G,patient,4,when,Within a year,lower_rate,1,0.00
+537,G,patient,5,deal,No,lower_rate,1,0.00
+537,G,patient,6,late,No,lower_rate,1,0.00
+538,G,hurried,1,last,I paid part of it,savings,0,298.40
+538,G,hurried,2,savings,No,lower_rate,1,0.00
+538,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+538,G,hurried,4,when,Within a year,lower_rate,1,0.00
+538,G,hurried,5,deal,Yes,deadline,0,298.40
+539,A,hurried,1,last,(left),savings,0,38.00
+540,D,hurried,1,last,I paid part of it,savings,1,0.00
+540,D,hurried,2,savings,Yes,savings,1,0.00
+540,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+541,H,hurried,1,last,I paid part of it,savings,0,275.33
+541,H,hurried,2,savings,No,lower_rate,0,275.33
+541,H,hurried,3,why,It was all I could pay,lower_rate,0,275.33
+541,H,hurried,4,when,It'll take longer,counselor,1,0.00
+541,H,hurried,5,bills,Very hard,counselor,1,0.00
+542,A,hurried,1,last,(left),savings,0,38.00
+543,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+543,E,hurried,2,savings,No,three_year,1,0.00
+543,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+543,E,hurried,4,when,It'll take longer,three_year,1,0.00
+544,G,patient,1,last,I paid part of it,savings,0,298.40
+544,G,patient,2,savings,No,lower_rate,1,0.00
+544,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+544,G,patient,4,when,Within a year,lower_rate,1,0.00
+544,G,patient,5,bills,Not hard,lower_rate,1,0.00
+545,A,patient,1,last,(left),savings,0,38.00
+546,E,patient,1,last,I paid the minimum,three_year,1,0.00
+546,E,patient,2,savings,No,three_year,1,0.00
+546,E,patient,3,bills,Not hard,three_year,1,0.00
+546,E,patient,4,why,It's what I usually pay,three_year,1,0.00
+546,E,patient,5,when,There's nothing to pay off,three_year,1,0.00
+546,E,patient,6,full,No,three_year,1,0.00
+547,A,hurried,1,last,I paid all of it,nothing,1,0.00
+547,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+547,A,hurried,3,full,Yes,nothing,1,0.00
+548,A,hurried,1,last,I paid all of it,nothing,1,0.00
+548,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+548,A,hurried,3,full,Yes,nothing,1,0.00
+549,A,hurried,1,last,I paid all of it,nothing,1,0.00
+549,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+549,A,hurried,3,full,Yes,nothing,1,0.00
+550,A,hurried,1,last,I paid all of it,nothing,1,0.00
+550,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+550,A,hurried,3,full,Yes,nothing,1,0.00
+551,D,patient,1,last,I paid part of it,savings,1,0.00
+551,D,patient,2,savings,Yes,savings,1,0.00
+551,D,patient,3,why,It's what I usually pay,savings,1,0.00
+552,I,hurried,1,last,I paid part of it,savings,0,192.83
+552,I,hurried,2,savings,No,lower_rate,0,192.83
+552,I,hurried,3,why,It was all I could pay,lower_rate,0,192.83
+552,I,hurried,4,when,Within a year,lower_rate,0,192.83
+552,I,hurried,5,bills,Somewhat hard,lower_rate,0,192.83
+553,H,patient,1,last,I paid part of it,savings,0,275.33
+553,H,patient,2,savings,No,lower_rate,0,275.33
+553,H,patient,3,why,I always pay it all,lower_rate,0,275.33
+553,H,patient,4,when,It'll take longer,savings,0,275.33
+553,H,patient,5,bills,Very hard,counselor,1,0.00
+554,D,patient,1,last,I paid all of it,nothing,0,879.64
+554,D,patient,2,when,Within a year,savings,1,0.00
+554,D,patient,3,why,It's what I usually pay,savings,1,0.00
+554,D,patient,4,savings,Yes,savings,1,0.00
+555,G,patient,1,last,I paid part of it,savings,0,298.40
+555,G,patient,2,savings,No,lower_rate,1,0.00
+555,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+555,G,patient,4,when,Within a year,lower_rate,1,0.00
+555,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+556,G,patient,1,last,I paid part of it,savings,0,298.40
+556,G,patient,2,savings,No,lower_rate,1,0.00
+556,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+556,G,patient,4,when,Within a year,lower_rate,1,0.00
+556,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+557,A,hurried,1,last,(left),savings,0,38.00
+558,E,hurried,1,last,(left),savings,0,349.95
+559,G,hurried,1,last,I paid the minimum,three_year,0,298.40
+559,G,hurried,2,savings,No,three_year,0,298.40
+559,G,hurried,3,bills,Somewhat hard,three_year,0,298.40
+559,G,hurried,4,when,Within a year,three_year,0,298.40
+559,G,hurried,5,deal,No,three_year,0,298.40
+560,G,hurried,1,last,I paid part of it,savings,0,298.40
+560,G,hurried,2,savings,No,lower_rate,1,0.00
+560,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+560,G,hurried,4,when,Within a year,lower_rate,1,0.00
+560,G,hurried,5,deal,No,lower_rate,1,0.00
+560,G,hurried,6,late,Yes,lower_rate,1,0.00
+560,G,hurried,7,which,I only owe on one card,lower_rate,1,0.00
+561,A,hurried,1,last,I paid all of it,nothing,1,0.00
+561,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+561,A,hurried,3,full,Yes,nothing,1,0.00
+562,G,hurried,1,last,(left),savings,0,298.40
+563,D,patient,1,last,I paid part of it,savings,1,0.00
+563,D,patient,2,savings,Yes,savings,1,0.00
+563,D,patient,3,why,It's what I usually pay,savings,1,0.00
+564,A,patient,1,last,I paid all of it,nothing,1,0.00
+564,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+564,A,patient,3,full,Yes,nothing,1,0.00
+565,D,patient,1,last,I paid part of it,savings,1,0.00
+565,D,patient,2,savings,Yes,savings,1,0.00
+565,D,patient,3,why,It's what I usually pay,savings,1,0.00
+566,A,patient,1,last,I paid all of it,nothing,1,0.00
+566,A,patient,2,when,(left),nothing,1,0.00
+567,G,patient,1,last,I paid the minimum,three_year,0,298.40
+567,G,patient,2,savings,No,three_year,0,298.40
+567,G,patient,3,bills,Somewhat hard,three_year,0,298.40
+567,G,patient,4,when,(left),three_year,0,298.40
+568,H,patient,1,last,I paid part of it,savings,0,275.33
+568,H,patient,2,savings,(left),savings,0,275.33
+569,A,hurried,1,last,I paid all of it,nothing,1,0.00
+569,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+569,A,hurried,3,full,No,savings,0,38.00
+569,A,hurried,4,why,I always pay it all,nothing,1,0.00
+569,A,hurried,5,late,No,nothing,1,0.00
+570,A,hurried,1,last,(left),savings,0,38.00
+571,A,patient,1,last,I paid all of it,nothing,1,0.00
+571,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+571,A,patient,3,full,Yes,nothing,1,0.00
+572,G,hurried,1,last,I paid part of it,savings,0,298.40
+572,G,hurried,2,savings,No,lower_rate,1,0.00
+572,G,hurried,3,why,(left),lower_rate,1,0.00
+573,D,patient,1,last,I paid part of it,savings,1,0.00
+573,D,patient,2,savings,Yes,savings,1,0.00
+573,D,patient,3,why,It's what I usually pay,savings,1,0.00
+574,A,patient,1,last,I paid all of it,nothing,1,0.00
+574,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+574,A,patient,3,full,Yes,nothing,1,0.00
+575,A,hurried,1,last,I paid all of it,nothing,1,0.00
+575,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+575,A,hurried,3,full,Yes,nothing,1,0.00
+576,A,hurried,1,last,(left),savings,0,38.00
+577,A,hurried,1,last,I paid all of it,nothing,1,0.00
+577,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+577,A,hurried,3,full,Yes,nothing,1,0.00
+578,A,patient,1,last,I paid all of it,nothing,1,0.00
+578,A,patient,2,when,It'll take longer,savings,0,38.00
+578,A,patient,3,why,I always pay it all,nothing,1,0.00
+578,A,patient,4,full,Yes,nothing,1,0.00
+578,A,patient,5,late,No,nothing,1,0.00
+578,A,patient,6,which,I only owe on one card,nothing,1,0.00
+579,B,hurried,1,last,I paid the minimum,three_year,0,99.20
+579,B,hurried,2,savings,No,three_year,0,99.20
+579,B,hurried,3,bills,Very hard,counselor,0,99.20
+579,B,hurried,4,why,I always pay it all,counselor,0,99.20
+579,B,hurried,5,when,There's nothing to pay off,nothing,0,61.20
+579,B,hurried,6,late,Yes,autopay,1,0.00
+579,B,hurried,7,which,I spread it around,counselor,0,99.20
+580,A,patient,1,last,I paid all of it,nothing,1,0.00
+580,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+580,A,patient,3,full,(left),nothing,1,0.00
+581,E,patient,1,last,I paid the minimum,three_year,1,0.00
+581,E,patient,2,savings,No,three_year,1,0.00
+581,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+581,E,patient,4,when,Within a year,three_year,1,0.00
+581,E,patient,5,deal,No,three_year,1,0.00
+582,G,hurried,1,last,I paid part of it,savings,0,298.40
+582,G,hurried,2,savings,(left),savings,0,298.40
+583,H,patient,1,last,I paid the minimum,three_year,0,275.33
+583,H,patient,2,savings,No,three_year,0,275.33
+583,H,patient,3,bills,Very hard,counselor,1,0.00
+583,H,patient,4,why,It was all I could pay,counselor,1,0.00
+584,C,hurried,1,last,(left),savings,0,277.20
+585,A,hurried,1,last,(left),savings,0,38.00
+586,D,patient,1,last,I paid the minimum,three_year,0,573.87
+586,D,patient,2,savings,Yes,savings,1,0.00
+586,D,patient,3,when,Within a year,savings,1,0.00
+587,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+587,E,hurried,2,savings,No,three_year,1,0.00
+587,E,hurried,3,bills,(left),three_year,1,0.00
+588,D,hurried,1,last,I paid part of it,savings,1,0.00
+588,D,hurried,2,savings,(left),savings,1,0.00
+589,A,hurried,1,last,I paid all of it,nothing,1,0.00
+589,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+589,A,hurried,3,full,Yes,nothing,1,0.00
+590,A,patient,1,last,I paid all of it,nothing,1,0.00
+590,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+590,A,patient,3,full,Yes,nothing,1,0.00
+591,D,patient,1,last,I paid the minimum,three_year,0,573.87
+591,D,patient,2,savings,Yes,savings,1,0.00
+591,D,patient,3,when,Within a year,savings,1,0.00
+592,A,patient,1,last,I paid all of it,nothing,1,0.00
+592,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+592,A,patient,3,full,Yes,nothing,1,0.00
+593,E,patient,1,last,I paid the minimum,three_year,1,0.00
+593,E,patient,2,savings,(left),three_year,1,0.00
+594,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+594,H,hurried,2,when,It'll take longer,counselor,1,0.00
+594,H,hurried,3,bills,Very hard,counselor,1,0.00
+595,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+595,E,hurried,2,savings,No,three_year,1,0.00
+595,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+595,E,hurried,4,when,It'll take longer,three_year,1,0.00
+596,D,hurried,1,last,I paid part of it,savings,1,0.00
+596,D,hurried,2,savings,No,lower_rate,0,499.20
+596,D,hurried,3,why,I always pay it all,lower_rate,0,499.20
+596,D,hurried,4,when,Within a year,lower_rate,0,499.20
+597,D,patient,1,last,I paid the minimum,three_year,0,573.87
+597,D,patient,2,savings,Yes,savings,1,0.00
+597,D,patient,3,when,It'll take longer,savings,1,0.00
+597,D,patient,4,bills,Not hard,savings,1,0.00
+598,A,hurried,1,last,I paid all of it,nothing,1,0.00
+598,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+598,A,hurried,3,full,Yes,nothing,1,0.00
+599,A,patient,1,last,I paid all of it,nothing,1,0.00
+599,A,patient,2,when,Within a year,savings,0,38.00
+599,A,patient,3,why,I always pay it all,nothing,1,0.00
+599,A,patient,4,full,Yes,nothing,1,0.00
+599,A,patient,5,late,No,nothing,1,0.00
+599,A,patient,6,which,I only owe on one card,nothing,1,0.00
+600,C,hurried,1,last,I paid all of it,nothing,0,239.20
+600,C,hurried,2,when,There's nothing to pay off,nothing,0,239.20
+600,C,hurried,3,full,(left),nothing,0,239.20
+601,G,hurried,1,last,I paid part of it,savings,0,298.40
+601,G,hurried,2,savings,No,lower_rate,1,0.00
+601,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+601,G,hurried,4,when,Within a year,lower_rate,1,0.00
+601,G,hurried,5,deal,No,lower_rate,1,0.00
+601,G,hurried,6,late,No,lower_rate,1,0.00
+602,H,patient,1,last,I paid part of it,savings,0,275.33
+602,H,patient,2,savings,No,lower_rate,0,275.33
+602,H,patient,3,why,It was all I could pay,lower_rate,0,275.33
+602,H,patient,4,when,Within a year,lower_rate,0,275.33
+602,H,patient,5,bills,Very hard,counselor,1,0.00
+602,H,patient,6,late,Yes,counselor,1,0.00
+603,F,patient,1,last,I paid part of it,savings,0,46.72
+603,F,patient,2,savings,No,lower_rate,0,46.72
+603,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+603,F,patient,4,when,It'll take longer,counselor,0,46.72
+603,F,patient,5,bills,Somewhat hard,lower_rate,0,46.72
+603,F,patient,6,deal,No,lower_rate,0,46.72
+603,F,patient,7,late,No,lower_rate,0,46.72
+604,A,patient,1,last,I paid all of it,nothing,1,0.00
+604,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+604,A,patient,3,full,Yes,nothing,1,0.00
+605,A,patient,1,last,(left),savings,0,38.00
+606,E,hurried,1,last,(left),savings,0,349.95
+607,A,patient,1,last,I paid all of it,nothing,1,0.00
+607,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+607,A,patient,3,full,Yes,nothing,1,0.00
+608,B,hurried,1,last,I paid all of it,nothing,0,61.20
+608,B,hurried,2,when,Within a year,savings,0,99.20
+608,B,hurried,3,why,(left),savings,0,99.20
+609,A,patient,1,last,I paid all of it,nothing,1,0.00
+609,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+609,A,patient,3,full,Yes,nothing,1,0.00
+610,A,hurried,1,last,I paid all of it,nothing,1,0.00
+610,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+610,A,hurried,3,full,Yes,nothing,1,0.00
+611,A,patient,1,last,I paid all of it,nothing,1,0.00
+611,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+611,A,patient,3,full,Yes,nothing,1,0.00
+612,A,hurried,1,last,I paid all of it,nothing,1,0.00
+612,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+612,A,hurried,3,full,Yes,nothing,1,0.00
+613,C,hurried,1,last,I paid all of it,nothing,0,239.20
+613,C,hurried,2,when,Within a year,savings,0,277.20
+613,C,hurried,3,why,I left some to help my score,pay_all,1,0.00
+613,C,hurried,4,which,(left),pay_all,1,0.00
+614,A,patient,1,last,I paid all of it,nothing,1,0.00
+614,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+614,A,patient,3,full,Yes,nothing,1,0.00
+615,F,hurried,1,last,I paid part of it,savings,0,46.72
+615,F,hurried,2,savings,No,lower_rate,0,46.72
+615,F,hurried,3,why,It's what I usually pay,lower_rate,0,46.72
+615,F,hurried,4,when,Within a year,lower_rate,0,46.72
+615,F,hurried,5,deal,(left),lower_rate,0,46.72
+616,D,hurried,1,last,I paid part of it,savings,1,0.00
+616,D,hurried,2,savings,Yes,savings,1,0.00
+616,D,hurried,3,why,(left),savings,1,0.00
+617,A,patient,1,last,I paid all of it,nothing,1,0.00
+617,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+617,A,patient,3,full,Yes,nothing,1,0.00
+618,A,hurried,1,last,(left),savings,0,38.00
+619,A,hurried,1,last,I paid all of it,nothing,1,0.00
+619,A,hurried,2,when,(left),nothing,1,0.00
+620,D,hurried,1,last,(left),savings,1,0.00
+621,A,patient,1,last,I paid all of it,nothing,1,0.00
+621,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+621,A,patient,3,full,No,savings,0,38.00
+621,A,patient,4,why,I always pay it all,nothing,1,0.00
+621,A,patient,5,late,No,nothing,1,0.00
+622,A,patient,1,last,I paid all of it,nothing,1,0.00
+622,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+622,A,patient,3,full,Yes,nothing,1,0.00
+623,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+623,H,hurried,2,savings,No,three_year,0,275.33
+623,H,hurried,3,bills,Very hard,counselor,1,0.00
+623,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+624,A,hurried,1,last,(left),savings,0,38.00
+625,G,hurried,1,last,I paid the minimum,three_year,0,298.40
+625,G,hurried,2,savings,(left),three_year,0,298.40
+626,B,hurried,1,last,I paid all of it,nothing,0,61.20
+626,B,hurried,2,when,There's nothing to pay off,nothing,0,61.20
+626,B,hurried,3,full,(left),nothing,0,61.20
+627,A,hurried,1,last,(left),savings,0,38.00
+628,A,hurried,1,last,I paid all of it,nothing,1,0.00
+628,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+628,A,hurried,3,full,Yes,nothing,1,0.00
+629,F,hurried,1,last,I paid part of it,savings,0,46.72
+629,F,hurried,2,savings,(left),savings,0,46.72
+630,D,patient,1,last,I paid part of it,savings,1,0.00
+630,D,patient,2,savings,Yes,savings,1,0.00
+630,D,patient,3,why,It's what I usually pay,savings,1,0.00
+631,A,hurried,1,last,I paid all of it,nothing,1,0.00
+631,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+631,A,hurried,3,full,Yes,nothing,1,0.00
+632,E,patient,1,last,(left),savings,0,349.95
+633,A,patient,1,last,I paid all of it,nothing,1,0.00
+633,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+633,A,patient,3,full,Yes,nothing,1,0.00
+634,E,patient,1,last,I paid the minimum,three_year,1,0.00
+634,E,patient,2,savings,No,three_year,1,0.00
+634,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+634,E,patient,4,when,It'll take longer,three_year,1,0.00
+635,A,patient,1,last,I paid all of it,nothing,1,0.00
+635,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+635,A,patient,3,full,No,savings,0,38.00
+635,A,patient,4,why,I always pay it all,nothing,1,0.00
+635,A,patient,5,late,No,nothing,1,0.00
+636,A,patient,1,last,I paid all of it,nothing,1,0.00
+636,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+636,A,patient,3,full,No,savings,0,38.00
+636,A,patient,4,why,I always pay it all,nothing,1,0.00
+636,A,patient,5,late,No,nothing,1,0.00
+637,A,hurried,1,last,(left),savings,0,38.00
+638,A,hurried,1,last,I paid part of it,savings,0,38.00
+638,A,hurried,2,savings,No,lower_rate,0,38.00
+638,A,hurried,3,why,I always pay it all,lower_rate,0,38.00
+638,A,hurried,4,when,There's nothing to pay off,lower_rate,0,38.00
+638,A,hurried,5,full,No,lower_rate,0,38.00
+638,A,hurried,6,which,I only owe on one card,lower_rate,0,38.00
+639,A,patient,1,last,I paid all of it,nothing,1,0.00
+639,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+639,A,patient,3,full,Yes,nothing,1,0.00
+640,A,hurried,1,last,(left),savings,0,38.00
+641,I,hurried,1,last,I paid part of it,savings,0,192.83
+641,I,hurried,2,savings,Yes,savings,0,192.83
+641,I,hurried,3,why,It was all I could pay,savings,0,192.83
+641,I,hurried,4,late,No,savings,0,192.83
+642,D,hurried,1,last,(left),savings,1,0.00
+643,A,patient,1,last,I paid all of it,nothing,1,0.00
+643,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+643,A,patient,3,full,Yes,nothing,1,0.00
+644,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+644,H,hurried,2,when,Within a year,savings,0,275.33
+644,H,hurried,3,late,Yes,counselor,1,0.00
+644,H,hurried,4,savings,(left),counselor,1,0.00
+645,D,hurried,1,last,I paid part of it,savings,1,0.00
+645,D,hurried,2,savings,Yes,savings,1,0.00
+645,D,hurried,3,why,I left some to help my score,pay_all,0,917.64
+645,D,hurried,4,which,I only owe on one card,pay_all,0,917.64
+646,I,hurried,1,last,I paid part of it,savings,0,192.83
+646,I,hurried,2,savings,No,lower_rate,0,192.83
+646,I,hurried,3,why,It was all I could pay,lower_rate,0,192.83
+646,I,hurried,4,when,Within a year,lower_rate,0,192.83
+646,I,hurried,5,bills,Somewhat hard,lower_rate,0,192.83
+647,E,hurried,1,last,"I paid late, or not at all",counselor,0,349.95
+647,E,hurried,2,when,Within a year,savings,0,349.95
+647,E,hurried,3,late,Yes,counselor,0,349.95
+647,E,hurried,4,savings,No,counselor,0,349.95
+647,E,hurried,5,why,It's what I usually pay,counselor,0,349.95
+647,E,hurried,6,bills,Somewhat hard,three_year,1,0.00
+648,A,hurried,1,last,I paid all of it,nothing,1,0.00
+648,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+648,A,hurried,3,full,Yes,nothing,1,0.00
+649,A,patient,1,last,I paid all of it,nothing,1,0.00
+649,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+649,A,patient,3,full,Yes,nothing,1,0.00
+650,A,patient,1,last,I paid all of it,nothing,1,0.00
+650,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+650,A,patient,3,full,Yes,nothing,1,0.00
+651,A,hurried,1,last,I paid all of it,nothing,1,0.00
+651,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+651,A,hurried,3,full,Yes,nothing,1,0.00
+652,A,patient,1,last,I paid all of it,nothing,1,0.00
+652,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+652,A,patient,3,full,Yes,nothing,1,0.00
+653,A,patient,1,last,I paid all of it,nothing,1,0.00
+653,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+653,A,patient,3,full,Yes,nothing,1,0.00
+654,H,hurried,1,last,I paid part of it,savings,0,275.33
+654,H,hurried,2,savings,No,lower_rate,0,275.33
+654,H,hurried,3,why,It's what I usually pay,lower_rate,0,275.33
+654,H,hurried,4,when,It'll take longer,three_year,0,275.33
+654,H,hurried,5,deal,(left),three_year,0,275.33
+655,A,patient,1,last,I paid all of it,nothing,1,0.00
+655,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+655,A,patient,3,full,No,savings,0,38.00
+655,A,patient,4,why,I always pay it all,nothing,1,0.00
+655,A,patient,5,late,No,nothing,1,0.00
+656,I,patient,1,last,I paid part of it,savings,0,192.83
+656,I,patient,2,savings,No,lower_rate,0,192.83
+656,I,patient,3,why,It was all I could pay,lower_rate,0,192.83
+656,I,patient,4,when,Within a year,lower_rate,0,192.83
+656,I,patient,5,bills,Somewhat hard,lower_rate,0,192.83
+657,F,hurried,1,last,I paid part of it,savings,0,46.72
+657,F,hurried,2,savings,Yes,savings,0,46.72
+657,F,hurried,3,why,It was all I could pay,savings,0,46.72
+657,F,hurried,4,late,No,savings,0,46.72
+658,A,patient,1,last,I paid all of it,nothing,1,0.00
+658,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+658,A,patient,3,full,Yes,nothing,1,0.00
+659,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+659,H,hurried,2,savings,No,three_year,0,275.33
+659,H,hurried,3,bills,Very hard,counselor,1,0.00
+659,H,hurried,4,why,It was all I could pay,counselor,1,0.00
+660,D,patient,1,last,I paid the minimum,three_year,0,573.87
+660,D,patient,2,savings,Yes,savings,1,0.00
+660,D,patient,3,when,There's nothing to pay off,savings,1,0.00
+660,D,patient,4,why,It was all I could pay,savings,1,0.00
+661,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+661,D,hurried,2,savings,Yes,savings,1,0.00
+661,D,hurried,3,when,Within a year,savings,1,0.00
+662,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+662,H,hurried,2,when,It'll take longer,counselor,1,0.00
+662,H,hurried,3,bills,(left),counselor,1,0.00
+663,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+663,H,hurried,2,savings,(left),three_year,0,275.33
+664,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+664,H,hurried,2,when,Within a year,savings,0,275.33
+664,H,hurried,3,late,Yes,counselor,1,0.00
+664,H,hurried,4,savings,(left),counselor,1,0.00
+665,B,hurried,1,last,(left),savings,0,99.20
+666,E,patient,1,last,I paid the minimum,three_year,1,0.00
+666,E,patient,2,savings,No,three_year,1,0.00
+666,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+666,E,patient,4,when,Within a year,three_year,1,0.00
+666,E,patient,5,deal,No,three_year,1,0.00
+667,A,patient,1,last,I paid all of it,nothing,1,0.00
+667,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+667,A,patient,3,full,Yes,nothing,1,0.00
+668,H,hurried,1,last,I paid part of it,savings,0,275.33
+668,H,hurried,2,savings,(left),savings,0,275.33
+669,I,hurried,1,last,I paid part of it,savings,0,192.83
+669,I,hurried,2,savings,No,lower_rate,0,192.83
+669,I,hurried,3,why,(left),lower_rate,0,192.83
+670,A,hurried,1,last,I paid all of it,nothing,1,0.00
+670,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+670,A,hurried,3,full,Yes,nothing,1,0.00
+671,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+671,H,hurried,2,when,It'll take longer,counselor,1,0.00
+671,H,hurried,3,bills,Very hard,counselor,1,0.00
+672,G,patient,1,last,I paid part of it,savings,0,298.40
+672,G,patient,2,savings,No,lower_rate,1,0.00
+672,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+672,G,patient,4,when,There's nothing to pay off,lower_rate,1,0.00
+672,G,patient,5,late,No,lower_rate,1,0.00
+673,A,hurried,1,last,(left),savings,0,38.00
+674,G,hurried,1,last,I paid part of it,savings,0,298.40
+674,G,hurried,2,savings,No,lower_rate,1,0.00
+674,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+674,G,hurried,4,when,Within a year,lower_rate,1,0.00
+674,G,hurried,5,deal,No,lower_rate,1,0.00
+674,G,hurried,6,late,No,lower_rate,1,0.00
+675,A,hurried,1,last,I paid all of it,nothing,1,0.00
+675,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+675,A,hurried,3,full,Yes,nothing,1,0.00
+676,A,patient,1,last,I paid all of it,nothing,1,0.00
+676,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+676,A,patient,3,full,Yes,nothing,1,0.00
+677,I,patient,1,last,I paid part of it,savings,0,192.83
+677,I,patient,2,savings,No,lower_rate,0,192.83
+677,I,patient,3,why,It's what I usually pay,lower_rate,0,192.83
+677,I,patient,4,when,Within a year,lower_rate,0,192.83
+677,I,patient,5,deal,Yes,deadline,1,0.00
+678,H,patient,1,last,I paid the minimum,three_year,0,275.33
+678,H,patient,2,savings,No,three_year,0,275.33
+678,H,patient,3,bills,Very hard,counselor,1,0.00
+678,H,patient,4,why,It was all I could pay,counselor,1,0.00
+679,E,patient,1,last,I paid the minimum,three_year,1,0.00
+679,E,patient,2,savings,No,three_year,1,0.00
+679,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+679,E,patient,4,when,It'll take longer,three_year,1,0.00
+680,A,patient,1,last,I paid part of it,savings,0,38.00
+680,A,patient,2,savings,No,lower_rate,0,38.00
+680,A,patient,3,why,I always pay it all,lower_rate,0,38.00
+680,A,patient,4,when,There's nothing to pay off,lower_rate,0,38.00
+680,A,patient,5,full,Yes,nothing,1,0.00
+680,A,patient,6,late,No,nothing,1,0.00
+680,A,patient,7,which,I only owe on one card,nothing,1,0.00
+681,C,patient,1,last,I paid part of it,savings,0,277.20
+681,C,patient,2,savings,(left),savings,0,277.20
+682,D,patient,1,last,I paid all of it,nothing,0,879.64
+682,D,patient,2,when,It'll take longer,savings,1,0.00
+682,D,patient,3,why,It's what I usually pay,savings,1,0.00
+682,D,patient,4,savings,Yes,savings,1,0.00
+683,A,hurried,1,last,I paid all of it,nothing,1,0.00
+683,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+683,A,hurried,3,full,(left),nothing,1,0.00
+684,G,patient,1,last,(left),savings,0,298.40
+685,A,patient,1,last,I paid all of it,nothing,1,0.00
+685,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+685,A,patient,3,full,Yes,nothing,1,0.00
+686,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+686,D,hurried,2,savings,Yes,savings,1,0.00
+686,D,hurried,3,when,It'll take longer,savings,1,0.00
+686,D,hurried,4,bills,(left),savings,1,0.00
+687,B,patient,1,last,"I paid late, or not at all",counselor,0,99.20
+687,B,patient,2,when,It'll take longer,counselor,0,99.20
+687,B,patient,3,bills,Not hard,savings,0,99.20
+687,B,patient,4,savings,Yes,savings,0,99.20
+688,G,hurried,1,last,I paid part of it,savings,0,298.40
+688,G,hurried,2,savings,No,lower_rate,1,0.00
+688,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+688,G,hurried,4,when,Within a year,lower_rate,1,0.00
+688,G,hurried,5,deal,No,lower_rate,1,0.00
+688,G,hurried,6,late,No,lower_rate,1,0.00
+689,A,hurried,1,last,(left),savings,0,38.00
+690,A,patient,1,last,I paid all of it,nothing,1,0.00
+690,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+690,A,patient,3,full,Yes,nothing,1,0.00
+691,A,hurried,1,last,I paid all of it,nothing,1,0.00
+691,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+691,A,hurried,3,full,Yes,nothing,1,0.00
+692,F,patient,1,last,I paid part of it,savings,0,46.72
+692,F,patient,2,savings,No,lower_rate,0,46.72
+692,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+692,F,patient,4,when,It'll take longer,counselor,0,46.72
+692,F,patient,5,bills,Somewhat hard,lower_rate,0,46.72
+692,F,patient,6,deal,No,lower_rate,0,46.72
+692,F,patient,7,late,No,lower_rate,0,46.72
+693,A,hurried,1,last,I paid all of it,nothing,1,0.00
+693,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+693,A,hurried,3,full,Yes,nothing,1,0.00
+694,F,hurried,1,last,I paid part of it,savings,0,46.72
+694,F,hurried,2,savings,(left),savings,0,46.72
+695,A,patient,1,last,I paid all of it,nothing,1,0.00
+695,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+695,A,patient,3,full,Yes,nothing,1,0.00
+696,A,hurried,1,last,(left),savings,0,38.00
+697,D,patient,1,last,I paid the minimum,three_year,0,573.87
+697,D,patient,2,savings,No,three_year,0,573.87
+697,D,patient,3,bills,Somewhat hard,three_year,0,573.87
+697,D,patient,4,when,Within a year,three_year,0,573.87
+697,D,patient,5,deal,No,three_year,0,573.87
+698,A,hurried,1,last,I paid all of it,nothing,1,0.00
+698,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+698,A,hurried,3,full,Yes,nothing,1,0.00
+699,I,hurried,1,last,"I paid late, or not at all",counselor,0,192.83
+699,I,hurried,2,when,Within a year,savings,0,192.83
+699,I,hurried,3,late,(left),savings,0,192.83
+700,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+700,H,hurried,2,when,It'll take longer,counselor,1,0.00
+700,H,hurried,3,bills,Very hard,counselor,1,0.00
+701,D,patient,1,last,I paid the minimum,three_year,0,573.87
+701,D,patient,2,savings,Yes,savings,1,0.00
+701,D,patient,3,when,Within a year,savings,1,0.00
+702,A,hurried,1,last,I paid all of it,nothing,1,0.00
+702,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+702,A,hurried,3,full,Yes,nothing,1,0.00
+703,D,patient,1,last,I paid part of it,savings,1,0.00
+703,D,patient,2,savings,Yes,savings,1,0.00
+703,D,patient,3,why,It's what I usually pay,savings,1,0.00
+704,A,hurried,1,last,I paid all of it,nothing,1,0.00
+704,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+704,A,hurried,3,full,Yes,nothing,1,0.00
+705,D,patient,1,last,I paid part of it,savings,1,0.00
+705,D,patient,2,savings,Yes,savings,1,0.00
+705,D,patient,3,why,It's what I usually pay,savings,1,0.00
+706,A,patient,1,last,I paid all of it,nothing,1,0.00
+706,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+706,A,patient,3,full,No,savings,0,38.00
+706,A,patient,4,why,I always pay it all,nothing,1,0.00
+706,A,patient,5,late,No,nothing,1,0.00
+707,D,hurried,1,last,(left),savings,1,0.00
+708,B,hurried,1,last,(left),savings,0,99.20
+709,A,patient,1,last,I paid all of it,nothing,1,0.00
+709,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+709,A,patient,3,full,No,savings,0,38.00
+709,A,patient,4,why,I always pay it all,nothing,1,0.00
+709,A,patient,5,late,No,nothing,1,0.00
+710,A,hurried,1,last,I paid all of it,nothing,1,0.00
+710,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+710,A,hurried,3,full,Yes,nothing,1,0.00
+711,A,hurried,1,last,(left),savings,0,38.00
+712,A,patient,1,last,I paid all of it,nothing,1,0.00
+712,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+712,A,patient,3,full,Yes,nothing,1,0.00
+713,A,hurried,1,last,(left),savings,0,38.00
+714,A,hurried,1,last,I paid all of it,nothing,1,0.00
+714,A,hurried,2,when,Within a year,savings,0,38.00
+714,A,hurried,3,why,I always pay it all,nothing,1,0.00
+714,A,hurried,4,full,Yes,nothing,1,0.00
+714,A,hurried,5,late,No,nothing,1,0.00
+714,A,hurried,6,which,To the card with the highest rate,nothing,1,0.00
+715,C,patient,1,last,I paid part of it,savings,0,277.20
+715,C,patient,2,savings,Yes,savings,0,277.20
+715,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+715,C,patient,4,which,I only owe on one card,pay_all,1,0.00
+716,A,hurried,1,last,I paid the minimum,three_year,0,38.00
+716,A,hurried,2,savings,Yes,savings,0,38.00
+716,A,hurried,3,when,There's nothing to pay off,savings,0,38.00
+716,A,hurried,4,why,I always pay it all,savings,0,38.00
+716,A,hurried,5,full,Yes,savings,0,38.00
+716,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+716,A,hurried,7,late,(left),nothing,1,0.00
+717,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+717,E,hurried,2,savings,No,three_year,1,0.00
+717,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+717,E,hurried,4,when,(left),three_year,1,0.00
+718,D,patient,1,last,"I paid late, or not at all",counselor,0,917.64
+718,D,patient,2,when,Within a year,savings,1,0.00
+718,D,patient,3,late,No,savings,1,0.00
+718,D,patient,4,bills,Not hard,savings,1,0.00
+718,D,patient,5,why,It's what I usually pay,savings,1,0.00
+718,D,patient,6,deal,No,savings,1,0.00
+719,A,patient,1,last,(left),savings,0,38.00
+720,G,patient,1,last,I paid part of it,savings,0,298.40
+720,G,patient,2,savings,No,lower_rate,1,0.00
+720,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+720,G,patient,4,when,Within a year,lower_rate,1,0.00
+720,G,patient,5,deal,No,lower_rate,1,0.00
+720,G,patient,6,late,No,lower_rate,1,0.00
+721,E,hurried,1,last,(left),savings,0,349.95
+722,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+722,E,hurried,2,savings,(left),three_year,1,0.00
+723,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+723,H,patient,2,when,It'll take longer,counselor,1,0.00
+723,H,patient,3,bills,Very hard,counselor,1,0.00
+724,E,patient,1,last,I paid the minimum,three_year,1,0.00
+724,E,patient,2,savings,No,three_year,1,0.00
+724,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+724,E,patient,4,when,It'll take longer,three_year,1,0.00
+725,G,patient,1,last,(left),savings,0,298.40
+726,G,hurried,1,last,(left),savings,0,298.40
+727,A,hurried,1,last,I paid all of it,nothing,1,0.00
+727,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+727,A,hurried,3,full,No,savings,0,38.00
+727,A,hurried,4,why,I always pay it all,nothing,1,0.00
+727,A,hurried,5,late,No,nothing,1,0.00
+728,E,patient,1,last,I paid the minimum,three_year,1,0.00
+728,E,patient,2,savings,No,three_year,1,0.00
+728,E,patient,3,bills,Not hard,three_year,1,0.00
+728,E,patient,4,why,(left),three_year,1,0.00
+729,A,hurried,1,last,I paid all of it,nothing,1,0.00
+729,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+729,A,hurried,3,full,Yes,nothing,1,0.00
+730,E,patient,1,last,I paid the minimum,three_year,1,0.00
+730,E,patient,2,savings,No,three_year,1,0.00
+730,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+730,E,patient,4,when,It'll take longer,three_year,1,0.00
+731,G,patient,1,last,I paid part of it,savings,0,298.40
+731,G,patient,2,savings,No,lower_rate,1,0.00
+731,G,patient,3,why,I always pay it all,lower_rate,1,0.00
+731,G,patient,4,when,Within a year,lower_rate,1,0.00
+732,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+732,D,hurried,2,savings,Yes,savings,1,0.00
+732,D,hurried,3,when,It'll take longer,savings,1,0.00
+732,D,hurried,4,bills,Not hard,savings,1,0.00
+733,E,hurried,1,last,I paid part of it,savings,0,349.95
+733,E,hurried,2,savings,(left),savings,0,349.95
+734,I,hurried,1,last,I paid the minimum,three_year,0,192.83
+734,I,hurried,2,savings,Yes,savings,0,192.83
+734,I,hurried,3,when,There's nothing to pay off,savings,0,192.83
+734,I,hurried,4,why,It was all I could pay,savings,0,192.83
+735,A,patient,1,last,(left),savings,0,38.00
+736,A,patient,1,last,I paid all of it,nothing,1,0.00
+736,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+736,A,patient,3,full,Yes,nothing,1,0.00
+737,F,patient,1,last,I paid all of it,nothing,0,8.72
+737,F,patient,2,when,Within a year,savings,0,46.72
+737,F,patient,3,why,It's what I usually pay,savings,0,46.72
+737,F,patient,4,savings,No,three_year,0,46.72
+737,F,patient,5,late,No,lower_rate,0,46.72
+737,F,patient,6,deal,No,lower_rate,0,46.72
+737,F,patient,7,full,No,lower_rate,0,46.72
+737,F,patient,8,which,I spread it around,three_year,0,46.72
+737,F,patient,9,bills,Not hard,savings,0,46.72
+738,G,patient,1,last,I paid part of it,savings,0,298.40
+738,G,patient,2,savings,No,lower_rate,1,0.00
+738,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+738,G,patient,4,when,There's nothing to pay off,lower_rate,1,0.00
+738,G,patient,5,full,No,lower_rate,1,0.00
+738,G,patient,6,which,I only owe on one card,lower_rate,1,0.00
+739,A,hurried,1,last,(left),savings,0,38.00
+740,A,hurried,1,last,I paid all of it,nothing,1,0.00
+740,A,hurried,2,when,(left),nothing,1,0.00
+741,A,patient,1,last,I paid all of it,nothing,1,0.00
+741,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+741,A,patient,3,full,Yes,nothing,1,0.00
+742,A,hurried,1,last,I paid all of it,nothing,1,0.00
+742,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+742,A,hurried,3,full,No,savings,0,38.00
+742,A,hurried,4,why,I always pay it all,nothing,1,0.00
+742,A,hurried,5,late,No,nothing,1,0.00
+743,A,hurried,1,last,I paid the minimum,three_year,0,38.00
+743,A,hurried,2,savings,Yes,savings,0,38.00
+743,A,hurried,3,when,There's nothing to pay off,savings,0,38.00
+743,A,hurried,4,why,I always pay it all,savings,0,38.00
+743,A,hurried,5,full,Yes,savings,0,38.00
+743,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+743,A,hurried,7,late,No,nothing,1,0.00
+744,E,hurried,1,last,(left),savings,0,349.95
+745,A,patient,1,last,I paid all of it,nothing,1,0.00
+745,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+745,A,patient,3,full,Yes,nothing,1,0.00
+746,A,patient,1,last,I paid all of it,nothing,1,0.00
+746,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+746,A,patient,3,full,Yes,nothing,1,0.00
+747,C,patient,1,last,I paid part of it,savings,0,277.20
+747,C,patient,2,savings,Yes,savings,0,277.20
+747,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+747,C,patient,4,which,I only owe on one card,pay_all,1,0.00
+748,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+748,E,hurried,2,savings,(left),three_year,1,0.00
+749,A,patient,1,last,I paid all of it,nothing,1,0.00
+749,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+749,A,patient,3,full,Yes,nothing,1,0.00
+750,A,patient,1,last,I paid all of it,nothing,1,0.00
+750,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+750,A,patient,3,full,Yes,nothing,1,0.00
+751,H,patient,1,last,I paid part of it,savings,0,275.33
+751,H,patient,2,savings,No,lower_rate,0,275.33
+751,H,patient,3,why,It was all I could pay,lower_rate,0,275.33
+751,H,patient,4,when,It'll take longer,counselor,1,0.00
+751,H,patient,5,bills,Very hard,counselor,1,0.00
+752,A,patient,1,last,I paid all of it,nothing,1,0.00
+752,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+752,A,patient,3,full,Yes,nothing,1,0.00
+753,A,patient,1,last,I paid all of it,nothing,1,0.00
+753,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+753,A,patient,3,full,Yes,nothing,1,0.00
+754,A,hurried,1,last,I paid all of it,nothing,1,0.00
+754,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+754,A,hurried,3,full,Yes,nothing,1,0.00
+755,B,patient,1,last,"I paid late, or not at all",counselor,0,99.20
+755,B,patient,2,when,There's nothing to pay off,savings,0,99.20
+755,B,patient,3,late,Yes,autopay,1,0.00
+755,B,patient,4,why,I always pay it all,autopay,1,0.00
+756,A,hurried,1,last,(left),savings,0,38.00
+757,C,patient,1,last,I paid part of it,savings,0,277.20
+757,C,patient,2,savings,Yes,savings,0,277.20
+757,C,patient,3,why,It's what I usually pay,savings,0,277.20
+758,A,hurried,1,last,I paid all of it,nothing,1,0.00
+758,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+758,A,hurried,3,full,Yes,nothing,1,0.00
+759,A,patient,1,last,I paid all of it,nothing,1,0.00
+759,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+759,A,patient,3,full,Yes,nothing,1,0.00
+760,H,patient,1,last,I paid the minimum,three_year,0,275.33
+760,H,patient,2,savings,No,three_year,0,275.33
+760,H,patient,3,bills,Very hard,counselor,1,0.00
+760,H,patient,4,why,It's what I usually pay,counselor,1,0.00
+760,H,patient,5,when,It'll take longer,counselor,1,0.00
+760,H,patient,6,late,Yes,counselor,1,0.00
+761,A,patient,1,last,(left),savings,0,38.00
+762,A,hurried,1,last,(left),savings,0,38.00
+763,A,hurried,1,last,I paid all of it,nothing,1,0.00
+763,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+763,A,hurried,3,full,Yes,nothing,1,0.00
+764,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+764,H,patient,2,when,It'll take longer,counselor,1,0.00
+764,H,patient,3,bills,Very hard,counselor,1,0.00
+765,A,hurried,1,last,I paid all of it,nothing,1,0.00
+765,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+765,A,hurried,3,full,Yes,nothing,1,0.00
+766,A,patient,1,last,I paid all of it,nothing,1,0.00
+766,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+766,A,patient,3,full,Yes,nothing,1,0.00
+767,E,hurried,1,last,(left),savings,0,349.95
+768,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+768,H,hurried,2,savings,No,three_year,0,275.33
+768,H,hurried,3,bills,(left),three_year,0,275.33
+769,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+769,E,hurried,2,savings,Yes,savings,0,349.95
+769,E,hurried,3,when,(left),savings,0,349.95
+770,A,hurried,1,last,(left),savings,0,38.00
+771,A,patient,1,last,I paid all of it,nothing,1,0.00
+771,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+771,A,patient,3,full,Yes,nothing,1,0.00
+772,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+772,H,patient,2,when,Within a year,savings,0,275.33
+772,H,patient,3,late,Yes,counselor,1,0.00
+772,H,patient,4,savings,No,counselor,1,0.00
+772,H,patient,5,why,It was all I could pay,counselor,1,0.00
+773,A,hurried,1,last,I paid all of it,nothing,1,0.00
+773,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+773,A,hurried,3,full,Yes,nothing,1,0.00
+774,A,patient,1,last,(left),savings,0,38.00
+775,B,patient,1,last,I paid all of it,nothing,0,61.20
+775,B,patient,2,when,Within a year,savings,0,99.20
+775,B,patient,3,why,I always pay it all,nothing,0,61.20
+775,B,patient,4,full,Yes,nothing,0,61.20
+775,B,patient,5,late,Yes,autopay,1,0.00
+775,B,patient,6,which,To the card with the highest rate,savings,0,99.20
+775,B,patient,7,savings,No,autopay,1,0.00
+776,D,patient,1,last,(left),savings,1,0.00
+777,B,hurried,1,last,I paid all of it,nothing,0,61.20
+777,B,hurried,2,when,There's nothing to pay off,nothing,0,61.20
+777,B,hurried,3,full,Yes,nothing,0,61.20
+778,D,hurried,1,last,"I paid late, or not at all",counselor,0,917.64
+778,D,hurried,2,when,Within a year,savings,1,0.00
+778,D,hurried,3,late,No,savings,1,0.00
+778,D,hurried,4,bills,Somewhat hard,savings,1,0.00
+778,D,hurried,5,savings,(left),savings,1,0.00
+779,A,patient,1,last,I paid all of it,nothing,1,0.00
+779,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+779,A,patient,3,full,Yes,nothing,1,0.00
+780,F,patient,1,last,I paid part of it,savings,0,46.72
+780,F,patient,2,savings,No,lower_rate,0,46.72
+780,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+780,F,patient,4,when,It'll take longer,counselor,0,46.72
+780,F,patient,5,bills,Somewhat hard,lower_rate,0,46.72
+780,F,patient,6,deal,No,lower_rate,0,46.72
+780,F,patient,7,late,No,lower_rate,0,46.72
+781,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+781,D,hurried,2,savings,(left),three_year,0,573.87
+782,D,hurried,1,last,(left),savings,1,0.00
+783,E,patient,1,last,I paid part of it,savings,0,349.95
+783,E,patient,2,savings,No,lower_rate,0,349.95
+783,E,patient,3,why,It's what I usually pay,lower_rate,0,349.95
+783,E,patient,4,when,Within a year,lower_rate,0,349.95
+783,E,patient,5,deal,No,lower_rate,0,349.95
+783,E,patient,6,late,Yes,lower_rate,0,349.95
+783,E,patient,7,which,I only owe on one card,lower_rate,0,349.95
+784,A,patient,1,last,I paid all of it,nothing,1,0.00
+784,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+784,A,patient,3,full,Yes,nothing,1,0.00
+785,A,hurried,1,last,I paid all of it,nothing,1,0.00
+785,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+785,A,hurried,3,full,Yes,nothing,1,0.00
+786,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+786,E,hurried,2,savings,No,three_year,1,0.00
+786,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+786,E,hurried,4,when,Within a year,three_year,1,0.00
+786,E,hurried,5,deal,(left),three_year,1,0.00
+787,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+787,D,hurried,2,savings,Yes,savings,1,0.00
+787,D,hurried,3,when,It'll take longer,savings,1,0.00
+787,D,hurried,4,bills,Somewhat hard,savings,1,0.00
+787,D,hurried,5,late,No,savings,1,0.00
+788,A,patient,1,last,I paid all of it,nothing,1,0.00
+788,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+788,A,patient,3,full,Yes,nothing,1,0.00
+789,H,patient,1,last,(left),savings,0,275.33
+790,G,patient,1,last,I paid all of it,nothing,0,260.40
+790,G,patient,2,when,Within a year,savings,0,298.40
+790,G,patient,3,why,It was all I could pay,savings,0,298.40
+790,G,patient,4,savings,No,lower_rate,1,0.00
+790,G,patient,5,bills,Not hard,lower_rate,1,0.00
+791,A,hurried,1,last,I paid all of it,nothing,1,0.00
+791,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+791,A,hurried,3,full,Yes,nothing,1,0.00
+792,A,patient,1,last,I paid all of it,nothing,1,0.00
+792,A,patient,2,when,Within a year,savings,0,38.00
+792,A,patient,3,why,I always pay it all,nothing,1,0.00
+792,A,patient,4,full,Yes,nothing,1,0.00
+792,A,patient,5,late,(left),nothing,1,0.00
+793,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+793,H,patient,2,when,Within a year,savings,0,275.33
+793,H,patient,3,late,Yes,counselor,1,0.00
+793,H,patient,4,savings,No,counselor,1,0.00
+793,H,patient,5,why,It was all I could pay,counselor,1,0.00
+794,D,hurried,1,last,I paid part of it,savings,1,0.00
+794,D,hurried,2,savings,Yes,savings,1,0.00
+794,D,hurried,3,why,(left),savings,1,0.00
+795,C,hurried,1,last,(left),savings,0,277.20
+796,A,patient,1,last,I paid all of it,nothing,1,0.00
+796,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+796,A,patient,3,full,Yes,nothing,1,0.00
+797,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+797,E,hurried,2,savings,No,three_year,1,0.00
+797,E,hurried,3,bills,Not hard,three_year,1,0.00
+797,E,hurried,4,why,It's what I usually pay,three_year,1,0.00
+797,E,hurried,5,when,It'll take longer,three_year,1,0.00
+798,A,hurried,1,last,I paid all of it,nothing,1,0.00
+798,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+798,A,hurried,3,full,Yes,nothing,1,0.00
+799,E,patient,1,last,I paid part of it,savings,0,349.95
+799,E,patient,2,savings,No,lower_rate,0,349.95
+799,E,patient,3,why,It's what I usually pay,lower_rate,0,349.95
+799,E,patient,4,when,It'll take longer,three_year,1,0.00
+799,E,patient,5,deal,Yes,deadline,0,349.95
+799,E,patient,6,bills,Somewhat hard,deadline,0,349.95
+800,E,patient,1,last,I paid the minimum,three_year,1,0.00
+800,E,patient,2,savings,(left),three_year,1,0.00
+801,D,patient,1,last,I paid the minimum,three_year,0,573.87
+801,D,patient,2,savings,Yes,savings,1,0.00
+801,D,patient,3,when,Within a year,savings,1,0.00
+802,D,patient,1,last,I paid part of it,savings,1,0.00
+802,D,patient,2,savings,Yes,savings,1,0.00
+802,D,patient,3,why,It was all I could pay,savings,1,0.00
+802,D,patient,4,late,Yes,savings,1,0.00
+802,D,patient,5,when,Within a year,savings,1,0.00
+803,B,hurried,1,last,(left),savings,0,99.20
+804,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+804,H,patient,2,when,(left),counselor,1,0.00
+805,D,hurried,1,last,"I paid late, or not at all",counselor,0,917.64
+805,D,hurried,2,when,There's nothing to pay off,savings,1,0.00
+805,D,hurried,3,late,No,savings,1,0.00
+805,D,hurried,4,why,It was all I could pay,savings,1,0.00
+805,D,hurried,5,bills,Somewhat hard,savings,1,0.00
+805,D,hurried,6,savings,Yes,savings,1,0.00
+806,H,patient,1,last,I paid part of it,savings,0,275.33
+806,H,patient,2,savings,No,lower_rate,0,275.33
+806,H,patient,3,why,I always pay it all,lower_rate,0,275.33
+806,H,patient,4,when,It'll take longer,savings,0,275.33
+806,H,patient,5,bills,Very hard,counselor,1,0.00
+807,A,patient,1,last,I paid all of it,nothing,1,0.00
+807,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+807,A,patient,3,full,Yes,nothing,1,0.00
+808,A,patient,1,last,I paid all of it,nothing,1,0.00
+808,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+808,A,patient,3,full,Yes,nothing,1,0.00
+809,G,patient,1,last,I paid part of it,savings,0,298.40
+809,G,patient,2,savings,No,lower_rate,1,0.00
+809,G,patient,3,why,It's what I usually pay,lower_rate,1,0.00
+809,G,patient,4,when,Within a year,lower_rate,1,0.00
+809,G,patient,5,deal,No,lower_rate,1,0.00
+809,G,patient,6,late,No,lower_rate,1,0.00
+810,A,hurried,1,last,(left),savings,0,38.00
+811,D,patient,1,last,I paid part of it,savings,1,0.00
+811,D,patient,2,savings,Yes,savings,1,0.00
+811,D,patient,3,why,It's what I usually pay,savings,1,0.00
+812,A,hurried,1,last,I paid all of it,nothing,1,0.00
+812,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+812,A,hurried,3,full,Yes,nothing,1,0.00
+813,A,patient,1,last,I paid all of it,nothing,1,0.00
+813,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+813,A,patient,3,full,Yes,nothing,1,0.00
+814,D,patient,1,last,I paid part of it,savings,1,0.00
+814,D,patient,2,savings,Yes,savings,1,0.00
+814,D,patient,3,why,It was all I could pay,savings,1,0.00
+814,D,patient,4,late,No,savings,1,0.00
+815,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+815,D,hurried,2,savings,Yes,savings,1,0.00
+815,D,hurried,3,when,It'll take longer,savings,1,0.00
+815,D,hurried,4,bills,(left),savings,1,0.00
+816,D,hurried,1,last,I paid part of it,savings,1,0.00
+816,D,hurried,2,savings,Yes,savings,1,0.00
+816,D,hurried,3,why,I always pay it all,savings,1,0.00
+817,A,patient,1,last,I paid all of it,nothing,1,0.00
+817,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+817,A,patient,3,full,Yes,nothing,1,0.00
+818,A,hurried,1,last,I paid all of it,nothing,1,0.00
+818,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+818,A,hurried,3,full,Yes,nothing,1,0.00
+819,D,patient,1,last,I paid all of it,nothing,0,879.64
+819,D,patient,2,when,Within a year,savings,1,0.00
+819,D,patient,3,why,It's what I usually pay,savings,1,0.00
+819,D,patient,4,savings,Yes,savings,1,0.00
+820,E,patient,1,last,I paid the minimum,three_year,1,0.00
+820,E,patient,2,savings,No,three_year,1,0.00
+820,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+820,E,patient,4,when,It'll take longer,three_year,1,0.00
+821,A,hurried,1,last,(left),savings,0,38.00
+822,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+822,H,hurried,2,savings,No,three_year,0,275.33
+822,H,hurried,3,bills,Very hard,counselor,1,0.00
+822,H,hurried,4,why,It's what I usually pay,counselor,1,0.00
+822,H,hurried,5,when,Within a year,three_year,0,275.33
+822,H,hurried,6,late,Yes,three_year,0,275.33
+822,H,hurried,7,which,To the card with the highest rate,three_year,0,275.33
+823,A,patient,1,last,I paid all of it,nothing,1,0.00
+823,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+823,A,patient,3,full,Yes,nothing,1,0.00
+824,H,hurried,1,last,(left),savings,0,275.33
+825,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+825,H,patient,2,when,It'll take longer,counselor,1,0.00
+825,H,patient,3,bills,(left),counselor,1,0.00
+826,A,patient,1,last,(left),savings,0,38.00
+827,D,patient,1,last,I paid the minimum,three_year,0,573.87
+827,D,patient,2,savings,Yes,savings,1,0.00
+827,D,patient,3,when,There's nothing to pay off,savings,1,0.00
+827,D,patient,4,why,It's what I usually pay,savings,1,0.00
+828,A,patient,1,last,I paid all of it,nothing,1,0.00
+828,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+828,A,patient,3,full,Yes,nothing,1,0.00
+829,A,patient,1,last,I paid all of it,nothing,1,0.00
+829,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+829,A,patient,3,full,Yes,nothing,1,0.00
+830,A,hurried,1,last,I paid all of it,nothing,1,0.00
+830,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+830,A,hurried,3,full,Yes,nothing,1,0.00
+831,D,patient,1,last,I paid the minimum,three_year,0,573.87
+831,D,patient,2,savings,Yes,savings,1,0.00
+831,D,patient,3,when,It'll take longer,savings,1,0.00
+831,D,patient,4,bills,Not hard,savings,1,0.00
+832,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+832,E,hurried,2,savings,No,three_year,1,0.00
+832,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+832,E,hurried,4,when,It'll take longer,three_year,1,0.00
+833,A,hurried,1,last,I paid all of it,nothing,1,0.00
+833,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+833,A,hurried,3,full,Yes,nothing,1,0.00
+834,H,hurried,1,last,(left),savings,0,275.33
+835,G,patient,1,last,I paid part of it,savings,0,298.40
+835,G,patient,2,savings,No,lower_rate,1,0.00
+835,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+835,G,patient,4,when,Within a year,lower_rate,1,0.00
+835,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+836,A,patient,1,last,I paid all of it,nothing,1,0.00
+836,A,patient,2,when,Within a year,savings,0,38.00
+836,A,patient,3,why,I always pay it all,nothing,1,0.00
+836,A,patient,4,full,Yes,nothing,1,0.00
+836,A,patient,5,late,No,nothing,1,0.00
+836,A,patient,6,which,I only owe on one card,nothing,1,0.00
+837,C,patient,1,last,I paid part of it,savings,0,277.20
+837,C,patient,2,savings,No,lower_rate,0,277.20
+837,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+837,C,patient,4,late,No,pay_all,1,0.00
+838,B,patient,1,last,I paid all of it,nothing,0,61.20
+838,B,patient,2,when,There's nothing to pay off,nothing,0,61.20
+838,B,patient,3,full,Yes,nothing,0,61.20
+839,F,hurried,1,last,I paid part of it,savings,0,46.72
+839,F,hurried,2,savings,No,lower_rate,0,46.72
+839,F,hurried,3,why,(left),lower_rate,0,46.72
+840,A,patient,1,last,I paid all of it,nothing,1,0.00
+840,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+840,A,patient,3,full,Yes,nothing,1,0.00
+841,A,hurried,1,last,I paid all of it,nothing,1,0.00
+841,A,hurried,2,when,It'll take longer,savings,0,38.00
+841,A,hurried,3,why,I always pay it all,nothing,1,0.00
+841,A,hurried,4,full,Yes,nothing,1,0.00
+841,A,hurried,5,late,No,nothing,1,0.00
+841,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+842,C,hurried,1,last,I paid part of it,savings,0,277.20
+842,C,hurried,2,savings,Yes,savings,0,277.20
+842,C,hurried,3,why,I left some to help my score,pay_all,1,0.00
+842,C,hurried,4,which,I only owe on one card,pay_all,1,0.00
+843,A,patient,1,last,I paid all of it,nothing,1,0.00
+843,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+843,A,patient,3,full,Yes,nothing,1,0.00
+844,D,hurried,1,last,I paid all of it,nothing,0,879.64
+844,D,hurried,2,when,(left),nothing,0,879.64
+845,A,patient,1,last,I paid all of it,nothing,1,0.00
+845,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+845,A,patient,3,full,Yes,nothing,1,0.00
+846,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+846,E,hurried,2,savings,No,three_year,1,0.00
+846,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+846,E,hurried,4,when,It'll take longer,three_year,1,0.00
+847,A,hurried,1,last,(left),savings,0,38.00
+848,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+848,E,hurried,2,savings,(left),three_year,1,0.00
+849,G,patient,1,last,I paid part of it,savings,0,298.40
+849,G,patient,2,savings,No,lower_rate,1,0.00
+849,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+849,G,patient,4,when,There's nothing to pay off,lower_rate,1,0.00
+849,G,patient,5,late,No,lower_rate,1,0.00
+850,A,patient,1,last,I paid all of it,nothing,1,0.00
+850,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+850,A,patient,3,full,Yes,nothing,1,0.00
+851,E,patient,1,last,I paid the minimum,three_year,1,0.00
+851,E,patient,2,savings,(left),three_year,1,0.00
+852,A,patient,1,last,I paid all of it,nothing,1,0.00
+852,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+852,A,patient,3,full,Yes,nothing,1,0.00
+853,H,hurried,1,last,I paid the minimum,three_year,0,275.33
+853,H,hurried,2,savings,(left),three_year,0,275.33
+854,A,hurried,1,last,I paid all of it,nothing,1,0.00
+854,A,hurried,2,when,(left),nothing,1,0.00
+855,A,patient,1,last,I paid all of it,nothing,1,0.00
+855,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+855,A,patient,3,full,Yes,nothing,1,0.00
+856,A,hurried,1,last,I paid all of it,nothing,1,0.00
+856,A,hurried,2,when,Within a year,savings,0,38.00
+856,A,hurried,3,why,I always pay it all,nothing,1,0.00
+856,A,hurried,4,full,Yes,nothing,1,0.00
+856,A,hurried,5,late,No,nothing,1,0.00
+856,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+857,F,patient,1,last,I paid part of it,savings,0,46.72
+857,F,patient,2,savings,No,lower_rate,0,46.72
+857,F,patient,3,why,It's what I usually pay,lower_rate,0,46.72
+857,F,patient,4,when,Within a year,lower_rate,0,46.72
+857,F,patient,5,deal,No,lower_rate,0,46.72
+857,F,patient,6,late,No,lower_rate,0,46.72
+858,A,patient,1,last,I paid all of it,nothing,1,0.00
+858,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+858,A,patient,3,full,Yes,nothing,1,0.00
+859,A,patient,1,last,I paid all of it,nothing,1,0.00
+859,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+859,A,patient,3,full,Yes,nothing,1,0.00
+860,I,hurried,1,last,I paid part of it,savings,0,192.83
+860,I,hurried,2,savings,No,lower_rate,0,192.83
+860,I,hurried,3,why,It's what I usually pay,lower_rate,0,192.83
+860,I,hurried,4,when,Within a year,lower_rate,0,192.83
+860,I,hurried,5,deal,Yes,deadline,1,0.00
+861,D,hurried,1,last,I paid part of it,savings,1,0.00
+861,D,hurried,2,savings,Yes,savings,1,0.00
+861,D,hurried,3,why,It was all I could pay,savings,1,0.00
+861,D,hurried,4,late,No,savings,1,0.00
+862,G,hurried,1,last,I paid all of it,nothing,0,260.40
+862,G,hurried,2,when,(left),nothing,0,260.40
+863,B,hurried,1,last,"I paid late, or not at all",counselor,0,99.20
+863,B,hurried,2,when,There's nothing to pay off,savings,0,99.20
+863,B,hurried,3,late,Yes,autopay,1,0.00
+863,B,hurried,4,why,I left some to help my score,autopay,1,0.00
+863,B,hurried,5,full,(left),autopay,1,0.00
+864,A,hurried,1,last,I paid all of it,nothing,1,0.00
+864,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+864,A,hurried,3,full,No,savings,0,38.00
+864,A,hurried,4,why,I always pay it all,nothing,1,0.00
+864,A,hurried,5,late,No,nothing,1,0.00
+865,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+865,E,hurried,2,savings,No,three_year,1,0.00
+865,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+865,E,hurried,4,when,It'll take longer,three_year,1,0.00
+866,D,patient,1,last,(left),savings,1,0.00
+867,A,hurried,1,last,(left),savings,0,38.00
+868,E,patient,1,last,I paid the minimum,three_year,1,0.00
+868,E,patient,2,savings,No,three_year,1,0.00
+868,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+868,E,patient,4,when,Within a year,three_year,1,0.00
+868,E,patient,5,deal,No,three_year,1,0.00
+869,D,patient,1,last,I paid part of it,savings,1,0.00
+869,D,patient,2,savings,Yes,savings,1,0.00
+869,D,patient,3,why,It was all I could pay,savings,1,0.00
+869,D,patient,4,late,No,savings,1,0.00
+870,A,hurried,1,last,I paid all of it,nothing,1,0.00
+870,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+870,A,hurried,3,full,Yes,nothing,1,0.00
+871,A,patient,1,last,I paid all of it,nothing,1,0.00
+871,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+871,A,patient,3,full,No,savings,0,38.00
+871,A,patient,4,why,I always pay it all,nothing,1,0.00
+871,A,patient,5,late,No,nothing,1,0.00
+872,F,hurried,1,last,I paid part of it,savings,0,46.72
+872,F,hurried,2,savings,(left),savings,0,46.72
+873,G,hurried,1,last,I paid part of it,savings,0,298.40
+873,G,hurried,2,savings,No,lower_rate,1,0.00
+873,G,hurried,3,why,It was all I could pay,lower_rate,1,0.00
+873,G,hurried,4,when,Within a year,lower_rate,1,0.00
+873,G,hurried,5,bills,Somewhat hard,lower_rate,1,0.00
+874,D,hurried,1,last,I paid part of it,savings,1,0.00
+874,D,hurried,2,savings,Yes,savings,1,0.00
+874,D,hurried,3,why,It's what I usually pay,savings,1,0.00
+875,A,hurried,1,last,I paid all of it,nothing,1,0.00
+875,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+875,A,hurried,3,full,(left),nothing,1,0.00
+876,G,patient,1,last,I paid part of it,savings,0,298.40
+876,G,patient,2,savings,No,lower_rate,1,0.00
+876,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+876,G,patient,4,when,Within a year,lower_rate,1,0.00
+876,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+877,H,hurried,1,last,I paid part of it,savings,0,275.33
+877,H,hurried,2,savings,Yes,savings,0,275.33
+877,H,hurried,3,why,It was all I could pay,savings,0,275.33
+877,H,hurried,4,late,Yes,savings,0,275.33
+877,H,hurried,5,when,Within a year,savings,0,275.33
+878,A,patient,1,last,I paid all of it,nothing,1,0.00
+878,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+878,A,patient,3,full,Yes,nothing,1,0.00
+879,H,hurried,1,last,I paid part of it,savings,0,275.33
+879,H,hurried,2,savings,No,lower_rate,0,275.33
+879,H,hurried,3,why,It's what I usually pay,lower_rate,0,275.33
+879,H,hurried,4,when,It'll take longer,three_year,0,275.33
+879,H,hurried,5,deal,Yes,deadline,0,275.33
+879,H,hurried,6,bills,(left),deadline,0,275.33
+880,A,patient,1,last,I paid all of it,nothing,1,0.00
+880,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+880,A,patient,3,full,Yes,nothing,1,0.00
+881,A,patient,1,last,I paid part of it,savings,0,38.00
+881,A,patient,2,savings,Yes,savings,0,38.00
+881,A,patient,3,why,I always pay it all,savings,0,38.00
+882,A,patient,1,last,I paid all of it,nothing,1,0.00
+882,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+882,A,patient,3,full,Yes,nothing,1,0.00
+883,A,hurried,1,last,(left),savings,0,38.00
+884,A,patient,1,last,I paid all of it,nothing,1,0.00
+884,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+884,A,patient,3,full,Yes,nothing,1,0.00
+885,C,hurried,1,last,I paid part of it,savings,0,277.20
+885,C,hurried,2,savings,(left),savings,0,277.20
+886,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+886,E,hurried,2,savings,(left),three_year,1,0.00
+887,I,patient,1,last,I paid part of it,savings,0,192.83
+887,I,patient,2,savings,Yes,savings,0,192.83
+887,I,patient,3,why,It's what I usually pay,savings,0,192.83
+888,G,patient,1,last,I paid part of it,savings,0,298.40
+888,G,patient,2,savings,No,lower_rate,1,0.00
+888,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+888,G,patient,4,when,Within a year,lower_rate,1,0.00
+888,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+889,D,hurried,1,last,(left),savings,1,0.00
+890,A,hurried,1,last,I paid all of it,nothing,1,0.00
+890,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+890,A,hurried,3,full,Yes,nothing,1,0.00
+891,A,patient,1,last,I paid all of it,nothing,1,0.00
+891,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+891,A,patient,3,full,Yes,nothing,1,0.00
+892,I,patient,1,last,I paid the minimum,three_year,0,192.83
+892,I,patient,2,savings,(left),three_year,0,192.83
+893,H,patient,1,last,I paid the minimum,three_year,0,275.33
+893,H,patient,2,savings,No,three_year,0,275.33
+893,H,patient,3,bills,Very hard,counselor,1,0.00
+893,H,patient,4,why,It was all I could pay,counselor,1,0.00
+894,I,hurried,1,last,(left),savings,0,192.83
+895,A,hurried,1,last,I paid all of it,nothing,1,0.00
+895,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+895,A,hurried,3,full,Yes,nothing,1,0.00
+896,D,hurried,1,last,I paid part of it,savings,1,0.00
+896,D,hurried,2,savings,(left),savings,1,0.00
+897,F,hurried,1,last,I paid part of it,savings,0,46.72
+897,F,hurried,2,savings,No,lower_rate,0,46.72
+897,F,hurried,3,why,It was all I could pay,lower_rate,0,46.72
+897,F,hurried,4,when,It'll take longer,counselor,0,46.72
+897,F,hurried,5,bills,Not hard,lower_rate,0,46.72
+897,F,hurried,6,deal,No,lower_rate,0,46.72
+898,A,patient,1,last,I paid all of it,nothing,1,0.00
+898,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+898,A,patient,3,full,Yes,nothing,1,0.00
+899,A,hurried,1,last,I paid all of it,nothing,1,0.00
+899,A,hurried,2,when,(left),nothing,1,0.00
+900,A,patient,1,last,I paid all of it,nothing,1,0.00
+900,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+900,A,patient,3,full,Yes,nothing,1,0.00
+901,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+901,H,hurried,2,when,It'll take longer,counselor,1,0.00
+901,H,hurried,3,bills,Very hard,counselor,1,0.00
+902,E,patient,1,last,I paid part of it,savings,0,349.95
+902,E,patient,2,savings,No,lower_rate,0,349.95
+902,E,patient,3,why,(left),lower_rate,0,349.95
+903,I,patient,1,last,I paid part of it,savings,0,192.83
+903,I,patient,2,savings,No,lower_rate,0,192.83
+903,I,patient,3,why,It's what I usually pay,lower_rate,0,192.83
+903,I,patient,4,when,Within a year,lower_rate,0,192.83
+903,I,patient,5,deal,No,lower_rate,0,192.83
+903,I,patient,6,late,Yes,lower_rate,0,192.83
+903,I,patient,7,which,I spread it around,lower_rate,0,192.83
+903,I,patient,8,bills,Somewhat hard,three_year,0,192.83
+904,A,hurried,1,last,I paid all of it,nothing,1,0.00
+904,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+904,A,hurried,3,full,Yes,nothing,1,0.00
+905,A,hurried,1,last,I paid all of it,nothing,1,0.00
+905,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+905,A,hurried,3,full,Yes,nothing,1,0.00
+906,D,patient,1,last,I paid the minimum,three_year,0,573.87
+906,D,patient,2,savings,Yes,savings,1,0.00
+906,D,patient,3,when,Within a year,savings,1,0.00
+907,A,hurried,1,last,I paid all of it,nothing,1,0.00
+907,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+907,A,hurried,3,full,Yes,nothing,1,0.00
+908,A,hurried,1,last,I paid all of it,nothing,1,0.00
+908,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+908,A,hurried,3,full,(left),nothing,1,0.00
+909,A,patient,1,last,I paid all of it,nothing,1,0.00
+909,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+909,A,patient,3,full,Yes,nothing,1,0.00
+910,F,hurried,1,last,I paid part of it,savings,0,46.72
+910,F,hurried,2,savings,No,lower_rate,0,46.72
+910,F,hurried,3,why,It's what I usually pay,lower_rate,0,46.72
+910,F,hurried,4,when,It'll take longer,three_year,0,46.72
+910,F,hurried,5,deal,No,three_year,0,46.72
+910,F,hurried,6,bills,(left),three_year,0,46.72
+911,A,hurried,1,last,I paid all of it,nothing,1,0.00
+911,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+911,A,hurried,3,full,Yes,nothing,1,0.00
+912,E,hurried,1,last,(left),savings,0,349.95
+913,A,hurried,1,last,(left),savings,0,38.00
+914,F,patient,1,last,I paid part of it,savings,0,46.72
+914,F,patient,2,savings,No,lower_rate,0,46.72
+914,F,patient,3,why,(left),lower_rate,0,46.72
+915,C,hurried,1,last,(left),savings,0,277.20
+916,D,patient,1,last,I paid part of it,savings,1,0.00
+916,D,patient,2,savings,Yes,savings,1,0.00
+916,D,patient,3,why,It's what I usually pay,savings,1,0.00
+917,G,patient,1,last,I paid part of it,savings,0,298.40
+917,G,patient,2,savings,No,lower_rate,1,0.00
+917,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+917,G,patient,4,when,Within a year,lower_rate,1,0.00
+917,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+918,A,patient,1,last,I paid all of it,nothing,1,0.00
+918,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+918,A,patient,3,full,Yes,nothing,1,0.00
+919,C,patient,1,last,I paid all of it,nothing,0,239.20
+919,C,patient,2,when,Within a year,savings,0,277.20
+919,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+919,C,patient,4,which,I only owe on one card,pay_all,1,0.00
+919,C,patient,5,full,No,pay_all,1,0.00
+919,C,patient,6,late,No,pay_all,1,0.00
+920,H,patient,1,last,(left),savings,0,275.33
+921,A,hurried,1,last,I paid all of it,nothing,1,0.00
+921,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+921,A,hurried,3,full,Yes,nothing,1,0.00
+922,G,patient,1,last,I paid part of it,savings,0,298.40
+922,G,patient,2,savings,No,lower_rate,1,0.00
+922,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+922,G,patient,4,when,Within a year,lower_rate,1,0.00
+922,G,patient,5,bills,Very hard,counselor,0,298.40
+922,G,patient,6,late,No,lower_rate,1,0.00
+922,G,patient,7,which,I only owe on one card,lower_rate,1,0.00
+923,D,hurried,1,last,(left),savings,1,0.00
+924,E,hurried,1,last,"I paid late, or not at all",counselor,0,349.95
+924,E,hurried,2,when,Within a year,savings,0,349.95
+924,E,hurried,3,late,No,savings,0,349.95
+924,E,hurried,4,bills,Very hard,counselor,0,349.95
+924,E,hurried,5,savings,No,counselor,0,349.95
+925,H,hurried,1,last,"I paid late, or not at all",counselor,1,0.00
+925,H,hurried,2,when,Within a year,savings,0,275.33
+925,H,hurried,3,late,No,savings,0,275.33
+925,H,hurried,4,bills,Very hard,counselor,1,0.00
+925,H,hurried,5,savings,No,counselor,1,0.00
+926,F,patient,1,last,I paid part of it,savings,0,46.72
+926,F,patient,2,savings,No,lower_rate,0,46.72
+926,F,patient,3,why,It was all I could pay,lower_rate,0,46.72
+926,F,patient,4,when,Within a year,lower_rate,0,46.72
+926,F,patient,5,bills,Somewhat hard,lower_rate,0,46.72
+927,E,patient,1,last,I paid part of it,savings,0,349.95
+927,E,patient,2,savings,No,lower_rate,0,349.95
+927,E,patient,3,why,It's what I usually pay,lower_rate,0,349.95
+927,E,patient,4,when,It'll take longer,three_year,1,0.00
+927,E,patient,5,deal,No,three_year,1,0.00
+927,E,patient,6,bills,Somewhat hard,three_year,1,0.00
+928,D,hurried,1,last,(left),savings,1,0.00
+929,C,patient,1,last,I paid part of it,savings,0,277.20
+929,C,patient,2,savings,Yes,savings,0,277.20
+929,C,patient,3,why,I left some to help my score,pay_all,1,0.00
+929,C,patient,4,which,(left),pay_all,1,0.00
+930,A,hurried,1,last,I paid all of it,nothing,1,0.00
+930,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+930,A,hurried,3,full,Yes,nothing,1,0.00
+931,A,hurried,1,last,(left),savings,0,38.00
+932,A,hurried,1,last,I paid all of it,nothing,1,0.00
+932,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+932,A,hurried,3,full,(left),nothing,1,0.00
+933,D,hurried,1,last,I paid part of it,savings,1,0.00
+933,D,hurried,2,savings,(left),savings,1,0.00
+934,C,hurried,1,last,(left),savings,0,277.20
+935,I,patient,1,last,I paid part of it,savings,0,192.83
+935,I,patient,2,savings,No,lower_rate,0,192.83
+935,I,patient,3,why,It's what I usually pay,lower_rate,0,192.83
+935,I,patient,4,when,There's nothing to pay off,lower_rate,0,192.83
+935,I,patient,5,full,(left),lower_rate,0,192.83
+936,A,hurried,1,last,I paid all of it,nothing,1,0.00
+936,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+936,A,hurried,3,full,(left),nothing,1,0.00
+937,A,hurried,1,last,(left),savings,0,38.00
+938,G,hurried,1,last,(left),savings,0,298.40
+939,A,hurried,1,last,(left),savings,0,38.00
+940,D,hurried,1,last,I paid the minimum,three_year,0,573.87
+940,D,hurried,2,savings,Yes,savings,1,0.00
+940,D,hurried,3,when,It'll take longer,savings,1,0.00
+940,D,hurried,4,bills,Not hard,savings,1,0.00
+941,D,hurried,1,last,(left),savings,1,0.00
+942,E,patient,1,last,I paid the minimum,three_year,1,0.00
+942,E,patient,2,savings,Yes,savings,0,349.95
+942,E,patient,3,when,Within a year,savings,0,349.95
+943,A,hurried,1,last,(left),savings,0,38.00
+944,E,hurried,1,last,(left),savings,0,349.95
+945,A,patient,1,last,I paid all of it,nothing,1,0.00
+945,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+945,A,patient,3,full,Yes,nothing,1,0.00
+946,H,patient,1,last,"I paid late, or not at all",counselor,1,0.00
+946,H,patient,2,when,It'll take longer,counselor,1,0.00
+946,H,patient,3,bills,Very hard,counselor,1,0.00
+947,A,hurried,1,last,I paid all of it,nothing,1,0.00
+947,A,hurried,2,when,(left),nothing,1,0.00
+948,A,hurried,1,last,I paid all of it,nothing,1,0.00
+948,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+948,A,hurried,3,full,Yes,nothing,1,0.00
+949,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+949,E,hurried,2,savings,No,three_year,1,0.00
+949,E,hurried,3,bills,Somewhat hard,three_year,1,0.00
+949,E,hurried,4,when,Within a year,three_year,1,0.00
+949,E,hurried,5,deal,No,three_year,1,0.00
+950,E,patient,1,last,(left),savings,0,349.95
+951,G,patient,1,last,I paid part of it,savings,0,298.40
+951,G,patient,2,savings,No,lower_rate,1,0.00
+951,G,patient,3,why,It was all I could pay,lower_rate,1,0.00
+951,G,patient,4,when,Within a year,lower_rate,1,0.00
+951,G,patient,5,bills,Somewhat hard,lower_rate,1,0.00
+952,G,hurried,1,last,I paid part of it,savings,0,298.40
+952,G,hurried,2,savings,No,lower_rate,1,0.00
+952,G,hurried,3,why,It's what I usually pay,lower_rate,1,0.00
+952,G,hurried,4,when,Within a year,lower_rate,1,0.00
+952,G,hurried,5,deal,No,lower_rate,1,0.00
+952,G,hurried,6,late,Yes,lower_rate,1,0.00
+952,G,hurried,7,which,To the card with the highest rate,lower_rate,1,0.00
+952,G,hurried,8,bills,Not hard,lower_rate,1,0.00
+953,D,hurried,1,last,I paid part of it,savings,1,0.00
+953,D,hurried,2,savings,Yes,savings,1,0.00
+953,D,hurried,3,why,It was all I could pay,savings,1,0.00
+953,D,hurried,4,late,No,savings,1,0.00
+954,E,hurried,1,last,I paid the minimum,three_year,1,0.00
+954,E,hurried,2,savings,No,three_year,1,0.00
+954,E,hurried,3,bills,(left),three_year,1,0.00
+955,A,hurried,1,last,I paid all of it,nothing,1,0.00
+955,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+955,A,hurried,3,full,Yes,nothing,1,0.00
+956,D,hurried,1,last,I paid part of it,savings,1,0.00
+956,D,hurried,2,savings,(left),savings,1,0.00
+957,D,patient,1,last,I paid the minimum,three_year,0,573.87
+957,D,patient,2,savings,Yes,savings,1,0.00
+957,D,patient,3,when,Within a year,savings,1,0.00
+958,A,patient,1,last,I paid all of it,nothing,1,0.00
+958,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+958,A,patient,3,full,Yes,nothing,1,0.00
+959,D,hurried,1,last,I paid part of it,savings,1,0.00
+959,D,hurried,2,savings,Yes,savings,1,0.00
+959,D,hurried,3,why,I always pay it all,savings,1,0.00
+960,A,patient,1,last,I paid all of it,nothing,1,0.00
+960,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+960,A,patient,3,full,Yes,nothing,1,0.00
+961,A,hurried,1,last,I paid all of it,nothing,1,0.00
+961,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+961,A,hurried,3,full,Yes,nothing,1,0.00
+962,G,hurried,1,last,I paid part of it,savings,0,298.40
+962,G,hurried,2,savings,(left),savings,0,298.40
+963,D,hurried,1,last,(left),savings,1,0.00
+964,A,hurried,1,last,I paid all of it,nothing,1,0.00
+964,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+964,A,hurried,3,full,No,savings,0,38.00
+964,A,hurried,4,why,I always pay it all,nothing,1,0.00
+964,A,hurried,5,late,No,nothing,1,0.00
+965,B,hurried,1,last,I paid all of it,nothing,0,61.20
+965,B,hurried,2,when,There's nothing to pay off,nothing,0,61.20
+965,B,hurried,3,full,Yes,nothing,0,61.20
+966,D,hurried,1,last,I paid part of it,savings,1,0.00
+966,D,hurried,2,savings,(left),savings,1,0.00
+967,D,hurried,1,last,(left),savings,1,0.00
+968,A,patient,1,last,I paid all of it,nothing,1,0.00
+968,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+968,A,patient,3,full,Yes,nothing,1,0.00
+969,F,hurried,1,last,(left),savings,0,46.72
+970,G,hurried,1,last,I paid all of it,nothing,0,260.40
+970,G,hurried,2,when,There's nothing to pay off,nothing,0,260.40
+970,G,hurried,3,full,No,savings,0,298.40
+970,G,hurried,4,why,I always pay it all,nothing,0,260.40
+970,G,hurried,5,late,(left),nothing,0,260.40
+971,A,patient,1,last,I paid all of it,nothing,1,0.00
+971,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+971,A,patient,3,full,Yes,nothing,1,0.00
+972,D,hurried,1,last,I paid part of it,savings,1,0.00
+972,D,hurried,2,savings,Yes,savings,1,0.00
+972,D,hurried,3,why,(left),savings,1,0.00
+973,E,hurried,1,last,(left),savings,0,349.95
+974,I,hurried,1,last,I paid part of it,savings,0,192.83
+974,I,hurried,2,savings,No,lower_rate,0,192.83
+974,I,hurried,3,why,(left),lower_rate,0,192.83
+975,C,hurried,1,last,I paid part of it,savings,0,277.20
+975,C,hurried,2,savings,Yes,savings,0,277.20
+975,C,hurried,3,why,I left some to help my score,pay_all,1,0.00
+975,C,hurried,4,which,I only owe on one card,pay_all,1,0.00
+976,A,patient,1,last,I paid all of it,nothing,1,0.00
+976,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+976,A,patient,3,full,Yes,nothing,1,0.00
+977,F,patient,1,last,I paid part of it,savings,0,46.72
+977,F,patient,2,savings,No,lower_rate,0,46.72
+977,F,patient,3,why,It's what I usually pay,lower_rate,0,46.72
+977,F,patient,4,when,Within a year,lower_rate,0,46.72
+977,F,patient,5,deal,No,lower_rate,0,46.72
+977,F,patient,6,late,No,lower_rate,0,46.72
+978,A,hurried,1,last,I paid all of it,nothing,1,0.00
+978,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+978,A,hurried,3,full,Yes,nothing,1,0.00
+979,E,hurried,1,last,(left),savings,0,349.95
+980,G,patient,1,last,I paid part of it,savings,0,298.40
+980,G,patient,2,savings,No,lower_rate,1,0.00
+980,G,patient,3,why,I always pay it all,lower_rate,1,0.00
+980,G,patient,4,when,Within a year,lower_rate,1,0.00
+981,H,patient,1,last,I paid the minimum,three_year,0,275.33
+981,H,patient,2,savings,No,three_year,0,275.33
+981,H,patient,3,bills,Very hard,counselor,1,0.00
+981,H,patient,4,why,It was all I could pay,counselor,1,0.00
+982,A,patient,1,last,I paid all of it,nothing,1,0.00
+982,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+982,A,patient,3,full,Yes,nothing,1,0.00
+983,A,hurried,1,last,I paid all of it,nothing,1,0.00
+983,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+983,A,hurried,3,full,Yes,nothing,1,0.00
+984,A,hurried,1,last,I paid all of it,nothing,1,0.00
+984,A,hurried,2,when,(left),nothing,1,0.00
+985,F,patient,1,last,I paid the minimum,three_year,0,46.72
+985,F,patient,2,savings,No,three_year,0,46.72
+985,F,patient,3,bills,Somewhat hard,three_year,0,46.72
+985,F,patient,4,when,There's nothing to pay off,three_year,0,46.72
+985,F,patient,5,why,It was all I could pay,three_year,0,46.72
+985,F,patient,6,deal,Yes,three_year,0,46.72
+985,F,patient,7,late,No,deadline,0,46.72
+986,A,hurried,1,last,I paid all of it,nothing,1,0.00
+986,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+986,A,hurried,3,full,(left),nothing,1,0.00
+987,A,hurried,1,last,I paid all of it,nothing,1,0.00
+987,A,hurried,2,when,Within a year,savings,0,38.00
+987,A,hurried,3,why,I always pay it all,nothing,1,0.00
+987,A,hurried,4,full,Yes,nothing,1,0.00
+987,A,hurried,5,late,No,nothing,1,0.00
+987,A,hurried,6,which,I only owe on one card,nothing,1,0.00
+988,A,hurried,1,last,I paid all of it,nothing,1,0.00
+988,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+988,A,hurried,3,full,Yes,nothing,1,0.00
+989,G,hurried,1,last,I paid the minimum,three_year,0,298.40
+989,G,hurried,2,savings,(left),three_year,0,298.40
+990,A,patient,1,last,I paid all of it,nothing,1,0.00
+990,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+990,A,patient,3,full,Yes,nothing,1,0.00
+991,I,hurried,1,last,I paid part of it,savings,0,192.83
+991,I,hurried,2,savings,Yes,savings,0,192.83
+991,I,hurried,3,why,(left),savings,0,192.83
+992,E,patient,1,last,I paid the minimum,three_year,1,0.00
+992,E,patient,2,savings,No,three_year,1,0.00
+992,E,patient,3,bills,Somewhat hard,three_year,1,0.00
+992,E,patient,4,when,It'll take longer,three_year,1,0.00
+993,G,patient,1,last,I paid part of it,savings,0,298.40
+993,G,patient,2,savings,Yes,savings,0,298.40
+993,G,patient,3,why,It's what I usually pay,savings,0,298.40
+994,H,patient,1,last,(left),savings,0,275.33
+995,A,hurried,1,last,I paid all of it,nothing,1,0.00
+995,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+995,A,hurried,3,full,Yes,nothing,1,0.00
+996,A,patient,1,last,I paid all of it,nothing,1,0.00
+996,A,patient,2,when,There's nothing to pay off,nothing,1,0.00
+996,A,patient,3,full,Yes,nothing,1,0.00
+997,A,hurried,1,last,I paid all of it,nothing,1,0.00
+997,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+997,A,hurried,3,full,Yes,nothing,1,0.00
+998,D,patient,1,last,I paid part of it,savings,1,0.00
+998,D,patient,2,savings,Yes,savings,1,0.00
+998,D,patient,3,why,It was all I could pay,savings,1,0.00
+998,D,patient,4,late,No,savings,1,0.00
+999,A,hurried,1,last,(left),savings,0,38.00
+1000,A,hurried,1,last,I paid all of it,nothing,1,0.00
+1000,A,hurried,2,when,There's nothing to pay off,nothing,1,0.00
+1000,A,hurried,3,full,Yes,nothing,1,0.00
