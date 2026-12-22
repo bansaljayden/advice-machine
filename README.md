@@ -193,6 +193,21 @@ So saying something useful first is a safe choice unless it drives people away s
 
 The people above have typical (median) balances. With average ones, no advice costs $409 and the best adviser $114. It still opens with the last bill, asks about three questions and fixes 61% of the mistakes.
 
+### Two ways real people are messier
+
+`experiments/messier.py` tries both. How many people are like this is a guess, so it tries several levels.
+
+| | One tip for everyone | This adviser | An adviser that plans for it |
+|---|---:|---:|---:|
+| The base case | $122 | $66 | $66 |
+| Half the people with a mistake have a second one | $118 | $85 | $82 |
+| All of them do | $115 | $104 | $94 |
+| 26% of people make their answers sound better than the truth, half the time | $122 | $81 | $77 |
+| Half of people do | $122 | $94 | $86 |
+| Everyone does | $122 | $123 | $103 |
+
+It takes a lot of untrue answers to make asking pointless. (26% is the share who gave too low a number for their card debt when a survey was matched to credit files.) Knowing that people do this helps a little, and the first question stays the same.
+
 ### Where the inputs come from
 
 | Input | Source |
@@ -221,7 +236,7 @@ Health plans have the cleanest mistakes. Credit cards have the ones that questio
 
 ### What this doesn't show
 
-- Each person has one main mistake. Real people have several.
+- Each person has one main mistake. The table above tries two, but nobody has counted how often mistakes come together.
 - People are assumed to follow the advice, except in the 1,000 random settings, where they follow 30% to 100% of it.
 - E is assumed not to be approved for a lower rate. If they were, moving the balance would be E's best advice, by a little.
 - Someone who moves a balance is assumed to put new purchases on a card they pay in full.

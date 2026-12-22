@@ -8,17 +8,17 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] b. Does "asking about patience never helps" survive other answer accuracies, other splits than 50/50, other horizons (3 or 6, 4 or 8, 5 or 10) and other customer shares? Find where it flips. Done: it never flips in this model (see the log).
 - [x] c. Quitting: instead of a fixed 5 or 8, each question carries a chance the person leaves, higher for harder questions. Does asking about patience gain value, and does the order change? Done: the order changes, and asking about patience pays only in a narrow corner (see the log).
 - [x] d. A chain of questions that only pays off when finished: a several-question statement check that is exact but worthless if the person leaves partway. When does asking about patience first pay? Done: only when the check is too long for people who answer 5, has to start by the second turn to fit people who answer 8, and the patience answer is right at least 95% to 97% of the time (see the log).
-- [ ] e. Not knowing which answers to trust: a hidden reporter type (accurate, or understates debt) plus a check question that reveals it. Does the adviser learn to ask it, and when?
-- [ ] f. A 0% balance-transfer card as a fifth card, over two years.
-- [ ] g. A small command-line demo (`python ask.py`) that asks the planned questions and recommends a card.
+- [x] e. Not knowing which answers to trust: a hidden kind of person who makes answers sound better than the truth. Done (`experiments/messier.py`, see the log).
+- On hold: f. A 0% balance-transfer card as a fifth card, over two years.
+- On hold: g. A small command-line demo (`python ask.py`) that asks the planned questions and recommends a card.
 - [x] h. The share of people who end up with their best card, and every question and answer saved in order for made-up people (`paths.py`). Done (see the log).
 - [x] i. Start from real mistakes: a list of common credit card mistakes from professionals and from research, with who makes them, what they cost and how to fix them (`evidence/`). Done (see the log).
 - [x] j. Rebuild the model around those mistakes: people who each make one, a table of advice, and an adviser whose questions can make people leave (`mistakes.py`, `talk.py`). Done (see the log).
 - [x] k. Which results survive when every input changes at once (`experiments/what_if.py`). Done (see the log).
 - [ ] l. Why people keep savings next to card debt. Telling them doesn't work, so the adviser has to find the reason: a backup if the card gets cut off, money saved for something, or not trusting themselves with a paid-off card. Each reason needs its own advice.
-- [ ] m. People who make several mistakes at once.
+- [x] m. People who make two mistakes at once (`experiments/messier.py`). Done (see the log).
 - [ ] n. A professional reads the nine talks and says which ones ring true.
-- [ ] o. The same method on a second market, starting with health plans.
+- On hold until cards are finished: o. The same method on a second market, starting with health plans.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -663,3 +663,15 @@ With averages, the plan now opens with the last bill like the base case does. Th
 - About 20 sentences in the README and `evidence/mistakes.csv` said more than their sources do. The biggest: five lists bring up emergency savings, not three; the 76% who already knew come from a separate survey, not the bank trial; and the chances of leaving are our estimates, not published numbers.
 
 **Tests.** The cost table is now worked out a second time with separate formulas. Before, most of it was only compared with itself. The random settings have a test too.
+
+### 2026-12-22. e and m: people who shade their answers, and people with two mistakes. Both done.
+
+`experiments/messier.py` sends a messier crowd through the same plan, then lets a second adviser plan for that crowd. The gap between the two is what it would be worth to build it in.
+
+- Two mistakes: if half the people with a mistake have a second one, the loss goes from $66 to $85, against $118 for one tip. Planning for it only gets that to $82. The best single fix is then the one for the costlier mistake, and 53% end with it.
+- Shaded answers: if 26% of people swap half their answers for better-sounding ones, the loss is $81. Planning for it gets $77. It's only when everyone does it that asking is no better than one tip ($123 against $122).
+- The plan has no question whose only job is to check honesty. "Do you always pay in full?" and the last bill already cover some of that, and the first question stays the last bill at every level tried.
+
+Checks: with nobody messy, both advisers give the base numbers. The planned loss matches sending the crowd through the plan, to a millionth of a dollar.
+
+Item f belongs to the first version, which this one replaced. Items l and n need a professional to talk to.

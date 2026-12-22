@@ -196,6 +196,15 @@ class TalkTests(unittest.TestCase):
         self.assertIn('One tip: $105 ("autopay the full bill")', out.getvalue())
         self.assertIn("Plans, best guess as it goes: $58", out.getvalue())
 
+    def test_messier_people(self):
+        import messier
+        for crowd in (messier.two_mistakes(0), messier.shaded(0)):
+            self.assertAlmostEqual(crowd.meet(self.base, self.choices)[0], self.value, places=6)
+        for crowd, loss in ((messier.two_mistakes(0.5), "85"), (messier.two_mistakes(1), "104"),
+                            (messier.shaded(0.26), "81"), (messier.shaded(1), "123")):
+            self.assertAlmostEqual(sum(crowd.shares.values()), 1)
+            self.assertEqual(f"{crowd.meet(self.base, self.choices)[0]:.0f}", loss)
+
     def test_who_ends_with_the_right_fix(self):
         by = self.base.follow(self.choices, True)
         right = {p: round(100 * sum(self.base.kinds[k] * by[p, k][1] for k in self.base.kinds)) for p in self.base.people}
