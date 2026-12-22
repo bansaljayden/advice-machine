@@ -18,8 +18,8 @@ INK, SOFT, GRID, GRAY, ACCENT = "#191919", "#666666", "#e6e6e6", "#b8b8b8", "#25
 COSTS = {
     "late": ("Paying late", 17.0),
     "savings_while_debt": ("Keeping spare savings\nnext to card debt", 14.2),
-    "promo_end": ("Letting a \"no interest\"\ndeal run out", 3.8),
-    "minimum": ("Paying only the minimum", 3.7),
+    "promo_end": ("Letting a \"no interest\"\nor 0% deal run out", 3.8),
+    "minimum": ("Paying only the minimum\n(2013, middle estimate)", 3.7),
     "cash_advance": ("Taking a cash advance", 0.8),
     "unused_rewards": ("Losing rewards", 0.5),
 }

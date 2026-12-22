@@ -2,8 +2,9 @@
 
 - Interest over three years against closed formulas.
 - The two-card split against a cent-by-cent version written another way.
+- The whole cost table against separate formulas.
 - Every person has one best piece of advice, and it's the one that names their mistake.
-- The people, and four of the questions, use the numbers in evidence/survey_shares.csv.
+- The people, and three of the questions, use the numbers in evidence/survey_shares.csv.
 - The counts in evidence/mistakes.csv against the 34 lists.
 - README.md's tables against the code.
 
@@ -81,8 +82,44 @@ class Costs(unittest.TestCase):
     def test_savings_case_by_hand(self):
         # owes $3,900 at 20.2%, charges $600 a month, late 0.4 times a year
         now = 0.202 * (3900 + 1.2 * 600) + 0.4 * 32
-        after = 0.004 * 3900 + 0.4 * 32 + 38
+        after = 0.004 * 3900 + 0.4 * 32 + 38 / 3
         self.assertAlmostEqual(M.loss_table()["D"]["nothing"], now - after, places=6)
+
+    def test_whole_table_with_other_formulas(self):
+        hour, due = 38 / 3, 1.2
+
+        def flat(owed, rate, spend=0):
+            return owed * rate + due * spend * rate
+
+        def paid_off(owed, rate, spend=0):   # a loan's equal payments, minus the loan
+            i = rate / 12
+            return 12 * owed * i * (1 + i) ** 36 / ((1 + i) ** 36 - 1) - owed / 3 + due * spend * rate
+
+        minimum = 6000 * 0.21 / 12 * (1 - 0.99 ** 36) / 0.01 / 3 + due * 400 * 0.21
+        split, best_split = (M.two_cards((3000, 0.28), (3000, 0.20), 150, x) / 3 for x in (False, True))
+        moved = lambda owed: owed * 0.122 + owed * 0.03 / 3
+        costs = {
+            "A": {"nothing": 0},
+            "B": {"nothing": 2 * (32 + due * 800 * 0.22 / 12), "autopay": hour},
+            "C": {"nothing": flat(300, 0.22, 800) + 0.2 * 32, "autopay": flat(300, 0.22, 800) + hour,
+                  "pay_all": 0.2 * 32 + hour},
+            "D": {"nothing": flat(3900, 0.202, 600) + 0.4 * 32, "autopay": flat(3900, 0.202, 600) + hour,
+                  "savings": 0.004 * 3900 + 0.4 * 32 + hour, "lower_rate": moved(3900) + 0.4 * 32 + hour,
+                  "three_year": paid_off(3900, 0.202, 600) + 0.4 * 32 + hour},
+            "E": {"nothing": minimum + 0.8 * 32, "autopay": minimum + hour,
+                  "three_year": paid_off(6000, 0.21, 400) + 0.8 * 32 + hour},
+            "F": {"nothing": split + 0.3 * 32, "autopay": split + hour, "highest": best_split + 0.3 * 32 + hour},
+            "G": {"nothing": flat(2800, 0.21, 450) + 0.3 * 32, "autopay": flat(2800, 0.21, 450) + hour,
+                  "lower_rate": moved(2800) + 0.3 * 32 + hour},
+            "H": {"nothing": flat(3000, 0.23, 210) + 3 * 32, "counselor": paid_off(3000, 0.08) + 408 + hour},
+            "I": {"nothing": 160 / 3 + flat(450, 0.31) + 0.4 * 32, "autopay": 160 / 3 + flat(450, 0.31) + hour,
+                  "deadline": 0.4 * 32 + hour},
+        }
+        table = M.loss_table()
+        for person, known in costs.items():
+            row = {a: known.get(a, known["nothing"] + hour) for a in M.ADVICE}
+            for a in M.ADVICE:
+                self.assertAlmostEqual(table[person][a], row[a] - min(row.values()), places=6, msg=(person, a))
 
 
 class Evidence(unittest.TestCase):

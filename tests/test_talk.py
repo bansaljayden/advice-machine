@@ -106,7 +106,7 @@ class TalkTests(unittest.TestCase):
                        for i, q in enumerate(W.KEYS)},
             shares=dict(zip(W.WHO, s["shares"])),
             losses={p: dict(zip(W.SAY, row)) for p, row in zip(W.WHO, s["losses"])},
-            opening=dict(zip(T.KINDS, s["opening"])))
+            opening=dict(zip(T.KINDS, s["opening"])), kinds=dict(zip(T.KINDS, s["kinds"])))
         ad.leaves = lambda kind, q, first=False: 1 - (1 - s["leave"][list(T.KINDS).index(kind), W.KEYS.index(q)]) * (
             1 - ad.opening[kind] * first)
         ad.cost = lambda q: s["cost"][W.KEYS.index(q)]
@@ -145,7 +145,7 @@ class TalkTests(unittest.TestCase):
         rushed = T.Adviser(leave={k: 4 * x for k, x in T.LEAVE.items()},
                            opening={k: 4 * x for k, x in T.OPENING.items()})
         early, late = rushed.plan(as_you_go=True)[0], self.base.plan()[0]
-        self.assertEqual((f"{early:.0f}", f"{late:.0f}"), ("99", "103"))
+        self.assertEqual((f"{early:.0f}", f"{late:.0f}"), ("97", "107"))
 
     def test_nobody_leaving_makes_the_order_matter_less(self):
         """With free questions and nobody leaving, any order that asks everything ends the same."""
@@ -166,10 +166,40 @@ class TalkTests(unittest.TestCase):
         for row in rows:
             self.assertIn(row, readme)
 
+    def test_random_settings_change_what_they_say(self):
+        import numpy as np
+        import what_if as W
+        losses = W.base_setting()["losses"]
+        one = np.ones(len(W.WHO))
+        np.testing.assert_allclose(W.resize(losses, one), losses, atol=1e-9)
+        twice = W.resize(losses, 2 * one, hour=2 * W.EFFORT)
+        np.testing.assert_allclose(twice, 2 * losses, atol=1e-9)
+        np.testing.assert_allclose(W.resize(losses, one, follow=0.0), 0 * losses, atol=1e-9)
+        half = W.resize(losses, one, hour=0.0, follow=0.5)
+        free = W.resize(losses, one, hour=0.0)
+        np.testing.assert_allclose(half[:, 0], free[:, 0] / 2, atol=1e-9)
+        rng = np.random.default_rng(1)
+        some = [W.random_setting(rng) for _ in range(300)]
+        easy = np.array([s["leave"][:, W.KEYS.index("last")] for s in some])
+        self.assertTrue(((easy > [0.04, 0.01]) & (easy < [0.17, 0.04])).all())
+        self.assertGreater(easy[:, 0].max(), 0.15)
+        self.assertTrue(all(0.25 <= s["kinds"][0] <= 0.75 for s in some))
+        size = np.array([s["losses"][3, 0] for s in some])
+        self.assertGreater(size.max() / size.min(), 5)
+        np.testing.assert_allclose(W.sooner(some[0], 3)["opening"], np.minimum(1, 3 * some[0]["opening"]))
+
+    def test_pay_in_full_for_people_who_can(self):
+        import what_if as W
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            W.pay_in_full()
+        self.assertIn('One tip: $105 ("autopay the full bill")', out.getvalue())
+        self.assertIn("Plans, best guess as it goes: $58", out.getvalue())
+
     def test_who_ends_with_the_right_fix(self):
         by = self.base.follow(self.choices, True)
         right = {p: round(100 * sum(self.base.kinds[k] * by[p, k][1] for k in self.base.kinds)) for p in self.base.people}
-        self.assertEqual(right, {"A": 81, "B": 27, "C": 45, "D": 88, "E": 70, "F": 0, "G": 53, "H": 62, "I": 25})
+        self.assertEqual(right, {"A": 69, "B": 55, "C": 45, "D": 89, "E": 69, "F": 0, "G": 53, "H": 63, "I": 25})
 
     def test_readme_talks(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:

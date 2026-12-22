@@ -7,8 +7,12 @@ the best advice for them.
 
 Cost = card interest + fees + interest given up on savings, over the next
 three years, per year. Three years is the payoff time printed on U.S. card
-bills. Any advice also costs TIME dollars a year in effort, so advice that
-nobody needed is not free.
+bills. Acting on any advice also takes an hour, once, so advice that nobody
+needed is not free.
+
+Advice only works on the person whose reason it answers. "Stop leaving a
+balance" works for someone who does it on purpose. Someone who hasn't thought
+of using their savings hears "pay in full" and thinks they can't.
 
 README.md says where each number comes from.
 
@@ -24,7 +28,8 @@ PLAN_RATE = 0.08      # debt plan through a nonprofit credit counselor
 PLAN_FEE = 408        # what the plan costs a year
 SAVINGS_RATE = 0.004
 LATE_FEE = 32
-TIME = 38
+HOUR = 38             # an hour at the average U.S. wage
+EFFORT = HOUR * 12 / MONTHS   # a year
 
 # Once a balance is carried, new purchases cost interest from the day they are
 # made: about 15 days until the bill closes, plus 21 until it is due.
@@ -63,9 +68,9 @@ PEOPLE = {
     "F": Person("Splits extra money between cards instead of paying the highest rate first", 0.04,
                 owed=3000, rate=0.28, late=0.3, second=(3000, 0.20), above=150),
     "G": Person("Thinks the balance will be gone soon, so ignores the rate", 0.09,
-                owed=2800, rate=0.20, spend=450, late=0.3, approved=True),
+                owed=2800, rate=0.21, spend=450, late=0.3, approved=True),
     "H": Person("Can't keep up with the bills", 0.10,
-                owed=3000, spend=210, late=3, stuck=True),
+                owed=3000, rate=0.23, spend=210, late=3, stuck=True),
     "I": Person("Has a store \"no interest\" deal that is about to run out", 0.03,
                 owed=450, rate=0.31, late=0.4, back_interest=160),
 }
@@ -136,14 +141,14 @@ def yearly_cost(person, advice):
     late = 0 if advice == "autopay" and not p.stuck else p.late
     fees = late * LATE_FEE
     if advice != "nothing":
-        fees += TIME
+        fees += EFFORT
 
     if p.second:
         three = two_cards((p.owed, p.rate), p.second, p.above, advice == "highest")
     elif p.back_interest:
         three = 0 if advice == "deadline" else p.back_interest + interest(p.owed, p.rate)
     elif advice == "counselor" and p.stuck:
-        three, fees = interest(p.owed, PLAN_RATE, pays="three years"), TIME + PLAN_FEE
+        three, fees = interest(p.owed, PLAN_RATE, pays="three years"), EFFORT + PLAN_FEE
     elif advice == "pay_all" and p.on_purpose:
         three = 0
     elif advice == "savings" and p.extra_savings:

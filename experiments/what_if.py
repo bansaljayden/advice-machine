@@ -6,17 +6,24 @@ settings at random. Each one changes all of these at once:
 - how common each kind of person is
 - what each mistake costs (about a third to three times the base number)
 - how telling the answers are
-- how fast people leave
+- how fast people leave, and how many of them are the hurried kind
 - how much of each piece of advice people follow
 - what an hour of their time is worth, and what a question costs them
 
-It counts how often each result still holds. It solves the plan with numpy,
+It counts how often each result still holds. Three of the results have to hold
+as the model is built: a planner that may stop at once can't do worse than one
+tip, for example. For those, only the size is news. The table says which ones.
+The other rows let people leave two to four times as fast once they have heard
+a best guess, which can turn the result around.
+
+It solves the plan with numpy,
 working on every possible set of answers at once. That is a second way of
 getting the numbers in talk.py, and tests/test_talk.py checks that they agree.
 
-Run: python experiments/what_if.py            1,000 settings, about 6 minutes
+Run: python experiments/what_if.py            1,000 settings, about 5 minutes
      python experiments/what_if.py averages   average instead of typical balances
      python experiments/what_if.py leaving    what if early advice makes people leave sooner?
+     python experiments/what_if.py full       what if "pay in full" worked on C and D?
 Needs numpy.
 """
 
@@ -24,6 +31,7 @@ import csv
 import os
 import sys
 from collections import Counter
+from multiprocessing import Pool
 
 import numpy as np
 
@@ -31,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import talk as T  # noqa: E402
-from mistakes import ADVICE, PEOPLE, TIME, loss_table  # noqa: E402
+from mistakes import ADVICE, EFFORT, LATE_FEE, PEOPLE, loss_table  # noqa: E402
 
 KEYS, WHO, SAY = list(T.QUESTIONS), list(PEOPLE), list(ADVICE)
 SIZES = [len(T.QUESTIONS[q].answers) for q in KEYS]
@@ -114,11 +122,11 @@ def solve(points, s, how="best", as_you_go=False):
     return value[0], choice, asked
 
 
-def resize(losses, size, hour=TIME, follow=1.0):
+def resize(losses, size, hour=EFFORT, follow=1.0):
     """Change what each person's mistake costs, what an hour is worth, and how
     much of each piece of advice people follow."""
     acting = np.array([0.0] + [1.0] * (len(SAY) - 1))
-    cost = losses - TIME * acting
+    cost = losses - EFFORT * acting
     cost = (cost - cost.min(axis=1, keepdims=True)) * size[:, None]
     cost = follow * (cost + hour * acting) + (1 - follow) * cost[:, :1]
     return cost - cost.min(axis=1, keepdims=True)
@@ -128,7 +136,7 @@ def random_setting(rng):
     s = base_setting()
     shares = s["shares"] * np.exp(rng.normal(0, 0.35, len(WHO)))
     size = np.exp(rng.normal(0, 0.55, len(WHO)))   # 95% between a third and three times
-    hour = TIME * rng.uniform(0.25, 2)
+    hour = EFFORT * rng.uniform(0.25, 2)
     follow = np.append(1.0, rng.uniform(0.3, 1, len(SAY) - 1))
     blur = rng.uniform(0, 0.4, len(KEYS))
     hard = rng.uniform(1.5, 3.5)
@@ -142,6 +150,8 @@ def random_setting(rng):
         opening=np.array([1.5, 0.5]) * rng.uniform(0.05, 0.17),
         cost=rng.uniform(0.25, 3) * effort,
     )
+    hurried = rng.uniform(0.25, 0.75)
+    s["kinds"] = np.array([hurried, 1 - hurried])
     return s
 
 
@@ -154,7 +164,7 @@ def averages():
     groups = {"D": "savings could cut the debt", "E": "owes, no missed payment, hardly ever pays in full",
               "G": "owes, no missed payment, sometimes pays in full", "H": "owes, missed a payment"}
     s, losses = base_setting(), loss_table()
-    size = np.array([saved[groups[p]] / (losses[p]["nothing"] + TIME) if p in groups else 1.0 for p in WHO])
+    size = np.array([saved[groups[p]] / (losses[p]["nothing"] + EFFORT) if p in groups else 1.0 for p in WHO])
     s["losses"] = resize(s["losses"], size)
     ad = T.Adviser(losses={p: dict(zip(SAY, row)) for p, row in zip(WHO, s["losses"])})
     print("What the right advice saves the average family: "
@@ -179,31 +189,62 @@ def leaving():
               f"fixes {fixed:.0%}, {left:.0%} leave early")
 
 
-def main(n=1000):
-    points, rng = Points(), np.random.default_rng(SEED)
-    results = []
-    for i in range(n):
-        s = random_setting(rng)
-        tips = s["shares"] @ s["losses"]
-        first, choice, asked = solve(points, s, as_you_go=True)
-        results.append(dict(
-            tip=tips.min(), say=SAY[int(tips.argmin())], guess_first=first, asked=asked,
-            opens=KEYS[choice[0]] if choice[0] >= 0 else "no question",
-            any_order=solve(points, s, "random", as_you_go=True)[0],
-            advice_last=solve(points, s)[0], all_nine=solve(points, s, "random, all")[0]))
-        if (i + 1) % 100 == 0:
-            print(f"  {i + 1} settings done", file=sys.stderr)
+def pay_in_full():
+    """C and D have the money. What if "pay in full" or autopay worked on them too?"""
+    losses = loss_table()
+    for p, fix in (("C", "pay_all"), ("D", "savings")):
+        row = losses[p]
+        row["pay_all"], row["autopay"] = row[fix], row[fix] - PEOPLE[p].late * LATE_FEE
+        losses[p] = {a: x - min(row.values()) for a, x in row.items()}
+    ad = T.Adviser(losses=losses)
+    tips = {a: sum(ad.shares[p] * losses[p][a] for p in WHO) for a in SAY}
+    tip = min(tips, key=tips.get)
+    print(f"One tip: ${tips[tip]:.0f} (\"{ADVICE[tip].lower()}\")")
+    for name, how, early in (("Asks all nine first", "random, all", False), ("Plans, advises at the end", "best", False),
+                             ("Plans, best guess as it goes", "best", True)):
+        value, choices = ad.plan(how, early)
+        print(f"{name}: ${value:.0f}, {ad.score(choices, early)[3]:.1f} questions")
 
-    def row(text, better, worse):
+
+def sooner(s, times):
+    """The same setting with everyone leaving `times` as fast."""
+    return {**s, "leave": np.minimum(1, times * s["leave"]), "opening": np.minimum(1, times * s["opening"])}
+
+
+POINTS = []
+
+
+def try_setting(s):
+    if not POINTS:
+        POINTS.append(Points())
+    points, tips = POINTS[0], s["shares"] @ s["losses"]
+    first, choice, asked = solve(points, s, as_you_go=True)
+    return dict(
+        tip=tips.min(), say=SAY[int(tips.argmin())], guess_first=first, asked=asked,
+        opens=KEYS[choice[0]] if choice[0] >= 0 else "no question",
+        any_order=solve(points, s, "random", as_you_go=True)[0],
+        advice_last=solve(points, s)[0], all_nine=solve(points, s, "random, all")[0],
+        **{f"sooner{k}": solve(points, sooner(s, k), as_you_go=True)[0] for k in (2, 3, 4)})
+
+
+def main(n=1000):
+    rng = np.random.default_rng(SEED)
+    settings = [random_setting(rng) for _ in range(n)]
+    with Pool(min(5, os.cpu_count() or 1)) as pool:
+        results = pool.map(try_setting, settings, chunksize=5)
+
+    def row(text, better, worse, sure=False):
         holds = sum(r[better] < r[worse] - 0.01 for r in results)
         cut = np.percentile([1 - r[better] / r[worse] for r in results], [50, 5, 95])
-        print(f"| {text} | {holds:,} | {cut[0]:.0%} less loss ({cut[1]:.0%} to {cut[2]:.0%}) |")
+        print(f"| {text} | {'has to' if sure else f'{holds:,}'} | {cut[0]:.0%} less loss ({cut[1]:.0%} to {cut[2]:.0%}) |")
 
     print(f"{n:,} random settings\n\n| Result | Settings where it holds | Size: median (middle 90%) |\n|---|---:|---:|")
-    row("A best guess first, then questions, beats one tip for everyone", "guess_first", "tip")
-    row("A best guess first beats holding the advice until the end", "guess_first", "advice_last")
+    row("A best guess first, then questions, beats one tip for everyone", "guess_first", "tip", True)
+    row("Planned questions beat the same questions in a random order", "guess_first", "any_order", True)
+    row("A best guess first beats holding the advice until the end", "guess_first", "advice_last", True)
+    for k, word in ((2, "twice"), (3, "three times"), (4, "four times")):
+        row(f"... even if hearing a guess makes people leave {word} as fast", f"sooner{k}", "advice_last")
     row("Asking nothing and giving one tip beats asking all nine questions first", "tip", "all_nine")
-    row("Planned questions beat the same questions in a random order", "guess_first", "any_order")
     q = np.percentile([r["asked"] for r in results], [50, 5, 95])
     print(f"\nQuestions answered, on average: {q[0]:.1f} ({q[1]:.1f} to {q[2]:.1f})")
     for title, key, names in (("The first question", "opens", {q: T.QUESTIONS[q].wording for q in KEYS}),
@@ -214,7 +255,8 @@ def main(n=1000):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["averages"], ["leaving"]):
-        {"averages": averages, "leaving": leaving}[sys.argv[1]]()
+    modes = {"averages": averages, "leaving": leaving, "full": pay_in_full}
+    if sys.argv[1:] and sys.argv[1] in modes:
+        modes[sys.argv[1]]()
     else:
         main(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)

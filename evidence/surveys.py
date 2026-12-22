@@ -24,7 +24,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from mistakes import PEOPLE, TIME, Person, yearly_cost  # noqa: E402
+from mistakes import PEOPLE, EFFORT, Person, yearly_cost  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "survey_shares.csv")
 SAVINGS_RATE = 0.004
@@ -111,6 +111,7 @@ def scf(full_path, summary_path):
     owed, rate, need = pos("x413") + pos("x421"), pos("x7132") / 1e4, pos("x7187")
     spend, extra = pos("x412") + pos("x420"), (d.LIQ - need)
     late = (d[missed] == 3).any(axis=1)
+    bank = d.x7973 == 1   # families with only a store card weren't asked for a rate
     card, owes = (d.x7973 == 1) | (d.x7974 == 1), owed > 0
     usable = np.minimum(extra.clip(lower=0), owed)
     cost = usable * (rate - SAVINGS_RATE).clip(lower=0)
@@ -135,7 +136,7 @@ def scf(full_path, summary_path):
         s.share(g, "college degree", d.EDCL == 4, m)
         s.share(g, "all 3 money questions right", d.FINLIT == 3, m)
         s.middle(g, "median owed", owed, m)
-        s.middle(g, "median card rate", rate, m)
+        s.middle(g, "median card rate", rate, m & bank)
         s.middle(g, "median new charges a month", spend, m)
         s.middle(g, "median savings above their own emergency number", extra, m)
     s.share("says they almost always pay in full", "but still owed after the last payment", owes, card & (d.x432 == 1))
@@ -159,12 +160,12 @@ def scf(full_path, summary_path):
                             ("E", "three_year", "owes, no missed payment, hardly ever pays in full"),
                             ("G", "lower_rate", "owes, no missed payment, sometimes pays in full"),
                             ("H", "counselor", "owes, missed a payment")):
-        p, m = PEOPLE[key], groups[group]
+        p, m = PEOPLE[key], groups[group] & bank
         saved = pd.Series(0.0, index=d.index)
         for i in d.index[m]:
             family = Person("", 0, owed=owed[i], rate=rate[i], spend=spend[i], minimum=p.minimum, late=p.late,
                             extra_savings=max(0.0, extra[i]), room=p.room, approved=p.approved, stuck=p.stuck)
-            saved[i] = max(0.0, yearly_cost(family, "nothing") - yearly_cost(family, fix) + TIME)
+            saved[i] = yearly_cost(family, "nothing") - yearly_cost(family, fix) + EFFORT
         s.middle(group, "median saved by the right advice, a year", saved, m)
         s.mean(group, "average saved by the right advice, a year", saved, m)
 

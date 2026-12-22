@@ -635,3 +635,31 @@ The table of 20 mistakes now says who makes each one most. Fifteen more rows fro
 Being turned down is a stand-in for applying too often, and spending more than income is a stand-in for charging more than you can repay. Neither is a count of the mistake itself.
 
 Two things about answers. When people's reports were matched to their credit files, 85% were right about having a card and 59% picked the right range for what they owe. The adviser doesn't ask for balances, so it avoids the worst of that. Its answer chances already allow for people who say "I always pay in full" and don't.
+
+### 2026-12-22. Corrections to items i, j and k after two reviews
+
+One review went through the code and one through the sources. The numbers in the entries above are the old ones. The README has the new ones.
+
+**What was wrong in the model**
+
+- The hour of effort was charged every year instead of once in three years.
+- Families with only a store card were counted as paying 0% interest. The survey never asked them. Without them the median rate is 21% for G and 23% for H, not 20% and 22%.
+- "Average saved by the right advice" counted families the advice would hurt as zero. Now they count as losses. G's average falls from $828 to $685 and H's from $1,191 to $1,113.
+
+| | Before | After |
+|---|---:|---:|
+| Says nothing | $226 | $247 |
+| One tip | $126 | $122 |
+| All nine questions first | $146 | $157 |
+| Planned, advice at the end | $103 | $107 |
+| Planned, best guess first | $66 | $66 |
+
+With averages, the plan now opens with the last bill like the base case does. The entry for item j says otherwise, and that was the old arithmetic.
+
+**What was wrong in the claims**
+
+- "Holds in 999 of 1,000" meant nothing for three of the four results. They can't fail in this model. On 200 settings of pure nonsense they still held every time. The new version lets people leave two to four times as fast after hearing a guess, which can turn the result around, and it also changes how many people are hurried. Early advice still wins in 987, 943 and 833 settings.
+- "Pay in full" fails for D because the model says so, not because the numbers do. If it worked on C and D, the best single tip would be autopay for $105 and the best adviser would lose $58. `python experiments/what_if.py full` runs that case.
+- About 20 sentences in the README and `evidence/mistakes.csv` said more than their sources do. The biggest: five lists bring up emergency savings, not three; the 76% who already knew come from a separate survey, not the bank trial; and the chances of leaving are our estimates, not published numbers.
+
+**Tests.** The cost table is now worked out a second time with separate formulas. Before, most of it was only compared with itself. The random settings have a test too.
