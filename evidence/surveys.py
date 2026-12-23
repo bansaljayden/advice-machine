@@ -103,8 +103,10 @@ def scf(full_path, summary_path):
     is in the file five times, once for each way of filling in missing answers."""
     missed = [f"x250{i:02d}" for i in range(8, 15)]
     d = pd.read_stata(full_path, convert_categoricals=False, columns=[
-        "y1", "x7973", "x7974", "x413", "x421", "x414", "x7132", "x432", "x412", "x420", "x7187", *missed])
-    extract = pd.read_csv(summary_path, usecols=["Y1", "WGT", "INCOME", "LIQ", "EDCL", "FINLIT"])
+        "y1", "x7973", "x7974", "x413", "x421", "x414", "x7132", "x432", "x412", "x420", "x7187",
+        "x7186", "x7586", *missed])
+    extract = pd.read_csv(summary_path, usecols=[
+        "Y1", "WGT", "INCOME", "LIQ", "EDCL", "FINLIT", "AGE", "TURNDOWN", "FEARDENIAL"])
     d = d.merge(extract, left_on="y1", right_on="Y1", validate="1:1")
     s = Survey("SCF 2025", d, "WGT", copies=5)
     pos = lambda c: d[c].clip(lower=0)
@@ -154,6 +156,26 @@ def scf(full_path, summary_path):
     s.share("everyone with a card", "savings could cut the debt even after also keeping a month of income", debt & (strict >= 50), card)
     s.middle("savings could cut the debt", "median interest that savings could stop, a year", cost, saver)
     s.mean("savings could cut the debt", "average interest that savings could stop, a year", cost, saver)
+
+    # Why keep the savings? The survey doesn't ask, so test what each reason predicts.
+    # The second group is weighted to match the first on income and age.
+    others = groups["owes, savings could not cut the debt"]
+    cell = (pd.cut(d.INCOME, [-np.inf, 30e3, 50e3, 75e3, 100e3, 150e3, 250e3, np.inf], labels=False) * 10
+            + pd.cut(d.AGE, [0, 35, 50, 65, 120], labels=False))
+    d["matched"] = d.WGT * cell.map(d.WGT[saver].groupby(cell[saver]).sum()
+                                    / d.WGT[others].groupby(cell[others]).sum()).fillna(0)
+    alike = Survey("SCF 2025", d, "matched", copies=5)
+    for name, hit in {
+        "turned down for credit, or didn't apply for fear of it": (d.TURNDOWN == 1) | (d.FEARDENIAL == 1),
+        "saving now for a big expense": d.x7186 == 1,
+        "doesn't know next year's income": d.x7586 == 5,
+    }.items():
+        s.share("savings could cut the debt", name, hit, saver)
+        alike.share("owes, savings could not cut the debt, same income and age", name, hit, others)
+    unused = limit - pos("x413")
+    s.share("savings could cut the debt, has a bank card", "unused limit is already as big as the savings they'd use",
+            unused >= usable, saver & bank)
+    s.middle("savings could cut the debt, has a bank card", "median unused limit", unused, saver & bank)
 
     # What the right advice saves each real family, with the arithmetic in mistakes.py.
     for key, fix, group in (("D", "savings", "savings could cut the debt"),

@@ -216,6 +216,14 @@ SCF 2025,owes,could pay it all and keep the larger of the two,0.2012,0.0122,1665
 SCF 2025,everyone with a card,savings could cut the debt even after also keeping a month of income,0.0724,0.0058,3614
 SCF 2025,savings could cut the debt,"median interest that savings could stop, a year",436.35,,462
 SCF 2025,savings could cut the debt,"average interest that savings could stop, a year",845.98,,462
+SCF 2025,savings could cut the debt,"turned down for credit, or didn't apply for fear of it",0.1349,0.0197,462
+SCF 2025,"owes, savings could not cut the debt, same income and age","turned down for credit, or didn't apply for fear of it",0.2426,0.0183,1202
+SCF 2025,savings could cut the debt,saving now for a big expense,0.4017,0.0283,462
+SCF 2025,"owes, savings could not cut the debt, same income and age",saving now for a big expense,0.2952,0.0195,1202
+SCF 2025,savings could cut the debt,doesn't know next year's income,0.313,0.0267,462
+SCF 2025,"owes, savings could not cut the debt, same income and age",doesn't know next year's income,0.3237,0.02,1202
+SCF 2025,"savings could cut the debt, has a bank card",unused limit is already as big as the savings they'd use,0.8492,0.0206,462
+SCF 2025,"savings could cut the debt, has a bank card",median unused limit,18000.0,,462
 SCF 2025,savings could cut the debt,"median saved by the right advice, a year",665.8,,462
 SCF 2025,savings could cut the debt,"average saved by the right advice, a year",1134.03,,462
 SCF 2025,"owes, no missed payment, hardly ever pays in full","median saved by the right advice, a year",235.1387,,296

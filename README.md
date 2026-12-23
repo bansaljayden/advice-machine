@@ -29,6 +29,16 @@ The $14.2 billion is worked out from the Federal Reserve's 2025 Survey of Consum
 
 These families know more about money than other borrowers do. 47% got all three of the survey's money questions right, against 34% of the others who owe. Telling them may not be enough, though. In a trial with 125,328 customers of an Australian bank, messages about it barely changed what people repaid. In a separate survey, 76% of people who do it said they already knew it cost them.
 
+So why do they do it? The Fed's survey doesn't ask, but it can test the usual reasons. This compares them with other people who owe on a card, matched on income and age:
+
+| If the reason were... | ...more of them would say | Families with spare savings | Similar families without |
+|---|---|---:|---:|
+| Fear of losing the card as a backup | They were turned down for credit, or didn't apply because they expected to be | 13% | 24% |
+| The money is set aside for something | They're saving now for a big expense | 40% | 30% |
+| Not knowing what they'll earn | They don't know next year's income | 31% | 32% |
+
+Money set aside for something fits best. Fear of losing the card fits worst, and 85% of those with a bank card already have enough unused limit to replace the savings they'd use. That suggests a next question for someone who won't use their savings: "Is that money for something?" These are only differences between groups, though. Nobody in this survey was asked why.
+
 Here are 20 mistakes. Why people make them, the question that catches each one, and the sources are in `evidence/mistakes.csv`. The last two are on no list, so their fixes come from research. Some of the reasons are our own reading. Six lists warn about a 0% deal ending, but only two of them mean the store kind that adds back all the interest.
 
 | Mistake | Lists | How common | Who makes it most | What it costs | The usual fix |

@@ -15,7 +15,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] i. Start from real mistakes: a list of common credit card mistakes from professionals and from research, with who makes them, what they cost and how to fix them (`evidence/`). Done (see the log).
 - [x] j. Rebuild the model around those mistakes: people who each make one, a table of advice, and an adviser whose questions can make people leave (`mistakes.py`, `talk.py`). Done (see the log).
 - [x] k. Which results survive when every input changes at once (`experiments/what_if.py`). Done (see the log).
-- [ ] l. Why people keep savings next to card debt. Telling them doesn't work, so the adviser has to find the reason: a backup if the card gets cut off, money saved for something, or not trusting themselves with a paid-off card. Each reason needs its own advice.
+- [ ] l. Why people keep savings next to card debt. Telling them doesn't work, so the adviser has to find the reason: a backup if the card gets cut off, money saved for something, or not trusting themselves with a paid-off card. Each reason needs its own advice. Survey part done (see the log). What's left is asking real people.
 - [x] m. People who make two mistakes at once (`experiments/messier.py`). Done (see the log).
 - [ ] n. A professional reads the nine talks and says which ones ring true.
 - On hold until cards are finished: o. The same method on a second market, starting with health plans.
@@ -675,3 +675,14 @@ With averages, the plan now opens with the last bill like the base case does. Th
 Checks: with nobody messy, both advisers give the base numbers. The planned loss matches sending the crowd through the plan, to a millionth of a dollar.
 
 Item f belongs to the first version, which this one replaced. Items l and n need a professional to talk to.
+
+### 2026-12-22. More on item l: why people keep savings next to card debt
+
+The 2025 SCF doesn't ask why, so `evidence/surveys.py` now tests what each reason predicts. 462 families have savings that could cut their card debt. The other 1,202 who owe are weighted to the same income and age.
+
+- Fear of losing the card: 13% were turned down or didn't apply for fear of it, against 24%. That's the wrong way round for this reason. The median unused limit is $18,000.
+- Money set aside: 40% are saving now for a big expense, against 30%.
+- Unsure income: 31% against 32%, no difference.
+- Not trusting themselves with a paid-off card: nothing in the survey tests it.
+
+The standard errors are about 2 to 3 points. People with savings are likelier to say they are saving, so part of the 40% may just be that. The adviser is unchanged.
