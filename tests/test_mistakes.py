@@ -50,12 +50,15 @@ class Costs(unittest.TestCase):
     def test_minimum_floor_clears_a_small_balance(self):
         self.assertLess(M.interest(400, 0.22, 0, "minimum"), M.interest(400, 0.22))
 
+    def test_no_interest(self):
+        self.assertAlmostEqual(M.payoff_payment(3600, 0), 100)
+
     def test_two_cards(self):
         def by_hand(balances, rates, above, highest_first):
             balances, total = list(balances), 0.0
             for _ in range(36):
                 total += sum(b * r / 12 for b, r in zip(balances, rates))
-                balances = [b * 0.99 for b in balances]
+                balances = [b - min(b, max(0.01 * b, 40 - b * r / 12)) for b, r in zip(balances, rates)]
                 share = [above, 0.0] if highest_first else [above / 2, above / 2]
                 for i in (0, 1):
                     spare = max(0.0, share[i] - balances[i])
@@ -70,8 +73,9 @@ class Costs(unittest.TestCase):
                                        by_hand((3000, 3000), (0.28, 0.20), above, best), places=6)
         self.assertLess(M.two_cards((3000, 0.28), (3000, 0.2), 150, True),
                         M.two_cards((3000, 0.28), (3000, 0.2), 150, False))
-        self.assertAlmostEqual(M.two_cards((3000, 0.2), (3000, 0.2), 150, True),
-                               M.two_cards((3000, 0.2), (3000, 0.2), 150, False), places=6)
+        # with equal rates the split doesn't matter, as long as no minimum hits $40
+        self.assertAlmostEqual(M.two_cards((10000, 0.2), (10000, 0.2), 150, True),
+                               M.two_cards((10000, 0.2), (10000, 0.2), 150, False), places=6)
 
     def test_one_best_answer_each(self):
         for person, row in M.loss_table().items():
@@ -101,18 +105,18 @@ class Costs(unittest.TestCase):
         costs = {
             "A": {"nothing": 0},
             "B": {"nothing": 2 * (32 + due * 800 * 0.22 / 12), "autopay": hour},
-            "C": {"nothing": flat(300, 0.22, 800) + 0.2 * 32, "autopay": flat(300, 0.22, 800) + hour,
+            "C": {"nothing": flat(300, 0.22, 800) + 0.2 * 32,
                   "pay_all": 0.2 * 32 + hour},
-            "D": {"nothing": flat(3900, 0.202, 600) + 0.4 * 32, "autopay": flat(3900, 0.202, 600) + hour,
+            "D": {"nothing": flat(3900, 0.202, 600) + 0.4 * 32,
                   "savings": 0.004 * 3900 + 0.4 * 32 + hour, "lower_rate": moved(3900) + 0.4 * 32 + hour,
                   "three_year": paid_off(3900, 0.202, 600) + 0.4 * 32 + hour},
-            "E": {"nothing": minimum + 0.8 * 32, "autopay": minimum + hour,
+            "E": {"nothing": minimum + 0.8 * 32,
                   "three_year": paid_off(6000, 0.21, 400) + 0.8 * 32 + hour},
-            "F": {"nothing": split + 0.3 * 32, "autopay": split + hour, "highest": best_split + 0.3 * 32 + hour},
-            "G": {"nothing": flat(2800, 0.21, 450) + 0.3 * 32, "autopay": flat(2800, 0.21, 450) + hour,
+            "F": {"nothing": split + 0.3 * 32, "highest": best_split + 0.3 * 32 + hour},
+            "G": {"nothing": flat(2800, 0.21, 450) + 0.3 * 32,
                   "lower_rate": moved(2800) + 0.3 * 32 + hour},
             "H": {"nothing": flat(3000, 0.23, 210) + 3 * 32, "counselor": paid_off(3000, 0.08) + 408 + hour},
-            "I": {"nothing": 160 / 3 + flat(450, 0.31) + 0.4 * 32, "autopay": 160 / 3 + flat(450, 0.31) + hour,
+            "I": {"nothing": 160 / 3 + flat(450, 0.31) + 0.4 * 32,
                   "deadline": 0.4 * 32 + hour},
         }
         table = M.loss_table()

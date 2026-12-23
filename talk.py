@@ -87,9 +87,11 @@ SAY = {
                "everything you buy cost interest from the day you buy it.",
     "savings": "Use the savings you don't need for an emergency to pay off the card. "
                "The card charges far more than the savings earn.",
-    "three_year": "Set autopay to the three-year amount printed on your bill instead of the minimum.",
+    "three_year": "If it fits with your other bills, set autopay to the three-year amount printed on your bill, "
+                  "and pay for anything new on top of it. If it doesn't fit, autopay the minimum and add what you can.",
     "highest": "Pay the minimum on every card and send everything extra to the one with the highest rate.",
-    "lower_rate": "Move the balance to a lower-rate card, like one from a credit union, while you pay it off.",
+    "lower_rate": "If you'd be approved and the fee is less than the interest you'd save, move the balance to a "
+                  "lower-rate card, like one from a credit union. Don't put new purchases on it while you pay it off.",
     "counselor": "Call a nonprofit credit counselor. The first session is usually free, and a debt plan can cut your rate.",
     "deadline": "Split what's left into equal payments that finish before the \"no interest\" deal ends.",
 }
@@ -291,7 +293,7 @@ def simulate(adviser, choices, n=1000, seed=2026):
     rng, rows = random.Random(seed), []
     kinds = list(adviser.kinds)
     for number in range(1, n + 1):
-        person = adviser.people[draw(rng, list(adviser.shares.values()))]
+        person = adviser.people[draw(rng, [adviser.shares[p] for p in adviser.people])]
         kind = kinds[draw(rng, list(adviser.kinds.values()))]
         point = ()
         while choices[point] is not None:

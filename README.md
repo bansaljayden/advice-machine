@@ -75,7 +75,7 @@ The 2024 National Financial Capability Study, with 20,571 cardholders, has a sev
 | Unsure and right | 16% | 35% | 18% |
 | Unsure and wrong | 47% | 50% | 27% |
 
-The people who need advice most are also the most open to getting it from a machine. 29% of people who owe and find it very hard to cover their bills are interested in money advice from AI, against 16% of people with no balance and no late fee.
+People who find it very hard to cover their bills are more open than most to getting advice from a machine. 29% of people who owe and find it very hard to cover their bills are interested in money advice from AI, against 16% of people with no balance and no late fee.
 
 ### What today's tools ask
 
@@ -91,23 +91,23 @@ The model has nine kinds of cardholders: one who does fine, and one for each of 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | A. Pays in full and on time | 43% | best | $13 | $13 | $13 | $13 | $13 | $13 | $13 | $13 |
 | B. Has the money but forgets the due date | 2% | $87 | best | $99 | $99 | $99 | $99 | $99 | $99 | $99 |
-| C. Leaves some on the card on purpose, to help their credit score | 4% | $265 | $271 | best | $277 | $277 | $277 | $277 | $277 | $277 |
-| D. Carries a balance next to savings they could use | 15% | $905 | $905 | $918 | best | $574 | $918 | $499 | $918 | $918 |
-| E. Pays the minimum out of habit | 10% | $337 | $324 | $350 | $350 | best | $350 | $350 | $350 | $350 |
-| F. Splits extra money between cards instead of paying the highest rate first | 4% | $34 | $37 | $47 | $47 | $47 | best | $47 | $47 | $47 |
-| G. Thinks the balance will be gone soon, so ignores the rate | 9% | $319 | $322 | $332 | $332 | $332 | $332 | best | $332 | $332 |
+| C. Leaves some on the card on purpose, to help their credit score | 4% | $265 | $277 | best | $277 | $277 | $277 | $277 | $277 | $277 |
+| D. Carries a balance next to savings they could use | 15% | $905 | $918 | $918 | best | $574 | $918 | $499 | $918 | $918 |
+| E. Pays the minimum out of habit | 10% | $337 | $350 | $350 | $350 | best | $350 | $350 | $350 | $350 |
+| F. Splits extra money between cards instead of paying the highest rate first | 4% | $32 | $45 | $45 | $45 | $45 | best | $45 | $45 | $45 |
+| G. Thinks the balance will be gone soon, so ignores the rate | 9% | $319 | $332 | $332 | $332 | $332 | $332 | best | $332 | $332 |
 | H. Can't keep up with the bills | 10% | $295 | $308 | $308 | $308 | $308 | $308 | $308 | best | $308 |
-| I. Has a store "no interest" deal that is about to run out | 3% | $180 | $180 | $193 | $193 | $193 | $193 | $193 | $193 | best |
+| I. Has a store "no interest" deal that is about to run out | 3% | $180 | $193 | $193 | $193 | $193 | $193 | $193 | $193 | best |
 
 Costs are card interest, fees and interest given up on savings, over the next three years, per year. Acting on any advice takes an hour, once, valued at the average U.S. wage ($38).
 
-Advice only works on the person whose reason it answers. C stops leaving a balance once they hear it doesn't help their score, but wouldn't turn on autopay for the whole bill while they still believe it does. D has the money, but hears "pay in full" and thinks they can't. That is our assumption, and it matters: if "pay in full" worked on both of them, the best tip for everyone would be autopay for the full bill, with a loss of $105. The best adviser would lose $58, and asking all nine questions first would still be the worst way to ask.
+Advice only works on the person whose reason it answers. C stops leaving a balance once they hear it doesn't help their score, but wouldn't turn on autopay for the whole bill while they still believe it does. D has the money, but hears "pay in full" and thinks they can't. That is our assumption, and it matters: if "pay in full" worked on both of them, the best tip for everyone would be autopay for the full bill, with a loss of $109. The best adviser would lose $59, and asking all nine questions first would still be the worst way to ask.
 
 A few things the table shows:
 
 - "Pay in full" doesn't tell most of these people what to do. Seven of the eight carry a balance, for seven different reasons.
 - Leaving $300 on the card on purpose costs this person about $277 a year in interest. Only $66 of that is on the $300. The rest is on new purchases, because once you carry any balance they cost interest from the day you make them.
-- Sending extra money to the wrong card is famous in research, but fixing it saves this person only $47 a year.
+- Sending extra money to the wrong card is famous in research, but fixing it saves this person only $45 a year.
 
 ### How the adviser asks
 
@@ -183,18 +183,41 @@ Someone who can't keep up:
 
 Six of the eight are on the professionals' lists, mostly with the same fix. The other two come from survey data and research. No professional has read the talks themselves yet.
 
+### What five language models say about the talks
+
+Five models from three companies read the nine talks, three times each, in a different order each time. They couldn't search the web, and they didn't see our label for each person or the adviser's running best guess. They were told to judge like a credit counselor. "Would see often" and "advice right" count the 15 readings.
+
+| Talk | Our share of cardholders | The models' guess (lowest to highest model) | A counselor would see it often | Advice right / partly / no |
+|---|---:|---:|---:|---:|
+| A. Pays in full and on time | 43% | 42% (35 to 48) | 1 | 15 / 0 / 0 |
+| B. Forgets the due date | 2% | 5% (4 to 6) | 0 | 13 / 2 / 0 |
+| C. Leaves some on purpose | 4% | 3% (1 to 4) | 0 | 12 / 3 / 0 |
+| D. Savings next to debt | 15% | 6% (4 to 8) | 0 | 9 / 6 / 0 |
+| E. Pays the minimum | 10% | 6% (5 to 8) | 15 | 0 / 15 / 0 |
+| F. Wrong card first | 4% | 7% (3 to 11) | 13 | 0 / 15 / 0 |
+| G. Thinks it'll be gone soon | 9% | 5% (4 to 12) | 9 | 0 / 14 / 1 |
+| H. Can't keep up | 10% | 5% (4 to 7) | 15 | 15 / 0 / 0 |
+| I. "No interest" deal | 3% | 4% (2 to 8) | 0 | 10 / 5 / 0 |
+
+- The two share columns don't measure the same thing. Ours counts a kind of person. Theirs counts people who would sound like the talk, and each talk shows only that person's most likely answers. The models' usual error is as big as most of these shares, so a close match proves little. F's talk never mentions a second card, so for F they were judging someone with a long balance and a tight budget.
+- For E, F and G no reading called the advice fully right. For E, the question is whether the bigger payment fits the budget. For F and G it's also whether they'd be approved, what the fee is, and whether they stop charging new purchases. The adviser's sentences for these now say so. The ratings are of the old sentences.
+- 11 of 15 named the same missing mistake: still charging new purchases while paying off the card.
+- They think a counselor would rarely or only sometimes meet someone with spare savings next to card debt. That's one possible reason none of the 34 lists has it.
+
+Can their guesses be trusted? Asked for ten numbers that surveys already have, they were off by 4 to 7 points on average, depending on the model. They were close on well-known ones (47% carried a balance, against 48% in the survey) and far off on others (35% of UK interest payers hadn't expected to pay any, against 19%). For savings next to debt they said 15%, against 20% in the survey, with models from 8% to 21% and not sure. (The 20% counts any spare savings. The 15% above counts families losing at least $50 a year.) They may also remember published numbers, and models trained on the same web pages can share the same mistakes. This doesn't replace people who do the job. The prompts and every answer are in `evidence/ai_judges_prompts.txt` and `evidence/ai_judges.csv`.
+
 ### What holds when the inputs change
 
 Many inputs are guesses. `experiments/what_if.py` changes nearly all of them at once, 1,000 times: how common each person is, what each mistake costs (about a third to three times as much), how clear the answers are, how fast people leave, how many are hurried, and how much advice they follow. The answers are only ever made less clear than ours.
 
-Three results have to hold because of how the model is built, so only their size is news. An adviser that is free to stop at once can't do worse than one tip, and if hearing a guess doesn't change how long people stay, giving one early can't hurt. The rows that can fail are the real test.
+Three results have to hold because of how the model is built, so only their size is news. An adviser that is free to stop at once can't do worse than one tip, and if hearing a guess doesn't change how long people stay, giving one early can't hurt. (We also assume people act only on the last advice they hear.) The rows that can fail are the real test.
 
 | Result | Settings where it holds, of 1,000 | Size: median (middle 90%) |
 |---|---:|---:|
 | A best guess first, then questions, beats one tip for everyone | has to | 27% less loss (8% to 43%) |
 | Planned questions beat the same questions in a random order | has to | 10% less loss (5% to 16%) |
 | A best guess first beats holding the advice until the end | has to | 23% less loss (8% to 33%) |
-| ... even if hearing a guess makes people leave twice as fast | 987 | 14% less loss (4% to 23%) |
+| ... even if hearing a guess makes people leave twice as fast | 987 | 15% less loss (4% to 23%) |
 | ... even if hearing a guess makes people leave three times as fast | 943 | 9% less loss (0% to 17%) |
 | ... even if hearing a guess makes people leave four times as fast | 833 | 6% less loss (-6% to 14%) |
 | Asking nothing and giving one tip beats asking all nine questions first | 970 | 34% less loss (3% to 65%) |

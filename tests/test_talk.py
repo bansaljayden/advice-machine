@@ -193,8 +193,8 @@ class TalkTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             W.pay_in_full()
-        self.assertIn('One tip: $105 ("autopay the full bill")', out.getvalue())
-        self.assertIn("Plans, best guess as it goes: $58", out.getvalue())
+        self.assertIn('One tip: $109 ("autopay the full bill")', out.getvalue())
+        self.assertIn("Plans, best guess as it goes: $59", out.getvalue())
 
     def test_messier_people(self):
         import messier

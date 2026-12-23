@@ -686,3 +686,24 @@ The 2025 SCF doesn't ask why, so `evidence/surveys.py` now tests what each reaso
 - Not trusting themselves with a paid-off card: nothing in the survey tests it.
 
 The standard errors are about 2 to 3 points. People with savings are likelier to say they are saving, so part of the 40% may just be that. The adviser is unchanged.
+
+### 2026-12-23. n: five language models read the talks
+
+Five models from three companies, three readings each, titles and best guesses removed, order shuffled, no web. `evidence/ai_judges.csv` has every answer. The README has the table.
+
+- One model searched the web on the first try, and its survey numbers matched ours almost exactly. Those six runs were thrown out and redone with search off. Another tried to search and gave no numbers, so it was asked again and told to answer from memory.
+- The averages take the middle of each model's three runs, then average within a company, then across the three companies, so the company with three models doesn't count three times.
+- The advice for E, F and G is too blunt for people whose bills are somewhat hard to cover.
+- F's talk never brings up a second card, so no reader could have seen that mistake. That's the known miss.
+
+Two outside reviews of all this found things to fix:
+
+- Autopay for the full bill was cutting late fees for people the README says would turn it down. Now only people who pay in full get that.
+- F's two cards ignored the $40 minimum payment. F's loss is $45 a year, not $47.
+- The three-year payment only clears E's card if new purchases are paid on top of it. The advice now says that, and to check it fits first. Moving a balance now says to check approval and the fee.
+- The models' 15% for savings next to debt was compared with the wrong survey number. The same question gives 20% in the survey.
+- The simulator could mix up shares if they were listed in another order, and a 0% rate crashed the payoff formula. Neither changed a result.
+
+The main numbers stay the same to the dollar: $247, $122, $157 and $66. In the case where "pay in full" works on everyone who can, one tip is now $109 and the best adviser $59.
+
+Still open: a group of people who do this for a living.

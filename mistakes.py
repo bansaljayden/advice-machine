@@ -94,6 +94,8 @@ BEST = dict(zip(PEOPLE, ("nothing", "autopay", "pay_all", "savings", "three_year
 def payoff_payment(owed, rate, months=MONTHS):
     """The monthly payment that clears a balance in `months`."""
     r = rate / 12
+    if not r:
+        return owed / months
     return owed * r / (1 - (1 + r) ** -months)
 
 
@@ -120,8 +122,9 @@ def two_cards(first, second, above, highest_first):
     total = 0.0
     for _ in range(MONTHS):
         for card in cards:
-            total += card[0] * card[1] / 12
-            card[0] *= 0.99
+            month = card[0] * card[1] / 12
+            total += month
+            card[0] -= min(card[0], max(0.01 * card[0], 40 - month))
         left = above
         if not highest_first:
             for card in cards:
@@ -138,7 +141,7 @@ def two_cards(first, second, above, highest_first):
 def yearly_cost(person, advice):
     """Interest and fees a year if this person follows this advice."""
     p, three = person, 0.0
-    late = 0 if advice == "autopay" and not p.stuck else p.late
+    late = 0 if advice == "autopay" and not p.owed else p.late  # only people who pay in full turn it on
     fees = late * LATE_FEE
     if advice != "nothing":
         fees += EFFORT

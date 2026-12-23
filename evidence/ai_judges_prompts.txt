@@ -1,0 +1,29 @@
+PROMPT 1 (followed by the nine talks, untitled, in a random order)
+
+You have long experience as a nonprofit credit counselor in the United States. Below are nine short conversations between an adviser and a person with a credit card. Judge each one from what is said, and do not assume any of them is common or that any advice is right.
+For each conversation give:
+- per100: of every 100 U.S. adults with a credit card, about how many are in this situation (a number)
+- counselor: how often a credit counselor would see it: often, sometimes, rarely or never
+- problem: the main mistake or problem you think this person has, in under 12 words
+- advice_ok: yes, partly or no
+- better: if not yes, what you would say instead, under 25 words
+Then missing: the most common credit card mistake that none of the nine shows, under 15 words.
+Reply with JSON only: {"talks":[{"n":1,"per100":0,"counselor":"","problem":"","advice_ok":"","better":""}],"missing":""}
+
+PROMPT 2 (asked separately)
+
+Give your best estimate, in percent, for each quantity below. Use the most recent year you can. Do not refuse; if unsure, still give a number. Reply with JSON only, keys a to j, each {"pct": number, "sure": "high|medium|low"}.
+a. U.S. adults with a credit card who were charged a late fee in the past year
+b. U.S. credit card users who have ever left a balance on purpose to help their credit score
+c. U.S. families with a credit card who still owed on it after their last payment and also had more in savings than the amount they themselves say they need for emergencies
+d. U.S. general-purpose credit card accounts that pay exactly the minimum in a typical month
+e. Of people in the UK who owe on two cards and pay more than the minimums, the share who send all the extra money to the higher-rate card
+f. Of UK cardholders who paid interest, the share who had not expected to when they got the card
+g. U.S. families with a credit card who missed a minimum card payment in the past year
+h. U.S. store-card "no interest" deals, by dollars, not paid off before the deal ended
+i. U.S. adults with a credit card who paid only the minimum in at least some months of the past year
+j. U.S. adults with a credit card who carried a balance and paid interest in the past year
+
+For one model, three runs of prompt 2 and one run of prompt 1 started with this line:
+
+Answer from memory in one reply. You have no web access and no tools, so do not say you will look anything up. Output only the JSON.
