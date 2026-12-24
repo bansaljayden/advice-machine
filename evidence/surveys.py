@@ -24,7 +24,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from mistakes import PEOPLE, EFFORT, Person, yearly_cost  # noqa: E402
+from mistakes import EFFORT, GRACE, PEOPLE, Person, yearly_cost  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "survey_shares.csv")
 SAVINGS_RATE = 0.004
@@ -103,7 +103,7 @@ def scf(full_path, summary_path):
     is in the file five times, once for each way of filling in missing answers."""
     missed = [f"x250{i:02d}" for i in range(8, 15)]
     d = pd.read_stata(full_path, convert_categoricals=False, columns=[
-        "y1", "x7973", "x7974", "x413", "x421", "x414", "x7132", "x432", "x412", "x420", "x7187",
+        "y1", "x7973", "x7974", "x411", "x413", "x421", "x414", "x7132", "x432", "x412", "x420", "x7187",
         "x7186", "x7586", *missed])
     extract = pd.read_csv(summary_path, usecols=[
         "Y1", "WGT", "INCOME", "LIQ", "EDCL", "FINLIT", "AGE", "TURNDOWN", "FEARDENIAL"])
@@ -119,6 +119,8 @@ def scf(full_path, summary_path):
     cost = usable * (rate - SAVINGS_RATE).clip(lower=0)
     saver = card & owes & (cost >= 50)
     rest = card & owes & ~saver & ~late
+    always, sometimes, hardly = (d.x432 == i for i in (1, 3, 5))
+    buying = GRACE * spend > owed   # the interest on new purchases is more than on the old balance
     groups = {
         "everyone with a card": card,
         "owes nothing, no missed payment": card & ~owes & ~late,
@@ -127,13 +129,20 @@ def scf(full_path, summary_path):
         "owes, missed a payment": card & owes & ~saver & late,
         "owes, no missed payment": rest,
         "owes, savings could not cut the debt": card & owes & ~saver,
-        "owes, no missed payment, hardly ever pays in full": rest & (d.x432 == 5),
-        "owes, no missed payment, sometimes pays in full": rest & (d.x432 == 3),
+        "mostly old debt, hardly ever pays in full": rest & hardly & ~buying,
+        "mostly old debt, sometimes pays in full": rest & sometimes & ~buying,
+        "mostly new purchases, doesn't usually pay in full": rest & ~always & buying,
+        "mostly new purchases, almost always pays in full": rest & always & buying,
     }
     for g, m in groups.items():
         s.share(g, "share of card families", m, card)
-        s.share(g, "says they almost always pay in full", d.x432 == 1, m)
+        s.share(g, "says they almost always pay in full", always, m)
         s.share(g, "missed a minimum card payment in the past year", late, m)
+        s.share(g, "new charges on the last bill", spend > 0, m)
+        s.share(g, "new charges were more than what they still owed", spend > owed, m)
+        s.share(g, "a month of new charges in the bank", d.LIQ >= spend, m)
+        s.share(g, "two or more bank cards", d.x411 >= 2, m)
+        s.share(g, "two or more bank cards, or a month of new charges in the bank", (d.x411 >= 2) | (d.LIQ >= spend), m)
         s.share(g, "savings above their own emergency number", extra > 0, m)
         s.share(g, "college degree", d.EDCL == 4, m)
         s.share(g, "all 3 money questions right", d.FINLIT == 3, m)
@@ -141,7 +150,7 @@ def scf(full_path, summary_path):
         s.middle(g, "median card rate", rate, m & bank)
         s.middle(g, "median new charges a month", spend, m)
         s.middle(g, "median savings above their own emergency number", extra, m)
-    s.share("says they almost always pay in full", "but still owed after the last payment", owes, card & (d.x432 == 1))
+    s.share("says they almost always pay in full", "but still owed after the last payment", owes, card & always)
     limit = pos("x414")
     for g, m in {"has a bank card": d.INCOME >= 0, "has a bank card, income under $50,000": d.INCOME < 50000,
                  "has a bank card, income over $100,000": d.INCOME > 100000}.items():
@@ -156,6 +165,12 @@ def scf(full_path, summary_path):
     s.share("everyone with a card", "savings could cut the debt even after also keeping a month of income", debt & (strict >= 50), card)
     s.middle("savings could cut the debt", "median interest that savings could stop, a year", cost, saver)
     s.mean("savings could cut the debt", "average interest that savings could stop, a year", cost, saver)
+
+    # The survey adds up all of a family's cards. With one card, new charges and debt share it.
+    one = debt & bank & (d.x411 == 1) & (d.x7974 != 1)
+    s.share("owes, has only one card", "new charges on the last bill", spend > 0, one)
+    fresh = GRACE * spend * rate
+    s.middle("owes, has a bank card", "median interest on new purchases, a year", fresh, debt & bank)
 
     # Why keep the savings? The survey doesn't ask, so test what each reason predicts.
     # The second group is weighted to match the first on income and age.
@@ -179,20 +194,29 @@ def scf(full_path, summary_path):
 
     # What the right advice saves each real family, with the arithmetic in mistakes.py.
     for key, fix, group in (("D", "savings", "savings could cut the debt"),
-                            ("E", "three_year", "owes, no missed payment, hardly ever pays in full"),
-                            ("G", "lower_rate", "owes, no missed payment, sometimes pays in full"),
-                            ("H", "counselor", "owes, missed a payment")):
+                            ("E", "three_year", "mostly old debt, hardly ever pays in full"),
+                            ("G", "lower_rate", "mostly old debt, sometimes pays in full"),
+                            ("H", "counselor", "owes, missed a payment"),
+                            ("J", "separate", "mostly new purchases, doesn't usually pay in full")):
         p, m = PEOPLE[key], groups[group] & bank
         saved = pd.Series(0.0, index=d.index)
         for i in d.index[m]:
             family = Person("", 0, owed=owed[i], rate=rate[i], spend=spend[i], minimum=p.minimum, late=p.late,
-                            extra_savings=max(0.0, extra[i]), room=p.room, approved=p.approved, stuck=p.stuck)
+                            extra_savings=max(0.0, extra[i]), room=p.room, approved=p.approved, stuck=p.stuck,
+                            other_way=p.other_way)
             saved[i] = yearly_cost(family, "nothing") - yearly_cost(family, fix) + EFFORT
         s.middle(group, "median saved by the right advice, a year", saved, m)
         s.mean(group, "average saved by the right advice, a year", saved, m)
 
-    rows.append(("SCF 2025", "everyone with a card", "interest that savings could stop, all families, $ billions a year",
-                 round(float((cost * d.WGT)[card].sum() / 1e9), 1), "", int(card.sum() / 5)))
+    for name, x, m in (("interest that savings could stop", cost, card), ("interest on old balances", owed * rate, debt),
+                       ("interest on new purchases, of those who owe and have a bank card", fresh, debt & bank),
+                       ("interest on new purchases, of those who owe on store cards only, at a 30% rate",
+                        GRACE * spend * 0.30, debt & ~bank),
+                       ("interest on new purchases, of those who owe on their only card", fresh, one),
+                       ("interest on new purchases, of those who owe and could pay for them from the bank", fresh,
+                        debt & bank & (d.LIQ >= GRACE * spend))):
+        rows.append(("SCF 2025", "everyone with a card", f"{name}, all families, $ billions a year",
+                     round(float((x * d.WGT)[m].sum() / 1e9), 1), "", int(m.sum() / 5)))
 
 
 def shed(path):

@@ -21,9 +21,13 @@ A small model of an adviser that asks a person a few questions about their credi
 
 `evidence/expert_lists.csv` holds every mistake named in 34 published lists: 10 from nonprofit credit counselors, 4 from government agencies, 3 from credit bureaus and score companies, 7 from banks and card issuers, and 10 from finance sites.
 
-![Two bar charts side by side: how many of the 34 lists name each mistake, and what it costs a year in billions of dollars. Keeping spare savings next to card debt is on none of the lists and costs $14.2 billion a year.](evidence/lists-vs-cost.png)
+![Two bar charts side by side: how many of the 34 lists name each mistake, and what it costs a year in billions of dollars. Still buying on the card you're paying off is on one list and costs $17.4 billion a year. Keeping spare savings next to card debt is on none and costs $14.2 billion.](evidence/lists-vs-cost.png)
 
-Paying late is on 31 of the 34 lists, and late fees came to $17.0 billion in 2024 at the card companies the regulator tracks. Keeping savings you don't need while you pay card interest is on none of them. It costs families about $14.2 billion a year. The five lists that bring up emergency savings say to build or keep them. (Interest as a whole, $160 billion in 2024, is far bigger. It isn't in the chart because most of it isn't one mistake.)
+Paying late is on 31 of the 34 lists, and late fees came to $17.0 billion in 2024 at the card companies the regulator tracks. Two mistakes that cost about as much are almost never there. (Interest as a whole, $160 billion in 2024, is far bigger. It isn't in the chart because most of it isn't one mistake.)
+
+#### Keeping spare savings next to card debt
+
+None of the lists has this one. It costs families about $14.2 billion a year. The five lists that bring up emergency savings say to build or keep them.
 
 The $14.2 billion is worked out from the Federal Reserve's 2025 Survey of Consumer Finances. The survey asks each family how much they need in savings for emergencies. 15% of families with a card owe card debt while their cash accounts hold more than that number, and lose at least $50 a year to it. The medians for these families: $3,900 owed, a 20% rate, $8,300 more in savings than they say they need, and $436 a year in interest that the savings could stop. (Medians don't multiply out.) On the strictest count, where they also keep a full month of income, it's 7% of families and $7.3 billion.
 
@@ -39,7 +43,21 @@ So why do they do it? The Fed's survey doesn't ask, but it can test the usual re
 
 Money set aside for something fits best. Fear of losing the card fits worst, and 85% of those with a bank card already have enough unused limit to replace the savings they'd use. That suggests a next question for someone who won't use their savings: "Is that money for something?" These are only differences between groups, though. Nobody in this survey was asked why.
 
-Here are 20 mistakes. Why people make them, the question that catches each one, and the sources are in `evidence/mistakes.csv`. The last two are on no list, so their fixes come from research. Some of the reasons are our own reading. Six lists warn about a 0% deal ending, but only two of them mean the store kind that adds back all the interest.
+#### Still buying on the card you're paying off
+
+One list has this one. Two more say that a balance costs you the interest-free period, and one says to stop charging until it's paid down.
+
+If you pay the whole bill every month, new purchases are free of interest until the bill is due. If you still owe from last month, they cost interest from the day you make them. And the debt hardly moves. Say you owe $1,000, pay $200, and buy $200 of new things with the same card. You still owe about $1,000.
+
+Real accounts look like that. The Federal Reserve studied accounts that carried a balance in more than 6 of the last 12 months. Just before the pandemic, their owners paid off about 13% of the balance each month and charged about 11% of it back.
+
+The interest on those new purchases is about $17.4 billion a year. It comes from the same family survey: what each family that owes charged on its last bill, times its rate, for the 1.2 months of interest that a purchase costs on average. $13.1 billion of it is from families with enough in the bank to pay for new things another way.
+
+That's an estimate, and it has a weak spot. The survey adds up all of a family's cards, so some of the purchases may be on a card they pay in full. For families with only one card it has to be the same one, and they make up just $1.3 billion of the total. Account records point to the same size, though. Accounts that usually carry a balance made 23% to 25% of all card purchases, in dollars, in early 2020. If that share still holds, then on 2024's $3.6 trillion of purchases, at a 20% rate, it's about $17 billion a year. (Families with only a store card aren't in the $17.4 billion, because the survey doesn't ask their rate. They'd add about $0.1 billion.)
+
+#### The whole list
+
+Here are 21 mistakes. Why people make them, the question that catches each one, and the sources are in `evidence/mistakes.csv`. The last two are on no list, so their fixes come from research. Some of the reasons are our own reading. Six lists warn about a 0% deal ending, but only two of them mean the store kind that adds back all the interest.
 
 | Mistake | Lists | How common | Who makes it most | What it costs | The usual fix |
 |---|---:|---|---|---|---|
@@ -61,6 +79,7 @@ Here are 20 mistakes. Why people make them, the question that catches each one, 
 | Leaving a balance on purpose to help your score | 4 | 22% of card users had done it (2018); 59% of cardholders believe it works (2026) | Income under $30,000: 67% believe it. Over $100,000: 53% | Every new purchase costs interest from the day you make it, until you pay in full again | Pay in full. The score doesn't need a balance |
 | Waiting too long to ask for help | 3 | 15% of families with a card missed a minimum payment in the past year (2025) | People who owe and find it very hard to cover their bills: 65% were charged a late fee (2024) | On one counseling agency's debt plans, card companies cut rates from 29% to 7% on average | Call the card company or a nonprofit credit counselor early |
 | Sending extra money to the wrong card | 2 | UK: of people who owed on two cards and paid more than the minimum, only about 10% sent all the extra to the higher rate | About 9 in 10 of those people | UK, two cards: 65 pounds a year on average, 25 for the typical person | All of it to the highest rate |
+| Still buying on the card you're paying off | 1 | 88% of families who owe on a card had new charges on their last bill. With only one card, so it's surely the same one: 76% (2025) | Nearly everyone who owes. Accounts that usually carry a balance paid off about 13% of it a month and charged about 11% of it back (just before the 2020 pandemic) | About $17 billion a year in interest on the new purchases. $87 for the typical family that owes and has a bank card (2025) | Pay for new things with debit, or with a card you pay in full, until this one is paid off |
 | Keeping spare savings next to card debt | 0 | 15% of families with a card (2025); 7% on the strictest count | People who know more than other borrowers: 47% got all three money questions right, against 34% | About $440 a year in interest for the typical one; $14 billion in all | Pay the card from the savings you don't need |
 | Thinking the balance will be gone soon | 0 | UK: 19% of people who paid interest hadn't expected to when they got the card (2015). U.S.: 26% of families who say they almost always pay in full still owed after their last payment (2025) | Rewards card holders most often (28% in the UK study) | Users of one payoff service planned to cut $2,482 in 90 days and cut $734 | Move it to a lower rate now |
 
@@ -85,33 +104,37 @@ Chat assistants rarely ask anything back. In logs of real chats, they asked for 
 
 ### The people and the advice
 
-The model has nine kinds of cardholders: one who does fine, and one for each of eight mistakes from the list. They were picked because they come from habit, optimism, a false belief or shame, and because one question can give them away. Each cell is how many dollars a year that person loses by getting that advice instead of the best advice for them.
+The model has ten kinds of cardholders: one who does fine, and one for each of nine mistakes from the list. They were picked because they come from habit, optimism, a false belief or shame, and because one question can give them away. Each cell is how many dollars a year that person loses by getting that advice instead of the best advice for them.
 
-| Person | Share | Nothing to fix | Autopay the full bill | Stop leaving a balance | Pay it from savings | Pay the three-year amount | Highest rate first | Move to a lower rate | Call a nonprofit counselor | Finish before the deal ends |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| A. Pays in full and on time | 43% | best | $13 | $13 | $13 | $13 | $13 | $13 | $13 | $13 |
-| B. Has the money but forgets the due date | 2% | $87 | best | $99 | $99 | $99 | $99 | $99 | $99 | $99 |
-| C. Leaves some on the card on purpose, to help their credit score | 4% | $265 | $277 | best | $277 | $277 | $277 | $277 | $277 | $277 |
-| D. Carries a balance next to savings they could use | 15% | $905 | $918 | $918 | best | $574 | $918 | $499 | $918 | $918 |
-| E. Pays the minimum out of habit | 10% | $337 | $350 | $350 | $350 | best | $350 | $350 | $350 | $350 |
-| F. Splits extra money between cards instead of paying the highest rate first | 4% | $32 | $45 | $45 | $45 | $45 | best | $45 | $45 | $45 |
-| G. Thinks the balance will be gone soon, so ignores the rate | 9% | $319 | $332 | $332 | $332 | $332 | $332 | best | $332 | $332 |
-| H. Can't keep up with the bills | 10% | $295 | $308 | $308 | $308 | $308 | $308 | $308 | best | $308 |
-| I. Has a store "no interest" deal that is about to run out | 3% | $180 | $193 | $193 | $193 | $193 | $193 | $193 | $193 | best |
+| Person | Share | Nothing to fix | Autopay the full bill | Stop leaving a balance | Pay it from savings | Pay the three-year amount | Highest rate first | Move to a lower rate | Call a nonprofit counselor | Finish before the deal ends | Stop buying on this card |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A. Pays in full and on time | 43% | best | $13 | $13 | $13 | $13 | $13 | $13 | $13 | $13 | $13 |
+| B. Has the money but forgets the due date | 2% | $87 | best | $99 | $99 | $99 | $99 | $99 | $99 | $99 | $99 |
+| C. Leaves some on the card on purpose, to help their credit score | 4% | $265 | $277 | best | $277 | $277 | $277 | $277 | $277 | $277 | $277 |
+| D. Carries a balance next to savings they could use | 15% | $905 | $918 | $918 | best | $574 | $918 | $499 | $918 | $918 | $649 |
+| E. Pays the minimum out of habit | 10% | $411 | $424 | $424 | $424 | best | $424 | $424 | $424 | $424 | $345 |
+| F. Splits extra money between cards instead of paying the highest rate first | 4% | $32 | $45 | $45 | $45 | $45 | best | $45 | $45 | $45 | $45 |
+| G. Thinks the balance will be gone soon, so ignores the rate | 6% | $400 | $413 | $413 | $413 | $413 | $413 | best | $413 | $413 | $180 |
+| H. Can't keep up with the bills | 10% | $295 | $308 | $308 | $308 | $308 | $308 | $308 | best | $308 | $308 |
+| I. Has a store "no interest" deal that is about to run out | 3% | $180 | $193 | $193 | $193 | $193 | $193 | $193 | $193 | best | $193 |
+| J. Keeps buying on the card they're paying off | 3% | $299 | $312 | $312 | $312 | $312 | $312 | $49 | $312 | $312 | best |
 
 Costs are card interest, fees and interest given up on savings, over the next three years, per year. Acting on any advice takes an hour, once, valued at the average U.S. wage ($38).
 
-Advice only works on the person whose reason it answers. C stops leaving a balance once they hear it doesn't help their score, but wouldn't turn on autopay for the whole bill while they still believe it does. D has the money, but hears "pay in full" and thinks they can't. That is our assumption, and it matters: if "pay in full" worked on both of them, the best tip for everyone would be autopay for the full bill, with a loss of $109. The best adviser would lose $59, and asking all nine questions first would still be the worst way to ask.
+Advice only works on the person whose reason it answers. C stops leaving a balance once they hear it doesn't help their score, but wouldn't turn on autopay for the whole bill while they still believe it does. D has the money, but hears "pay in full" and thinks they can't. That is our assumption, and it matters: if "pay in full" worked on both of them, the best tip for everyone would be autopay for the full bill, with a loss of $120. The best adviser would lose $63, and asking all ten questions first would still be the worst way to ask.
 
 A few things the table shows:
 
-- "Pay in full" doesn't tell most of these people what to do. Seven of the eight carry a balance, for seven different reasons.
+- "Pay in full" doesn't tell most of these people what to do. Eight of the nine carry a balance, for eight different reasons.
 - Leaving $300 on the card on purpose costs this person about $277 a year in interest. Only $66 of that is on the $300. The rest is on new purchases, because once you carry any balance they cost interest from the day you make them.
+- J owes $600 but pays interest as if it were $1,800, because each month's $1,000 of purchases costs about 1.2 months of interest. If J puts new things on a card that's paid in full, and pays this one its $40 minimum, the interest falls from $342 to about $30 a year, and the $600 is gone in a year and a half instead of never.
+- Debit works too, but switching to it takes cash. J's last three weeks of purchases, about $700, are still on the card and have to be covered once. Without that money it takes about four years.
+- None of this creates money. What J saves is the interest, about $2 on every $100 of purchases. To pay the debt off much faster, J has to buy less.
 - Sending extra money to the wrong card is famous in research, but fixing it saves this person only $45 a year.
 
 ### How the adviser asks
 
-- It can ask nine questions. After each answer it updates its beliefs with Bayes' rule, then asks the best next question or stops.
+- It can ask ten questions. After each answer it updates its beliefs with Bayes' rule, then asks the best next question or stops.
 - Half the people are hurried and half are patient. Before an easy question a hurried person leaves 10% of the time and a patient one 2%. The chance is one and a half times as high for questions that take thought and two and a half times as high for private ones (savings, trouble with bills). About 10% more leave at the very first question. The adviser can't see who is hurried, but it gets more sure someone is patient every time they answer.
 - These chances are our estimates, based on published drop-out rates. Studies disagree on whether private questions make people leave: a Swedish one says yes, a U.S. one no.
 - A question also has to be worth at least a dollar a year to the person ($2.50 for a private one).
@@ -126,23 +149,25 @@ Dollars a year lost per cardholder, exact. The time that questions take counts a
 
 | What the adviser does | Loss a year | Mistakes fixed | Questions answered | Leave early |
 |---|---:|---:|---:|---:|
-| Says nothing | $247 | 0% | 0 | |
-| Gives everyone one tip ("pay it from savings") | $122 | 26% | 0 | |
-| Asks all nine questions, then advises | $157 | 35% | 5.6 | 53% |
-| Asks in a random order, advises at the end | $122 | 26% | 0.0 | 0% |
-| Plans its questions, advises at the end | $107 | 47% | 1.8 | 30% |
-| Asks in a random order, best guess as it goes | $76 | 57% | 4.3 | 45% |
-| Plans its questions, best guess as it goes | $66 | 61% | 3.2 | 36% |
+| Says nothing | $258 | 0% | 0 | |
+| Gives everyone one tip ("pay it from savings") | $133 | 26% | 0 | |
+| Asks all ten questions, then advises | $170 | 33% | 6.0 | 56% |
+| Asks in a random order, advises at the end | $133 | 26% | 0.0 | 0% |
+| Plans its questions, advises at the end | $113 | 44% | 1.8 | 30% |
+| Asks in a random order, best guess as it goes | $83 | 55% | 4.6 | 47% |
+| Plans its questions, best guess as it goes | $70 | 60% | 3.4 | 37% |
+| The same, with one more tip for people who owe | $51 | 62% | 3.4 | 37% |
 
-- It pays to say something useful first and then ask. The best adviser gives its best guess before the first question and improves it after every answer. That fixes 61% of the mistakes. Holding the advice until the end fixes 47%, because 30% of the people are gone by then. Hearing a guess early might make people leave sooner. If they left twice as fast, the loss would be $81. At four times as fast it would be $97, only a little better than waiting ($107).
-- Asking everything is worse than asking nothing. An adviser that asks all nine questions first, like a form, does worse than one that gives everybody the same tip. An adviser that asks in a random order and holds its advice does best by not asking at all.
-- The best first question is about the last bill. Out of nine questions, the plan opens with "What did you do the last time you got your card bill?" The national network of nonprofit credit counselors has used that same question in its online check-up. The choice isn't a big deal, though. Opening with any other question costs at most $5 a year more, as long as the rest is planned.
+- It pays to say something useful first and then ask. The best adviser gives its best guess before the first question and improves it after every answer. That fixes 60% of the mistakes. Holding the advice until the end fixes 44%, because 30% of the people are gone by then. Hearing a guess early might make people leave sooner. If they left twice as fast, the loss would be $86. At four times as fast it would be $105, only a little better than waiting ($113).
+- Asking everything is worse than asking nothing. An adviser that asks all ten questions first, like a form, does worse than one that gives everybody the same tip. An adviser that asks in a random order and holds its advice does best by not asking at all.
+- The best first question is about the last bill. Out of ten questions, the plan opens with "What did you do the last time you got your card bill?" The national network of nonprofit credit counselors has used that same question in its online check-up. The choice isn't a big deal, though. Opening with any other question costs at most about $5 a year more, as long as the rest is planned.
 - "Do you always pay in full?" is a poor question. In the 2025 survey, 26% of families who say they almost always pay in full still owed money after their last payment.
-- It catches the costly mistakes best. People with savings next to debt end with the right fix 89% of the time, minimum payers 69%, and people who can't keep up 63%. Rare or cheap mistakes slip through: 25% of people with a store deal get the right fix, and nobody who sends extra money to the wrong card.
+- Some things are better said than asked. The tenth question, about new purchases, is there to catch J. It saves less than a dollar a year, and only 12% of people ever get asked. Asking straight out, "Do you still buy things with the card you're paying off?", does no better, because nearly everyone who owes would say yes. What works is one more sentence for people who owe, said with every best guess: pay for new things with debit, or with a card you pay in full. That takes the loss from $70 to $51. If half of them follow it, it's $60. It stops being worth saying if hearing two tips makes 10% of people follow neither.
+- It catches the costly mistakes best. Without the extra sentence, people with savings next to debt end with the right fix 89% of the time, minimum payers 70%, and people who can't keep up 63%. Rare or cheap mistakes slip through: 22% of people with a store deal get the right fix, 17% of those who keep buying on the card, and nobody who sends extra money to the wrong card.
 
 ### Two of the talks
 
-`python talk.py talks` prints one for every kind of person. The adviser opens with its best guess: if you have savings you don't need, use them to pay the card.
+`python talk.py talks` prints one for every kind of person. The adviser opens with its best guess: if you have savings you don't need, use them to pay the card. For people who owe, each best guess comes with the sentence about new purchases. Here it's only written out at the end.
 
 Savings sitting next to card debt:
 
@@ -152,7 +177,7 @@ Savings sitting next to card debt:
 > **Person:** Yes. *(best guess now: pay it from savings)*<br>
 > **Adviser:** How did you pick that amount?<br>
 > **Person:** It's what I usually pay. *(best guess now: pay it from savings)*<br>
-> **Adviser:** Use the savings you don't need for an emergency to pay off the card. The card charges far more than the savings earn.
+> **Adviser:** Use the savings you don't need for an emergency to pay off the card. The card charges far more than the savings earn. While you still owe, pay for new things with debit, or with a card you pay in full. New purchases on a card you owe on cost interest from the day you make them.
 
 Someone who can't keep up:
 
@@ -180,31 +205,36 @@ Someone who can't keep up:
 | G. Thinks it'll be gone soon | 0 | No list names it. 7 warn about a card that doesn't fit how you spend or borrow | In a UK survey, 19% of people who paid interest hadn't expected to when they got the card |
 | H. Can't keep up | 3 | Yes, call early | Counselors' daily work: 145,781 people started a debt plan with the national network's agencies in a year |
 | I. "No interest" deal | 6 | 3 say to pay it off before it ends, 3 to know the end date | About 21% of store deals, counted by dollars, weren't paid off in time |
+| J. Keeps buying on the card | 1 | Not really. It says to spot the pattern early | 88% of families who owe had new charges on their last bill |
 
-Six of the eight are on the professionals' lists, mostly with the same fix. The other two come from survey data and research. No professional has read the talks themselves yet.
+Seven of the nine are on at least one of the professionals' lists, mostly with the same fix. The other two come from survey data and research. No professional has read the talks themselves yet.
 
-### What five language models say about the talks
+### What language models say about the talks
 
-Five models from three companies read the nine talks, three times each, in a different order each time. They couldn't search the web, and they didn't see our label for each person or the adviser's running best guess. They were told to judge like a credit counselor. "Would see often" and "advice right" count the 15 readings.
+Five models from three companies read the talks, three times each, in a different order each time. They couldn't search the web, and they didn't see our label for each person or the adviser's running best guess. They were told to judge like a credit counselor. There were nine talks because J's most likely one was word for word the same as G's.
 
-| Talk | Our share of cardholders | The models' guess (lowest to highest model) | A counselor would see it often | Advice right / partly / no |
-|---|---:|---:|---:|---:|
-| A. Pays in full and on time | 43% | 42% (35 to 48) | 1 | 15 / 0 / 0 |
-| B. Forgets the due date | 2% | 5% (4 to 6) | 0 | 13 / 2 / 0 |
-| C. Leaves some on purpose | 4% | 3% (1 to 4) | 0 | 12 / 3 / 0 |
-| D. Savings next to debt | 15% | 6% (4 to 8) | 0 | 9 / 6 / 0 |
-| E. Pays the minimum | 10% | 6% (5 to 8) | 15 | 0 / 15 / 0 |
-| F. Wrong card first | 4% | 7% (3 to 11) | 13 | 0 / 15 / 0 |
-| G. Thinks it'll be gone soon | 9% | 5% (4 to 12) | 9 | 0 / 14 / 1 |
-| H. Can't keep up | 10% | 5% (4 to 7) | 15 | 15 / 0 / 0 |
-| I. "No interest" deal | 3% | 4% (2 to 8) | 0 | 10 / 5 / 0 |
+What they said changed the advice, so they read the talks again. One model had reached its free limit by then. The table has the four that read both versions, 12 readings each time. Whenever they didn't call the advice right, they called it partly right. The talks have changed a little since: the advice for E, F and G is reworded, G gets one more question, and J's talk now ends with its own fix.
 
-- The two share columns don't measure the same thing. Ours counts a kind of person. Theirs counts people who would sound like the talk, and each talk shows only that person's most likely answers. The models' usual error is as big as most of these shares, so a close match proves little. F's talk never mentions a second card, so for F they were judging someone with a long balance and a tight budget.
-- For E, F and G no reading called the advice fully right. For E, the question is whether the bigger payment fits the budget. For F and G it's also whether they'd be approved, what the fee is, and whether they stop charging new purchases. The adviser's sentences for these now say so. The ratings are of the old sentences.
-- 11 of 15 named the same missing mistake: still charging new purchases while paying off the card.
+| Talk | Our share of cardholders | The models' guess (lowest to highest model) | A counselor would see it often | Advice right, first talks | Advice right, new talks |
+|---|---:|---:|---:|---:|---:|
+| A. Pays in full and on time | 43% | 45% (42 to 48) | 0 | 12 | 12 |
+| B. Forgets the due date | 2% | 4% (3 to 5) | 0 | 10 | 6 |
+| C. Leaves some on purpose | 4% | 2% (1 to 4) | 0 | 9 | 8 |
+| D. Savings next to debt | 15% | 4% (3 to 6) | 1 | 6 | 9 |
+| E. Pays the minimum | 10% | 5% (3 to 12) | 10 | 0 | 7 |
+| F. Wrong card first | 4% | 6% (3 to 12) | 12 | 0 | 1 |
+| G and J. Thinks it'll be gone soon, or keeps buying on the card | 9% | 6% (4 to 10) | 10 | 0 | 3 |
+| H. Can't keep up | 10% | 4% (4 to 5) | 12 | 12 | 6 |
+| I. "No interest" deal | 3% | 2% (1 to 5) | 1 | 7 | 4 |
+
+- These grades can't show that the new advice is better. H's talk is word for word the same both times, and it went from 12 to 6. All nine together got 56 of 108 both times. C, E and I were also asked something different the second time. E's new question shows the habit, so that alone could explain its rise from 0 to 7.
+- What stayed the same is who a counselor would see often: E, F, G and H, both times. F's talk never mentions a second card, so for F they were judging someone with a long balance and a tight budget.
+- The first time, 11 of 15 readings named the same missing mistake: still charging new purchases while paying off the card. That's why J is in the model now. This time 7 of 12 named spending more than you earn or can pay back. The model doesn't have that one yet. It's on 14 of the 34 lists.
+- For H, 6 of the 12 second readings would add something. Five of those said to ask the card company about a hardship plan, and five said to stop using the card. Neither is in the advice yet.
 - They think a counselor would rarely or only sometimes meet someone with spare savings next to card debt. That's one possible reason none of the 34 lists has it.
+- The two share columns don't measure the same thing. Ours counts a kind of person. Theirs counts people who would sound like the talk, and each talk shows only that person's most likely answers. The models' usual error is as big as most of these shares, so a close match proves little.
 
-Can their guesses be trusted? Asked for ten numbers that surveys already have, they were off by 4 to 7 points on average, depending on the model. They were close on well-known ones (47% carried a balance, against 48% in the survey) and far off on others (35% of UK interest payers hadn't expected to pay any, against 19%). For savings next to debt they said 15%, against 20% in the survey, with models from 8% to 21% and not sure. (The 20% counts any spare savings. The 15% above counts families losing at least $50 a year.) They may also remember published numbers, and models trained on the same web pages can share the same mistakes. This doesn't replace people who do the job. The prompts and every answer are in `evidence/ai_judges_prompts.txt` and `evidence/ai_judges.csv`.
+Can their guesses be trusted? The first time, all five were also asked for ten numbers that surveys already have. They were off by 4 to 7 points on average, depending on the model. They were close on well-known ones (47% carried a balance, against 48% in the survey) and far off on others (35% of UK interest payers hadn't expected to pay any, against 19%). For savings next to debt they said 15%, against 20% in the survey, with models from 8% to 21% and not sure. (The 20% counts any spare savings. The 15% above counts families losing at least $50 a year.) They may also remember published numbers, and models trained on the same web pages can share the same mistakes. This doesn't replace people who do the job. The prompts and every answer are in `evidence/ai_judges_prompts.txt` and `evidence/ai_judges.csv`.
 
 ### What holds when the inputs change
 
@@ -214,17 +244,17 @@ Three results have to hold because of how the model is built, so only their size
 
 | Result | Settings where it holds, of 1,000 | Size: median (middle 90%) |
 |---|---:|---:|
-| A best guess first, then questions, beats one tip for everyone | has to | 27% less loss (8% to 43%) |
-| Planned questions beat the same questions in a random order | has to | 10% less loss (5% to 16%) |
-| A best guess first beats holding the advice until the end | has to | 23% less loss (8% to 33%) |
-| ... even if hearing a guess makes people leave twice as fast | 987 | 15% less loss (4% to 23%) |
-| ... even if hearing a guess makes people leave three times as fast | 943 | 9% less loss (0% to 17%) |
-| ... even if hearing a guess makes people leave four times as fast | 833 | 6% less loss (-6% to 14%) |
-| Asking nothing and giving one tip beats asking all nine questions first | 970 | 34% less loss (3% to 65%) |
+| A best guess first, then questions, beats one tip for everyone | has to | 28% less loss (10% to 43%) |
+| Planned questions beat the same questions in a random order | has to | 12% less loss (7% to 18%) |
+| A best guess first beats holding the advice until the end | has to | 23% less loss (10% to 33%) |
+| ... even if hearing a guess makes people leave twice as fast | 993 | 15% less loss (6% to 24%) |
+| ... even if hearing a guess makes people leave three times as fast | 965 | 10% less loss (1% to 18%) |
+| ... even if hearing a guess makes people leave four times as fast | 875 | 6% less loss (-4% to 14%) |
+| Asking nothing and giving one tip beats asking all ten questions first | 978 | 35% less loss (7% to 66%) |
 
-So saying something useful first is a safe choice unless it drives people away several times as fast, and asking everything first is nearly always a bad idea. Which question comes first is much less settled. It's the last bill in 59% of the settings, and never "Do you always pay in full?" The best single tip is the savings one in 58%.
+So saying something useful first is a safe choice unless it drives people away several times as fast, and asking everything first is nearly always a bad idea. Which question comes first is much less settled. It's the last bill in 61% of the settings, and never "Do you always pay in full?" The best single tip is the savings one in 53%. (These runs don't include the extra sentence about new purchases.)
 
-The people above have typical (median) balances. With average ones, no advice costs $409 and the best adviser $114. It still opens with the last bill, asks about three questions and fixes 61% of the mistakes.
+The people above have typical (median) balances. With average ones, no advice costs $423 and the best adviser $120. It still opens with the last bill, asks about three questions and fixes 60% of the mistakes.
 
 ### Two ways real people are messier
 
@@ -232,12 +262,12 @@ The people above have typical (median) balances. With average ones, no advice co
 
 | | One tip for everyone | This adviser | An adviser that plans for it |
 |---|---:|---:|---:|
-| The base case | $122 | $66 | $66 |
-| Half the people with a mistake have a second one | $118 | $85 | $82 |
-| All of them do | $115 | $104 | $94 |
-| 26% of people make their answers sound better than the truth, half the time | $122 | $81 | $77 |
-| Half of people do | $122 | $94 | $86 |
-| Everyone does | $122 | $123 | $103 |
+| The base case | $133 | $70 | $70 |
+| Half the people with a mistake have a second one | $134 | $92 | $89 |
+| All of them do | $135 | $113 | $105 |
+| 26% of people make their answers sound better than the truth, half the time | $133 | $86 | $82 |
+| Half of people do | $133 | $101 | $91 |
+| Everyone does | $133 | $132 | $110 |
 
 It takes a lot of untrue answers to make asking pointless. (26% is the share who gave too low a number for their card debt when a survey was matched to credit files.) Knowing that people do this helps a little, and the first question stays the same.
 
@@ -245,12 +275,12 @@ It takes a lot of untrue answers to make asking pointless. (26% is the share who
 
 | Input | Source |
 |---|---|
-| How common A, B, D and H are; what D, E, G and H owe, their card rate and what they charge each month; how each person answers "always in full?", "late fee?", "savings?" and "bills?" (C, F and I mostly borrow the closest group's answers. D's 90% on "savings?" and H's 90% on "bills?" are guesses, since those groups are defined by the answer) | Surveys: the 2024 National Financial Capability Study (NFCS) and the 2025 Survey of Consumer Finances (SCF). `evidence/surveys.py` works them out, and `evidence/survey_shares.csv` has the results |
+| How common A, B, D, E, G, H and J are; what D, E, G, H and J owe, their card rate and what they charge each month; how each person answers "always in full?", "late fee?", "savings?", "bills?" and "which was bigger?" (C, F and I mostly borrow the closest group's answers, and J borrows some of G's. D's 90% on "savings?", H's 90% on "bills?" and E's and G's 5% on "which was bigger?" are guesses, since those groups are defined by the answer) | Surveys: the 2024 National Financial Capability Study (NFCS) and the 2025 Survey of Consumer Finances (SCF). `evidence/surveys.py` works them out, and `evidence/survey_shares.csv` has the results |
 | How H answered the last bill | About 10,700 clients of nonprofit credit counselors who had cards, 2013 to 2015 |
 | Rates and fees | Credit union card 12.2% (Experian), savings 0.4% (FDIC), late fee $32 (CFPB, 2022), debt plan 8% and $34 a month (InCharge, one agency) |
-| How common E and G are | At least 9% of accounts follow the minimum payment (Keys and Wang 2019). 19% of UK interest payers hadn't expected to pay any, and about half of cardholders pay interest |
+| Splitting E, G and J | They owe, didn't miss a payment, and have no spare savings. For J, new purchases cost more interest than the old balance does, counting all of the family's cards together. The rest are E if they hardly ever pay in full and G if they sometimes do. So E stands for "minimum out of habit" and G for "it'll be gone soon", which the survey doesn't ask. Another study found that at least 9% of accounts follow the minimum payment (Keys and Wang 2019), close to E's 10% |
 | How fast people leave | Estimates, based on published drop-out rates from online surveys and forms. Nobody publishes a rate per question for a card adviser |
-| How common C, F and I are; the answers to "last bill?", "how did you pick?", "when?", "which card?" and "no interest deal?" | Guesses, informed by the studies in `evidence/mistakes.csv` |
+| How common C, F and I are (C's 4% is close to the 4.1% of families who say they almost always pay in full, but still owed a little and had bought more than that); the answers to "last bill?", "how did you pick?", "when?", "which card?" and "no interest deal?" | Guesses, informed by the studies in `evidence/mistakes.csv` |
 
 Two surveys that never met agree on the big groups. In one, 43% of cardholders had no balance and no late fee; in the other, 44% of card families had no balance and no missed payment. 18% of people in the first owe while holding three months of savings (leaving out those who find it very hard to cover their bills), against the 15% above. The regulator's account data say 43% of accounts are paid in full each month.
 
@@ -260,7 +290,7 @@ A good market for this kind of adviser has common, costly mistakes, and the righ
 
 | Market | What people get wrong | Does the right fix depend on the person? |
 |---|---|---|
-| Credit cards | 15% of card families hold savings they don't need next to card debt, about $440 a year for the typical one | Yes. Eight people here, eight different fixes, and they turn on facts people get wrong about themselves |
+| Credit cards | 15% of card families hold savings they don't need next to card debt, about $440 a year for the typical one | Yes. Nine people here, nine different fixes, and they turn on facts people get wrong about themselves |
 | Health plans | At one large firm, 61% picked a plan that cost more whatever happened, $372 a year on average | Often not. A plan that is always worse is wrong for everyone, so one tip works |
 | Mortgages | Half of borrowers seriously consider only one lender. A high rate against a low one for the same person is worth about $6,250 up front | Mostly not. "Get more quotes" fits everyone |
 | Student loans | After a phone call, sending a form already filled in raised sign-ups for income-based plans by 34 points | Yes, but the rules changed in July 2026 |
@@ -272,8 +302,10 @@ Health plans have the cleanest mistakes. Credit cards have the ones that questio
 - Each person has one main mistake. The table above tries two, but nobody has counted how often mistakes come together.
 - People are assumed to follow the advice, except in the 1,000 random settings, where they follow 30% to 100% of it.
 - E is assumed not to be approved for a lower rate. If they were, moving the balance would be E's best advice, by a little.
-- Someone who moves a balance is assumed to put new purchases on a card they pay in full.
-- D loses more than the typical real family like D: the right advice saves them $918 a year, against $666 for the median family.
+- Someone who moves a balance is assumed to put new purchases on a card they pay in full. If they can't move it, the advice is to ask the card company for a lower rate, and the model gives no credit for that.
+- D, E, G and J are assumed to pay for what they buy each month, on top of what goes to the old balance.
+- D, E, H and J lose more than the typical real family like them. The right advice saves D $918 a year, against $666 for the median family. For E it's $424 against $297, for H $308 against $185, and for J $312 against $208. G is close, $413 against $386.
+- D, E, G and J are assumed to have another way to pay for new things. In the survey, 90% of families like J have a second bank card or a month of purchases in the bank. Nobody has tested whether people would follow the extra sentence.
 - H's loss counts only interest and fees, not the damage of falling behind.
 - The NFCS is an online panel, and its yes answers run high: 13% report over-limit fees, which banks have nearly stopped charging.
 
@@ -367,7 +399,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 
 - `mistakes.py` has the people, the advice, and the table of losses.
 - `talk.py` is the adviser that finds the mistake.
-- `evidence/` has the 20 mistakes with sources, the 34 lists, the survey results, and the scripts that made them.
+- `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, and the scripts that made them.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
 - `experiments/` has follow-up experiments, and `NOTES.md` has the working notes.
 
@@ -384,9 +416,9 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` and `adviser.py` take 15 to 30 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` needs numpy, `evidence/chart.py` needs matplotlib, and `evidence/surveys.py` needs pandas and the survey files.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` needs numpy, `evidence/chart.py` needs matplotlib, and `evidence/surveys.py` needs pandas and the survey files.
 
-To run the checks (about three minutes):
+To run the checks (a few minutes):
 
 ```
 python -m unittest discover tests
@@ -402,6 +434,7 @@ Part 2:
 - Federal Reserve, [Survey of Consumer Finances 2025](https://www.federalreserve.gov/econres/scfindex.htm), public data, and [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed_data.htm), public data.
 - CFPB, [The Consumer Credit Card Market, 2025](https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2025.pdf) and [2023](https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2023.pdf): late fees ($17.0 billion in 2024), back interest on "no interest" deals ($3.8 billion in 2024), cash advance fees ($0.8 billion in 2024), lost rewards (about $0.5 billion a year, 2023 report).
 - Keys and Wang, [Minimum Payments and Debt Paydown in Consumer Credit Cards](https://econpapers.repec.org/RePEc:eee:jfinec:v:131:y:2019:i:3:p:528-548), Journal of Financial Economics, 2019. The chart's $3.7 billion is the middle of the 2016 working paper's $2.7 to $4.7 billion, for 2013. A [December 2026 field experiment](https://bguttmankenney.github.io/Public/Targeting.pdf) doubts that the minimum "anchors" people.
+- Buying on a card you owe on: Adams and Bord, [Revolvers versus Transactors](https://www.federalreserve.gov/econres/notes/feds-notes/the-effects-of-the-covid-19-shutdown-on-the-consumer-credit-card-market-revolvers-versus-transactors-20201021.html), Federal Reserve, 2020 (13% paid off and 11% charged back each month, and the share of purchases). Total purchases and the 20% rate in 2024 are from the CFPB's 2025 report. Grodzicki and Koulayev, [Sustained Credit Card Borrowing](https://doi.org/10.1111/joca.12360), Journal of Consumer Affairs, 2021, find the same thing in 7.8 million accounts: the typical debt stays about the same size until its last few months.
 - Batista, Mao, Sussman, Mahoney and Min, [Disclosing the costs of co-holding](https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnexus/pgag256/8744055), PNAS Nexus, 2026: the Australian bank trial.
 - National Foundation for Credit Counseling, [Sharpen Your Financial Focus evaluation](https://www.nfcc.org/wp-content/uploads/2019/04/134236_NFCC_WEB.pdf): the last-bill question and its answers. [2026 impact report](https://www.nfcc.org/wp-content/uploads/2026/12/NFCC_2026ImpactReport.pdf): people who started a debt plan.
 - Debt plan terms: [Cambridge Credit Counseling](https://www.cambridge-credit.org/) (rates cut to 7% on average) and [InCharge](https://www.incharge.org/debt-relief/debt-management/) (8.4%, $34 a month). These are the agencies' own numbers.

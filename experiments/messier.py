@@ -1,4 +1,4 @@
-"""Real people are messier than the nine in mistakes.py. Two questions:
+"""Real people are messier than the ten in mistakes.py. Two questions:
 
 two:    what if many people make two mistakes at once?
 honest: what if some people make their answers sound better than the truth?
@@ -24,7 +24,8 @@ from mistakes import ADVICE, EFFORT, PEOPLE, yearly_cost  # noqa: E402
 # Pairs that contradict each other: spare savings or a balance left on purpose,
 # in someone who can't cover their bills.
 NEVER = {("D", "H"), ("C", "H")}
-SOUNDS_BEST = {"full": 0, "last": 0, "why": 0, "when": 1, "late": 1, "deal": 1, "savings": 1, "bills": 2}
+SOUNDS_BEST = {"full": 0, "last": 0, "why": 0, "when": 1, "late": 1, "deal": 1, "savings": 1, "bills": 2,
+               "bigger": 0}
 
 
 class Crowd(T.Adviser):
@@ -35,7 +36,7 @@ class Crowd(T.Adviser):
         self.people = list(crowd)
         self.shares = {p: c[0] for p, c in crowd.items()}
         self.losses = {p: c[1] for p, c in crowd.items()}
-        self._loss = [[self.losses[p][a] for a in self.advice] for p in self.people]
+        self._loss = [[self.losses[p][a] for p in self.people] for a in self.advice]
         self._none = [self.losses[p]["nothing"] for p in self.people]
         self._likely = {q: [[crowd[p][2][q][a] for p in self.people] for a in range(len(self.questions[q].answers))]
                         for q in self.keys}

@@ -19,6 +19,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] m. People who make two mistakes at once (`experiments/messier.py`). Done (see the log).
 - [ ] n. A professional reads the nine talks and says which ones ring true.
 - On hold until cards are finished: o. The same method on a second market, starting with health plans.
+- [x] p. People who keep buying on the card they're paying off. Done (see the log).
+- [ ] q. People who spend more than they earn. It's the mistake the language models name most now that p is in. One tip may not fix it.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -707,3 +709,40 @@ Two outside reviews of all this found things to fix:
 The main numbers stay the same to the dollar: $247, $122, $157 and $66. In the case where "pay in full" works on everyone who can, one tip is now $109 and the best adviser $59.
 
 Still open: a group of people who do this for a living.
+
+### 2026-12-24. p: people who keep buying on the card they're paying off. Done.
+
+11 of the 15 readings on December 23 named this as the mistake the talks leave out.
+
+**How big it is.** In the 2025 SCF, 88% of families who owe on a card had new charges on their last bill, and 76% of those with only one card did. A purchase on a card that carries a balance costs about 1.2 months of interest. Added up, that's about $17.4 billion a year. The survey adds a family's cards together, so only the $1.3 billion from families with one card is surely on the card they owe on. So it was checked against account records: accounts that usually carry a balance made 23% to 25% of all purchases in early 2020, and $3.6 trillion x 24% x 1.2 months x 20% is $17.3 billion. Families with only a store card aren't counted, because they weren't asked their rate. At 30% they'd add $0.1 billion.
+
+**A tenth person.** J stands for families whose new purchases cost them more than the old balance: 2.9% of card families, 97 of them in the survey. They used to be inside E and G, so those two were measured again without them.
+
+| | Share before | Share now | Owes, rate, charges a month before | Now |
+|---|---:|---:|---|---|
+| E | 10% | 10% | $6,000, 21%, $400 | $7,000, 22%, $300 |
+| G | 9% | 6% | $2,800, 21%, $450 | $4,000, 21%, $400 |
+| J | | 3% | | $600, 19%, $1,000 |
+
+**What J's fix is worth.** J pays $342 a year in interest, two thirds of it on new purchases. If those move to a card that's paid in full and J pays this one its $40 minimum, the debt is gone in 18 months and the interest averages $30 a year over the three years. Debit gives the same only if J can cover the last three weeks of purchases once, about $700. Without that it takes 47 months, and the interest averages $169 a year. 90% of families like J have a second bank card or a month of purchases in the bank.
+
+**Asking about it barely helps. Saying it does.** With the first nine questions the loss is $70.63. Adding "Do you still buy things with the card you're paying off?" makes it $69.81, because nearly everyone who owes says yes. Asking which was bigger, the new purchases or what was still owed, makes it $69.77. That's a tie, and the second one is the tenth question because it tells J from the others who owe. One more sentence with every best guess for people who owe, saying to pay for new things another way, takes it to $51. The questions stay the same. Planning them again around the extra sentence would save another $2, but then J hears "use your savings" right after saying there aren't any.
+
+| | December 23 | Now |
+|---|---:|---:|
+| Says nothing | $247 | $258 |
+| One tip | $122 | $133 |
+| All questions first | $157 | $170 |
+| Planned, advice at the end | $107 | $113 |
+| Planned, best guess first | $66 | $70 |
+| The same, with one more tip | | $51 |
+
+Of the rise in the first row, J is $9 and measuring E and G again is $2.70.
+
+**Debit isn't magic.** What it saves is the interest on new purchases, about $2 on every $100. The debt only falls much faster if J also buys less.
+
+**The 1,000 random settings, run again.** Early advice beats waiting in 993, 965 and 875 of them when hearing a guess makes people leave two, three and four times as fast (987, 943 and 833 before).
+
+**The language models again.** They read the new talks in two more rounds, with two sentences changed in between: the lower rate and the "no interest" deal. H's talk was the same in all three rounds, and "advice right" for it went 12, 11, 6 out of 12. So those grades can't tell whether a new sentence is better, and there won't be a fourth round to chase them. Two pieces of advice were reworded after that, so that they say what the cost table assumes: the three-year amount doesn't cover new purchases, and moving the balance comes before asking for a lower rate.
+
+Checks: the new cost formulas are worked out a second way in `tests/test_mistakes.py`. The planner was rewritten to run about twice as fast, and its values match the old one's and the numpy version's.

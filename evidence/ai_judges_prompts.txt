@@ -24,6 +24,12 @@ h. U.S. store-card "no interest" deals, by dollars, not paid off before the deal
 i. U.S. adults with a credit card who paid only the minimum in at least some months of the past year
 j. U.S. adults with a credit card who carried a balance and paid interest in the past year
 
-For one model, three runs of prompt 2 and one run of prompt 1 started with this line:
+In round 1, one model's three runs of prompt 2 and one of its runs of prompt 1 started with this line:
 
 Answer from memory in one reply. You have no web access and no tools, so do not say you will look anything up. Output only the JSON.
+
+THE ROUNDS
+
+Round 1: both prompts, five models. The advice had its first wording.
+Round 2: prompt 1 again, after the model got a tenth person and the advice was reworded. The talks have the same letters and the same order. C, E and I are asked something new, and A and B get the same questions in another order. J is left out because J's most likely talk was word for word the same as G's. One model gave 2 readings instead of 3.
+Round 3: prompt 1 again, after two more sentences changed (the lower rate and the "no interest" deal). Four models. Model 2 had reached its free limit.

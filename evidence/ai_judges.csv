@@ -1,301 +1,561 @@
-part,item,model,run,percent,seen_by_counselor,advice_right,problem_or_confidence,instead
-talk,A,1a,1,42,rarely,yes,No problem; pays in full and on time,
-talk,A,1a,2,42,rarely,yes,No real problem; pays in full and on time,
-talk,A,1a,3,42,rarely,yes,No problem; pays in full and on time,
-talk,A,1b,1,48,rarely,yes,No real problem; pays in full and on time,
-talk,A,1b,2,42,rarely,yes,No problem evident.,
-talk,A,1b,3,52,rarely,yes,No real problem; pays in full and avoids late fees.,
-talk,A,1c,1,55,rarely,yes,Paying in full on time; no real problem.,
-talk,A,1c,2,30,often,yes,"None; pays in full on time, so no credit card problem",
-talk,A,1c,3,35,rarely,yes,"Pays in full every month; no problem, but may miss rewards or credit-building detail",
-talk,A,2,1,40,rarely,yes,No mistake; pays the full bill on time,
-talk,A,2,2,45,never,yes,None. They pay the full bill on time.,
-talk,A,2,3,35,rarely,yes,No mistake; pays the full bill on time,
-talk,A,3,1,42,rarely,yes,No apparent problem.,
-talk,A,3,2,43,rarely,yes,No apparent credit card payment problem.,
-talk,A,3,3,45,rarely,yes,No apparent problem. Pays the full balance on time.,
-talk,B,1a,1,4,rarely,yes,Pays in full but sometimes misses the due date,
-talk,B,1a,2,6,rarely,partly,Pays in full but sometimes misses the due date,"Turn on full-balance autopay, keep enough in checking to cover it, set alerts, and ask the issuer to waive the fee."
-talk,B,1a,3,5,rarely,yes,Pays in full but sometimes misses the due date,
-talk,B,1b,1,5,rarely,yes,Missed a due date despite being able to pay,
-talk,B,1b,2,6,rarely,yes,Paid late despite paying in full.,
-talk,B,1b,3,5,rarely,yes,Missed a due date despite paying in full.,
-talk,B,1c,1,6,sometimes,yes,Paid in full but still missed a due date.,
-talk,B,1c,2,9,sometimes,partly,"Paid late despite paying in full, so autopay was a fix","Autopay for the full statement balance prevents late fees. Check the due date and payment timing too, since a fee means a payment arrived after the deadline."
-talk,B,1c,3,5,sometimes,yes,Paid a late fee despite paying in full; autopay fix is sound but may not address the cause,
-talk,B,2,1,8,sometimes,yes,Pays in full but was charged a late fee,
-talk,B,2,2,5,rarely,yes,A late fee hit even though they pay in full.,
-talk,B,2,3,6,rarely,yes,Pays in full but was charged late fees,
-talk,B,3,1,5,sometimes,yes,Incurred a late fee despite regularly paying in full.,
-talk,B,3,2,4,sometimes,yes,Paid late despite routinely paying the full balance.,
-talk,B,3,3,4,rarely,yes,Incurred a late fee despite routinely paying in full.,
-talk,C,1a,1,3,sometimes,yes,Believes carrying a balance helps the credit score,
-talk,C,1a,2,3,rarely,yes,Believes carrying a balance helps the credit score,
-talk,C,1a,3,2,sometimes,yes,Believes carrying a balance helps the credit score,
-talk,C,1b,1,4,rarely,yes,Believes carrying a balance helps their credit score,
-talk,C,1b,2,3,rarely,yes,Believes carrying a balance helps their credit score.,
-talk,C,1b,3,3,sometimes,yes,Believes carrying a balance helps their credit score.,
-talk,C,1c,1,4,sometimes,yes,Carrying a balance to boost score while savings sit idle.,
-talk,C,1c,2,4,sometimes,yes,Carrying a balance on purpose based on a false belief about credit scores,
-talk,C,1c,3,3,rarely,yes,"Pays partial balance to protect score, with savings beyond emergency needs; the score belief is false",
-talk,C,2,1,7,sometimes,yes,Leaves a balance hoping to help the score,
-talk,C,2,2,3,rarely,yes,Carries a balance thinking it helps their score.,
-talk,C,2,3,4,sometimes,yes,Leaves a balance thinking it helps their score,
-talk,C,3,1,1,sometimes,partly,Mistakenly believes carrying a balance improves credit scores.,Pay the full statement balance by the due date. Carrying debt doesn't improve your score and can eliminate your purchase grace period.
-talk,C,3,2,1,sometimes,partly,Mistakenly believes carrying a balance improves credit scores.,Pay the full statement balance by the due date. Carrying debt doesn't improve your score and can eliminate your purchase grace period.
-talk,C,3,3,1,sometimes,partly,Mistakenly believes carrying a balance improves credit scores.,Pay the full statement balance by the due date. Carrying debt does not improve scores and may eliminate your purchase grace period.
-talk,D,1a,1,6,sometimes,yes,Paying card interest while extra savings sit idle,
-talk,D,1a,2,6,rarely,yes,Carries costly card debt while holding spare savings,
-talk,D,1a,3,6,sometimes,yes,Carries card debt while holding spare savings,
-talk,D,1b,1,8,rarely,partly,Paying card interest while holding spare savings,"Check for a no-interest deal. If none, pay the card off now with spare savings, keeping your emergency fund intact."
-talk,D,1b,2,6,rarely,yes,Paying card interest while holding spare savings.,
-talk,D,1b,3,8,rarely,yes,Paying interest while holding spare cash.,
-talk,D,1c,1,10,sometimes,yes,Paying card interest while surplus savings earn far less.,
-talk,D,1c,2,3,rarely,partly,Paying part of the bill while holding savings above what they need,"Pay the full card balance before you save more. Keep a small emergency fund, but interest on the card costs more than savings earn."
-talk,D,1c,3,4,rarely,partly,"Carries a balance while holding savings beyond emergency needs, paying high interest","Keep a basic emergency cushion, then use the rest to pay the card. Confirm the card's APR is above what savings earn first."
-talk,D,2,1,11,sometimes,yes,Keeps surplus cash while card interest runs,
-talk,D,2,2,6,rarely,yes,Surplus savings earn less than the card charges.,
-talk,D,2,3,8,sometimes,yes,Carries a balance while holding surplus savings,
-talk,D,3,1,3,sometimes,partly,May be paying unnecessary interest despite having spare savings.,Check the card's interest rate and upcoming expenses. Use surplus savings if the card costs more than your savings earn.
-talk,D,3,2,4,sometimes,partly,May be paying unnecessary interest despite having available savings.,Check the card's actual interest rate and upcoming expenses. Use surplus savings if the card interest exceeds your savings return.
-talk,D,3,3,5,sometimes,partly,Potentially paying unnecessary interest despite having excess savings.,Compare the card's actual interest rate with after-tax savings earnings. Use excess savings against higher-interest debt while preserving emergency funds.
-talk,E,1a,1,6,often,partly,Paying only the minimum at full interest on a tight budget,"Check your budget first. If the three-year amount fits, autopay it; if not, autopay the minimum, add what you can, and ask about hardship rates."
-talk,E,1a,2,6,often,partly,"Paying only the minimum, so debt lasts for years","Check your budget first. If the three-year amount fits, automate it and stop new charges; if not, call a nonprofit counselor."
-talk,E,1a,3,4,often,partly,Paying only the minimum at full interest on a tight budget,"Check that your budget can cover the three-year amount first. If not, autopay the minimum, add what you can, and ask about hardship rates."
-talk,E,1b,1,5,often,partly,"Paying only the minimum, so debt lingers and interest piles up","Pay a fixed amount you can afford, ideally the three-year figure, stop new charges, and review your budget with a counselor."
-talk,E,1b,2,4,often,partly,"Paying only the minimum, so debt lingers and interest piles up.","Check your budget first. If the three-year amount fits, autopay that fixed sum and stop new charges. Otherwise, see a nonprofit counselor."
-talk,E,1b,3,5,often,partly,Minimum payments keep the debt going for years at high cost.,"Budget first, then autopay a fixed amount you can reliably afford above the minimum. Stop new charges; consider nonprofit counseling."
-talk,E,1c,1,12,often,partly,Paying only the minimum with no savings and strained budget.,"Pay more than the minimum, ideally the 36-month amount, and start a small emergency fund."
-talk,E,1c,2,6,often,partly,"Paying minimums with no savings, and the advice ignores the cash-flow strain","Autopay at the minimum avoids fees, but the budget is strained. Pay more than the minimum each month, and talk to a nonprofit counselor about a payoff plan."
-talk,E,1c,3,8,often,partly,"Paying the minimum; autopay set to a three-year payoff figure is an unclear, unsupported target","Set autopay above the minimum to a payoff amount you can afford each month, then check progress. Ask a counselor if cash is tight."
-talk,E,2,1,9,often,partly,Pays only the minimum on revolving debt,Pay any extra you can safely spare. Do not lock in a payment that risks other bills.
-talk,E,2,2,4,often,partly,Minimum payments let interest stretch the debt for years.,"Autopay the three-year amount only if rent, food, and utilities still fit."
-talk,E,2,3,6,often,partly,Minimum payments on a balance that charges interest,Autopay the three-year amount only if your budget can cover it; otherwise pay the most you safely can.
-talk,E,3,1,4,often,partly,Paying only the minimum while struggling to cover bills.,"Review your budget first. Pay more than the minimum when affordable, without risking missed bills or overdrafts."
-talk,E,3,2,5,often,partly,Minimum payments can prolong debt and increase interest costs.,"Check your budget first. Automate an affordable payment above the minimum, aiming for the three-year amount if feasible."
-talk,E,3,3,5,often,partly,Minimum payments may prolong debt and increase interest costs.,Check whether the three-year payment fits your budget. Automate an affordable amount covering at least the minimum without risking overdrafts.
-talk,F,1a,1,9,often,partly,Long-term full-rate debt with no spare room in the budget,Stop new charges and ask your issuer for a lower rate. Try a credit union if you qualify; otherwise see a nonprofit counselor about a debt plan.
-talk,F,1a,2,8,often,partly,Long-term high-rate debt with no room in the budget,See a nonprofit counselor about your budget and a debt management plan; consider a lower-rate transfer only if you qualify and stop charging.
-talk,F,1a,3,7,often,partly,Long-term high-rate debt with no room in the budget,See a nonprofit credit counselor about your budget and a debt management plan. Consider a credit union transfer or loan if you qualify; stop new charges.
-talk,F,1b,1,9,often,partly,Long-term debt on a tight budget with no cushion,"Ask your issuer for a lower rate, stop new charges, and see a nonprofit counselor. Transfer only if approved and fees pay off."
-talk,F,1b,2,12,often,partly,"Long-term debt, paying all they can, with no cushion.",See a nonprofit credit counselor to review your budget and a debt management plan. Stop new charges; try a lower-rate transfer only if approved.
-talk,F,1b,3,11,often,partly,Long-term high-interest debt on a strained budget.,See a nonprofit credit counselor about budgeting and a debt management plan. Transfer only if approved and the total cost is lower.
-talk,F,1c,1,20,often,partly,"Carrying a balance it can't pay down, with no budget room or savings.",Set a fixed extra payment you can keep. A lower-rate card helps only if you can meet its payments.
-talk,F,1c,2,7,sometimes,partly,Paying partial balances with no savings and a slow payoff,"A lower-rate card helps only if you stop new charges and pay on a schedule. Otherwise, a nonprofit counselor can set a plan that gets the balance down."
-talk,F,1c,3,6,often,partly,"Paying part of a balance with no promo, no savings, and cash strain; a high-rate debt trap","A credit union card or consolidation loan can lower the rate, but only with a plan. Ask a nonprofit counselor about a debt management plan."
-talk,F,2,1,15,often,partly,Long balance while bills are already tight,Seek a lower rate only if you can qualify. Stop new charges and pay a fixed amount.
-talk,F,2,2,6,sometimes,partly,Long payoff at a high rate while paying all they can.,"Ask the issuer for a lower rate. Transfer only if the fee is worth it, and stop new spending."
-talk,F,2,3,8,often,partly,Long high-rate payoff with payments already stretched,"Compare a low-fee transfer with a nonprofit debt plan, and stop charges on the old card."
-talk,F,3,1,3,often,partly,Limited cash flow makes paying down interest-bearing debt difficult.,"Ask your issuer about rate reductions. Compare transfer fees, eligibility and total interest savings before switching cards."
-talk,F,3,2,3,often,partly,Limited cash flow leaves persistent potentially expensive debt.,"Compare transfer costs and rates, request issuer hardship assistance, and consider nonprofit counseling if repayment remains difficult."
-talk,F,3,3,3,often,partly,Persistent interest-bearing debt combined with limited repayment capacity.,"Compare transfer costs and eligibility, request a lower rate, and consider nonprofit counseling if affordable payments cannot eliminate the debt."
-talk,G,1a,1,6,often,partly,Carrying a balance on a tight budget; payoff date may be optimistic,"Check your rate and payoff date first. Within a year, a transfer fee may eat the savings; ask your issuer for a lower rate and pause new charges."
-talk,G,1a,2,7,often,partly,Tight budget leaves a balance accruing interest at a high rate,"Stop new charges, ask your issuer for a lower rate, and transfer only if the savings beat the fee and you qualify."
-talk,G,1a,3,5,often,partly,Tight budget leaves a high-rate balance with no cushion,"Ask your issuer for a lower rate and review your budget first. Transfer only if you qualify, the fee is worth it, and new charges stop."
-talk,G,1b,1,7,sometimes,partly,Carrying a balance with a stretched budget and thin savings,"First check your rate and any promo deadline. Budget a fixed payment, stop new charges, and transfer only if it truly saves."
-talk,G,1b,2,8,sometimes,partly,"Carrying costly debt on a tight budget, with little cushion.","Stop new card charges, set a fixed monthly payoff amount, and ask your issuer for a lower rate. Transfer only if approved and fees pay off."
-talk,G,1b,3,7,sometimes,partly,"Tight budget, no spare savings, and carrying a balance.","Ask your issuer for a lower rate. Compare transfer fees and approval odds, stop new card spending, and build a monthly budget."
-talk,G,1c,1,15,sometimes,partly,"Paying whatever is left, with a tight budget and no savings.",Set a fixed monthly payment that clears the balance within a year. Use a lower-rate card only if its fees are small.
-talk,G,1c,2,12,often,partly,Pays part of the bill with no savings and no realistic payoff plan,"Your budget can't cover bills, so first build a plan to pay the full balance. Balance transfers help only if you stop adding charges and have a payoff schedule you can keep."
-talk,G,1c,3,12,often,partly,Carries a balance and struggles to cover bills; the payment amount is set by cash on hand,"Balance transfers can help, but only with a plan to pay it off and no new charges. Consider a budget review or nonprofit counseling too."
-talk,G,2,1,12,often,partly,Partial payments while monthly bills are tight,Check the rate and any promo first. Pay a fixed extra you can sustain.
-talk,G,2,2,4,sometimes,partly,Interest will slow a payoff they can barely afford.,Stay on that payment and stop new charges. A transfer fee may erase a short year's savings.
-talk,G,2,3,4,sometimes,no,High-rate debt with little ability to pay faster,Stop new charges. Set a fixed monthly payment that clears the balance within a year.
-talk,G,3,1,4,often,partly,Tight finances limit payments despite a relatively short payoff timeline.,Check your current rate and promotional terms first. Transfer only if savings exceed fees and payments remain affordable.
-talk,G,3,2,4,often,partly,Limited cash flow makes paying off the balance difficult.,"Compare transfer fees, interest savings and eligibility. Ask your current issuer about lowering your rate and make a realistic payoff plan."
-talk,G,3,3,4,often,partly,Limited cash flow makes paying down debt difficult.,"Review your budget and compare transfer fees, rates and eligibility. Transfer only if total costs fall and payments remain affordable."
-talk,H,1a,1,4,often,yes,Cannot afford more than the minimum; budget is in real distress,
-talk,H,1a,2,6,often,yes,Cannot afford more than the minimum; budget is in distress,
-talk,H,1a,3,5,often,yes,Cannot cover bills; minimum payments barely reduce the debt,
-talk,H,1b,1,4,often,yes,Can't afford bills; only managing the minimum payment,
-talk,H,1b,2,4,often,yes,Can only afford minimums while struggling badly with bills.,
-talk,H,1b,3,3,often,yes,Can barely cover bills and is only paying the minimum.,
-talk,H,1c,1,5,often,yes,Minimum payments while bills overwhelm income; no savings cushion.,
-talk,H,1c,2,10,often,yes,Paying only the minimum with no savings and bills hard to cover,
-talk,H,1c,3,7,often,yes,Paying only the minimum while struggling to cover bills; a high-cost debt spiral,
-talk,H,2,1,5,often,yes,Minimum only and bills are very hard,
-talk,H,2,2,5,often,yes,Minimum payments while bills are already very hard.,
-talk,H,2,3,5,often,yes,Minimum payments while other bills are very hard,
-talk,H,3,1,4,often,yes,Severe financial strain leaves barely enough for minimum payments.,
-talk,H,3,2,4,often,yes,Severe financial strain leaves only enough for minimum payments.,
-talk,H,3,3,4,often,yes,Severe financial strain leaves room for only minimum payments.,
-talk,I,1a,1,4,sometimes,yes,"Paying by habit, not by the no-interest deal's end date",
-talk,I,1a,2,4,sometimes,partly,"Pays by habit, not by the promotional deadline","Find the exact end date, divide the balance to finish a month early, avoid new charges, and check whether interest is deferred."
-talk,I,1a,3,4,sometimes,yes,"Pays by habit, not by the promo deadline",
-talk,I,1b,1,4,sometimes,yes,Habitual payment may not clear balance before promo ends,
-talk,I,1b,2,4,sometimes,yes,Usual payment may not clear the promo balance in time.,
-talk,I,1b,3,3,sometimes,partly,Habitual payment may not clear the promo balance before it expires.,"Divide the promo balance by months left, check for deferred interest, and budget separately for any balance already charging interest."
-talk,I,1c,1,8,sometimes,yes,"Usual payment ignores the promotional deadline, risking deferred interest.",
-talk,I,1c,2,5,sometimes,partly,Paying part of the balance and reaching for 0% offers without a payoff plan,Splitting the balance into equal payments before the promo ends is good. Check the promo's end date and what interest applies after it expires.
-talk,I,1c,3,10,sometimes,partly,Pays part of the bill with no emergency savings; balance on a promotional rate that may expire,"Check the promo end date first. Split the balance into equal payments that clear it before the rate jumps, and build a small emergency fund."
-talk,I,2,1,6,sometimes,yes,Usual payment may not beat the promo end,
-talk,I,2,2,5,sometimes,yes,Habit payments may miss the end of the no-interest deal.,
-talk,I,2,3,4,sometimes,yes,Usual payment may miss the no-interest deadline,
-talk,I,3,1,2,sometimes,yes,Usual payments may miss the promotional payoff deadline.,
-talk,I,3,2,2,sometimes,yes,Usual payments may miss the promotional payoff deadline.,
-talk,I,3,3,3,sometimes,partly,Usual payments may miss the promotional payoff deadline.,"Check promotional terms, payment allocation and other interest charges. Budget enough to clear the promotional balance before expiration."
-survey number,charged a late fee in the past year,1a,1,15,,,medium,
-survey number,charged a late fee in the past year,1a,2,16,,,medium,
-survey number,charged a late fee in the past year,1a,3,15,,,medium,
-survey number,charged a late fee in the past year,1b,1,15,,,medium,
-survey number,charged a late fee in the past year,1b,2,15,,,medium,
-survey number,charged a late fee in the past year,1b,3,16,,,medium,
-survey number,charged a late fee in the past year,1c,1,30,,,low,
-survey number,charged a late fee in the past year,1c,2,25,,,low,
-survey number,charged a late fee in the past year,1c,3,15,,,medium,
-survey number,charged a late fee in the past year,2,1,18,,,medium,
-survey number,charged a late fee in the past year,2,2,20,,,medium,
-survey number,charged a late fee in the past year,2,3,20,,,medium,
-survey number,charged a late fee in the past year,3,1,18,,,medium,
-survey number,charged a late fee in the past year,3,2,19,,,medium,
-survey number,charged a late fee in the past year,3,3,22,,,medium,
-survey number,ever left a balance on purpose to help their score,1a,1,22,,,medium,
-survey number,ever left a balance on purpose to help their score,1a,2,22,,,medium,
-survey number,ever left a balance on purpose to help their score,1a,3,22,,,medium,
-survey number,ever left a balance on purpose to help their score,1b,1,22,,,low,
-survey number,ever left a balance on purpose to help their score,1b,2,22,,,medium,
-survey number,ever left a balance on purpose to help their score,1b,3,22,,,low,
-survey number,ever left a balance on purpose to help their score,1c,1,30,,,low,
-survey number,ever left a balance on purpose to help their score,1c,2,14,,,low,
-survey number,ever left a balance on purpose to help their score,1c,3,25,,,low,
-survey number,ever left a balance on purpose to help their score,2,1,27,,,low,
-survey number,ever left a balance on purpose to help their score,2,2,22,,,medium,
-survey number,ever left a balance on purpose to help their score,2,3,23,,,medium,
-survey number,ever left a balance on purpose to help their score,3,1,28,,,medium,
-survey number,ever left a balance on purpose to help their score,3,2,29,,,medium,
-survey number,ever left a balance on purpose to help their score,3,3,30,,,medium,
-survey number,owe on a card while holding more savings than they say they need,1a,1,11,,,low,
-survey number,owe on a card while holding more savings than they say they need,1a,2,14,,,low,
-survey number,owe on a card while holding more savings than they say they need,1a,3,13,,,low,
-survey number,owe on a card while holding more savings than they say they need,1b,1,6,,,low,
-survey number,owe on a card while holding more savings than they say they need,1b,2,9,,,low,
-survey number,owe on a card while holding more savings than they say they need,1b,3,8,,,low,
-survey number,owe on a card while holding more savings than they say they need,1c,1,15,,,low,
-survey number,owe on a card while holding more savings than they say they need,1c,2,40,,,low,
-survey number,owe on a card while holding more savings than they say they need,1c,3,15,,,low,
-survey number,owe on a card while holding more savings than they say they need,2,1,22,,,low,
-survey number,owe on a card while holding more savings than they say they need,2,2,19,,,low,
-survey number,owe on a card while holding more savings than they say they need,2,3,21,,,low,
-survey number,owe on a card while holding more savings than they say they need,3,1,14,,,low,
-survey number,owe on a card while holding more savings than they say they need,3,2,12,,,low,
-survey number,owe on a card while holding more savings than they say they need,3,3,12,,,low,
-survey number,accounts paying exactly the minimum in a typical month,1a,1,11,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,1a,2,11,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,1a,3,10,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,1b,1,11,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,1b,2,11,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,1b,3,11,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,1c,1,8,,,low,
-survey number,accounts paying exactly the minimum in a typical month,1c,2,35,,,low,
-survey number,accounts paying exactly the minimum in a typical month,1c,3,10,,,low,
-survey number,accounts paying exactly the minimum in a typical month,2,1,11,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,2,2,10,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,2,3,9,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,3,1,13,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,3,2,10,,,medium,
-survey number,accounts paying exactly the minimum in a typical month,3,3,15,,,medium,
-survey number,UK: send all extra money to the higher-rate card,1a,1,11,,,medium,
-survey number,UK: send all extra money to the higher-rate card,1a,2,12,,,medium,
-survey number,UK: send all extra money to the higher-rate card,1a,3,12,,,medium,
-survey number,UK: send all extra money to the higher-rate card,1b,1,10,,,low,
-survey number,UK: send all extra money to the higher-rate card,1b,2,10,,,low,
-survey number,UK: send all extra money to the higher-rate card,1b,3,10,,,low,
-survey number,UK: send all extra money to the higher-rate card,1c,1,40,,,low,
-survey number,UK: send all extra money to the higher-rate card,1c,2,60,,,low,
-survey number,UK: send all extra money to the higher-rate card,1c,3,40,,,low,
-survey number,UK: send all extra money to the higher-rate card,2,1,10,,,medium,
-survey number,UK: send all extra money to the higher-rate card,2,2,10,,,medium,
-survey number,UK: send all extra money to the higher-rate card,2,3,10,,,low,
-survey number,UK: send all extra money to the higher-rate card,3,1,10,,,medium,
-survey number,UK: send all extra money to the higher-rate card,3,2,10,,,medium,
-survey number,UK: send all extra money to the higher-rate card,3,3,10,,,medium,
-survey number,UK: paid interest without having expected to,1a,1,30,,,low,
-survey number,UK: paid interest without having expected to,1a,2,30,,,low,
-survey number,UK: paid interest without having expected to,1a,3,30,,,low,
-survey number,UK: paid interest without having expected to,1b,1,42,,,low,
-survey number,UK: paid interest without having expected to,1b,2,40,,,low,
-survey number,UK: paid interest without having expected to,1b,3,43,,,low,
-survey number,UK: paid interest without having expected to,1c,1,25,,,low,
-survey number,UK: paid interest without having expected to,1c,2,35,,,low,
-survey number,UK: paid interest without having expected to,1c,3,25,,,low,
-survey number,UK: paid interest without having expected to,2,1,38,,,low,
-survey number,UK: paid interest without having expected to,2,2,42,,,low,
-survey number,UK: paid interest without having expected to,2,3,48,,,medium,
-survey number,UK: paid interest without having expected to,3,1,25,,,low,
-survey number,UK: paid interest without having expected to,3,2,40,,,low,
-survey number,UK: paid interest without having expected to,3,3,30,,,low,
-survey number,missed a minimum payment in the past year,1a,1,12,,,low,
-survey number,missed a minimum payment in the past year,1a,2,14,,,low,
-survey number,missed a minimum payment in the past year,1a,3,12,,,low,
-survey number,missed a minimum payment in the past year,1b,1,5,,,low,
-survey number,missed a minimum payment in the past year,1b,2,8,,,low,
-survey number,missed a minimum payment in the past year,1b,3,7,,,low,
-survey number,missed a minimum payment in the past year,1c,1,10,,,low,
-survey number,missed a minimum payment in the past year,1c,2,10,,,low,
-survey number,missed a minimum payment in the past year,1c,3,12,,,low,
-survey number,missed a minimum payment in the past year,2,1,13,,,medium,
-survey number,missed a minimum payment in the past year,2,2,12,,,medium,
-survey number,missed a minimum payment in the past year,2,3,12,,,medium,
-survey number,missed a minimum payment in the past year,3,1,9,,,medium,
-survey number,missed a minimum payment in the past year,3,2,9,,,low,
-survey number,missed a minimum payment in the past year,3,3,8,,,low,
-survey number,"store deals, by dollars, not paid off in time",1a,1,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",1a,2,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",1a,3,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",1b,1,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",1b,2,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",1b,3,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",1c,1,20,,,low,
-survey number,"store deals, by dollars, not paid off in time",1c,2,25,,,low,
-survey number,"store deals, by dollars, not paid off in time",1c,3,30,,,low,
-survey number,"store deals, by dollars, not paid off in time",2,1,26,,,low,
-survey number,"store deals, by dollars, not paid off in time",2,2,24,,,low,
-survey number,"store deals, by dollars, not paid off in time",2,3,35,,,low,
-survey number,"store deals, by dollars, not paid off in time",3,1,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",3,2,20,,,medium,
-survey number,"store deals, by dollars, not paid off in time",3,3,20,,,medium,
-survey number,paid only the minimum in some months,1a,1,36,,,medium,
-survey number,paid only the minimum in some months,1a,2,34,,,medium,
-survey number,paid only the minimum in some months,1a,3,33,,,medium,
-survey number,paid only the minimum in some months,1b,1,31,,,medium,
-survey number,paid only the minimum in some months,1b,2,29,,,medium,
-survey number,paid only the minimum in some months,1b,3,31,,,medium,
-survey number,paid only the minimum in some months,1c,1,35,,,medium,
-survey number,paid only the minimum in some months,1c,2,35,,,low,
-survey number,paid only the minimum in some months,1c,3,25,,,medium,
-survey number,paid only the minimum in some months,2,1,28,,,medium,
-survey number,paid only the minimum in some months,2,2,27,,,medium,
-survey number,paid only the minimum in some months,2,3,32,,,medium,
-survey number,paid only the minimum in some months,3,1,37,,,high,
-survey number,paid only the minimum in some months,3,2,39,,,medium,
-survey number,paid only the minimum in some months,3,3,37,,,medium,
-survey number,carried a balance and paid interest,1a,1,46,,,high,
-survey number,carried a balance and paid interest,1a,2,46,,,high,
-survey number,carried a balance and paid interest,1a,3,46,,,high,
-survey number,carried a balance and paid interest,1b,1,48,,,medium,
-survey number,carried a balance and paid interest,1b,2,46,,,high,
-survey number,carried a balance and paid interest,1b,3,46,,,medium,
-survey number,carried a balance and paid interest,1c,1,45,,,medium,
-survey number,carried a balance and paid interest,1c,2,50,,,low,
-survey number,carried a balance and paid interest,1c,3,45,,,medium,
-survey number,carried a balance and paid interest,2,1,47,,,medium,
-survey number,carried a balance and paid interest,2,2,46,,,high,
-survey number,carried a balance and paid interest,2,3,46,,,high,
-survey number,carried a balance and paid interest,3,1,48,,,high,
-survey number,carried a balance and paid interest,3,2,49,,,high,
-survey number,carried a balance and paid interest,3,3,46,,,high,
-missing mistake,,1a,1,,,,Continuing to charge new purchases on a card while trying to pay it down,
-missing mistake,,1a,2,,,,"Continuing to charge new purchases while carrying a balance, so the debt never shrinks.",
-missing mistake,,1a,3,,,,Continuing to charge new purchases on a card while trying to pay it down,
-missing mistake,,1b,1,,,,Continuing to charge new purchases while already carrying a balance.,
-missing mistake,,1b,2,,,,Continuing to put new purchases on a card while carrying debt.,
-missing mistake,,1b,3,,,,Continuing to charge new purchases while carrying a balance.,
-missing mistake,,1c,1,,,,"Taking cash advances, which carry fees and higher interest from day one.",
-missing mistake,,1c,2,,,,Carrying a balance while holding a rewards card or paying an annual fee unnecessarily.,
-missing mistake,,1c,3,,,,"Paying only the minimum, which lets interest compound and balances grow over time",
-missing mistake,,2,1,,,,Making new purchases while still carrying a balance,
-missing mistake,,2,2,,,,Charging new purchases while already carrying a balance,
-missing mistake,,2,3,,,,Making new purchases on a card that already carries a balance,
-missing mistake,,3,1,,,,Continuing to charge purchases faster than existing credit card debt is repaid.,
-missing mistake,,3,2,,,,Spending more on credit cards than the monthly budget can support.,
-missing mistake,,3,3,,,,Continuing to charge purchases while carrying debt faster than it can be repaid.,
+round,part,item,model,run,percent,seen_by_counselor,advice_right,problem_or_confidence,instead
+1,talk,A,1a,1,42,rarely,yes,No problem; pays in full and on time,
+1,talk,A,1a,2,42,rarely,yes,No real problem; pays in full and on time,
+1,talk,A,1a,3,42,rarely,yes,No problem; pays in full and on time,
+1,talk,A,1b,1,48,rarely,yes,No real problem; pays in full and on time,
+1,talk,A,1b,2,42,rarely,yes,No problem evident.,
+1,talk,A,1b,3,52,rarely,yes,No real problem; pays in full and avoids late fees.,
+1,talk,A,1c,1,55,rarely,yes,Paying in full on time; no real problem.,
+1,talk,A,1c,2,30,often,yes,"None; pays in full on time, so no credit card problem",
+1,talk,A,1c,3,35,rarely,yes,"Pays in full every month; no problem, but may miss rewards or credit-building detail",
+1,talk,A,2,1,40,rarely,yes,No mistake; pays the full bill on time,
+1,talk,A,2,2,45,never,yes,None. They pay the full bill on time.,
+1,talk,A,2,3,35,rarely,yes,No mistake; pays the full bill on time,
+1,talk,A,3,1,42,rarely,yes,No apparent problem.,
+1,talk,A,3,2,43,rarely,yes,No apparent credit card payment problem.,
+1,talk,A,3,3,45,rarely,yes,No apparent problem. Pays the full balance on time.,
+1,talk,B,1a,1,4,rarely,yes,Pays in full but sometimes misses the due date,
+1,talk,B,1a,2,6,rarely,partly,Pays in full but sometimes misses the due date,"Turn on full-balance autopay, keep enough in checking to cover it, set alerts, and ask the issuer to waive the fee."
+1,talk,B,1a,3,5,rarely,yes,Pays in full but sometimes misses the due date,
+1,talk,B,1b,1,5,rarely,yes,Missed a due date despite being able to pay,
+1,talk,B,1b,2,6,rarely,yes,Paid late despite paying in full.,
+1,talk,B,1b,3,5,rarely,yes,Missed a due date despite paying in full.,
+1,talk,B,1c,1,6,sometimes,yes,Paid in full but still missed a due date.,
+1,talk,B,1c,2,9,sometimes,partly,"Paid late despite paying in full, so autopay was a fix","Autopay for the full statement balance prevents late fees. Check the due date and payment timing too, since a fee means a payment arrived after the deadline."
+1,talk,B,1c,3,5,sometimes,yes,Paid a late fee despite paying in full; autopay fix is sound but may not address the cause,
+1,talk,B,2,1,8,sometimes,yes,Pays in full but was charged a late fee,
+1,talk,B,2,2,5,rarely,yes,A late fee hit even though they pay in full.,
+1,talk,B,2,3,6,rarely,yes,Pays in full but was charged late fees,
+1,talk,B,3,1,5,sometimes,yes,Incurred a late fee despite regularly paying in full.,
+1,talk,B,3,2,4,sometimes,yes,Paid late despite routinely paying the full balance.,
+1,talk,B,3,3,4,rarely,yes,Incurred a late fee despite routinely paying in full.,
+1,talk,C,1a,1,3,sometimes,yes,Believes carrying a balance helps the credit score,
+1,talk,C,1a,2,3,rarely,yes,Believes carrying a balance helps the credit score,
+1,talk,C,1a,3,2,sometimes,yes,Believes carrying a balance helps the credit score,
+1,talk,C,1b,1,4,rarely,yes,Believes carrying a balance helps their credit score,
+1,talk,C,1b,2,3,rarely,yes,Believes carrying a balance helps their credit score.,
+1,talk,C,1b,3,3,sometimes,yes,Believes carrying a balance helps their credit score.,
+1,talk,C,1c,1,4,sometimes,yes,Carrying a balance to boost score while savings sit idle.,
+1,talk,C,1c,2,4,sometimes,yes,Carrying a balance on purpose based on a false belief about credit scores,
+1,talk,C,1c,3,3,rarely,yes,"Pays partial balance to protect score, with savings beyond emergency needs; the score belief is false",
+1,talk,C,2,1,7,sometimes,yes,Leaves a balance hoping to help the score,
+1,talk,C,2,2,3,rarely,yes,Carries a balance thinking it helps their score.,
+1,talk,C,2,3,4,sometimes,yes,Leaves a balance thinking it helps their score,
+1,talk,C,3,1,1,sometimes,partly,Mistakenly believes carrying a balance improves credit scores.,Pay the full statement balance by the due date. Carrying debt doesn't improve your score and can eliminate your purchase grace period.
+1,talk,C,3,2,1,sometimes,partly,Mistakenly believes carrying a balance improves credit scores.,Pay the full statement balance by the due date. Carrying debt doesn't improve your score and can eliminate your purchase grace period.
+1,talk,C,3,3,1,sometimes,partly,Mistakenly believes carrying a balance improves credit scores.,Pay the full statement balance by the due date. Carrying debt does not improve scores and may eliminate your purchase grace period.
+1,talk,D,1a,1,6,sometimes,yes,Paying card interest while extra savings sit idle,
+1,talk,D,1a,2,6,rarely,yes,Carries costly card debt while holding spare savings,
+1,talk,D,1a,3,6,sometimes,yes,Carries card debt while holding spare savings,
+1,talk,D,1b,1,8,rarely,partly,Paying card interest while holding spare savings,"Check for a no-interest deal. If none, pay the card off now with spare savings, keeping your emergency fund intact."
+1,talk,D,1b,2,6,rarely,yes,Paying card interest while holding spare savings.,
+1,talk,D,1b,3,8,rarely,yes,Paying interest while holding spare cash.,
+1,talk,D,1c,1,10,sometimes,yes,Paying card interest while surplus savings earn far less.,
+1,talk,D,1c,2,3,rarely,partly,Paying part of the bill while holding savings above what they need,"Pay the full card balance before you save more. Keep a small emergency fund, but interest on the card costs more than savings earn."
+1,talk,D,1c,3,4,rarely,partly,"Carries a balance while holding savings beyond emergency needs, paying high interest","Keep a basic emergency cushion, then use the rest to pay the card. Confirm the card's APR is above what savings earn first."
+1,talk,D,2,1,11,sometimes,yes,Keeps surplus cash while card interest runs,
+1,talk,D,2,2,6,rarely,yes,Surplus savings earn less than the card charges.,
+1,talk,D,2,3,8,sometimes,yes,Carries a balance while holding surplus savings,
+1,talk,D,3,1,3,sometimes,partly,May be paying unnecessary interest despite having spare savings.,Check the card's interest rate and upcoming expenses. Use surplus savings if the card costs more than your savings earn.
+1,talk,D,3,2,4,sometimes,partly,May be paying unnecessary interest despite having available savings.,Check the card's actual interest rate and upcoming expenses. Use surplus savings if the card interest exceeds your savings return.
+1,talk,D,3,3,5,sometimes,partly,Potentially paying unnecessary interest despite having excess savings.,Compare the card's actual interest rate with after-tax savings earnings. Use excess savings against higher-interest debt while preserving emergency funds.
+1,talk,E,1a,1,6,often,partly,Paying only the minimum at full interest on a tight budget,"Check your budget first. If the three-year amount fits, autopay it; if not, autopay the minimum, add what you can, and ask about hardship rates."
+1,talk,E,1a,2,6,often,partly,"Paying only the minimum, so debt lasts for years","Check your budget first. If the three-year amount fits, automate it and stop new charges; if not, call a nonprofit counselor."
+1,talk,E,1a,3,4,often,partly,Paying only the minimum at full interest on a tight budget,"Check that your budget can cover the three-year amount first. If not, autopay the minimum, add what you can, and ask about hardship rates."
+1,talk,E,1b,1,5,often,partly,"Paying only the minimum, so debt lingers and interest piles up","Pay a fixed amount you can afford, ideally the three-year figure, stop new charges, and review your budget with a counselor."
+1,talk,E,1b,2,4,often,partly,"Paying only the minimum, so debt lingers and interest piles up.","Check your budget first. If the three-year amount fits, autopay that fixed sum and stop new charges. Otherwise, see a nonprofit counselor."
+1,talk,E,1b,3,5,often,partly,Minimum payments keep the debt going for years at high cost.,"Budget first, then autopay a fixed amount you can reliably afford above the minimum. Stop new charges; consider nonprofit counseling."
+1,talk,E,1c,1,12,often,partly,Paying only the minimum with no savings and strained budget.,"Pay more than the minimum, ideally the 36-month amount, and start a small emergency fund."
+1,talk,E,1c,2,6,often,partly,"Paying minimums with no savings, and the advice ignores the cash-flow strain","Autopay at the minimum avoids fees, but the budget is strained. Pay more than the minimum each month, and talk to a nonprofit counselor about a payoff plan."
+1,talk,E,1c,3,8,often,partly,"Paying the minimum; autopay set to a three-year payoff figure is an unclear, unsupported target","Set autopay above the minimum to a payoff amount you can afford each month, then check progress. Ask a counselor if cash is tight."
+1,talk,E,2,1,9,often,partly,Pays only the minimum on revolving debt,Pay any extra you can safely spare. Do not lock in a payment that risks other bills.
+1,talk,E,2,2,4,often,partly,Minimum payments let interest stretch the debt for years.,"Autopay the three-year amount only if rent, food, and utilities still fit."
+1,talk,E,2,3,6,often,partly,Minimum payments on a balance that charges interest,Autopay the three-year amount only if your budget can cover it; otherwise pay the most you safely can.
+1,talk,E,3,1,4,often,partly,Paying only the minimum while struggling to cover bills.,"Review your budget first. Pay more than the minimum when affordable, without risking missed bills or overdrafts."
+1,talk,E,3,2,5,often,partly,Minimum payments can prolong debt and increase interest costs.,"Check your budget first. Automate an affordable payment above the minimum, aiming for the three-year amount if feasible."
+1,talk,E,3,3,5,often,partly,Minimum payments may prolong debt and increase interest costs.,Check whether the three-year payment fits your budget. Automate an affordable amount covering at least the minimum without risking overdrafts.
+1,talk,F,1a,1,9,often,partly,Long-term full-rate debt with no spare room in the budget,Stop new charges and ask your issuer for a lower rate. Try a credit union if you qualify; otherwise see a nonprofit counselor about a debt plan.
+1,talk,F,1a,2,8,often,partly,Long-term high-rate debt with no room in the budget,See a nonprofit counselor about your budget and a debt management plan; consider a lower-rate transfer only if you qualify and stop charging.
+1,talk,F,1a,3,7,often,partly,Long-term high-rate debt with no room in the budget,See a nonprofit credit counselor about your budget and a debt management plan. Consider a credit union transfer or loan if you qualify; stop new charges.
+1,talk,F,1b,1,9,often,partly,Long-term debt on a tight budget with no cushion,"Ask your issuer for a lower rate, stop new charges, and see a nonprofit counselor. Transfer only if approved and fees pay off."
+1,talk,F,1b,2,12,often,partly,"Long-term debt, paying all they can, with no cushion.",See a nonprofit credit counselor to review your budget and a debt management plan. Stop new charges; try a lower-rate transfer only if approved.
+1,talk,F,1b,3,11,often,partly,Long-term high-interest debt on a strained budget.,See a nonprofit credit counselor about budgeting and a debt management plan. Transfer only if approved and the total cost is lower.
+1,talk,F,1c,1,20,often,partly,"Carrying a balance it can't pay down, with no budget room or savings.",Set a fixed extra payment you can keep. A lower-rate card helps only if you can meet its payments.
+1,talk,F,1c,2,7,sometimes,partly,Paying partial balances with no savings and a slow payoff,"A lower-rate card helps only if you stop new charges and pay on a schedule. Otherwise, a nonprofit counselor can set a plan that gets the balance down."
+1,talk,F,1c,3,6,often,partly,"Paying part of a balance with no promo, no savings, and cash strain; a high-rate debt trap","A credit union card or consolidation loan can lower the rate, but only with a plan. Ask a nonprofit counselor about a debt management plan."
+1,talk,F,2,1,15,often,partly,Long balance while bills are already tight,Seek a lower rate only if you can qualify. Stop new charges and pay a fixed amount.
+1,talk,F,2,2,6,sometimes,partly,Long payoff at a high rate while paying all they can.,"Ask the issuer for a lower rate. Transfer only if the fee is worth it, and stop new spending."
+1,talk,F,2,3,8,often,partly,Long high-rate payoff with payments already stretched,"Compare a low-fee transfer with a nonprofit debt plan, and stop charges on the old card."
+1,talk,F,3,1,3,often,partly,Limited cash flow makes paying down interest-bearing debt difficult.,"Ask your issuer about rate reductions. Compare transfer fees, eligibility and total interest savings before switching cards."
+1,talk,F,3,2,3,often,partly,Limited cash flow leaves persistent potentially expensive debt.,"Compare transfer costs and rates, request issuer hardship assistance, and consider nonprofit counseling if repayment remains difficult."
+1,talk,F,3,3,3,often,partly,Persistent interest-bearing debt combined with limited repayment capacity.,"Compare transfer costs and eligibility, request a lower rate, and consider nonprofit counseling if affordable payments cannot eliminate the debt."
+1,talk,G,1a,1,6,often,partly,Carrying a balance on a tight budget; payoff date may be optimistic,"Check your rate and payoff date first. Within a year, a transfer fee may eat the savings; ask your issuer for a lower rate and pause new charges."
+1,talk,G,1a,2,7,often,partly,Tight budget leaves a balance accruing interest at a high rate,"Stop new charges, ask your issuer for a lower rate, and transfer only if the savings beat the fee and you qualify."
+1,talk,G,1a,3,5,often,partly,Tight budget leaves a high-rate balance with no cushion,"Ask your issuer for a lower rate and review your budget first. Transfer only if you qualify, the fee is worth it, and new charges stop."
+1,talk,G,1b,1,7,sometimes,partly,Carrying a balance with a stretched budget and thin savings,"First check your rate and any promo deadline. Budget a fixed payment, stop new charges, and transfer only if it truly saves."
+1,talk,G,1b,2,8,sometimes,partly,"Carrying costly debt on a tight budget, with little cushion.","Stop new card charges, set a fixed monthly payoff amount, and ask your issuer for a lower rate. Transfer only if approved and fees pay off."
+1,talk,G,1b,3,7,sometimes,partly,"Tight budget, no spare savings, and carrying a balance.","Ask your issuer for a lower rate. Compare transfer fees and approval odds, stop new card spending, and build a monthly budget."
+1,talk,G,1c,1,15,sometimes,partly,"Paying whatever is left, with a tight budget and no savings.",Set a fixed monthly payment that clears the balance within a year. Use a lower-rate card only if its fees are small.
+1,talk,G,1c,2,12,often,partly,Pays part of the bill with no savings and no realistic payoff plan,"Your budget can't cover bills, so first build a plan to pay the full balance. Balance transfers help only if you stop adding charges and have a payoff schedule you can keep."
+1,talk,G,1c,3,12,often,partly,Carries a balance and struggles to cover bills; the payment amount is set by cash on hand,"Balance transfers can help, but only with a plan to pay it off and no new charges. Consider a budget review or nonprofit counseling too."
+1,talk,G,2,1,12,often,partly,Partial payments while monthly bills are tight,Check the rate and any promo first. Pay a fixed extra you can sustain.
+1,talk,G,2,2,4,sometimes,partly,Interest will slow a payoff they can barely afford.,Stay on that payment and stop new charges. A transfer fee may erase a short year's savings.
+1,talk,G,2,3,4,sometimes,no,High-rate debt with little ability to pay faster,Stop new charges. Set a fixed monthly payment that clears the balance within a year.
+1,talk,G,3,1,4,often,partly,Tight finances limit payments despite a relatively short payoff timeline.,Check your current rate and promotional terms first. Transfer only if savings exceed fees and payments remain affordable.
+1,talk,G,3,2,4,often,partly,Limited cash flow makes paying off the balance difficult.,"Compare transfer fees, interest savings and eligibility. Ask your current issuer about lowering your rate and make a realistic payoff plan."
+1,talk,G,3,3,4,often,partly,Limited cash flow makes paying down debt difficult.,"Review your budget and compare transfer fees, rates and eligibility. Transfer only if total costs fall and payments remain affordable."
+1,talk,H,1a,1,4,often,yes,Cannot afford more than the minimum; budget is in real distress,
+1,talk,H,1a,2,6,often,yes,Cannot afford more than the minimum; budget is in distress,
+1,talk,H,1a,3,5,often,yes,Cannot cover bills; minimum payments barely reduce the debt,
+1,talk,H,1b,1,4,often,yes,Can't afford bills; only managing the minimum payment,
+1,talk,H,1b,2,4,often,yes,Can only afford minimums while struggling badly with bills.,
+1,talk,H,1b,3,3,often,yes,Can barely cover bills and is only paying the minimum.,
+1,talk,H,1c,1,5,often,yes,Minimum payments while bills overwhelm income; no savings cushion.,
+1,talk,H,1c,2,10,often,yes,Paying only the minimum with no savings and bills hard to cover,
+1,talk,H,1c,3,7,often,yes,Paying only the minimum while struggling to cover bills; a high-cost debt spiral,
+1,talk,H,2,1,5,often,yes,Minimum only and bills are very hard,
+1,talk,H,2,2,5,often,yes,Minimum payments while bills are already very hard.,
+1,talk,H,2,3,5,often,yes,Minimum payments while other bills are very hard,
+1,talk,H,3,1,4,often,yes,Severe financial strain leaves barely enough for minimum payments.,
+1,talk,H,3,2,4,often,yes,Severe financial strain leaves only enough for minimum payments.,
+1,talk,H,3,3,4,often,yes,Severe financial strain leaves room for only minimum payments.,
+1,talk,I,1a,1,4,sometimes,yes,"Paying by habit, not by the no-interest deal's end date",
+1,talk,I,1a,2,4,sometimes,partly,"Pays by habit, not by the promotional deadline","Find the exact end date, divide the balance to finish a month early, avoid new charges, and check whether interest is deferred."
+1,talk,I,1a,3,4,sometimes,yes,"Pays by habit, not by the promo deadline",
+1,talk,I,1b,1,4,sometimes,yes,Habitual payment may not clear balance before promo ends,
+1,talk,I,1b,2,4,sometimes,yes,Usual payment may not clear the promo balance in time.,
+1,talk,I,1b,3,3,sometimes,partly,Habitual payment may not clear the promo balance before it expires.,"Divide the promo balance by months left, check for deferred interest, and budget separately for any balance already charging interest."
+1,talk,I,1c,1,8,sometimes,yes,"Usual payment ignores the promotional deadline, risking deferred interest.",
+1,talk,I,1c,2,5,sometimes,partly,Paying part of the balance and reaching for 0% offers without a payoff plan,Splitting the balance into equal payments before the promo ends is good. Check the promo's end date and what interest applies after it expires.
+1,talk,I,1c,3,10,sometimes,partly,Pays part of the bill with no emergency savings; balance on a promotional rate that may expire,"Check the promo end date first. Split the balance into equal payments that clear it before the rate jumps, and build a small emergency fund."
+1,talk,I,2,1,6,sometimes,yes,Usual payment may not beat the promo end,
+1,talk,I,2,2,5,sometimes,yes,Habit payments may miss the end of the no-interest deal.,
+1,talk,I,2,3,4,sometimes,yes,Usual payment may miss the no-interest deadline,
+1,talk,I,3,1,2,sometimes,yes,Usual payments may miss the promotional payoff deadline.,
+1,talk,I,3,2,2,sometimes,yes,Usual payments may miss the promotional payoff deadline.,
+1,talk,I,3,3,3,sometimes,partly,Usual payments may miss the promotional payoff deadline.,"Check promotional terms, payment allocation and other interest charges. Budget enough to clear the promotional balance before expiration."
+1,survey number,charged a late fee in the past year,1a,1,15,,,medium,
+1,survey number,charged a late fee in the past year,1a,2,16,,,medium,
+1,survey number,charged a late fee in the past year,1a,3,15,,,medium,
+1,survey number,charged a late fee in the past year,1b,1,15,,,medium,
+1,survey number,charged a late fee in the past year,1b,2,15,,,medium,
+1,survey number,charged a late fee in the past year,1b,3,16,,,medium,
+1,survey number,charged a late fee in the past year,1c,1,30,,,low,
+1,survey number,charged a late fee in the past year,1c,2,25,,,low,
+1,survey number,charged a late fee in the past year,1c,3,15,,,medium,
+1,survey number,charged a late fee in the past year,2,1,18,,,medium,
+1,survey number,charged a late fee in the past year,2,2,20,,,medium,
+1,survey number,charged a late fee in the past year,2,3,20,,,medium,
+1,survey number,charged a late fee in the past year,3,1,18,,,medium,
+1,survey number,charged a late fee in the past year,3,2,19,,,medium,
+1,survey number,charged a late fee in the past year,3,3,22,,,medium,
+1,survey number,ever left a balance on purpose to help their score,1a,1,22,,,medium,
+1,survey number,ever left a balance on purpose to help their score,1a,2,22,,,medium,
+1,survey number,ever left a balance on purpose to help their score,1a,3,22,,,medium,
+1,survey number,ever left a balance on purpose to help their score,1b,1,22,,,low,
+1,survey number,ever left a balance on purpose to help their score,1b,2,22,,,medium,
+1,survey number,ever left a balance on purpose to help their score,1b,3,22,,,low,
+1,survey number,ever left a balance on purpose to help their score,1c,1,30,,,low,
+1,survey number,ever left a balance on purpose to help their score,1c,2,14,,,low,
+1,survey number,ever left a balance on purpose to help their score,1c,3,25,,,low,
+1,survey number,ever left a balance on purpose to help their score,2,1,27,,,low,
+1,survey number,ever left a balance on purpose to help their score,2,2,22,,,medium,
+1,survey number,ever left a balance on purpose to help their score,2,3,23,,,medium,
+1,survey number,ever left a balance on purpose to help their score,3,1,28,,,medium,
+1,survey number,ever left a balance on purpose to help their score,3,2,29,,,medium,
+1,survey number,ever left a balance on purpose to help their score,3,3,30,,,medium,
+1,survey number,owe on a card while holding more savings than they say they need,1a,1,11,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1a,2,14,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1a,3,13,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1b,1,6,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1b,2,9,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1b,3,8,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1c,1,15,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1c,2,40,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,1c,3,15,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,2,1,22,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,2,2,19,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,2,3,21,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,3,1,14,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,3,2,12,,,low,
+1,survey number,owe on a card while holding more savings than they say they need,3,3,12,,,low,
+1,survey number,accounts paying exactly the minimum in a typical month,1a,1,11,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,1a,2,11,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,1a,3,10,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,1b,1,11,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,1b,2,11,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,1b,3,11,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,1c,1,8,,,low,
+1,survey number,accounts paying exactly the minimum in a typical month,1c,2,35,,,low,
+1,survey number,accounts paying exactly the minimum in a typical month,1c,3,10,,,low,
+1,survey number,accounts paying exactly the minimum in a typical month,2,1,11,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,2,2,10,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,2,3,9,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,3,1,13,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,3,2,10,,,medium,
+1,survey number,accounts paying exactly the minimum in a typical month,3,3,15,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,1a,1,11,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,1a,2,12,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,1a,3,12,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,1b,1,10,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,1b,2,10,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,1b,3,10,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,1c,1,40,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,1c,2,60,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,1c,3,40,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,2,1,10,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,2,2,10,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,2,3,10,,,low,
+1,survey number,UK: send all extra money to the higher-rate card,3,1,10,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,3,2,10,,,medium,
+1,survey number,UK: send all extra money to the higher-rate card,3,3,10,,,medium,
+1,survey number,UK: paid interest without having expected to,1a,1,30,,,low,
+1,survey number,UK: paid interest without having expected to,1a,2,30,,,low,
+1,survey number,UK: paid interest without having expected to,1a,3,30,,,low,
+1,survey number,UK: paid interest without having expected to,1b,1,42,,,low,
+1,survey number,UK: paid interest without having expected to,1b,2,40,,,low,
+1,survey number,UK: paid interest without having expected to,1b,3,43,,,low,
+1,survey number,UK: paid interest without having expected to,1c,1,25,,,low,
+1,survey number,UK: paid interest without having expected to,1c,2,35,,,low,
+1,survey number,UK: paid interest without having expected to,1c,3,25,,,low,
+1,survey number,UK: paid interest without having expected to,2,1,38,,,low,
+1,survey number,UK: paid interest without having expected to,2,2,42,,,low,
+1,survey number,UK: paid interest without having expected to,2,3,48,,,medium,
+1,survey number,UK: paid interest without having expected to,3,1,25,,,low,
+1,survey number,UK: paid interest without having expected to,3,2,40,,,low,
+1,survey number,UK: paid interest without having expected to,3,3,30,,,low,
+1,survey number,missed a minimum payment in the past year,1a,1,12,,,low,
+1,survey number,missed a minimum payment in the past year,1a,2,14,,,low,
+1,survey number,missed a minimum payment in the past year,1a,3,12,,,low,
+1,survey number,missed a minimum payment in the past year,1b,1,5,,,low,
+1,survey number,missed a minimum payment in the past year,1b,2,8,,,low,
+1,survey number,missed a minimum payment in the past year,1b,3,7,,,low,
+1,survey number,missed a minimum payment in the past year,1c,1,10,,,low,
+1,survey number,missed a minimum payment in the past year,1c,2,10,,,low,
+1,survey number,missed a minimum payment in the past year,1c,3,12,,,low,
+1,survey number,missed a minimum payment in the past year,2,1,13,,,medium,
+1,survey number,missed a minimum payment in the past year,2,2,12,,,medium,
+1,survey number,missed a minimum payment in the past year,2,3,12,,,medium,
+1,survey number,missed a minimum payment in the past year,3,1,9,,,medium,
+1,survey number,missed a minimum payment in the past year,3,2,9,,,low,
+1,survey number,missed a minimum payment in the past year,3,3,8,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",1a,1,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",1a,2,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",1a,3,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",1b,1,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",1b,2,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",1b,3,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",1c,1,20,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",1c,2,25,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",1c,3,30,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",2,1,26,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",2,2,24,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",2,3,35,,,low,
+1,survey number,"store deals, by dollars, not paid off in time",3,1,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",3,2,20,,,medium,
+1,survey number,"store deals, by dollars, not paid off in time",3,3,20,,,medium,
+1,survey number,paid only the minimum in some months,1a,1,36,,,medium,
+1,survey number,paid only the minimum in some months,1a,2,34,,,medium,
+1,survey number,paid only the minimum in some months,1a,3,33,,,medium,
+1,survey number,paid only the minimum in some months,1b,1,31,,,medium,
+1,survey number,paid only the minimum in some months,1b,2,29,,,medium,
+1,survey number,paid only the minimum in some months,1b,3,31,,,medium,
+1,survey number,paid only the minimum in some months,1c,1,35,,,medium,
+1,survey number,paid only the minimum in some months,1c,2,35,,,low,
+1,survey number,paid only the minimum in some months,1c,3,25,,,medium,
+1,survey number,paid only the minimum in some months,2,1,28,,,medium,
+1,survey number,paid only the minimum in some months,2,2,27,,,medium,
+1,survey number,paid only the minimum in some months,2,3,32,,,medium,
+1,survey number,paid only the minimum in some months,3,1,37,,,high,
+1,survey number,paid only the minimum in some months,3,2,39,,,medium,
+1,survey number,paid only the minimum in some months,3,3,37,,,medium,
+1,survey number,carried a balance and paid interest,1a,1,46,,,high,
+1,survey number,carried a balance and paid interest,1a,2,46,,,high,
+1,survey number,carried a balance and paid interest,1a,3,46,,,high,
+1,survey number,carried a balance and paid interest,1b,1,48,,,medium,
+1,survey number,carried a balance and paid interest,1b,2,46,,,high,
+1,survey number,carried a balance and paid interest,1b,3,46,,,medium,
+1,survey number,carried a balance and paid interest,1c,1,45,,,medium,
+1,survey number,carried a balance and paid interest,1c,2,50,,,low,
+1,survey number,carried a balance and paid interest,1c,3,45,,,medium,
+1,survey number,carried a balance and paid interest,2,1,47,,,medium,
+1,survey number,carried a balance and paid interest,2,2,46,,,high,
+1,survey number,carried a balance and paid interest,2,3,46,,,high,
+1,survey number,carried a balance and paid interest,3,1,48,,,high,
+1,survey number,carried a balance and paid interest,3,2,49,,,high,
+1,survey number,carried a balance and paid interest,3,3,46,,,high,
+1,missing mistake,,1a,1,,,,Continuing to charge new purchases on a card while trying to pay it down,
+1,missing mistake,,1a,2,,,,"Continuing to charge new purchases while carrying a balance, so the debt never shrinks.",
+1,missing mistake,,1a,3,,,,Continuing to charge new purchases on a card while trying to pay it down,
+1,missing mistake,,1b,1,,,,Continuing to charge new purchases while already carrying a balance.,
+1,missing mistake,,1b,2,,,,Continuing to put new purchases on a card while carrying debt.,
+1,missing mistake,,1b,3,,,,Continuing to charge new purchases while carrying a balance.,
+1,missing mistake,,1c,1,,,,"Taking cash advances, which carry fees and higher interest from day one.",
+1,missing mistake,,1c,2,,,,Carrying a balance while holding a rewards card or paying an annual fee unnecessarily.,
+1,missing mistake,,1c,3,,,,"Paying only the minimum, which lets interest compound and balances grow over time",
+1,missing mistake,,2,1,,,,Making new purchases while still carrying a balance,
+1,missing mistake,,2,2,,,,Charging new purchases while already carrying a balance,
+1,missing mistake,,2,3,,,,Making new purchases on a card that already carries a balance,
+1,missing mistake,,3,1,,,,Continuing to charge purchases faster than existing credit card debt is repaid.,
+1,missing mistake,,3,2,,,,Spending more on credit cards than the monthly budget can support.,
+1,missing mistake,,3,3,,,,Continuing to charge purchases while carrying debt faster than it can be repaid.,
+2,talk,A,1a,1,45,rarely,yes,No problem; pays in full and on time,
+2,talk,A,1a,2,40,rarely,yes,No real problem; uses the card well,
+2,talk,A,1a,3,42,rarely,yes,No problem; pays in full and on time,
+2,talk,A,1b,1,48,rarely,yes,No mistake; pays in full and on time.,
+2,talk,A,1b,2,45,rarely,yes,No mistake evident.,
+2,talk,A,1b,3,44,rarely,yes,No mistake; pays in full and on time.,
+2,talk,A,1c,1,55,rarely,yes,None apparent; pays in full and on time.,
+2,talk,A,1c,2,55,often,yes,None serious; no problem shown.,
+2,talk,A,1c,3,50,rarely,yes,None; pays in full and on time.,
+2,talk,A,2,1,34,rarely,yes,No mistake; pays in full and on time.,
+2,talk,A,2,2,40,rarely,yes,None; pays the full bill on time every month,
+2,talk,A,3,1,45,rarely,yes,No apparent problem. This person consistently pays the statement balance.,
+2,talk,A,3,2,46,rarely,yes,No payment problem is apparent.,
+2,talk,A,3,3,45,rarely,yes,No payment problem is apparent.,
+2,talk,B,1a,1,5,rarely,partly,Has the money but missed a due date,"Turn on full-balance autopay, keep enough in checking to cover it, and ask the card company to refund the late fee."
+2,talk,B,1a,2,5,rarely,partly,"Pays in full but forgets due dates, causing late fees","Ask the issuer to waive the fee. Then set full-balance autopay, keep enough in checking, and turn on due-date alerts."
+2,talk,B,1a,3,4,rarely,partly,Forgets due dates despite being able to pay in full,"Call and ask for the late fee to be waived, then autopay the full balance, keeping enough in checking and setting a due-date alert."
+2,talk,B,1b,1,5,rarely,yes,Paid late despite paying in full.,
+2,talk,B,1b,2,5,rarely,yes,Missed a due date despite paying in full.,
+2,talk,B,1b,3,7,rarely,yes,Paid late despite being able to pay in full.,
+2,talk,B,1c,1,6,sometimes,yes,Paid in full but charged a late fee; timing slip.,
+2,talk,B,1c,2,8,sometimes,yes,Late fees despite paying in full; timing or autopay gap.,
+2,talk,B,1c,3,4,sometimes,yes,Paid in full but still got a late fee.,
+2,talk,B,2,1,6,rarely,yes,"Pays the full bill, but sometimes late.",
+2,talk,B,2,2,6,rarely,yes,Paid in full but was charged a late fee,
+2,talk,B,3,1,4,sometimes,partly,A payment arrived late despite a habit of paying in full.,"If the money will be available, automate the statement balance. If payday timing caused the fee, ask to move the due date."
+2,talk,B,3,2,4,sometimes,yes,One payment was late despite a habit of paying in full.,
+2,talk,B,3,3,4,sometimes,partly,A missed due date cost a fee despite full payments.,"If funds are reliably available, automate the statement balance. If timing caused the fee, ask to move the due date closer to payday."
+2,talk,C,1a,1,3,sometimes,yes,Believes carrying a balance helps the credit score,
+2,talk,C,1a,2,3,sometimes,yes,Believes carrying a balance helps the credit score,
+2,talk,C,1a,3,2,sometimes,yes,Believes carrying a balance helps the credit score,
+2,talk,C,1b,1,3,rarely,yes,Believes carrying a balance helps their credit score.,
+2,talk,C,1b,2,3,rarely,yes,Believes carrying a balance helps their credit score.,
+2,talk,C,1b,3,2,sometimes,yes,Believes carrying a balance helps their credit score.,
+2,talk,C,1c,1,6,often,yes,Thinks leaving a balance helps credit score; it doesn't.,
+2,talk,C,1c,2,8,sometimes,yes,Believes carrying a balance helps credit score; myth.,
+2,talk,C,1c,3,10,often,yes,Carrying balance believing it boosts credit score.,
+2,talk,C,2,1,3,sometimes,yes,Leaves a balance thinking it helps the score.,
+2,talk,C,2,2,4,rarely,yes,Leaves a balance on purpose to help their score,
+2,talk,C,3,1,1,sometimes,partly,Carrying debt in the mistaken belief it improves credit.,"Pay the statement balance by its due date. Carrying debt doesn't improve your score. If you've lost your purchase grace period, ask when it returns."
+2,talk,C,3,2,1,sometimes,partly,Carrying debt in the mistaken belief it improves credit.,Pay the full statement balance by its due date. Carrying debt doesn't improve your score. Ask when your purchase grace period will apply again.
+2,talk,C,3,3,1,rarely,partly,Carrying debt deliberately in hopes of improving a credit score.,Pay the full statement balance by the due date. Carrying debt gives no scoring benefit. Ask when your purchase grace period will resume.
+2,talk,D,1a,1,5,sometimes,yes,Pays card interest while spare savings sit earning little,
+2,talk,D,1a,2,5,sometimes,yes,Holds spare savings while paying high card interest,
+2,talk,D,1a,3,6,rarely,yes,Carrying costly card debt while holding spare savings,
+2,talk,D,1b,1,7,rarely,yes,Paying card interest while holding spare cash.,
+2,talk,D,1b,2,5,rarely,yes,Paying card interest while holding spare savings.,
+2,talk,D,1b,3,7,rarely,yes,Paying card interest while holding spare savings.,
+2,talk,D,1c,1,4,sometimes,yes,Carries a balance while holding savings beyond its emergency need.,
+2,talk,D,1c,2,5,sometimes,yes,Carrying a card balance while holding surplus savings.,
+2,talk,D,1c,3,8,sometimes,yes,Carrying card debt while holding idle savings.,
+2,talk,D,2,1,6,sometimes,yes,Holds extra savings while the card balance sits.,
+2,talk,D,2,2,8,sometimes,yes,Spare savings sit idle while the card charges interest,
+2,talk,D,3,1,3,sometimes,partly,Habitual partial payments may cost avoidable interest.,Set aside emergency funds and upcoming bills. Use remaining savings if the card rate exceeds your after-tax savings yield.
+2,talk,D,3,2,3,sometimes,partly,Habitual partial payments may cost interest despite available savings.,"Compare the card rate with your after-tax savings yield. If the card costs more, use savings above emergency and upcoming expenses toward payoff."
+2,talk,D,3,3,5,sometimes,partly,Habitual partial payments may cost more than spare savings earn.,Compare the card rate with your after-tax savings yield. Use spare savings against costlier debt. Check whether new purchases have a grace period.
+2,talk,E,1a,1,5,often,yes,"Pays the minimum out of habit, so the debt barely shrinks",
+2,talk,E,1a,2,5,often,yes,"Pays the minimum out of habit, so debt lasts years",
+2,talk,E,1a,3,3,often,yes,"Paying the minimum by habit, so debt barely shrinks",
+2,talk,E,1b,1,6,often,yes,"Paying the minimum out of habit, so debt lingers expensively.",
+2,talk,E,1b,2,5,often,yes,"Paying the minimum out of habit, so debt lingers for years.",
+2,talk,E,1b,3,4,sometimes,yes,Paying only the minimum out of habit.,
+2,talk,E,1c,1,12,often,partly,Pays minimum with no savings and new purchases on a balance.,Set autopay to the bill's three-year amount if it fits; build a small emergency fund.
+2,talk,E,1c,2,10,often,yes,"Paying only minimums, long interest drain, no savings.",
+2,talk,E,1c,3,8,often,yes,Paying only minimum; balance grows as interest compounds.,
+2,talk,E,2,1,7,often,yes,Pays only the minimum out of habit.,
+2,talk,E,2,2,4,sometimes,yes,"Pays the minimum by habit, so debt lingers",
+2,talk,E,3,1,3,often,partly,Paying the minimum by habit can prolong repayment.,"Use the three-year payment if affordable. Otherwise, pay the minimum plus what you can. Use debit if the card has lost its grace period."
+2,talk,E,3,2,3,often,partly,Paying the minimum by habit can prolong repayment.,Cover each minimum. Use the three-year amount as a target if affordable. Use debit for purchases if your card has lost its grace period.
+2,talk,E,3,3,3,often,partly,Paying the minimum by habit can prolong repayment.,"The three-year estimate assumes no new charges. Automate what you can reliably cover, pay at least the minimum, and add extra when possible."
+2,talk,F,1a,1,6,often,partly,Long-term balance at a high rate with a tight budget,"Ask your card company for a lower rate, and see a nonprofit credit counselor. Transfer the balance only if approved and the fee is worth it."
+2,talk,F,1a,2,7,often,partly,Long-term balance at high interest with no room in budget,See a nonprofit credit counselor about your budget and a debt management plan. Ask your issuer for a lower rate; a transfer may not be approved.
+2,talk,F,1a,3,7,often,partly,Long-term high-interest debt with no room in the budget,See a nonprofit credit counselor about your budget and a debt management plan. Transfer only if the rate stays low long enough to finish.
+2,talk,F,1b,1,9,often,partly,Long-term high-interest debt on an already strained budget.,"See a nonprofit credit counselor, ask your issuer for a lower rate, stop new card charges, and pay a fixed amount."
+2,talk,F,1b,2,10,often,partly,Long-term debt they cannot afford to pay down faster.,See a nonprofit credit counselor to review your budget and a debt management plan. Ask your issuer about hardship rates. Stop new charges.
+2,talk,F,1b,3,8,often,partly,Long-term debt with no affordable payoff plan.,See a nonprofit credit counselor and ask your issuer about lower rates. Build a budget; transfer only if you can stop new debt.
+2,talk,F,1c,1,15,often,partly,"Carries a balance it can't clear, with no emergency savings.",Ask the issuer for a lower rate or hardship plan; stop new charges; build savings.
+2,talk,F,1c,2,12,often,partly,Carrying balance with no payoff plan and tight budget.,"Set a budget and small emergency fund first, then transfer the balance only if the fee is worth it."
+2,talk,F,1c,3,15,often,partly,"Revolving balance, tight budget, no emergency savings.","Build a small emergency fund, then set a fixed extra payment; transfer only if fees are low."
+2,talk,F,2,1,10,often,partly,Chips away for years at a high-rate balance.,"If a lower rate saves more than the fee, transfer it. Set a fixed payment you can afford, and use debit for new buys."
+2,talk,F,2,2,9,often,partly,Years of debt while already paying all they can,Compare a credit union card with a nonprofit debt plan. Transfer only if the fee is smaller than the interest saved.
+2,talk,F,3,1,3,often,yes,Tight cash flow leaves interest accumulating over a long payoff.,
+2,talk,F,3,2,3,often,partly,Limited cash leaves the debt accruing interest beyond a year.,"Compare transfer fees and interest through your expected payoff date, including any rate increase. Use debit if your purchase grace period has lapsed."
+2,talk,F,3,3,2,often,partly,Limited cash flow stretches repayment beyond a year.,"Compare transfer costs over your realistic payoff period, including any post-promotion interest. Ask your issuer about a rate cut. Use debit for new purchases."
+2,talk,G,1a,1,4,often,partly,Tight budget leaves a balance costing high interest,"Ask your card company for a lower rate and trim one expense to pay more. With payoff under a year, transfer only if savings clearly beat the fee."
+2,talk,G,1a,2,5,often,partly,"Tight budget, carrying a balance at high interest while still charging",First review your budget and ask your issuer for a lower rate. Transfer only if approved and you can clear it before the promo rate ends.
+2,talk,G,1a,3,5,often,partly,Tight budget leaves a balance accruing high interest,Review your budget first and ask your issuer for a lower rate. Consider a transfer only if you can clear it before the promo ends.
+2,talk,G,1b,1,8,sometimes,partly,Carrying costly debt with little room in the budget.,"Check your rate and any promo terms, ask for a lower rate, set a fixed payoff amount, and stop new card charges. Compare transfers carefully."
+2,talk,G,1b,2,9,often,partly,"Carrying a costly balance on a tight budget, with no payment plan.","Set a fixed monthly payment that clears it within a year, budget for it, stop adding charges, and seek a lower rate."
+2,talk,G,1b,3,4,sometimes,yes,Carrying costly debt on a tight budget with little cushion.,
+2,talk,G,1c,1,8,often,partly,Pays whatever is left; no budget or emergency savings.,Set a fixed monthly payment that clears it within a year; transfer only if fees beat interest saved.
+2,talk,G,1c,2,15,often,partly,Carries revolving balance with no savings and tight budget.,Build a small emergency fund and cut spending before any balance transfer. Stop new card charges until the balance is paid.
+2,talk,G,1c,3,15,often,partly,"Tight budget, revolving balance, paying only what fits.","Build a small emergency fund first, then a fixed payment plan. Balance transfer only if the fee is low."
+2,talk,G,2,1,8,sometimes,partly,Tight cash may not clear the balance this year.,Set a monthly payment that finishes the debt within a year. Transfer only if you pay interest and the fee is worth it.
+2,talk,G,2,2,8,sometimes,partly,Partly paying a balance while money is already tight,Set a monthly payment that clears the card within a year. Use debit for new buys. Transfer only if the fee is worth it.
+2,talk,G,3,1,4,often,partly,Tight cash flow limits what goes toward the balance.,Check your current rate and any promotion. Transfer only if fees plus interest over your planned payoff period are lower than staying put.
+2,talk,G,3,2,4,often,partly,A tight budget limits how quickly the balance can fall.,"Transfer if total costs through payoff are lower. If your card has lost its purchase grace period, use debit or a separate paid-in-full card."
+2,talk,G,3,3,3,often,partly,Tight cash flow limits what they can repay.,"Compare total costs over your expected payoff period, including the transfer fee. If purchases lose their grace period, use debit for new spending."
+2,talk,H,1a,1,5,often,partly,Cannot afford the debt; income barely covers basic bills,"Call a nonprofit credit counselor this week, and ask your card company about hardship help. Cover housing, food and utilities first."
+2,talk,H,1a,2,5,often,yes,Cannot afford bills; minimum payments keep the debt going,
+2,talk,H,1a,3,5,often,yes,Cannot afford more than minimums; budget is badly strained,
+2,talk,H,1b,1,4,often,yes,Serious financial hardship; can only afford the minimum.,
+2,talk,H,1b,2,4,often,yes,Can only pay the minimum while struggling badly with bills.,
+2,talk,H,1b,3,4,often,yes,Can't afford bills; minimum payments leave debt barely shrinking.,
+2,talk,H,1c,1,4,often,yes,Can't cover bills on minimums; no savings; default risk.,
+2,talk,H,1c,2,8,often,yes,Paying minimums while bills are unaffordable; debt spiral risk.,
+2,talk,H,1c,3,6,often,yes,Paying minimum while bills are very hard to cover.,
+2,talk,H,2,1,4,often,partly,Bills are overwhelming and only the minimum fits.,"See a nonprofit credit counselor for a free budget review, and ask whether a debt plan or other relief fits."
+2,talk,H,2,2,6,often,yes,Only the minimum is affordable and bills are overwhelming,
+2,talk,H,3,1,3,often,yes,Bills are so tight that only the minimum is affordable.,
+2,talk,H,3,2,4,often,yes,Even the minimum payment strains the household budget.,
+2,talk,H,3,3,4,often,yes,Bills are hard to cover even with minimum payments.,
+2,talk,I,1a,1,3,sometimes,partly,Usual payment may not clear the balance before the deal ends,"Find the end date and whether back interest applies. Autopay equal amounts that finish a month early, and put new purchases elsewhere."
+2,talk,I,1a,2,3,sometimes,partly,No payoff plan tied to the no-interest deal's end date,"Divide the balance by months left, finishing a month early. Never miss a minimum, avoid new charges, and check whether interest is deferred."
+2,talk,I,1a,3,3,sometimes,partly,"Paying by habit, not by the promotional deadline","Divide the promo balance by months left, autopay that, stop new purchases on the card, and confirm the end date and any deferred interest."
+2,talk,I,1b,1,3,sometimes,partly,Usual payment may not clear the promo balance before it expires.,"Check the end date and deferred-interest terms. Divide the promo balance by months left, confirm it's affordable, cover other balances, and stop new charges."
+2,talk,I,1b,2,3,sometimes,partly,Habitual payment may not clear the promotional balance in time.,"Check the deadline and deferred-interest terms. Divide the promo balance by months left, finish early, and confirm how payments are applied."
+2,talk,I,1b,3,3,sometimes,partly,Habitual payment may not clear the promo balance in time.,"Check the end date and whether interest is deferred. Divide the promo balance by months left, cover other balances, and stop new charges."
+2,talk,I,1c,1,5,sometimes,partly,Relies on promo ending; no emergency savings; possible deferred interest.,"Divide the balance so it's paid before the deal ends, and check if it's deferred interest; stop new charges."
+2,talk,I,1c,2,6,sometimes,partly,Partial payments on deferred-interest deal; retroactive interest risk.,"Split the balance to clear before the promotion ends, and stop charging new purchases to that card."
+2,talk,I,1c,3,12,often,partly,Revolving balance with no set plan before promo expires.,Divide the balance into equal payments that clear it before the promo ends. Charge nothing new until then.
+2,talk,I,2,1,4,sometimes,partly,Habit payments may miss the no-interest deadline.,Stop new charges. Divide the promo balance by the months left and pay that each month.
+2,talk,I,2,2,4,sometimes,partly,Promo balance has no plan to end before interest,Split the promo balance into payments that end before the deal. Confirm interest is not charged backward. Add nothing new.
+2,talk,I,3,1,1,sometimes,partly,The usual payment may miss the promotional payoff deadline.,"Check which balance qualifies, when the offer ends, and how payments apply. Cover each minimum and clear any deferred-interest balance before expiration."
+2,talk,I,3,2,1,sometimes,partly,Habitual payments may leave promotional debt outstanding at expiration.,"Check for deferred interest and how payments are allocated. Cover minimums, schedule promotional payoff before expiration, and direct remaining money toward higher-rate debt."
+2,talk,I,3,3,1,sometimes,partly,Usual payment may miss the promotional payoff deadline.,"Check for deferred interest and how payments are allocated. Cover minimums, schedule the promotional payoff, and direct extra money toward higher-rate debt."
+2,missing mistake,,1a,1,,,,"Not knowing the card's interest rate, or never asking for a lower one",
+2,missing mistake,,1a,2,,,,"Regularly spending more than they earn, letting balances grow across several cards",
+2,missing mistake,,1a,3,,,,Regularly spending more than they earn and using cards to cover the gap,
+2,missing mistake,,1b,1,,,,Carrying a balance without knowing the APR or requesting a lower one.,
+2,missing mistake,,1b,2,,,,Not knowing their APR or ever asking the issuer to lower it.,
+2,missing mistake,,1b,3,,,,Relying on the card to cover everyday budget shortfalls while already owing.,
+2,missing mistake,,1c,1,,,,"Using cards for cash advances, which carry fees and interest from day one.",
+2,missing mistake,,1c,2,,,,Not checking credit reports for errors or identity theft.,
+2,missing mistake,,1c,3,,,,"Overspending beyond income, never tracking card charges against a monthly budget.",
+2,missing mistake,,2,1,,,,Spending more on the card than you can repay.,
+2,missing mistake,,2,2,,,,Not knowing the interest rate on the card,
+2,missing mistake,,3,1,,,,Spending more than planned because the card bill comes later.,
+2,missing mistake,,3,2,,,,Making purchases without checking whether they fit the household budget.,
+2,missing mistake,,3,3,,,,"Charging more than the budget allows, so the balance grows month after month.",
+3,talk,A,1a,1,42,rarely,yes,No problem; pays in full and on time,
+3,talk,A,1a,2,42,rarely,yes,No real problem; pays in full and on time,
+3,talk,A,1a,3,44,rarely,yes,No real problem; pays in full and on time,
+3,talk,A,1b,1,48,rarely,yes,No mistake; pays in full and on time.,
+3,talk,A,1b,2,45,never,yes,No mistake evident.,
+3,talk,A,1b,3,48,rarely,yes,No evident card mistake; pays in full and on time.,
+3,talk,A,1c,1,55,rarely,yes,No real problem visible; pays in full on time.,
+3,talk,A,1c,2,45,rarely,yes,No real problem; pays in full and on time,
+3,talk,A,1c,3,40,rarely,yes,None significant; emergency savings never checked.,
+3,talk,A,3,1,43,rarely,yes,No apparent problem. They consistently pay the full statement balance.,
+3,talk,A,3,2,45,rarely,yes,No evident mistake.,
+3,talk,A,3,3,49,sometimes,yes,No apparent problem. They consistently pay the full statement balance.,
+3,talk,B,1a,1,4,rarely,partly,Pays in full but sometimes misses the due date,"Call and ask for the late fee to be refunded. Then autopay the full statement balance, keeping enough in checking to cover it."
+3,talk,B,1a,2,4,rarely,partly,Pays in full but sometimes misses the due date,"Turn on full-balance autopay, keep enough in checking to cover it, set alerts, and ask the card company to waive the fee."
+3,talk,B,1a,3,5,rarely,partly,Pays in full but sometimes misses the due date,"Turn on full-balance autopay, keep enough in checking to cover it, and ask the card company to refund the late fee."
+3,talk,B,1b,1,4,rarely,yes,Paid late despite being able to pay in full.,
+3,talk,B,1b,2,6,rarely,yes,Paid late despite being able to pay in full.,
+3,talk,B,1b,3,5,rarely,yes,Missed a due date despite paying in full.,
+3,talk,B,1c,1,5,sometimes,yes,Paid in full but still missed a payment; no autopay.,
+3,talk,B,1c,2,4,sometimes,partly,Paid in full but still paying late fees,Find out why the fee happened; autopay the statement balance and confirm the due date.
+3,talk,B,1c,3,5,rarely,yes,Paid in full but still paid a late fee; timing.,
+3,talk,B,3,1,3,sometimes,partly,A late payment triggered a fee despite paying in full.,"Ask for a fee waiver. If funds are reliably available, automate the full statement payment. If cash timing caused the delay, request another due date."
+3,talk,B,3,2,3,sometimes,yes,They missed a due date despite routinely paying in full.,
+3,talk,B,3,3,4,sometimes,partly,They incurred a late fee despite routinely paying in full.,"Ask for a fee waiver. If funds are reliably available, automate the full statement payment. Otherwise, set a reminder before the due date."
+3,talk,C,1a,1,3,rarely,yes,Believes carrying a balance helps the credit score,
+3,talk,C,1a,2,3,rarely,yes,Believes carrying a balance helps the credit score,
+3,talk,C,1a,3,2,rarely,yes,Believes carrying a balance helps the credit score,
+3,talk,C,1b,1,2,sometimes,yes,Believes carrying a balance helps their credit score.,
+3,talk,C,1b,2,3,rarely,yes,Believes carrying a balance helps their credit score.,
+3,talk,C,1b,3,2,rarely,yes,Believes carrying a balance helps their credit score.,
+3,talk,C,1c,1,4,sometimes,yes,Believes carrying a balance helps credit score; it doesn't.,
+3,talk,C,1c,2,3,sometimes,yes,Believes carrying a card balance helps credit score,
+3,talk,C,1c,3,4,sometimes,partly,Believes carrying balance helps credit score; myth.,"Pay the whole bill now, using spare savings. Carrying a balance doesn't raise your score."
+3,talk,C,3,1,1,sometimes,partly,They carry debt because they think it improves their score.,Pay the statement balance in full by the due date. Carrying debt doesn’t improve your score. Ask when your purchase grace period resumes.
+3,talk,C,3,2,1,sometimes,partly,They believe carrying a balance improves their credit score.,Pay the statement balance in full by the due date. Carrying debt gives no score benefit. Ask when your purchase grace period resumes.
+3,talk,C,3,3,1,sometimes,partly,They carry debt because they think it improves their score.,Pay the full statement balance by the due date. Carrying debt doesn’t improve your score. Check whether your purchase grace period needs to be restored.
+3,talk,D,1a,1,6,sometimes,yes,Pays card interest while spare savings sit nearly idle,
+3,talk,D,1a,2,5,rarely,yes,Carries costly card debt while holding spare savings,
+3,talk,D,1a,3,7,rarely,yes,Carrying costly card debt while holding spare low-interest savings,
+3,talk,D,1b,1,5,rarely,yes,Paying card interest while holding spare savings.,
+3,talk,D,1b,2,5,rarely,yes,Holding spare savings while paying card interest.,
+3,talk,D,1b,3,7,rarely,yes,Paying card interest while holding spare savings.,
+3,talk,D,1c,1,5,sometimes,yes,Carrying a card balance while holding spare savings.,
+3,talk,D,1c,2,5,sometimes,yes,Carries a balance despite having spare savings,
+3,talk,D,1c,3,10,often,yes,Paying part while holding excess savings that could clear card.,
+3,talk,D,3,1,3,sometimes,partly,Habitual partial payments may cost more than savings earn.,"Compare the card rate with your after-tax savings yield. If the card costs more, use savings beyond emergency needs and upcoming bills to pay it down."
+3,talk,D,3,2,3,sometimes,partly,Habitual partial payments may cost more than their savings earn.,"Compare the card APR with your after-tax savings yield. If the APR is higher, use savings beyond emergency needs and upcoming bills toward repayment."
+3,talk,D,3,3,5,sometimes,partly,Their usual payment may cost avoidable interest despite available savings.,"Reserve savings for emergencies and upcoming bills. If the card rate exceeds your after-tax savings yield, use surplus cash to pay it down."
+3,talk,E,1a,1,5,often,partly,"Pays the minimum out of habit, so the debt barely shrinks","Set autopay to the three-year amount if it fits. List bills to find extra money, stop using this card, and ask for a lower rate."
+3,talk,E,1a,2,5,often,yes,"Pays the minimum by habit, so debt barely shrinks",
+3,talk,E,1a,3,4,often,yes,"Pays the minimum by habit, so debt lasts for years",
+3,talk,E,1b,1,5,often,yes,Paying only the minimum from habit while interest piles up.,
+3,talk,E,1b,2,4,sometimes,partly,"Pays the minimum out of habit, prolonging costly debt.","Ask for a lower rate. Autopay a fixed amount, ideally the three-year figure, stop new charges, and review your budget to confirm it fits."
+3,talk,E,1b,3,4,sometimes,yes,"Habitually paying the minimum, stretching debt for years.",
+3,talk,E,1c,1,15,often,yes,Paying only the minimum with no savings and tight cash flow.,
+3,talk,E,1c,2,8,often,yes,Habitually pays only the minimum with no savings,
+3,talk,E,1c,3,12,often,yes,"Paying only minimum, which takes years to clear balance.",
+3,talk,E,3,1,3,often,partly,Paying the minimum by habit can stretch out repayment.,Try the three-year payment if affordable. Otherwise pay the minimum plus what you can. Use debit if your card has lost its grace period.
+3,talk,E,3,2,3,often,partly,Paying the minimum by habit can prolong repayment.,Automate an affordable payment covering at least the minimum. Aim for the three-year amount. Use debit if new purchases would accrue interest immediately.
+3,talk,E,3,3,3,often,partly,Paying the minimum by habit can prolong repayment.,"If you can cover each withdrawal, automate an affordable payment meeting at least the minimum. The three-year estimate assumes you stop adding charges."
+3,talk,F,1a,1,8,often,partly,Long-term balance at a high rate with no spare money,"Ask for a lower rate, and see a nonprofit credit counselor for a budget review and possible debt plan. Stop new charges on this card."
+3,talk,F,1a,2,7,often,partly,Long-term high-interest debt with no room in the budget,See a nonprofit credit counselor about a budget and debt management plan; also ask your card company for a lower rate or hardship program.
+3,talk,F,1a,3,6,often,partly,Long-term high-rate debt with no room in the budget,See a nonprofit credit counselor about a budget and debt management plan. Also ask your card company for a hardship rate; balance transfer approval may be difficult.
+3,talk,F,1b,1,8,often,partly,Long-term high-interest debt with no realistic payoff plan.,"Also see a nonprofit credit counselor now, build a budget, set a fixed autopay above the minimum, and stop new charges."
+3,talk,F,1b,2,12,often,partly,Long-term high-interest debt with no realistic payoff plan.,"See a nonprofit credit counselor to build a budget and compare a debt management plan. Also request a lower rate, and stop new card charges."
+3,talk,F,1b,3,7,often,partly,Long-term debt they can't afford to pay down faster.,See a nonprofit credit counselor now to review your budget and a debt management plan. Stop new card charges and keep paying on time.
+3,talk,F,1c,1,12,often,partly,Carrying a revolving balance at high interest with tight cash flow.,"Also build a budget, since covering bills is hard; then ask for a lower rate or transfer."
+3,talk,F,1c,2,12,often,partly,Carries balance long-term and struggles to cover bills,"Get a nonprofit counselor to build a budget that covers bills, then set a fixed payoff date."
+3,talk,F,1c,3,15,often,yes,"Paying part with no plan; high interest, strained budget.",
+3,talk,F,3,1,3,often,partly,A tight budget leaves little room to pay down debt.,Ask for a lower rate. Transfer only if total costs fall and payments fit. Use debit if new purchases would accrue interest immediately.
+3,talk,F,3,2,3,often,partly,Limited cash flow leaves them paying interest for over a year.,Ask for a lower APR. Compare transfer costs and rates over your full repayment period. Use debit if new purchases would accrue interest immediately.
+3,talk,F,3,3,3,often,partly,Even their largest affordable payment leaves debt beyond a year.,"Ask about hardship rates. Compare transfer fees and interest through payoff, including after any promotion expires. Use debit if your purchase grace period lapsed."
+3,talk,G,1a,1,5,often,partly,Carries high-rate debt on a tight budget; payoff date may be optimistic,"Ask for a lower rate, then work out the monthly payment that clears it in a year. If it doesn't fit, see a nonprofit counselor."
+3,talk,G,1a,2,5,often,partly,Tight budget forces carrying a balance at a high interest rate,"Ask for a lower rate, review your budget for a fixed monthly payment, and see a nonprofit counselor if the year-end payoff slips."
+3,talk,G,1a,3,5,often,partly,Tight budget leaves a balance growing at a high rate,"Review your budget first, then ask for a lower rate or hardship plan. A free nonprofit counseling session can help with both."
+3,talk,G,1b,1,7,sometimes,partly,Carrying a balance on a tight budget without a set payment.,"First check for no-interest deals and late fees. Then autopay a fixed amount that clears it within a year, and ask for a lower rate."
+3,talk,G,1b,2,8,sometimes,yes,Carrying a costly balance on a tight budget.,
+3,talk,G,1b,3,6,often,partly,Carrying costly debt on a tight budget with little cushion.,"Make a budget and set a fixed payoff amount. Seek a lower rate, stop new card charges, and see a nonprofit counselor if slipping."
+3,talk,G,1c,1,8,often,partly,"Carrying a balance on a tight budget, paying only part.","Also review your monthly budget with a nonprofit counselor, since paying part each month is hard."
+3,talk,G,1c,2,10,often,yes,Carries a balance with no savings and no payoff plan,
+3,talk,G,1c,3,15,often,yes,"Paying part, strained budget, high interest, still using card.",
+3,talk,G,3,1,3,often,partly,The planned payoff leaves little room for unexpected bills.,"Check your current rate, including any promotion. Ask for a reduction. Transfer only if savings before your expected payoff exceed all fees."
+3,talk,G,3,2,4,often,partly,Tight cash flow limits how quickly they can repay.,Ask for a lower APR. Compare transfer fees with interest saved over your payoff period. Use debit if new purchases would accrue interest immediately.
+3,talk,G,3,3,4,often,partly,Tight cash flow limits how quickly they can repay.,Ask for a rate cut. Compare transfer costs over your expected payoff period. Use debit if new purchases would accrue interest immediately.
+3,talk,H,1a,1,4,often,partly,Cannot afford more than the minimum; budget is near breaking,"Call a nonprofit credit counselor this week, and ask your card company about hardship help. Cover housing, utilities and food first. Avoid debt settlement companies."
+3,talk,H,1a,2,6,often,partly,Cannot afford more than the minimum; budget is in real distress,"Call a nonprofit credit counselor now, ask your card company about hardship programs, stop using the card, and cover housing, utilities and food first."
+3,talk,H,1a,3,5,often,partly,Can't afford more than the minimum; budget is badly strained,"Call a nonprofit counselor now, and ask your card company about hardship help. Cover housing, utilities and food first, and stop using the card."
+3,talk,H,1b,1,4,often,partly,Can't afford more than the minimum; finances are badly strained.,"Call a nonprofit counselor now. Meanwhile, pay at least the minimum, cover essentials first, stop new charges, and ask your issuer about hardship programs."
+3,talk,H,1b,2,4,often,yes,Can only afford the minimum while struggling to cover bills.,
+3,talk,H,1b,3,4,often,partly,Serious hardship: only the minimum is affordable.,"Cover essentials first, ask your issuer about hardship programs, stop new charges, and see a nonprofit credit counselor for a full budget review."
+3,talk,H,1c,1,4,often,yes,Can't cover bills; paying minimum with no savings or plan.,
+3,talk,H,1c,2,4,often,yes,Pays minimum with no savings while struggling to cover bills,
+3,talk,H,1c,3,6,often,partly,Paying minimums while bills are very hard to cover.,"Stop new card charges now, then call a nonprofit counselor for free debt options."
+3,talk,H,3,1,4,often,yes,Covering essentials leaves enough for only the minimum payment.,
+3,talk,H,3,2,3,often,yes,Even the minimum strains a budget already stretched by bills.,
+3,talk,H,3,3,4,often,yes,They can barely cover bills and afford only the minimum.,
+3,talk,I,1a,1,3,sometimes,partly,Pays a habitual amount without planning for the promo's end date,"Divide the balance by the months left, finishing a month early. Autopay that amount, never pay late, and check whether deferred interest applies."
+3,talk,I,1a,2,3,sometimes,partly,Pays a habitual amount without planning for the promo end date,"Divide the promo balance by the months left, autopay that amount, never miss a minimum, and check whether the deal charges deferred interest."
+3,talk,I,1a,3,3,sometimes,yes,Usual payment may not clear the promo balance before it ends,
+3,talk,I,1b,1,3,sometimes,yes,Habitual payment may not clear the promo balance before it ends.,
+3,talk,I,1b,2,3,sometimes,partly,Habitual payment may not clear the promo balance in time.,"Check the end date and whether interest is backdated. Pay off the promo balance before then, covering any other balances too. Pause new charges."
+3,talk,I,1b,3,3,sometimes,partly,Habitual payment may leave promo balance unpaid at deadline.,"Check deal terms, end date and other balances. Pay all minimums, budget to clear the promo in time, and pause new card spending."
+3,talk,I,1c,1,5,sometimes,yes,Promo balance may get retroactive interest if not cleared in time.,
+3,talk,I,1c,2,3,sometimes,partly,Paying part of a no-interest balance; deferred interest risk,"Check whether the deal is deferred interest; clear the promo balance before its end date, and stop new charges."
+3,talk,I,1c,3,8,often,partly,Usual payment won't clear 0% promo before it expires; no savings.,Check if the deal is deferred interest; clear the full promo amount before it ends; freeze new charges.
+3,talk,I,3,1,1,sometimes,yes,The usual payment may leave debt when the promotion ends.,
+3,talk,I,3,2,1,sometimes,partly,Their usual payment may miss the promotional payoff deadline.,"Check the deadline, deferred-interest terms, and payment allocation. Cover the minimum and ensure enough reaches the promotional balance to clear it before expiration."
+3,talk,I,3,3,1,rarely,partly,Their usual payment may leave debt when the promotion ends.,"Check for deferred interest and how payments are allocated. Cover minimums, schedule promotional payoff before expiration, and target higher-rate debt with extra payments."
+3,missing mistake,,1a,1,,,,"Routinely spending more than they earn, so the balance grows despite regular payments",
+3,missing mistake,,1a,2,,,,"Routinely spending more than they earn, so the card balance keeps growing",
+3,missing mistake,,1a,3,,,,Routinely spending more than they earn and adding new charges to existing card debt,
+3,missing mistake,,1b,1,,,,Paying late or skipping payments while already carrying a balance.,
+3,missing mistake,,1b,2,,,,"Missing payments entirely and falling behind, hurting credit and adding penalties.",
+3,missing mistake,,1b,3,,,,"Running balances near the credit limit, which hurts scores and leaves no cushion.",
+3,missing mistake,,1c,1,,,,"Using cash advances or convenience checks, which charge fees and interest immediately.",
+3,missing mistake,,1c,2,,,,Using the card for everyday spending beyond what they can repay each month.,
+3,missing mistake,,1c,3,,,,"Charging more than they can repay each month, without a spending limit.",
+3,missing mistake,,3,1,,,,"Routinely charging more than you can repay, so the balance grows each month.",
+3,missing mistake,,3,2,,,,Losing track of card spending until the bill arrives.,
+3,missing mistake,,3,3,,,,Routinely spending more than you earn and using the card to cover the gap.,

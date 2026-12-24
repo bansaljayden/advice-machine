@@ -119,6 +119,11 @@ NFCS 2024,unsure and wrong,charged a late fee,0.2683,0.0055,9270
 SCF 2025,everyone with a card,share of card families,1.0,0.0,3614
 SCF 2025,everyone with a card,says they almost always pay in full,0.5944,0.0109,3614
 SCF 2025,everyone with a card,missed a minimum card payment in the past year,0.1532,0.008,3614
+SCF 2025,everyone with a card,new charges on the last bill,0.8977,0.0068,3614
+SCF 2025,everyone with a card,new charges were more than what they still owed,0.523,0.0111,3614
+SCF 2025,everyone with a card,a month of new charges in the bank,0.9332,0.0056,3614
+SCF 2025,everyone with a card,two or more bank cards,0.7469,0.0097,3614
+SCF 2025,everyone with a card,"two or more bank cards, or a month of new charges in the bank",0.9789,0.0032,3614
 SCF 2025,everyone with a card,savings above their own emergency number,0.4675,0.0111,3614
 SCF 2025,everyone with a card,college degree,0.4751,0.0111,3614
 SCF 2025,everyone with a card,all 3 money questions right,0.4921,0.0111,3614
@@ -129,6 +134,11 @@ SCF 2025,everyone with a card,median savings above their own emergency number,-5
 SCF 2025,"owes nothing, no missed payment",share of card families,0.441,0.0111,3614
 SCF 2025,"owes nothing, no missed payment",says they almost always pay in full,0.9664,0.006,1889
 SCF 2025,"owes nothing, no missed payment",missed a minimum card payment in the past year,0.0,0.0,1889
+SCF 2025,"owes nothing, no missed payment",new charges on the last bill,0.9238,0.0088,1889
+SCF 2025,"owes nothing, no missed payment",new charges were more than what they still owed,0.9238,0.0088,1889
+SCF 2025,"owes nothing, no missed payment",a month of new charges in the bank,0.9689,0.0058,1889
+SCF 2025,"owes nothing, no missed payment",two or more bank cards,0.7466,0.0144,1889
+SCF 2025,"owes nothing, no missed payment","two or more bank cards, or a month of new charges in the bank",0.9931,0.0027,1889
 SCF 2025,"owes nothing, no missed payment",savings above their own emergency number,0.5968,0.0163,1889
 SCF 2025,"owes nothing, no missed payment",college degree,0.5828,0.0164,1889
 SCF 2025,"owes nothing, no missed payment",all 3 money questions right,0.6352,0.016,1889
@@ -139,6 +149,11 @@ SCF 2025,"owes nothing, no missed payment",median savings above their own emerge
 SCF 2025,"owes nothing, missed a payment",share of card families,0.0175,0.0029,3614
 SCF 2025,"owes nothing, missed a payment",says they almost always pay in full,0.7044,0.0723,59
 SCF 2025,"owes nothing, missed a payment",missed a minimum card payment in the past year,1.0,0.0,59
+SCF 2025,"owes nothing, missed a payment",new charges on the last bill,0.847,0.057,59
+SCF 2025,"owes nothing, missed a payment",new charges were more than what they still owed,0.847,0.057,59
+SCF 2025,"owes nothing, missed a payment",a month of new charges in the bank,0.9483,0.0351,59
+SCF 2025,"owes nothing, missed a payment",two or more bank cards,0.5933,0.0778,59
+SCF 2025,"owes nothing, missed a payment","two or more bank cards, or a month of new charges in the bank",0.985,0.0193,59
 SCF 2025,"owes nothing, missed a payment",savings above their own emergency number,0.4112,0.0779,59
 SCF 2025,"owes nothing, missed a payment",college degree,0.3674,0.0764,59
 SCF 2025,"owes nothing, missed a payment",all 3 money questions right,0.414,0.078,59
@@ -149,6 +164,11 @@ SCF 2025,"owes nothing, missed a payment",median savings above their own emergen
 SCF 2025,savings could cut the debt,share of card families,0.1522,0.008,3614
 SCF 2025,savings could cut the debt,says they almost always pay in full,0.3269,0.027,462
 SCF 2025,savings could cut the debt,missed a minimum card payment in the past year,0.1803,0.0222,462
+SCF 2025,savings could cut the debt,new charges on the last bill,0.9039,0.017,462
+SCF 2025,savings could cut the debt,new charges were more than what they still owed,0.2068,0.0233,462
+SCF 2025,savings could cut the debt,a month of new charges in the bank,0.9868,0.0066,462
+SCF 2025,savings could cut the debt,two or more bank cards,0.8192,0.0222,462
+SCF 2025,savings could cut the debt,"two or more bank cards, or a month of new charges in the bank",0.9983,0.0023,462
 SCF 2025,savings could cut the debt,savings above their own emergency number,1.0,0.0,462
 SCF 2025,savings could cut the debt,college degree,0.4677,0.0288,462
 SCF 2025,savings could cut the debt,all 3 money questions right,0.4656,0.0287,462
@@ -159,6 +179,11 @@ SCF 2025,savings could cut the debt,median savings above their own emergency num
 SCF 2025,"owes, missed a payment",share of card families,0.1083,0.0069,3614
 SCF 2025,"owes, missed a payment",says they almost always pay in full,0.1484,0.0234,357
 SCF 2025,"owes, missed a payment",missed a minimum card payment in the past year,1.0,0.0,357
+SCF 2025,"owes, missed a payment",new charges on the last bill,0.7867,0.027,357
+SCF 2025,"owes, missed a payment",new charges were more than what they still owed,0.1153,0.0211,357
+SCF 2025,"owes, missed a payment",a month of new charges in the bank,0.8351,0.0245,357
+SCF 2025,"owes, missed a payment",two or more bank cards,0.6724,0.0309,357
+SCF 2025,"owes, missed a payment","two or more bank cards, or a month of new charges in the bank",0.943,0.0153,357
 SCF 2025,"owes, missed a payment",savings above their own emergency number,0.0462,0.0138,357
 SCF 2025,"owes, missed a payment",college degree,0.2578,0.0288,357
 SCF 2025,"owes, missed a payment",all 3 money questions right,0.2898,0.0299,357
@@ -169,6 +194,11 @@ SCF 2025,"owes, missed a payment",median savings above their own emergency numbe
 SCF 2025,"owes, no missed payment",share of card families,0.281,0.01,3614
 SCF 2025,"owes, no missed payment",says they almost always pay in full,0.3206,0.0201,845
 SCF 2025,"owes, no missed payment",missed a minimum card payment in the past year,0.0,0.0,845
+SCF 2025,"owes, no missed payment",new charges on the last bill,0.8992,0.0129,845
+SCF 2025,"owes, no missed payment",new charges were more than what they still owed,0.2023,0.0173,845
+SCF 2025,"owes, no missed payment",a month of new charges in the bank,0.885,0.0137,845
+SCF 2025,"owes, no missed payment",two or more bank cards,0.7464,0.0187,845
+SCF 2025,"owes, no missed payment","two or more bank cards, or a month of new charges in the bank",0.9595,0.0085,845
 SCF 2025,"owes, no missed payment",savings above their own emergency number,0.1421,0.015,845
 SCF 2025,"owes, no missed payment",college degree,0.4005,0.0211,845
 SCF 2025,"owes, no missed payment",all 3 money questions right,0.3647,0.0207,845
@@ -179,6 +209,11 @@ SCF 2025,"owes, no missed payment",median savings above their own emergency numb
 SCF 2025,"owes, savings could not cut the debt",share of card families,0.3893,0.0109,3614
 SCF 2025,"owes, savings could not cut the debt",says they almost always pay in full,0.2727,0.016,1202
 SCF 2025,"owes, savings could not cut the debt",missed a minimum card payment in the past year,0.2782,0.0161,1202
+SCF 2025,"owes, savings could not cut the debt",new charges on the last bill,0.8679,0.0122,1202
+SCF 2025,"owes, savings could not cut the debt",new charges were more than what they still owed,0.1781,0.0138,1202
+SCF 2025,"owes, savings could not cut the debt",a month of new charges in the bank,0.8711,0.0121,1202
+SCF 2025,"owes, savings could not cut the debt",two or more bank cards,0.7258,0.0161,1202
+SCF 2025,"owes, savings could not cut the debt","two or more bank cards, or a month of new charges in the bank",0.9549,0.0075,1202
 SCF 2025,"owes, savings could not cut the debt",savings above their own emergency number,0.1154,0.0115,1202
 SCF 2025,"owes, savings could not cut the debt",college degree,0.3608,0.0173,1202
 SCF 2025,"owes, savings could not cut the debt",all 3 money questions right,0.3439,0.0171,1202
@@ -186,26 +221,66 @@ SCF 2025,"owes, savings could not cut the debt",median owed,3000.0,,1202
 SCF 2025,"owes, savings could not cut the debt",median card rate,0.21,,1158
 SCF 2025,"owes, savings could not cut the debt",median new charges a month,400.0,,1202
 SCF 2025,"owes, savings could not cut the debt",median savings above their own emergency number,-4720.0,,1202
-SCF 2025,"owes, no missed payment, hardly ever pays in full",share of card families,0.108,0.0069,3614
-SCF 2025,"owes, no missed payment, hardly ever pays in full",says they almost always pay in full,0.0,0.0,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",missed a minimum card payment in the past year,0.0,0.0,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",savings above their own emergency number,0.0706,0.0181,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",college degree,0.3471,0.0336,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",all 3 money questions right,0.3097,0.0326,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",median owed,6000.0,,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",median card rate,0.21,,296
-SCF 2025,"owes, no missed payment, hardly ever pays in full",median new charges a month,400.0,,308
-SCF 2025,"owes, no missed payment, hardly ever pays in full",median savings above their own emergency number,-4730.0,,308
-SCF 2025,"owes, no missed payment, sometimes pays in full",share of card families,0.0829,0.0061,3614
-SCF 2025,"owes, no missed payment, sometimes pays in full",says they almost always pay in full,0.0,0.0,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",missed a minimum card payment in the past year,0.0,0.0,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",savings above their own emergency number,0.1046,0.0236,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",college degree,0.3517,0.0368,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",all 3 money questions right,0.3525,0.0368,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",median owed,2790.2256,,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",median card rate,0.21,,241
-SCF 2025,"owes, no missed payment, sometimes pays in full",median new charges a month,450.0,,253
-SCF 2025,"owes, no missed payment, sometimes pays in full",median savings above their own emergency number,-5500.0,,253
+SCF 2025,"mostly old debt, hardly ever pays in full",share of card families,0.0976,0.0066,3614
+SCF 2025,"mostly old debt, hardly ever pays in full",says they almost always pay in full,0.0,0.0,267
+SCF 2025,"mostly old debt, hardly ever pays in full",missed a minimum card payment in the past year,0.0,0.0,267
+SCF 2025,"mostly old debt, hardly ever pays in full",new charges on the last bill,0.8596,0.026,267
+SCF 2025,"mostly old debt, hardly ever pays in full",new charges were more than what they still owed,0.0,0.0,267
+SCF 2025,"mostly old debt, hardly ever pays in full",a month of new charges in the bank,0.886,0.0238,267
+SCF 2025,"mostly old debt, hardly ever pays in full",two or more bank cards,0.7467,0.0326,267
+SCF 2025,"mostly old debt, hardly ever pays in full","two or more bank cards, or a month of new charges in the bank",0.9715,0.0125,267
+SCF 2025,"mostly old debt, hardly ever pays in full",savings above their own emergency number,0.0578,0.0175,267
+SCF 2025,"mostly old debt, hardly ever pays in full",college degree,0.3448,0.0356,267
+SCF 2025,"mostly old debt, hardly ever pays in full",all 3 money questions right,0.316,0.0349,267
+SCF 2025,"mostly old debt, hardly ever pays in full",median owed,7000.0,,267
+SCF 2025,"mostly old debt, hardly ever pays in full",median card rate,0.22,,256
+SCF 2025,"mostly old debt, hardly ever pays in full",median new charges a month,300.0,,267
+SCF 2025,"mostly old debt, hardly ever pays in full",median savings above their own emergency number,-4730.0,,267
+SCF 2025,"mostly old debt, sometimes pays in full",share of card families,0.0644,0.0055,3614
+SCF 2025,"mostly old debt, sometimes pays in full",says they almost always pay in full,0.0,0.0,197
+SCF 2025,"mostly old debt, sometimes pays in full",missed a minimum card payment in the past year,0.0,0.0,197
+SCF 2025,"mostly old debt, sometimes pays in full",new charges on the last bill,0.8617,0.0299,197
+SCF 2025,"mostly old debt, sometimes pays in full",new charges were more than what they still owed,0.0,0.0,197
+SCF 2025,"mostly old debt, sometimes pays in full",a month of new charges in the bank,0.8948,0.0266,197
+SCF 2025,"mostly old debt, sometimes pays in full",two or more bank cards,0.7793,0.0359,197
+SCF 2025,"mostly old debt, sometimes pays in full","two or more bank cards, or a month of new charges in the bank",0.9609,0.0168,197
+SCF 2025,"mostly old debt, sometimes pays in full",savings above their own emergency number,0.0756,0.0229,197
+SCF 2025,"mostly old debt, sometimes pays in full",college degree,0.3107,0.0401,197
+SCF 2025,"mostly old debt, sometimes pays in full",all 3 money questions right,0.3645,0.0417,197
+SCF 2025,"mostly old debt, sometimes pays in full",median owed,4000.0,,197
+SCF 2025,"mostly old debt, sometimes pays in full",median card rate,0.21,,187
+SCF 2025,"mostly old debt, sometimes pays in full",median new charges a month,400.0,,197
+SCF 2025,"mostly old debt, sometimes pays in full",median savings above their own emergency number,-6000.0,,197
+SCF 2025,"mostly new purchases, doesn't usually pay in full",share of card families,0.029,0.0037,3614
+SCF 2025,"mostly new purchases, doesn't usually pay in full",says they almost always pay in full,0.0,0.0,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",missed a minimum card payment in the past year,0.0,0.0,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",new charges on the last bill,1.0,0.0,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",new charges were more than what they still owed,0.7752,0.0545,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",a month of new charges in the bank,0.7371,0.0575,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",two or more bank cards,0.7145,0.059,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full","two or more bank cards, or a month of new charges in the bank",0.8968,0.0397,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",savings above their own emergency number,0.1998,0.0522,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",college degree,0.4489,0.065,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",all 3 money questions right,0.2891,0.0592,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",median owed,600.0,,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",median card rate,0.19,,94
+SCF 2025,"mostly new purchases, doesn't usually pay in full",median new charges a month,1000.0,,97
+SCF 2025,"mostly new purchases, doesn't usually pay in full",median savings above their own emergency number,-4886.1778,,97
+SCF 2025,"mostly new purchases, almost always pays in full",share of card families,0.0409,0.0044,3614
+SCF 2025,"mostly new purchases, almost always pays in full",says they almost always pay in full,1.0,0.0,138
+SCF 2025,"mostly new purchases, almost always pays in full",missed a minimum card payment in the past year,0.0,0.0,138
+SCF 2025,"mostly new purchases, almost always pays in full",new charges on the last bill,1.0,0.0,138
+SCF 2025,"mostly new purchases, almost always pays in full",new charges were more than what they still owed,0.84,0.0393,138
+SCF 2025,"mostly new purchases, almost always pays in full",a month of new charges in the bank,0.9135,0.0301,138
+SCF 2025,"mostly new purchases, almost always pays in full",two or more bank cards,0.7307,0.0475,138
+SCF 2025,"mostly new purchases, almost always pays in full","two or more bank cards, or a month of new charges in the bank",0.9523,0.0228,138
+SCF 2025,"mostly new purchases, almost always pays in full",savings above their own emergency number,0.301,0.0491,138
+SCF 2025,"mostly new purchases, almost always pays in full",college degree,0.562,0.0532,138
+SCF 2025,"mostly new purchases, almost always pays in full",all 3 money questions right,0.4648,0.0534,138
+SCF 2025,"mostly new purchases, almost always pays in full",median owed,300.0,,138
+SCF 2025,"mostly new purchases, almost always pays in full",median card rate,0.19,,135
+SCF 2025,"mostly new purchases, almost always pays in full",median new charges a month,1400.0,,138
+SCF 2025,"mostly new purchases, almost always pays in full",median savings above their own emergency number,-3600.0,,138
 SCF 2025,says they almost always pay in full,but still owed after the last payment,0.2623,0.0126,2394
 SCF 2025,has a bank card,owed more than 30% of the limit after the last payment,0.2587,0.0099,3514
 SCF 2025,"has a bank card, income under $50,000",owed more than 30% of the limit after the last payment,0.3794,0.0263,541
@@ -216,6 +291,8 @@ SCF 2025,owes,could pay it all and keep the larger of the two,0.2012,0.0122,1665
 SCF 2025,everyone with a card,savings could cut the debt even after also keeping a month of income,0.0724,0.0058,3614
 SCF 2025,savings could cut the debt,"median interest that savings could stop, a year",436.35,,462
 SCF 2025,savings could cut the debt,"average interest that savings could stop, a year",845.98,,462
+SCF 2025,"owes, has only one card",new charges on the last bill,0.7618,0.0341,245
+SCF 2025,"owes, has a bank card","median interest on new purchases, a year",87.0,,1621
 SCF 2025,savings could cut the debt,"turned down for credit, or didn't apply for fear of it",0.1349,0.0197,462
 SCF 2025,"owes, savings could not cut the debt, same income and age","turned down for credit, or didn't apply for fear of it",0.2426,0.0183,1202
 SCF 2025,savings could cut the debt,saving now for a big expense,0.4017,0.0283,462
@@ -226,13 +303,20 @@ SCF 2025,"savings could cut the debt, has a bank card",unused limit is already a
 SCF 2025,"savings could cut the debt, has a bank card",median unused limit,18000.0,,462
 SCF 2025,savings could cut the debt,"median saved by the right advice, a year",665.8,,462
 SCF 2025,savings could cut the debt,"average saved by the right advice, a year",1134.03,,462
-SCF 2025,"owes, no missed payment, hardly ever pays in full","median saved by the right advice, a year",235.1387,,296
-SCF 2025,"owes, no missed payment, hardly ever pays in full","average saved by the right advice, a year",526.77,,296
-SCF 2025,"owes, no missed payment, sometimes pays in full","median saved by the right advice, a year",294.4072,,241
-SCF 2025,"owes, no missed payment, sometimes pays in full","average saved by the right advice, a year",685.35,,241
+SCF 2025,"mostly old debt, hardly ever pays in full","median saved by the right advice, a year",297.0958,,256
+SCF 2025,"mostly old debt, hardly ever pays in full","average saved by the right advice, a year",578.01,,256
+SCF 2025,"mostly old debt, sometimes pays in full","median saved by the right advice, a year",386.0,,187
+SCF 2025,"mostly old debt, sometimes pays in full","average saved by the right advice, a year",704.05,,187
 SCF 2025,"owes, missed a payment","median saved by the right advice, a year",184.9823,,349
 SCF 2025,"owes, missed a payment","average saved by the right advice, a year",1112.57,,349
+SCF 2025,"mostly new purchases, doesn't usually pay in full","median saved by the right advice, a year",207.5941,,94
+SCF 2025,"mostly new purchases, doesn't usually pay in full","average saved by the right advice, a year",942.72,,94
 SCF 2025,everyone with a card,"interest that savings could stop, all families, $ billions a year",14.2,,3614
+SCF 2025,everyone with a card,"interest on old balances, all families, $ billions a year",86.6,,1665
+SCF 2025,everyone with a card,"interest on new purchases, of those who owe and have a bank card, all families, $ billions a year",17.4,,1621
+SCF 2025,everyone with a card,"interest on new purchases, of those who owe on store cards only, at a 30% rate, all families, $ billions a year",0.1,,44
+SCF 2025,everyone with a card,"interest on new purchases, of those who owe on their only card, all families, $ billions a year",1.3,,245
+SCF 2025,everyone with a card,"interest on new purchases, of those who owe and could pay for them from the bank, all families, $ billions a year",13.1,,1405
 SHED 2025,never carried a balance,share of cardholders,0.5497,0.0051,10757
 SHED 2025,never carried a balance,3 months of savings,0.7987,0.0055,6054
 SHED 2025,carried a balance once,share of cardholders,0.054,0.0023,10757

@@ -20,10 +20,11 @@ It solves the plan with numpy,
 working on every possible set of answers at once. That is a second way of
 getting the numbers in talk.py, and tests/test_talk.py checks that they agree.
 
-Run: python experiments/what_if.py            1,000 settings, about 5 minutes
+Run: python experiments/what_if.py            1,000 settings, about 10 minutes
      python experiments/what_if.py averages   average instead of typical balances
      python experiments/what_if.py leaving    what if early advice makes people leave sooner?
      python experiments/what_if.py full       what if "pay in full" worked on C and D?
+     python experiments/what_if.py also       is one more tip for people who owe worth it?
 Needs numpy.
 """
 
@@ -161,8 +162,9 @@ def averages():
     with open(os.path.join(ROOT, "evidence", "survey_shares.csv"), encoding="utf-8") as f:
         saved = {row["group"]: float(row["value"]) for row in csv.DictReader(f)
                  if row["measure"] == "average saved by the right advice, a year"}
-    groups = {"D": "savings could cut the debt", "E": "owes, no missed payment, hardly ever pays in full",
-              "G": "owes, no missed payment, sometimes pays in full", "H": "owes, missed a payment"}
+    groups = {"D": "savings could cut the debt", "E": "mostly old debt, hardly ever pays in full",
+              "G": "mostly old debt, sometimes pays in full", "H": "owes, missed a payment",
+              "J": "mostly new purchases, doesn't usually pay in full"}
     s, losses = base_setting(), loss_table()
     size = np.array([saved[groups[p]] / (losses[p]["nothing"] + EFFORT) if p in groups else 1.0 for p in WHO])
     s["losses"] = resize(s["losses"], size)
@@ -200,10 +202,32 @@ def pay_in_full():
     tips = {a: sum(ad.shares[p] * losses[p][a] for p in WHO) for a in SAY}
     tip = min(tips, key=tips.get)
     print(f"One tip: ${tips[tip]:.0f} (\"{ADVICE[tip].lower()}\")")
-    for name, how, early in (("Asks all nine first", "random, all", False), ("Plans, advises at the end", "best", False),
+    for name, how, early in (("Asks all ten first", "random, all", False), ("Plans, advises at the end", "best", False),
                              ("Plans, best guess as it goes", "best", True)):
         value, choices = ad.plan(how, early)
         print(f"{name}: ${value:.0f}, {ad.score(choices, early)[3]:.1f} questions")
+
+
+def also():
+    """Nearly everyone who owes still buys new things on a card. Ask about it, or just say it?"""
+    nine = {q: x for q, x in T.QUESTIONS.items() if q != "bigger"}
+    # who had new charges on the last bill (evidence/survey_shares.csv; F and I borrow from everyone who owes).
+    # A and B have no card to pay off.
+    yes = dict(A=0, B=0, C=.99, D=.90, E=.86, F=.90, G=.86, H=.79, I=.90, J=.99)
+    plain = T.Question("Do you still buy things with the card you're paying off?", 1, ("Yes", "No"),
+                       {p: (x, 1 - x) for p, x in yes.items()})
+    for name, extra in (("The first nine questions", {}), (f"... and \"{plain.wording}\"", {"buys": plain}),
+                        (f"... and \"{T.QUESTIONS['bigger'].wording}\"", {"bigger": T.QUESTIONS["bigger"]})):
+        print(f"{name}: ${T.Adviser(questions={**nine, **extra}).plan(as_you_go=True)[0]:.2f}")
+
+    # the same questions and advice each time, so the loss moves in a straight line between these
+    ad = T.Adviser()
+    choices = ad.plan(as_you_go=True)[1]
+    neither = {p: {a: row["nothing"] if a in T.WITH_ALSO else x for a, x in row.items()} for p, row in ad.losses.items()}
+    one, two, none = (ad.score(choices, True, losses)[0] for losses in (ad.losses, T.losses_with_also(), neither))
+    print(f"All ten questions: ${one:.2f}. With one more tip for people who owe: ${two:.2f}. "
+          f"If half of them follow that tip: ${(one + two) / 2:.2f}")
+    print(f"It stops paying once {(one - two) / (none - two):.1%} of people hear two tips and follow neither")
 
 
 def sooner(s, times):
@@ -223,7 +247,7 @@ def try_setting(s):
         tip=tips.min(), say=SAY[int(tips.argmin())], guess_first=first, asked=asked,
         opens=KEYS[choice[0]] if choice[0] >= 0 else "no question",
         any_order=solve(points, s, "random", as_you_go=True)[0],
-        advice_last=solve(points, s)[0], all_nine=solve(points, s, "random, all")[0],
+        advice_last=solve(points, s)[0], all_ten=solve(points, s, "random, all")[0],
         **{f"sooner{k}": solve(points, sooner(s, k), as_you_go=True)[0] for k in (2, 3, 4)})
 
 
@@ -244,7 +268,7 @@ def main(n=1000):
     row("A best guess first beats holding the advice until the end", "guess_first", "advice_last", True)
     for k, word in ((2, "twice"), (3, "three times"), (4, "four times")):
         row(f"... even if hearing a guess makes people leave {word} as fast", f"sooner{k}", "advice_last")
-    row("Asking nothing and giving one tip beats asking all nine questions first", "tip", "all_nine")
+    row("Asking nothing and giving one tip beats asking all ten questions first", "tip", "all_ten")
     q = np.percentile([r["asked"] for r in results], [50, 5, 95])
     print(f"\nQuestions answered, on average: {q[0]:.1f} ({q[1]:.1f} to {q[2]:.1f})")
     for title, key, names in (("The first question", "opens", {q: T.QUESTIONS[q].wording for q in KEYS}),
@@ -255,7 +279,7 @@ def main(n=1000):
 
 
 if __name__ == "__main__":
-    modes = {"averages": averages, "leaving": leaving, "full": pay_in_full}
+    modes = {"averages": averages, "leaving": leaving, "full": pay_in_full, "also": also}
     if sys.argv[1:] and sys.argv[1] in modes:
         modes[sys.argv[1]]()
     else:

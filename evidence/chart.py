@@ -16,6 +16,7 @@ INK, SOFT, GRID, GRAY, ACCENT = "#191919", "#666666", "#e6e6e6", "#b8b8b8", "#25
 
 # code in expert_lists.csv -> (label, billions of dollars a year)
 COSTS = {
+    "new_purchases": ("Still buying on the card\nyou're paying off", 17.4),
     "late": ("Paying late", 17.0),
     "savings_while_debt": ("Keeping spare savings\nnext to card debt", 14.2),
     "promo_end": ("Letting a \"no interest\"\nor 0% deal run out", 3.8),
@@ -23,6 +24,7 @@ COSTS = {
     "cash_advance": ("Taking a cash advance", 0.8),
     "unused_rewards": ("Losing rewards", 0.5),
 }
+HARDLY_NAMED = ("new_purchases", "savings_while_debt")
 
 
 def lists_naming():
@@ -36,15 +38,16 @@ def main():
     plt.rcParams.update({"font.family": ["Segoe UI", "Arial", "DejaVu Sans"], "text.color": INK})
     counts = lists_naming()
     codes = list(COSTS)
-    colors = [ACCENT if c == "savings_while_debt" else GRAY for c in codes]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5.2), sharey=True, gridspec_kw={"wspace": 0.12})
+    colors = [ACCENT if c in HARDLY_NAMED else GRAY for c in codes]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.8), sharey=True, gridspec_kw={"wspace": 0.12})
     panels = (([counts[c] for c in codes], "Expert lists that name it, out of 34", 34, "{:.0f}", (0, 10, 20, 30)),
-              ([COSTS[c][1] for c in codes], "Cost a year, billions of dollars", 20, "${:.1f}", (0, 5, 10, 15, 20)))
+              ([COSTS[c][1] for c in codes], "Cost a year, billions of dollars", 21, "${:.1f}", (0, 5, 10, 15, 20)))
     for ax, (values, title, top, label, ticks) in zip(axes, panels):
         ax.barh(range(len(codes)), values, height=0.42, color=colors, zorder=3)
         for i, v in enumerate(values):
             ax.text(v + top * 0.015, i, label.format(v), va="center", fontsize=12,
-                    fontweight="bold" if codes[i] == "savings_while_debt" else "normal")
+                    fontweight="bold" if codes[i] in HARDLY_NAMED else "normal",
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5}, zorder=2)
         ax.set_title(title, loc="left", fontsize=12, color=SOFT, pad=10)
         ax.set_xlim(0, top * 1.08)
         ax.set_xticks(ticks)
@@ -56,7 +59,7 @@ def main():
         ax.spines["left"].set_color(GRID)
     axes[0].set_yticks(range(len(codes)), [COSTS[c][0] for c in codes])
     axes[0].invert_yaxis()
-    fig.suptitle("One of the costliest card mistakes is on none of the experts' lists",
+    fig.suptitle("Two of the costliest card mistakes are almost never on the experts' lists",
                  x=0.012, y=0.985, ha="left", fontsize=16, fontweight="bold")
     fig.subplots_adjust(left=0.2, right=0.985, top=0.84, bottom=0.08)
     fig.savefig(os.path.join(HERE, "lists-vs-cost.png"), dpi=150, facecolor="white")

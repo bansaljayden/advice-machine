@@ -18,6 +18,7 @@ import io
 import itertools
 import os
 import random
+import re
 import sys
 import unittest
 
@@ -115,9 +116,10 @@ class TalkTests(unittest.TestCase):
     def test_simulated_people(self):
         ad = self.base
         loss, _, left, asked, _ = ad.score(self.choices, True)
+        both = T.losses_with_also()
         rows, last, count = T.simulate(ad, self.choices, 60_000, seed=11), {}, {}
         for number, person, kind, step, q, answer, guess, cost in rows:
-            last[number] = (cost, answer is None)
+            last[number] = (cost, answer is None, both[person][guess])
             count[number] = count.get(number, 0) + (answer is not None)
         spent = {}
         for number, _, _, _, q, answer, _, _ in rows:
@@ -129,6 +131,7 @@ class TalkTests(unittest.TestCase):
             self.assertLess(abs(m - exact), 4 * se)
 
         close([last[n][0] + spent[n] for n in last], loss)
+        close([last[n][2] + spent[n] for n in last], ad.score(self.choices, True, both)[0])
         close([float(last[n][1]) for n in last], left)
         close([float(c) for c in count.values()], asked)
 
@@ -145,7 +148,8 @@ class TalkTests(unittest.TestCase):
         rushed = T.Adviser(leave={k: 4 * x for k, x in T.LEAVE.items()},
                            opening={k: 4 * x for k, x in T.OPENING.items()})
         early, late = rushed.plan(as_you_go=True)[0], self.base.plan()[0]
-        self.assertEqual((f"{early:.0f}", f"{late:.0f}"), ("97", "107"))
+        self.assertIn(f"At four times as fast it would be ${early:.0f}, only a little better than waiting (${late:.0f}).",
+                      self.readme())
 
     def test_nobody_leaving_makes_the_order_matter_less(self):
         """With free questions and nobody leaving, any order that asks everything ends the same."""
@@ -155,16 +159,37 @@ class TalkTests(unittest.TestCase):
         self.assertLess(max(ends) - min(ends), 1e-9)
         self.assertAlmostEqual(ad.plan()[0], ends[0], places=9)
 
-    def test_readme_results(self):
+    def test_early_advice_when_people_leave_twice_as_fast(self):
+        import what_if as W
+        loss = W.solve(W.Points(), W.sooner(W.base_setting(), 2), as_you_go=True)[0]
+        self.assertIn(f"If they left twice as fast, the loss would be ${loss:.0f}.", self.readme())
+
+    @staticmethod
+    def readme():
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            readme = f.read()
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            T.results(self.base)
-        rows = [line for line in out.getvalue().splitlines() if line.startswith("| ") and "$" in line]
-        self.assertEqual(len(rows), 7)
+            return f.read()
+
+    def in_readme(self, *rows):
+        lines = self.readme().splitlines()
         for row in rows:
-            self.assertIn(row, readme)
+            self.assertIn(row, lines)
+
+    def test_readme_no_questions(self):
+        self.in_readme(*T.rows_without_questions(self.base))
+
+    def test_readme_all_questions(self):
+        self.in_readme(T.result_row(self.base, *T.WAYS[0])[0])
+
+    def test_readme_random_order(self):
+        self.in_readme(T.result_row(self.base, *T.WAYS[1])[0])
+
+    def test_readme_random_order_as_it_goes(self):
+        self.in_readme(T.result_row(self.base, *T.WAYS[3])[0])
+
+    def test_readme_planned(self):
+        self.in_readme(T.result_row(self.base, *T.WAYS[2])[0],
+                       T.table_row(T.WAYS[4][0], self.base.score(self.choices, True)),
+                       T.table_row(T.ONE_MORE, self.base.score(self.choices, True, T.losses_with_also())))
 
     def test_random_settings_change_what_they_say(self):
         import numpy as np
@@ -193,33 +218,63 @@ class TalkTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             W.pay_in_full()
-        self.assertIn('One tip: $109 ("autopay the full bill")', out.getvalue())
-        self.assertIn("Plans, best guess as it goes: $59", out.getvalue())
+        self.assertIn('One tip: $120 ("autopay the full bill")', out.getvalue())
+        self.assertIn("Plans, best guess as it goes: $63", out.getvalue())
+
+    def test_one_more_tip(self):
+        import what_if as W
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            W.also()
+        said = out.getvalue()
+        nine, plain, bigger = (float(x) for x in re.findall(r": \$(\d+\.\d\d)\n", said)[:3])
+        self.assertTrue(0 < nine - plain <= nine - bigger < 1)
+        self.assertLess(plain - bigger, 0.10)
+        one, two, half = (float(x) for x in re.search(
+            r"All ten questions: \$(.*?)\. With .*: \$(.*?)\. If half .*: \$(.*?)\n", said).groups())
+        neither = float(re.search(r"once (.*?)% of people", said).group(1))
+        self.assertAlmostEqual(one, self.value, places=2)
+        self.assertIn(f"That takes the loss from ${one:.0f} to ${two:.0f}. If half of them follow it, it's ${half:.0f}. It stops "
+                      f"being worth saying if hearing two tips makes {neither:.0f}% of people follow neither.", self.readme())
+
+        ad, asked = self.base, 0.0
+        todo = [((), p, k, ad.shares[p] * ad.kinds[k]) for p in ad.people for k in ad.kinds]
+        while todo:
+            point, p, k, chance = todo.pop()
+            q = self.choices[point]
+            if q is None:
+                continue
+            chance *= 1 - ad.leaves(k, q, not point)
+            if q == "bigger":
+                asked += chance
+                continue
+            todo += [(ad.after(point, q, a), p, k, chance * x) for a, x in enumerate(ad.questions[q].chances[p])]
+        self.assertIn(f"only {asked:.0%} of people ever get asked", self.readme())
 
     def test_messier_people(self):
         import messier
         for crowd in (messier.two_mistakes(0), messier.shaded(0)):
             self.assertAlmostEqual(crowd.meet(self.base, self.choices)[0], self.value, places=6)
-        for crowd, loss in ((messier.two_mistakes(0.5), "85"), (messier.two_mistakes(1), "104"),
-                            (messier.shaded(0.26), "81"), (messier.shaded(1), "123")):
+        for crowd, loss in ((messier.two_mistakes(0.5), "92"), (messier.two_mistakes(1), "113"),
+                            (messier.shaded(0.26), "86"), (messier.shaded(1), "132")):
             self.assertAlmostEqual(sum(crowd.shares.values()), 1)
             self.assertEqual(f"{crowd.meet(self.base, self.choices)[0]:.0f}", loss)
 
     def test_who_ends_with_the_right_fix(self):
         by = self.base.follow(self.choices, True)
         right = {p: round(100 * sum(self.base.kinds[k] * by[p, k][1] for k in self.base.kinds)) for p in self.base.people}
-        self.assertEqual(right, {"A": 69, "B": 55, "C": 45, "D": 89, "E": 69, "F": 0, "G": 53, "H": 63, "I": 25})
+        self.assertEqual(right, {"A": 74, "B": 56, "C": 45, "D": 89, "E": 70, "F": 0, "G": 53, "H": 63, "I": 22, "J": 17})
+        self.assertIn(f"people with savings next to debt end with the right fix {right['D']}% of the time, minimum payers "
+                      f"{right['E']}%, and people who can't keep up {right['H']}%", self.readme())
+        self.assertIn(f"{right['I']}% of people with a store deal get the right fix, {right['J']}% of those who keep buying "
+                      "on the card, and nobody who sends extra money to the wrong card", self.readme())
 
     def test_readme_talks(self):
-        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            readme = f.read()
-        ad = self.base
         for person in ("D", "H"):
-            steps, advice = T.typical_talk(ad, self.choices, person)
-            for q, a, _ in steps:
-                self.assertIn(ad.questions[q].wording, readme)
-                self.assertIn(ad.questions[q].answers[a], readme)
-            self.assertIn(T.SAY[advice], readme)
+            steps, advice = T.typical_talk(self.base, self.choices, person)
+            lines = [f"> **Adviser:** {T.QUESTIONS[q].wording}<br>\n> **Person:** {T.QUESTIONS[q].answers[a]}. "
+                     f"*(best guess now: {T.ADVICE[guess].lower()})*<br>" for q, a, guess in steps]
+            self.assertIn("\n".join([*lines, f"> **Adviser:** {T.sentence(advice)}\n"]), self.readme())
 
     def test_saved_talks(self):
         ad = self.base
