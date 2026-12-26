@@ -29,6 +29,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
 - [ ] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? The rules are in the log.
 - [ ] y. s uses the model's own ten people, which gives our list an advantage. Does it still help thirty real families from the Fed's survey? The rules are in the log.
+- [ ] z. Our adviser is built from ten typical people. Does one built from real families do better? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -904,3 +905,24 @@ This can show whether the list helps people it doesn't describe. It can't show w
 2. That's a smaller cut than on the model's own ten people, where it was about two-thirds.
 3. Our adviser fixes less than half of what these families lose. On its own ten people it fixes 73%.
 4. With the list and the instructions, both assistants lose less than our adviser.
+
+### 2026-12-26. Rules for z, written before any of it ran
+
+Our adviser's half of y is done, and it's bad news. With the thirty real families it loses $903 a year out of $989, or $697 with the extra sentence about new purchases. On its own ten people it fixes 73% of the loss, and here it fixes 9%, or 30% with the sentence. If its questions are answered straight from the fact sheets by a rule, instead of by the small model, the numbers are $874 and $736. Ten typical people aren't enough.
+
+z builds the adviser from real families instead. The 1,073 families that y's thirty were drawn from go into `evidence/card_families.csv`, so anyone can rerun this. Every answer is one the family gave the survey. The advice is the same ten pieces, with the extra sentence, and the losses, the chances of leaving and the cost of a question are the same as before.
+
+**Chat only.** The adviser starts out knowing nothing. It can ask eleven things: how much they owe, the rate, whether last month's purchases or the old debt is bigger, how often they pay in full, whether they missed a card payment, how many cards they have, whether they have more savings than they'd want for an emergency, whether they're saving for something big, whether they spend less than they make, whether they were turned down for credit or didn't apply because they thought they would be, and whether the bank account would cover a month of purchases. It works out the best order by backward induction over the families that match the answers so far. It stops when no question is worth asking, and it doesn't learn from an answer that fewer than 30 families gave.
+
+**With the card record.** The record shows what they owe, the rate, monthly purchases, whether they pay about the minimum, missed payments and the number of cards. The adviser does the arithmetic on the person's own numbers. For what the record can't show, it looks at the 100 families with the most similar records. It can ask four things: spare savings, whether they could pay the three-year amount, whether they were turned down for credit or feared it, and whether they could pay for new things another way.
+
+**The test.** The families are split into ten groups, and each family is advised by an adviser built without its group. They're compared with no adviser, with the best single tip for everyone, with our ten-person adviser (its questions answered from the survey by the same rule), and with an adviser that knows everything without asking.
+
+The adviser plans with the same arithmetic it's scored with. That arithmetic includes my own rules for who would be approved and who could pay more, so this says how good the questions are if those rules are right.
+
+**Predictions.**
+
+1. Chat only, the new adviser loses at least a quarter less than the ten-person adviser.
+2. It still leaves at least half of what a know-everything adviser would fix.
+3. With the card record it loses at least a third less than chat only.
+4. Chat only, the first question is about being turned down for credit. The ten-person adviser starts with the last bill.
