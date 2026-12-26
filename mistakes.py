@@ -176,7 +176,7 @@ def yearly_cost(person, advice, buy_elsewhere=False):
         three = 0
     elif advice == "savings" and p.extra_savings:
         used = min(p.owed, p.extra_savings)
-        three = interest(p.owed - used, p.rate, spend) + 3 * SAVINGS_RATE * used
+        three = interest(p.owed - used, p.rate, spend, "minimum" if p.minimum else "flat") + 3 * SAVINGS_RATE * used
     elif advice == "three_year" and p.room:
         three = interest(p.owed, p.rate, spend, "three years")
     elif advice == "lower_rate" and p.approved:
