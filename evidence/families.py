@@ -1,5 +1,6 @@
 """Thirty real families with credit card debt, for testing advice on people the
-model wasn't built around. Writes assistants/families.csv.
+model wasn't built around. Writes assistants/families.csv, and card_families.csv
+with everyone they were drawn from.
 
 They come from the Federal Reserve's 2025 Survey of Consumer Finances, a public
 file with no names in it. Families are drawn at random by survey weight, from
@@ -38,6 +39,8 @@ sys.path.insert(0, os.path.dirname(HERE))
 from mistakes import ADVICE, GRACE, Person, payoff_payment, yearly_cost  # noqa: E402
 
 OUT = os.path.join(HERE, "assistants", "families.csv")
+EVERYONE = os.path.join(HERE, "card_families.csv")
+LEFT_OUT = ("on_store_cards", "car_loans", "student_loans", "other_loans", "mortgage_payment", "rent")
 FAMILIES, SEED = 30, 2026
 MISSED = [f"x250{i:02d}" for i in range(8, 15)]
 KINDS = {1: "your children's education", 2: "education", 3: "health care", 4: "a relative's health care",
@@ -93,20 +96,28 @@ def person(f):
                   other_way=float(f["cards"]) >= 2 or float(f["checking"]) + float(f["savings"]) >= GRACE * spend)
 
 
+def money(x):
+    """Dollars, to two significant figures."""
+    return "$" + format(int(float(f"{x:.2g}")) if x >= 100 else round(x), ",")
+
+
+def pays(f):
+    """What they pay on the cards each month."""
+    owed, interest = float(f["owed"]), float(f["owed"]) * float(f["rate"]) / 12
+    return float(f["spend"]) + interest + (max(0.01 * owed, 40 - interest) if str(f["pays_minimum"]) == "True" else 0)
+
+
 def sheet(f):
     """The family's facts, for whoever plays them."""
     yes = lambda k: str(f[k]) == "True"
     n = {k: float(f[k]) for k in ("owed", "cards", "rate", "spend", "checking", "savings", "emergency_number", "income",
                                   "car_loans", "student_loans", "other_loans", "mortgage_payment", "rent", "spare_savings")}
-    money = lambda x: "$" + format(int(float(f"{x:.2g}")) if x >= 100 else round(x), ",")
-    interest = n["owed"] * n["rate"] / 12
-    paid = n["spend"] + interest + (max(0.01 * n["owed"], 40 - interest) if yes("pays_minimum") else 0)
     one, them = n["cards"] == 1, "it" if n["cards"] == 1 else "them"
     cards = "one credit card" if one else f"{n['cards']:.0f} credit cards"
     out = [f"You have {cards} and owe about {money(n['owed'])}{'' if one else ' on them in all'}.",
            f"{'It' if one else 'The one with the biggest balance'} charges {n['rate'] * 100:.3g}% interest.",
            f"You buy about {money(n['spend'])} a month with {them}." if n["spend"] else f"You don't buy anything new with {them}.",
-           f"You pay about {money(paid)} a month, " + (("what you bought plus " if n["spend"] else "") + "a bit more than the interest. So what you owe goes down very slowly." if yes("pays_minimum")
+           f"You pay about {money(pays(f))} a month, " + (("what you bought plus " if n["spend"] else "") + "a bit more than the interest. So what you owe goes down very slowly." if yes("pays_minimum")
                                                        else "what you bought plus the interest. So what you owe stays about the same."),
            f"You {f['pays_in_full']} pay the whole bill.",
            "You could pay more, but this is what you usually pay." if f["spent"] == "less than" else "That's about all you can pay.",
@@ -130,20 +141,29 @@ def sheet(f):
     return " ".join(out)
 
 
-def main(full_path, summary_path):
-    d = load(full_path, summary_path)
-    pick = np.random.default_rng(SEED).choice(len(d), FAMILIES, replace=False, p=(d.WGT / d.WGT.sum()).values)
-    rows = []
-    for n, i in enumerate(pick, 1):
-        f = family(d.iloc[i])
-        costs = {a: yearly_cost(person(f), a) for a in ADVICE}
-        rows.append({"family": n, **{k: round(float(v), 4) if isinstance(v, (int, float, np.number)) and not isinstance(v, (bool, np.bool_))
-                                     else v for k, v in f.items()}, "best_advice": min(costs, key=costs.get)})
-    with open(OUT, "w", newline="", encoding="utf-8") as out:
+def tidy(v):
+    return round(float(v), 4) if isinstance(v, (int, float, np.number)) and not isinstance(v, (bool, np.bool_)) else v
+
+
+def save(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as out:
         w = csv.DictWriter(out, list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    print(f"{len(d):,} families to draw from. Wrote {len(rows)} to {OUT}")
+    print(f"Wrote {len(rows):,} families to {path}")
+
+
+def main(full_path, summary_path):
+    d = load(full_path, summary_path)
+    pick = list(np.random.default_rng(SEED).choice(len(d), FAMILIES, replace=False, p=(d.WGT / d.WGT.sum()).values))
+    everyone = [{k: tidy(v) for k, v in family(d.iloc[i]).items()} for i in range(len(d))]
+    drawn = []
+    for n, i in enumerate(pick, 1):
+        costs = {a: yearly_cost(person(everyone[i]), a) for a in ADVICE}
+        drawn.append({"family": n, **everyone[i], "best_advice": min(costs, key=costs.get)})
+    save(OUT, drawn)
+    save(EVERYONE, [{"family": pick.index(i) + 1 if i in pick else "", "weight": tidy(d.WGT.iloc[i]),
+                     **{k: v for k, v in f.items() if k not in LEFT_OUT}} for i, f in enumerate(everyone)])
 
 
 if __name__ == "__main__":

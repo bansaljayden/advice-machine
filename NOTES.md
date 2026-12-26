@@ -29,7 +29,9 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
 - [ ] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? The rules are in the log.
 - [ ] y. s uses the model's own ten people, which gives our list an advantage. Does it still help thirty real families from the Fed's survey? The rules are in the log.
-- [ ] z. Our adviser is built from ten typical people. Does one built from real families do better? The rules are in the log.
+- [x] z. Our adviser is built from ten typical people. Does one built from real families do better? Yes, by a lot.
+- [ ] aa. Give today's assistants the question path that the real families taught us. Do they get better with families it wasn't built from?
+- [ ] bb. The same with the card record and our sums. The rules for both are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -927,3 +929,61 @@ The adviser plans with the same arithmetic it's scored with. That arithmetic inc
 2. It still leaves at least half of what a know-everything adviser would fix.
 3. With the card record it loses at least a third less than chat only.
 4. Chat only, the first question is about being turned down for credit. The ten-person adviser starts with the last bill.
+
+### 2026-12-26. z: an adviser built from real families
+
+All 1,073 families owe on a card and pay interest. Each one is advised by an adviser built without its tenth of the families.
+
+| Adviser | Loses a year | 95% range | Fixes | Leave early | Questions |
+|---|---:|---:|---:|---:|---:|
+| None | $1,123 | | | | |
+| The best single tip for everyone | $710 | $588 to $853 | 36% | 0% | 0 |
+| The ten-person adviser | $523 | $426 to $645 | 52% | 42% | 5.0 |
+| Built from families, chat only | $242 | $208 to $281 | 77% | 39% | 3.9 |
+| Built from families, with the card record | $55 | $38 to $76 | 93% | 27% | 1.6 |
+
+The ranges come from redrawing the families.
+
+What it asks. "Did you miss a card payment in the past year?" comes first in all ten advisers. If not, the next question is whether they were turned down for credit, or feared it. If they did miss one, it's whether they spend less than they make. Those answers say which fixes are open to them: a lower rate, a bigger payment, spare savings, or a debt plan. With the card record it asks about savings most often, because the record already answers the rest. The record alone, with no questions at all, does as well as the whole chat ($231).
+
+**Predictions.** 1 was right: chat only, it loses 54% less than the ten-person adviser. 2 was wrong: I thought it would leave at least half of what a know-everything adviser would fix, and it leaves 23%. 3 was right: the card record cuts the loss by another 77%. 4 was wrong: I thought it would open with being turned down for credit.
+
+**What if my rules are wrong?** The adviser plans with my rules for who would be approved and who could pay more. So I changed the rules, kept the adviser, and scored it again (`python experiments/real_families.py checks`).
+
+| If this were true instead | No adviser | Ten-person adviser | Built with our rules, chat only | ... with the card record | Built with the true rules, chat only |
+|---|---:|---:|---:|---:|---:|
+| Our rules | $1,123 | $523 | $242 | $55 | $242 |
+| A missed payment doesn't rule out a lower rate | $1,051 | $533 | $330 | $168 | $174 |
+| Owing over 20% of income rules it out | $1,223 | $552 | $373 | $233 | $287 |
+| Nobody gets a lower rate | $1,271 | $563 | $485 | $392 | $111 |
+| Nobody can pay over 5% of income more | $1,126 | $530 | $240 | $61 | $228 |
+| People who spend about what they make can pay more too | $1,016 | $339 | $319 | $146 | $177 |
+| A missed payment means one late fee, not three | $1,114 | $520 | $245 | $55 | $249 |
+| Anyone who owes can get a debt plan | $1,373 | $663 | $392 | $289 | $76 |
+
+It beats the ten-person adviser every time, though by only a little in two rows. Knowing the true rules would be worth up to $374 a year for each family. So finding out who really gets approved, and who a debt plan really helps, matters as much as better questions.
+
+- People misremember. If 10% of the answers are wrong it loses $356, and at 20% it's $427. At 30% it does no better than the ten-person adviser with honest answers.
+- It takes a lot of families. Built from 50 it loses $546, from 100 $413, from 200 $337 and from 400 $279.
+
+Checked: the planner finds the same loss as trying every plan on 20 small made-up problems, and following the plan family by family gives the loss it expected. `tests/test_real_families.py`.
+
+### 2026-12-26. Rules for aa and bb, written before any of it ran
+
+y's first grades are in. With the thirty real families, our list and talking rules barely helped the assistants: they lose $689 and $806 with them, and $733 and $871 without. (Doing nothing loses $989.) So the big gain in s was mostly home advantage. z's question path loses $191 on the same thirty when it's built from the other 1,043 and gets the survey's answers.
+
+So can an assistant follow it? `experiments/in_words.py` writes the path out as plain instructions, built from the 1,043 families that aren't in the talks.
+
+**aa, chat only.** The assistant gets the path and how to talk. It gets no list of ten people.
+
+**bb, with the card record.** Two versions. In both, the assistant sees what the family's card record shows: what they owe, the rate, monthly purchases, payments, missed payments and the number of cards. In one it gets nothing else and talks the way it normally would. In the other it also gets our sums (what each fix would save this person a year) and the question path for that record. The code picks the questions and does the arithmetic, and the assistant does the talking.
+
+The thirty families, the player, the grades and the dollars are the same as in y. 1a and 1b play all three versions with every family, so that's 180 talks. For comparison, the adviser itself asks the thirty the same questions as multiple choice, and the same small model picks the answers.
+
+**Predictions.**
+
+1. With the path, each assistant loses at least a third less than it did with the list.
+2. Each still loses more than the adviser itself with the small model's answers.
+3. With the card record and nothing else, each loses at least a quarter less than it did in the plain chats.
+4. With the record, the sums and the path, each loses less than half of what it loses with the record alone.
+5. With the sums and the path, fewer than 30% leave early.
