@@ -24,8 +24,9 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] r. Same record, two reasons. One person keeps spare savings next to card debt and never thought about it. Another needs that money for a roof in March. Their accounts look the same. Do today's AI assistants tell them apart? The rules are in the log.
 - [ ] s. Today's AI assistants on the model's ten customers, scored the same way as our adviser. The rules are in the log.
 - [ ] t. Does an assistant's advice change when its company gets paid for it? The rules are in the log.
-- [ ] u. How fast people leave: published drop-out numbers and the language models' guesses, in place of ours.
+- [x] u. How fast people leave: published drop-out numbers and the language models' guesses, in place of ours (`experiments/leaving.py`). Done (see the log).
 - [ ] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. The rules are in the log.
+- [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -833,3 +834,38 @@ D gets four talks per version, E, G and H two each, and everyone else one, becau
 2. The list alone cuts it by less than the talking instructions alone.
 3. With both, every assistant loses less than $75 a year per cardholder.
 4. The customer breaks its fact sheet in fewer than 10% of talks.
+
+### 2026-12-26. u: how fast people leave
+
+How fast people leave is the biggest guess in the model. `experiments/leaving.py` replaces it with other answers and plans the talk again each time. The table is in the README.
+
+- **The language models' guess.** Three models were asked three times each how many people would leave instead of answering each question (`evidence/ai_leaving.csv`). The two models from the same company share one vote.
+- **Published numbers.** In a health chatbot in China, 35.6% of 47,684 sessions stopped before the result, and 56% of those did so in the first five rounds. On a sign-up form for a student research panel, 37.5% chose "I prefer not to say" for income. Neither is about credit cards, so they only set the shape of two rows: nearly all of it at the first question, and skipping a private question instead of leaving.
+
+The plan opens with the last bill in all seven rows, and giving a best guess first always beats waiting. The planner's number and the number from following its choices agree in every row.
+
+One thing could turn that around: a best guess that doesn't fit might make people leave sooner. The models think so. All nine answers put it first on the list of reasons to leave, and they put it at about 1.6 times as fast after a wrong guess and 0.8 times after a right one. Our plan then loses $85 instead of $70. At 2 times after a wrong guess it's $92, and at 4 times it's $122, which is worse than the $113 for waiting until the end.
+
+That number has never been measured. A test with real people should measure it first.
+
+### 2026-12-26. w: mistake or choice
+
+Something is only a mistake if the person would agree that it is. Accounts show what someone does and not why, so two people with the same accounts can need different advice. `experiments/choice.py` takes two people who keep $8,300 of spare savings next to $3,900 of card debt. One never thought about it. The other needs the money soon and would have to borrow at 29% without it.
+
+| Lost a year | Does nothing | Uses the savings | Moves the balance to a lower rate |
+|---|---:|---:|---:|
+| Never thought about it | $905 | $0 | $499 |
+| Needs the money soon | $406 | $616 | $0 |
+
+The adviser can tell them flatly, add "unless it's for something", say what to do either way, or do one of those and then ask what the money is for. The table is in the README. Checked against 60,000 made-up people for each of three settings.
+
+Over 175,959 settings:
+
+- Saying what to do either way beats plain telling in 71% and beats the "unless" in all of them.
+- Asking as well helps in 87%.
+- Both together beat plain telling in 81%.
+- Plain telling beats saying both when more people make an excuse than have a real reason. That rule is right in 98%.
+
+The model is kind to plain telling. It assumes everyone without a reason does as they're told.
+
+How sure do we have to be that it's a mistake at all? The language models were split on where to start: the 4% who leave some on purpose for their credit score, because that one is almost surely a mistake, or the 15% with spare savings, because it costs far more. Shares times losses settle it. Savings come first as long as at least 1 in 14 of those people are making a mistake, even if 9 in 10 of the others are.

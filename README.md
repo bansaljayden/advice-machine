@@ -256,6 +256,24 @@ So saying something useful first is a safe choice unless it drives people away s
 
 The people above have typical (median) balances. With average ones, no advice costs $423 and the best adviser $120. It still opens with the last bill, asks about three questions and fixes 60% of the mistakes.
 
+#### How fast people leave
+
+This is the biggest guess in the model, so `experiments/leaving.py` swaps in other answers and plans the talk again.
+
+| If people leave like this | Advice at the end | Best guess first |
+|---|---:|---:|
+| Our guess | $113 | $70 |
+| The language models' guess | $99 | $67 |
+| Half as fast as our guess | $85 | $59 |
+| Twice as fast | $133 | $87 |
+| Nearly all of it at the first question | $93 | $63 |
+| Five times as fast at a question that takes thought | $114 | $71 |
+| A third skip the private questions, and nobody leaves over them | $110 | $75 |
+
+The plan hardly changes. It opens with the last bill every time, and a best guess first always wins. With our guess, 37% of people leave early. In a health chatbot in China, 36% of 47,684 sessions stopped before the result.
+
+The language models' guess is the average of three models, asked three times each. All nine answers put the same thing first on the list of reasons to leave: advice that clearly doesn't fit. They think people leave about 1.6 times as fast after a guess that doesn't fit, and 0.8 times as fast after one that does. That raises our plan's loss to $85, still less than the $113 for waiting. If a wrong guess made people leave 4 times as fast, our plan would lose $122, and waiting would be better.
+
 ### Two ways real people are messier
 
 `experiments/messier.py` tries both. How many people are like this is a guess, so it tries several levels.
@@ -271,6 +289,29 @@ The people above have typical (median) balances. With average ones, no advice co
 
 It takes a lot of untrue answers to make asking pointless. (26% is the share who gave too low a number for their card debt when a survey was matched to credit files.) Knowing that people do this helps a little, and the first question stays the same.
 
+### Is it a mistake or a choice?
+
+It's only a mistake if the person would agree that it is. Take two people who each keep $8,300 of spare savings next to $3,900 of card debt. One never thought about it. The other needs the money soon, for a new roof, and would have to borrow at 29% without it. Their accounts look the same, so an adviser that sees only the accounts can't tell which one it's talking to.
+
+`experiments/choice.py` compares what it could say. In this table, 30% of the people who need the money do as they're told anyway, and 20% of the others make an excuse. The numbers are dollars a year lost by the average person with this record.
+
+| Need the money for something | "Use it to pay off the card" | The same, "unless it's for something" | What to do either way | What to do either way, then a question |
+|---:|---:|---:|---:|---:|
+| 20% | $94 | $226 | $80 | $48 |
+| 40% | $188 | $271 | $60 | $37 |
+| 60% | $281 | $316 | $40 | $25 |
+
+"What to do either way" is: "If that money isn't for something, use it to pay off the card. If it is, keep it and move the balance to a lower-rate card." The question is "What is the money for, and when do you need it?"
+
+- Someone who chose to keep the savings can still be helped. They never chose the 20% rate.
+- An "unless" with nothing after it does worst here. It leaves the person with a good reason where they were, and it gives the other one a way out.
+- Plain telling beats saying both only if more people make an excuse than have a real reason. That rule is right in 98% of the 175,959 settings tried, and it gives plain telling its best case: everyone without a reason does as they're told.
+- Asking as well helps in 87% of those settings. It catches excuses, and someone who leaves instead of answering has already heard what to do.
+
+Nobody has measured how many people need the money, follow advice that doesn't fit, or make excuses. In the Fed's survey, 40% of families with spare savings say they're saving for a big expense, but not whether this is the money for it.
+
+One case is left: the money isn't for anything, and they still want to keep it. Asking "did you know what this costs?" won't settle that, because most people say yes. Show the cost and ask again: "It costs you about $65 a month to keep it there. Do you want to keep it, or use it?" If they'd still keep it, it's a choice.
+
 ### Where the inputs come from
 
 | Input | Source |
@@ -279,7 +320,7 @@ It takes a lot of untrue answers to make asking pointless. (26% is the share who
 | How H answered the last bill | About 10,700 clients of nonprofit credit counselors who had cards, 2013 to 2015 |
 | Rates and fees | Credit union card 12.2% (Experian), savings 0.4% (FDIC), late fee $32 (CFPB, 2022), debt plan 8% and $34 a month (InCharge, one agency) |
 | Splitting E, G and J | They owe, didn't miss a payment, and have no spare savings. For J, new purchases cost more interest than the old balance does, counting all of the family's cards together. The rest are E if they hardly ever pay in full and G if they sometimes do. So E stands for "minimum out of habit" and G for "it'll be gone soon", which the survey doesn't ask. Another study found that at least 9% of accounts follow the minimum payment (Keys and Wang 2019), close to E's 10% |
-| How fast people leave | Estimates, based on published drop-out rates from online surveys and forms. Nobody publishes a rate per question for a card adviser |
+| How fast people leave | Estimates, based on published drop-out rates from online surveys and forms. Nobody publishes a rate per question for a card adviser. [Other answers give the same plan](#how-fast-people-leave) |
 | How common C, F and I are (C's 4% is close to the 4.1% of families who say they almost always pay in full, but still owed a little and had bought more than that); the answers to "last bill?", "how did you pick?", "when?", "which card?" and "no interest deal?" | Guesses, informed by the studies in `evidence/mistakes.csv` |
 
 Two surveys that never met agree on the big groups. In one, 43% of cardholders had no balance and no late fee; in the other, 44% of card families had no balance and no missed payment. 18% of people in the first owe while holding three months of savings (leaving out those who find it very hard to cover their bills), against the 15% above. The regulator's account data say 43% of accounts are paid in full each month.
@@ -399,7 +440,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 
 - `mistakes.py` has the people, the advice, and the table of losses.
 - `talk.py` is the adviser that finds the mistake.
-- `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, and the scripts that made them.
+- `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
 - `experiments/` has follow-up experiments, and `NOTES.md` has the working notes.
 
@@ -443,6 +484,7 @@ Part 2:
 - What people get right about their own debt: Akana and Lee, [discussion paper](https://www.philadelphiafed.org/-/media/frbp/assets/consumer-finance/discussion-papers/dp25-01.pdf), Federal Reserve Bank of Philadelphia, 2025.
 - What tools ask: [Chase Card Finder](https://creditcards.chase.com/card-finder), [Capital One pre-approval](https://www.capitalone.com/learn-grow/money-management/capital-one-preapproval/) and [Bankrate CardMatch](https://www.bankrate.com/credit-cards/advice/what-is-cardmatch). Chat assistants: [Navigating Rifts in Human-LLM Grounding](https://arxiv.org/abs/2503.13975), 2025, and [FinInteract](https://arxiv.org/abs/2609.24002), 2026.
 - Leaving questionnaires: SurveyMonkey's [completion rates](https://www.surveymonkey.com/curiosity/tips-increasing-survey-completion-rates/), Zuko's [form fields](https://www.zuko.io/blog/which-form-fields-cause-the-biggest-ux-problems), and [Markstedt's](https://gup.ub.gu.se/file/171320) study of 52,551 people.
+- Leaving a chat, and skipping private questions: Fan and others, [Utilization of Self-Diagnosis Health Chatbots in Real-World Settings](https://www.jmir.org/2021/1/e19928), Journal of Medical Internet Research, 2021. Joinson and others, [Measuring Self-Disclosure Online](https://iscience.uni-konstanz.de/wp-content/uploads/2010/04/ulf12.pdf), Computers in Human Behavior, 2008.
 - Average wage: Bureau of Labor Statistics, [Employment Situation](https://www.bls.gov/news.release/empsit.nr0.htm), November 2026 ($38.10 an hour).
 - Other markets: Bhargava, Loewenstein and Sydnor, [Choose to Lose](https://www.cmu.edu/dietrich/sds/docs/bhargava/BLS%20QJE%202017_Published.pdf), 2017; Bhutta, Fuster and Hizmo, [Paying Too Much?](https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/2024/wp24-11.pdf), 2024; Mueller and Yannelis, [Increasing Enrollment in Income-Driven Student Loan Repayment Plans](https://doi.org/10.1111/jofi.13088), 2022.
 - Every other number: the links in `evidence/mistakes.csv`.
