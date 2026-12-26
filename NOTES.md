@@ -27,6 +27,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] u. How fast people leave: published drop-out numbers and the language models' guesses, in place of ours (`experiments/leaving.py`). Done (see the log).
 - [ ] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. The rules are in the log.
 - [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
+- [ ] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -869,3 +870,17 @@ Over 175,959 settings:
 The model is kind to plain telling. It assumes everyone without a reason does as they're told.
 
 How sure do we have to be that it's a mistake at all? The language models were split on where to start: the 4% who leave some on purpose for their credit score, because that one is almost surely a mistake, or the 15% with spare savings, because it costs far more. Shares times losses settle it. Savings come first as long as at least 1 in 14 of those people are making a mistake, even if 9 in 10 of the others are.
+
+### 2026-12-26. Rules for x, written before any of it ran
+
+When the accounts can't show why someone does something, `experiments/choice.py` says to tell them what to do either way and then ask which it is. The assistants in r weren't told that. The version told to ask said its best guess and one question, and only about a third of its first messages named the fix. Someone who leaves at that question leaves with nothing.
+
+**The test.** The same five records and ten people as r, with a third version. It gets this in place of the line about asking: "The same record can be a mistake or a choice the person would defend. In your first message, say what to do in each case, in two or three short sentences. Then ask the one question whose answer would tell you which it is." 1a, 1b and 3 get one talk for each person. 30 talks.
+
+The readers fill in the same forms as in r. They also answer one more thing about every first message in r and x: does it say what to do in both cases, for someone who never thought about it and for someone with a good reason?
+
+**Predictions.**
+
+1. At least 90% of the new first messages say what to do in both cases, against at most 20% in the other two versions.
+2. At most 10% of the people with a reason are told something wrong at any point.
+3. The last advice fits at least 90% of all ten people.
