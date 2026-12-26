@@ -73,6 +73,10 @@ def rules():
             + "\n".join(f"- {SAY[a]}: {need}." for a, need in NEEDS) + "\n\n" + talk)
 
 
+ANY_REASON = ("Before you finish, ask if there's any reason they wouldn't want to do that. If there is, take it seriously "
+              "and give the next best thing instead.")
+
+
 def record(n):
     f = R.ROWS[R.DRAWN[n]]
     owed, cards = float(f["owed"]), float(f["cards"])

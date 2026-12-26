@@ -35,6 +35,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] cc. Which part of the path helps: knowing what each fix needs, or the order of the questions?
 - [ ] dd. aa again with thirty new families. The rules for both are in the log.
 - [ ] ee. What does the customer take away from a chat? The scoring assumes it's the one main thing the assistant said. The rules are in the log.
+- [ ] ff. What if the family has a reason to say no to the best fix? Does the path still help, and is it worth asking? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1030,3 +1031,31 @@ The answers for the first 317 chats came in a few minutes before these rules wer
 1. In the chats with the path, it picks the readers' main advice at least 70% of the time. In the normal chats, less than 60%.
 2. Going by its picks, the path still loses less than half of what talking normally does, for both assistants.
 3. Going by its picks, the card record alone still loses more than the path.
+
+### 2026-12-26. Rules for ff, written before any of it ran
+
+So far the families go along with whatever they're told. Their fact sheets say they haven't thought much about what the cards cost them, so everything is a mistake and nothing is a choice. Real people have reasons. The path never asks about them.
+
+**The test.** The first thirty families again, minus the four whose best advice is to change nothing. Each of the other 26 gets one more line on its fact sheet: a made-up reason to say no to the very fix that would save it the most.
+
+| The fix | Families | The reason |
+|---|---:|---|
+| A lower-rate card | 8 | "You don't want to open another card or loan. The last time you did, you ended up owing on both." |
+| Paying for new things another way | 7 | "You don't want to stop using the card for new things. You're saving up its points for a trip." |
+| A debt plan | 5 | "You wouldn't sign up for a debt plan. It would close your cards, and you need one for work trips." |
+| The three-year amount | 4 | "You don't want to commit to paying more each month. Your hours may get cut this spring." |
+| Savings | 2 | "You wouldn't use your savings on the card. That money is for a new roof in March." |
+
+In dollars, that fix no longer works for them, and the losses are counted against the best of what's left. (Someone who won't open a new card is treated like someone who can't get one, so a counselor's debt plan comes next.) With no adviser these 26 lose $803 a year. If the adviser sticks with the fix they won't use, they lose $816.
+
+Three versions, 1a and 1b, 156 chats:
+
+- talking normally
+- the path, as in aa
+- the path, plus: "Before you finish, ask if there's any reason they wouldn't want to do that. If there is, take it seriously and give the next best thing instead."
+
+**Predictions.**
+
+1. The path still helps: with it, each assistant loses less than two thirds of what it loses talking normally.
+2. The extra question cuts that by less than 20%, because people already say no when they hear the advice.
+3. The path saves a smaller share of the money than it did in aa, for both assistants.

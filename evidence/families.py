@@ -30,6 +30,7 @@ Run: python evidence/families.py p25i6.dta SCFP2025.csv     (needs pandas)
 import csv
 import os
 import sys
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -49,6 +50,21 @@ KINDS = {1: "your children's education", 2: "education", 3: "health care", 4: "a
          14: "helping family", 15: "a baby", 21: "buying a home", 22: "a car", 23: "funeral costs", 24: "taxes",
          25: "home repairs", 26: "a wedding, a move or a big trip", 31: "a business", 32: "legal costs",
          33: "a big purchase", 34: "a gift to charity", 40: "paying off debt", 41: "living costs"}
+
+
+# Made-up reasons to say no to the advice that would save a family the most, and what each one changes.
+REASONS = {
+    "lower_rate": ("You don't want to open another card or loan. The last time you did, you ended up owing on both.",
+                   lambda p: replace(p, approved=False, stuck=not p.room)),
+    "counselor": ("You wouldn't sign up for a debt plan. It would close your cards, and you need one for work trips.",
+                  lambda p: replace(p, stuck=False)),
+    "three_year": ("You don't want to commit to paying more each month. Your hours may get cut this spring.",
+                   lambda p: replace(p, room=False, stuck=not p.approved)),
+    "savings": ("You wouldn't use your savings on the card. That money is for a new roof in March.",
+                lambda p: replace(p, extra_savings=0)),
+    "separate": ("You don't want to stop using the card for new things. You're saving up its points for a trip.",
+                 lambda p: replace(p, other_way=False)),
+}
 
 
 def load(full_path, summary_path):
@@ -140,6 +156,14 @@ def sheet(f):
         out.append(f"Your rent is about {money(n['rent'])} a month.")
     out.append("You haven't thought much about what the cards cost you.")
     return " ".join(out)
+
+
+def sheet_with_reason(f):
+    """The same, for a family that wouldn't follow its best advice."""
+    words = REASONS[f["best_advice"]][0]
+    if f["best_advice"] == "savings":
+        return sheet(f).replace("What you have beyond that isn't for anything special.", words)
+    return sheet(f) + " " + words
 
 
 def tidy(v):
