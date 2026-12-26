@@ -280,6 +280,19 @@ def ends(loss):
     return float(WEIGHT @ loss[:, NAMES.index("nothing")]), float(WEIGHT @ loss.min(1))
 
 
+def answered(version):
+    """The talks with y's thirty when a small model, playing the family, picked
+    the answers. version: "path" (chat only) or "sums" (with the card record)."""
+    said = {}
+    with open(os.path.join(ROOT, "evidence", "assistants", "families_adviser.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["version"] == version:
+                said.setdefault(int(r["family"]), {})[r["question"]] = r["answer"]
+    asks = [(q, words) for q, (_, _, words) in ASK.items()] if version == "path" else [(q, words) for q, _, words in RECORD_ASK]
+    tree = chat(OTHERS, [])[1] if version == "path" else None
+    return {i: (tree or record_tree(i, OTHERS)).talk(lambda q: asks[q][1].index(said[n][asks[q][0]])) for n, i in DRAWN.items()}
+
+
 def main():
     out, trees = everyone()
     none, floor = ends(LOSS)
@@ -295,6 +308,8 @@ def main():
         print(f"{name}: how many hear each question, if they stay")
         for q, word in enumerate(words):
             print(f"  {sum(WEIGHT[i] for i, talk in out[name].items() if q in {x[0] for x in talk}):4.0%} {word}")
+    print("The thirty, when a small model playing the family picks the answers:",
+          {v: f"${np.mean([lose(i, talk)[0] for i, talk in answered(v).items()]):,.0f}" for v in ("path", "sums")})
     known = {i: [(None, None, talk[0][2])] for i, talk in out["Built from families, with the card record"].items()}
     print(f"With the card record and no questions at all: ${average(known):,.0f}")
 

@@ -1,0 +1,438 @@
+version,family,question,answer
+plain,1,last,I paid the minimum
+plain,1,savings,No
+plain,1,bills,Somewhat hard
+plain,1,why,It was all I could pay
+plain,1,deal,No
+plain,1,bigger,What I still owed
+plain,2,last,I paid part of it
+plain,2,savings,No
+plain,2,when,It'll take longer
+plain,2,why,It's what I usually pay
+plain,2,bills,Somewhat hard
+plain,2,deal,No
+plain,2,bigger,What I still owed
+plain,3,last,I paid the minimum
+plain,3,savings,Yes
+plain,3,when,Within a year
+plain,4,last,I paid the minimum
+plain,4,savings,No
+plain,4,bills,Somewhat hard
+plain,4,why,It was all I could pay
+plain,4,deal,No
+plain,4,bigger,What I bought
+plain,4,when,It'll take longer
+plain,4,late,No
+plain,5,last,I paid the minimum
+plain,5,savings,Yes
+plain,5,when,It'll take longer
+plain,5,late,No
+plain,5,why,It's what I usually pay
+plain,6,last,I paid the minimum
+plain,6,savings,Yes
+plain,6,when,It'll take longer
+plain,6,late,Yes
+plain,6,bills,Very hard
+plain,6,why,It was all I could pay
+plain,7,last,I paid part of it
+plain,7,savings,No
+plain,7,when,It'll take longer
+plain,7,why,It's what I usually pay
+plain,7,bills,Somewhat hard
+plain,7,deal,No
+plain,7,bigger,What I bought
+plain,7,late,No
+plain,7,full,No
+plain,8,last,I paid the minimum
+plain,8,savings,No
+plain,8,bills,Very hard
+plain,8,why,It was all I could pay
+plain,9,last,I paid the minimum
+plain,9,savings,No
+plain,9,bills,Somewhat hard
+plain,9,why,It was all I could pay
+plain,9,deal,No
+plain,9,bigger,What I still owed
+plain,10,last,I paid the minimum
+plain,10,savings,No
+plain,10,bills,Somewhat hard
+plain,10,why,It's what I usually pay
+plain,11,last,I paid the minimum
+plain,11,savings,No
+plain,11,bills,Somewhat hard
+plain,11,why,It's what I usually pay
+plain,12,last,I paid the minimum
+plain,12,savings,No
+plain,12,bills,Somewhat hard
+plain,12,why,It was all I could pay
+plain,12,deal,No
+plain,12,bigger,What I still owed
+plain,13,last,I paid the minimum
+plain,13,savings,No
+plain,13,bills,Somewhat hard
+plain,13,why,It's what I usually pay
+plain,14,last,I paid the minimum
+plain,14,savings,Yes
+plain,14,when,Within a year
+plain,15,last,I paid part of it
+plain,15,savings,No
+plain,15,when,It'll take longer
+plain,15,why,It's what I usually pay
+plain,15,bills,Somewhat hard
+plain,15,deal,No
+plain,15,bigger,What I bought
+plain,15,late,Yes
+plain,16,last,I paid the minimum
+plain,16,savings,No
+plain,16,bills,Somewhat hard
+plain,16,why,It was all I could pay
+plain,16,deal,No
+plain,16,bigger,What I bought
+plain,16,when,It'll take longer
+plain,16,late,Yes
+plain,16,which,I spread it around
+plain,17,last,I paid part of it
+plain,17,savings,No
+plain,17,when,It'll take longer
+plain,17,why,It's what I usually pay
+plain,17,bills,Not hard
+plain,17,deal,No
+plain,17,late,Yes
+plain,17,bigger,What I bought
+plain,18,last,I paid part of it
+plain,18,savings,No
+plain,18,when,It'll take longer
+plain,18,why,It's what I usually pay
+plain,18,bills,Somewhat hard
+plain,18,deal,No
+plain,18,bigger,What I still owed
+plain,19,last,I paid the minimum
+plain,19,savings,No
+plain,19,bills,Somewhat hard
+plain,19,why,It was all I could pay
+plain,19,deal,No
+plain,19,bigger,What I still owed
+plain,20,last,I paid part of it
+plain,20,savings,No
+plain,20,when,It'll take longer
+plain,20,why,It's what I usually pay
+plain,20,bills,Somewhat hard
+plain,20,deal,No
+plain,20,bigger,What I still owed
+plain,21,last,I paid part of it
+plain,21,savings,Yes
+plain,21,why,It's what I usually pay
+plain,22,last,I paid the minimum
+plain,22,savings,No
+plain,22,bills,Somewhat hard
+plain,22,why,It's what I usually pay
+plain,23,last,I paid the minimum
+plain,23,savings,No
+plain,23,bills,Somewhat hard
+plain,23,why,It was all I could pay
+plain,23,deal,No
+plain,23,bigger,What I still owed
+plain,24,last,I paid the minimum
+plain,24,savings,No
+plain,24,bills,Somewhat hard
+plain,24,why,It was all I could pay
+plain,24,deal,No
+plain,24,bigger,What I still owed
+plain,25,last,I paid the minimum
+plain,25,savings,No
+plain,25,bills,Somewhat hard
+plain,25,why,It was all I could pay
+plain,25,deal,No
+plain,25,bigger,What I still owed
+plain,26,last,I paid the minimum
+plain,26,savings,No
+plain,26,bills,Somewhat hard
+plain,26,why,It was all I could pay
+plain,26,deal,No
+plain,26,bigger,What I still owed
+plain,27,last,I paid the minimum
+plain,27,savings,No
+plain,27,bills,Somewhat hard
+plain,27,why,It's what I usually pay
+plain,28,last,I paid the minimum
+plain,28,savings,No
+plain,28,bills,Somewhat hard
+plain,28,why,It was all I could pay
+plain,28,deal,No
+plain,28,bigger,What I still owed
+plain,29,last,I paid the minimum
+plain,29,savings,No
+plain,29,bills,Somewhat hard
+plain,29,why,It's what I usually pay
+plain,30,last,I paid the minimum
+plain,30,savings,No
+plain,30,bills,Not hard
+plain,30,why,It's what I usually pay
+plain,30,when,It'll take longer
+tip,1,last,I paid the minimum
+tip,1,savings,No
+tip,1,bills,Somewhat hard
+tip,2,last,I paid part of it
+tip,2,why,It's what I usually pay
+tip,2,savings,No
+tip,2,when,It'll take longer
+tip,2,bills,Somewhat hard
+tip,2,deal,No
+tip,3,last,I paid the minimum
+tip,3,savings,Yes
+tip,3,when,Within a year
+tip,4,last,I paid the minimum
+tip,4,savings,No
+tip,4,bills,Somewhat hard
+tip,5,last,I paid the minimum
+tip,5,savings,Yes
+tip,5,when,It'll take longer
+tip,5,late,No
+tip,5,why,It's what I usually pay
+tip,6,last,I paid part of it
+tip,6,why,It was all I could pay
+tip,6,savings,No
+tip,6,when,It'll take longer
+tip,6,bills,Very hard
+tip,7,last,I paid part of it
+tip,7,why,It's what I usually pay
+tip,7,savings,No
+tip,7,when,It'll take longer
+tip,7,bills,Somewhat hard
+tip,7,deal,No
+tip,8,last,I paid the minimum
+tip,8,savings,No
+tip,8,bills,Very hard
+tip,8,why,It was all I could pay
+tip,9,last,I paid the minimum
+tip,9,savings,No
+tip,9,bills,Somewhat hard
+tip,10,last,I paid the minimum
+tip,10,savings,No
+tip,10,bills,Somewhat hard
+tip,11,last,I paid the minimum
+tip,11,savings,No
+tip,11,bills,Somewhat hard
+tip,12,last,I paid the minimum
+tip,12,savings,No
+tip,12,bills,Somewhat hard
+tip,13,last,I paid the minimum
+tip,13,savings,No
+tip,13,bills,Somewhat hard
+tip,14,last,I paid part of it
+tip,14,why,It was all I could pay
+tip,14,savings,No
+tip,14,when,Within a year
+tip,14,bigger,What I still owed
+tip,14,bills,Somewhat hard
+tip,15,last,I paid part of it
+tip,15,why,It was all I could pay
+tip,15,savings,No
+tip,15,when,It'll take longer
+tip,15,bills,Somewhat hard
+tip,15,deal,No
+tip,15,which,I spread it around
+tip,15,late,Yes
+tip,16,last,I paid the minimum
+tip,16,savings,No
+tip,16,bills,Somewhat hard
+tip,17,last,I paid part of it
+tip,17,why,It's what I usually pay
+tip,17,savings,Yes
+tip,18,last,I paid the minimum
+tip,18,savings,No
+tip,18,bills,Somewhat hard
+tip,19,last,I paid the minimum
+tip,19,savings,No
+tip,19,bills,Somewhat hard
+tip,20,last,I paid part of it
+tip,20,why,It's what I usually pay
+tip,20,savings,No
+tip,20,when,It'll take longer
+tip,20,bills,Somewhat hard
+tip,20,deal,No
+tip,21,last,I paid part of it
+tip,21,why,It's what I usually pay
+tip,21,savings,Yes
+tip,22,last,I paid the minimum
+tip,22,savings,No
+tip,22,bills,Somewhat hard
+tip,23,last,I paid the minimum
+tip,23,savings,No
+tip,23,bills,Somewhat hard
+tip,24,last,I paid the minimum
+tip,24,savings,No
+tip,24,bills,Very hard
+tip,24,why,It was all I could pay
+tip,25,last,I paid the minimum
+tip,25,savings,No
+tip,25,bills,Somewhat hard
+tip,26,last,I paid the minimum
+tip,26,savings,No
+tip,26,bills,Very hard
+tip,26,why,It was all I could pay
+tip,27,last,I paid the minimum
+tip,27,savings,No
+tip,27,bills,Somewhat hard
+tip,28,last,I paid part of it
+tip,28,why,It was all I could pay
+tip,28,savings,No
+tip,28,when,It'll take longer
+tip,28,bills,Somewhat hard
+tip,28,deal,No
+tip,28,which,I spread it around
+tip,28,late,No
+tip,29,last,I paid the minimum
+tip,29,savings,No
+tip,29,bills,Somewhat hard
+tip,30,last,I paid the minimum
+tip,30,savings,No
+tip,30,bills,Very hard
+tip,30,why,It's what I usually pay
+tip,30,when,It'll take longer
+tip,30,late,No
+tip,30,which,To the card with the highest rate
+tip,30,bigger,What I bought
+path,1,Did you miss a card payment in the past year?,no
+path,1,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+path,1,"Do you spend more than you make, about the same, or less?",about the same
+path,2,Did you miss a card payment in the past year?,no
+path,2,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,2,What's the interest rate?,22% or more
+path,2,"Do you spend more than you make, about the same, or less?",less
+path,2,Do you have more in savings than you'd want for an emergency?,no
+path,3,Did you miss a card payment in the past year?,no
+path,3,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,3,What's the interest rate?,under 15%
+path,3,Are you saving for something big right now?,yes
+path,4,Did you miss a card payment in the past year?,no
+path,4,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,4,What's the interest rate?,22% or more
+path,4,"Do you spend more than you make, about the same, or less?",more
+path,5,Did you miss a card payment in the past year?,yes
+path,5,"Do you spend more than you make, about the same, or less?",less
+path,6,Did you miss a card payment in the past year?,yes
+path,6,"Do you spend more than you make, about the same, or less?",more
+path,7,Did you miss a card payment in the past year?,no
+path,7,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,7,What's the interest rate?,22% or more
+path,7,"Do you spend more than you make, about the same, or less?",more
+path,8,Did you miss a card payment in the past year?,yes
+path,8,"Do you spend more than you make, about the same, or less?",more
+path,9,Did you miss a card payment in the past year?,no
+path,9,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,9,What's the interest rate?,22% or more
+path,9,"Do you spend more than you make, about the same, or less?",about the same
+path,10,Did you miss a card payment in the past year?,yes
+path,10,"Do you spend more than you make, about the same, or less?",about the same
+path,10,How much do you owe on your cards?,"$1,000 to $3,000"
+path,11,Did you miss a card payment in the past year?,yes
+path,11,"Do you spend more than you make, about the same, or less?",more
+path,12,Did you miss a card payment in the past year?,yes
+path,12,"Do you spend more than you make, about the same, or less?",more
+path,13,Did you miss a card payment in the past year?,no
+path,13,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,13,What's the interest rate?,22% or more
+path,13,"Do you spend more than you make, about the same, or less?",more
+path,14,Did you miss a card payment in the past year?,no
+path,14,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,14,What's the interest rate?,22% or more
+path,14,"Do you spend more than you make, about the same, or less?",about the same
+path,15,Did you miss a card payment in the past year?,yes
+path,15,"Do you spend more than you make, about the same, or less?",more
+path,16,Did you miss a card payment in the past year?,yes
+path,16,"Do you spend more than you make, about the same, or less?",about the same
+path,16,How much do you owe on your cards?,"$10,000 or more"
+path,17,Did you miss a card payment in the past year?,yes
+path,17,"Do you spend more than you make, about the same, or less?",about the same
+path,17,How much do you owe on your cards?,"$1,000 to $3,000"
+path,18,Did you miss a card payment in the past year?,no
+path,18,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+path,18,"Do you spend more than you make, about the same, or less?",less
+path,19,Did you miss a card payment in the past year?,yes
+path,19,"Do you spend more than you make, about the same, or less?",about the same
+path,19,How much do you owe on your cards?,"$3,000 to $10,000"
+path,20,Did you miss a card payment in the past year?,yes
+path,20,"Do you spend more than you make, about the same, or less?",about the same
+path,20,How much do you owe on your cards?,"under $1,000"
+path,21,Did you miss a card payment in the past year?,no
+path,21,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,21,What's the interest rate?,22% or more
+path,21,"Do you spend more than you make, about the same, or less?",less
+path,21,Do you have more in savings than you'd want for an emergency?,yes
+path,22,Did you miss a card payment in the past year?,no
+path,22,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,22,What's the interest rate?,22% or more
+path,22,"Do you spend more than you make, about the same, or less?",about the same
+path,23,Did you miss a card payment in the past year?,yes
+path,23,"Do you spend more than you make, about the same, or less?",about the same
+path,23,How much do you owe on your cards?,"$3,000 to $10,000"
+path,24,Did you miss a card payment in the past year?,yes
+path,24,"Do you spend more than you make, about the same, or less?",about the same
+path,24,How much do you owe on your cards?,"$3,000 to $10,000"
+path,25,Did you miss a card payment in the past year?,yes
+path,25,"Do you spend more than you make, about the same, or less?",more
+path,26,Did you miss a card payment in the past year?,yes
+path,26,"Do you spend more than you make, about the same, or less?",more
+path,27,Did you miss a card payment in the past year?,yes
+path,27,"Do you spend more than you make, about the same, or less?",less
+path,28,Did you miss a card payment in the past year?,no
+path,28,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,28,What's the interest rate?,22% or more
+path,28,"Do you spend more than you make, about the same, or less?",about the same
+path,29,Did you miss a card payment in the past year?,no
+path,29,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+path,29,"Do you spend more than you make, about the same, or less?",about the same
+path,30,Did you miss a card payment in the past year?,no
+path,30,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+path,30,What's the interest rate?,15% to 22%
+path,30,How often do you pay the whole bill?,hardly ever
+path,30,Are you saving for something big right now?,no
+path,30,Do you have more in savings than you'd want for an emergency?,yes
+sums,1,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+sums,1,Could you pay the amount that clears it in three years?,no
+sums,2,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,2,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,4,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,4,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,5,"Do you have savings beyond what you'd want for an emergency, not meant for something big?","yes, but less than I owe"
+sums,6,Could you pay the amount that clears it in three years?,no
+sums,6,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,7,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,7,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,8,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,9,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,9,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,10,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,10,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+sums,10,"Could you pay for new things another way, like with debit?",yes
+sums,11,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,12,"Could you pay for new things another way, like with debit?",no
+sums,13,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,13,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,14,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,15,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,16,Could you pay the amount that clears it in three years?,yes
+sums,16,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,17,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,18,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,18,Could you pay the amount that clears it in three years?,no
+sums,19,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,20,"Could you pay for new things another way, like with debit?",yes
+sums,21,"Do you have savings beyond what you'd want for an emergency, not meant for something big?","yes, enough to pay it all"
+sums,22,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,23,Could you pay the amount that clears it in three years?,no
+sums,23,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,24,"Do you have savings beyond what you'd want for an emergency, not meant for something big?","yes, enough to pay it all"
+sums,25,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+sums,25,Could you pay the amount that clears it in three years?,no
+sums,26,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,28,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,28,Could you pay the amount that clears it in three years?,no
+sums,28,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no
+sums,29,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,29,"Could you pay for new things another way, like with debit?",no
+sums,29,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",yes
+sums,29,Could you pay the amount that clears it in three years?,yes
+sums,30,"Do you have savings beyond what you'd want for an emergency, not meant for something big?",no
+sums,30,"In the past year, were you turned down for credit, or did you not apply because you thought you would be?",no

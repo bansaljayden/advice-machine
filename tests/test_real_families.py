@@ -5,13 +5,16 @@
 - Nobody is advised by an adviser that saw them.
 - Each family's record plus its own private facts gives back the same person.
 - The sums in the instructions against mistakes.py.
+- The questions the thirty families were asked against the plan.
 
 Run from the repo folder: python -m unittest discover tests     (needs numpy)
 """
 
+import csv
 import os
 import sys
 import unittest
+from collections import Counter
 
 import numpy as np
 
@@ -91,6 +94,14 @@ class RealFamiliesTests(unittest.TestCase):
                     saves = yearly_cost(p, "nothing") - yearly_cost(p, a)
                     self.assertTrue(line.endswith(": " + (money(saves) if saves >= 1 else "nothing")), (n, a, saves, line))
             self.assertEqual("Missed a payment" in W.record(n), R.ROWS[i]["missed_a_card_payment"] == "True")
+
+    def test_saved_answers_match_the_plan(self):
+        with open(os.path.join(ROOT, "evidence", "assistants", "families_adviser.csv"), encoding="utf-8") as f:
+            saved = Counter((r["version"], int(r["family"])) for r in csv.DictReader(f))
+        for version in ("path", "sums"):
+            talks = R.answered(version)
+            for n, i in R.DRAWN.items():
+                self.assertEqual(len(talks[i]) - 1, saved[version, n], (version, n))
 
 
 if __name__ == "__main__":

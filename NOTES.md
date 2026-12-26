@@ -963,6 +963,8 @@ What it asks. "Did you miss a card payment in the past year?" comes first in all
 
 It beats the ten-person adviser every time, though by only a little in two rows. Knowing the true rules would be worth up to $374 a year for each family. So finding out who really gets approved, and who a debt plan really helps, matters as much as better questions.
 
+The survey can check part of this. It asks whether people who applied for any kind of credit in the past year got it. Of the 573 families my rule counts as approvable, 55% applied and got all of it, 3% got less than they asked for, and the rest didn't apply. But of the 179 families it leaves out only because of a missed payment, 59% also applied and got all of it. So the row where a missed payment doesn't rule out a lower rate may be closer to the truth than my rule. (That's any kind of credit, though, not a lower-rate card in particular.)
+
 - People misremember. If 10% of the answers are wrong it loses $356, and at 20% it's $427. At 30% it does no better than the ten-person adviser with honest answers.
 - It takes a lot of families. Built from 50 it loses $546, from 100 $413, from 200 $337 and from 400 $279.
 
