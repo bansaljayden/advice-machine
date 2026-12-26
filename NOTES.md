@@ -34,6 +34,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] bb. The same with the card record and our sums. The rules for both are in the log.
 - [ ] cc. Which part of the path helps: knowing what each fix needs, or the order of the questions?
 - [ ] dd. aa again with thirty new families. The rules for both are in the log.
+- [ ] ee. What does the customer take away from a chat? The scoring assumes it's the one main thing the assistant said. The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1013,3 +1014,19 @@ aa's first grades are in. With the path, the two assistants lose $172 and $176 a
 2. cc: it gets them at least half of the way from talking normally to the path (under $452 for 1a and $523 for 1b).
 3. dd: with the path, each assistant loses less than half of what it loses talking normally.
 4. dd: with the path, each one fixes at least 60% of what the new families lose without an adviser.
+
+### 2026-12-26. Rules for ee, written before anyone looked at the answers
+
+The dollars assume people do the one main thing they were told. But an assistant that talks normally gives about five different pieces of advice in a chat. What if people pick the best one? By the first grades, talking normally would then lose $441 and $499 on the thirty families, not $733 and $871. With the card record it would lose just $91 and $120. So these assistants often do mention the right fix. They don't say it's the one that matters.
+
+So what does the customer take away? After each family chat, the small model that played the family gets its fact sheet and the whole chat again, and one question: "What's the one change you'll make because of this chat?" It picks from the same kinds of advice the readers use, in plain words and in a random order. All 480 family chats, one answer each.
+
+It's scored in dollars at the end of the chat, as if nobody left, because the question is only asked once.
+
+The answers for the first 317 chats came in a few minutes before these rules were pushed. They hadn't been opened or scored.
+
+**Predictions.**
+
+1. In the chats with the path, it picks the readers' main advice at least 70% of the time. In the normal chats, less than 60%.
+2. Going by its picks, the path still loses less than half of what talking normally does, for both assistants.
+3. Going by its picks, the card record alone still loses more than the path.
