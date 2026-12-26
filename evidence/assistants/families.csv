@@ -1,0 +1,31 @@
+family,owed,on_store_cards,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_payment,checking,savings,emergency_number,saving_now_for,income,spent,turned_down_or_feared_it,car_loans,student_loans,other_loans,mortgage_payment,rent,spare_savings,best_advice
+1,41450.0,450.0,3.0,0.29,290.0,hardly ever,True,False,1470.0,180.0,970.0,,140702.7027,about the same as,True,0.0,147000.0,60.0,1800.0,0.0,680.0,counselor
+2,12000.0,0.0,4.0,0.25,900.0,sometimes,False,False,16800.0,3300.0,20000.0,,371783.7838,less than,False,11000.0,0.0,16000.0,8400.0,0.0,100.0,lower_rate
+3,300.0,0.0,1.0,0.09,0.0,sometimes,True,False,630.0,35350.0,5000.0,your children's education,76000.0,less than,False,8400.0,0.0,1500.0,1600.0,0.0,0.0,nothing
+4,3700.0,0.0,2.0,0.264,970.0,hardly ever,True,False,1000.0,200.0,6000.0,,46216.2162,more than,False,0.0,0.0,0.0,930.0,0.0,0.0,lower_rate
+5,8500.0,900.0,1.0,0.12,1200.0,hardly ever,True,False,100.0,9930.0,10000.0,,16432.4324,less than,True,2500.0,16000.0,0.0,530.0,0.0,30.0,three_year
+6,5500.0,0.0,3.0,0.29,650.0,sometimes,False,True,2000.0,1000.0,3000.0,a car,48270.2703,more than,False,0.0,0.0,5000.0,1200.0,0.0,0.0,counselor
+7,6300.0,1800.0,4.0,0.249,300.0,hardly ever,True,False,400.0,10000.0,15000.0,,168432.4324,more than,False,29000.0,0.0,800.0,900.0,0.0,0.0,lower_rate
+8,2500.0,0.0,2.0,0.19,700.0,sometimes,False,True,11.0,0.0,300.0,,34918.9189,more than,True,45000.0,0.0,0.0,0.0,600.0,0.0,separate
+9,37000.0,0.0,3.0,0.2599,4000.0,hardly ever,True,False,10000.0,10630.0,25000.0,,139675.6757,about the same as,False,25000.0,0.0,0.0,940.0,0.0,0.0,lower_rate
+10,1650.0,1200.0,1.0,0.2924,250.0,hardly ever,True,False,300.0,50.0,2000.0,,39027.027,about the same as,True,1600.0,0.0,300.0,660.0,0.0,0.0,separate
+11,2900.0,1500.0,1.0,0.14,100.0,hardly ever,True,True,4000.0,0.0,5000.0,buying a home,5135.1351,more than,False,0.0,0.0,2500.0,0.0,0.0,0.0,separate
+12,900.0,0.0,1.0,0.045,900.0,hardly ever,False,True,160.0,10.0,10000.0,,118108.1081,more than,False,0.0,0.0,0.0,2900.0,0.0,0.0,nothing
+13,11000.0,0.0,1.0,0.279,40.0,hardly ever,True,False,3200.0,20.0,8000.0,,115027.027,about the same as,False,37000.0,25000.0,0.0,710.0,0.0,0.0,lower_rate
+14,39000.0,0.0,10.0,0.24,0.0,hardly ever,True,False,30500.0,26130.0,50000.0,your children's education,431351.3514,about the same as,False,0.0,0.0,200.0,3970.0,0.0,0.0,lower_rate
+15,1500.0,0.0,4.0,0.16,500.0,sometimes,False,True,1050.0,1000.0,15000.0,,138648.6486,about the same as,False,23000.0,12000.0,0.0,0.0,2200.0,0.0,separate
+16,14600.0,2600.0,4.0,0.138,400.0,hardly ever,True,True,7310.0,10.0,50000.0,,89351.3514,about the same as,False,0.0,11500.0,4600.0,470.0,0.0,0.0,counselor
+17,2000.0,0.0,5.0,0.1,2000.0,sometimes,False,True,200.0,9700.0,20000.0,buying a home,71891.8919,less than,False,41000.0,0.0,0.0,1000.0,0.0,0.0,separate
+18,2700.0,0.0,3.0,0.23,340.0,sometimes,False,False,0.0,950.0,1000.0,buying a home,53405.4054,less than,True,0.0,0.0,100.0,0.0,1300.0,0.0,three_year
+19,8000.0,0.0,4.0,0.08,500.0,sometimes,False,True,2000.0,0.0,2500.0,a relative's health care,267027.027,about the same as,False,0.0,3000.0,2000.0,2500.0,0.0,0.0,separate
+20,110.0,0.0,1.0,0.22,100.0,sometimes,False,True,200.0,500.0,5000.0,,143783.7838,about the same as,True,0.0,10000.0,500.0,1600.0,0.0,0.0,separate
+21,1500.0,0.0,2.0,0.23,660.0,sometimes,False,False,53000.0,1200.0,3000.0,buying a home,200270.2703,less than,False,0.0,18000.0,0.0,0.0,2700.0,0.0,lower_rate
+22,450.0,100.0,1.0,0.299,60.0,hardly ever,True,False,400.0,1080.0,5000.0,,62648.6486,about the same as,False,0.0,27000.0,60.0,0.0,0.0,0.0,nothing
+23,11000.0,0.0,5.0,0.28,100.0,hardly ever,True,True,0.0,2100.0,5000.0,,93459.4595,about the same as,True,1000.0,0.0,0.0,0.0,710.0,0.0,counselor
+24,5100.0,0.0,2.0,0.12,110.0,sometimes,False,False,12310.0,3000.0,5000.0,,170486.4865,about the same as,False,12000.0,96000.0,80.0,1900.0,0.0,10310.0,savings
+25,16000.0,1000.0,2.0,0.24,1000.0,sometimes,False,False,1500.0,300.0,30000.0,,69837.8378,more than,True,0.0,0.0,0.0,1300.0,0.0,0.0,counselor
+26,980.0,0.0,1.0,0.26,30.0,hardly ever,True,True,21300.0,1.0,12000.0,,72918.9189,more than,False,53000.0,0.0,0.0,1200.0,0.0,9301.0,savings
+27,610.0,360.0,2.0,0.035,230.0,hardly ever,True,False,4500.0,4000.0,8000.0,buying a home,44162.1622,less than,True,0.0,11300.0,80.0,0.0,1100.0,0.0,nothing
+28,5000.0,0.0,3.0,0.17,750.0,sometimes,False,False,1700.0,730.0,5000.0,,88324.3243,about the same as,False,0.0,21000.0,0.0,0.0,1500.0,0.0,lower_rate
+29,2000.0,0.0,1.0,0.22,440.0,sometimes,False,False,3500.0,7000.0,45000.0,,55459.4595,less than,True,19000.0,0.0,270.0,2680.0,0.0,0.0,three_year
+30,20000.0,4000.0,2.0,0.08,3000.0,hardly ever,True,False,10000.0,1000.0,10000.0,,102702.7027,less than,False,26000.0,0.0,0.0,1200.0,0.0,1000.0,three_year

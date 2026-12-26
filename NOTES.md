@@ -28,6 +28,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. The rules are in the log.
 - [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
 - [ ] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? The rules are in the log.
+- [ ] y. s uses the model's own ten people, which gives our list an advantage. Does it still help thirty real families from the Fed's survey? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -884,3 +885,22 @@ The readers fill in the same forms as in r. They also answer one more thing abou
 1. At least 90% of the new first messages say what to do in both cases, against at most 20% in the other two versions.
 2. At most 10% of the people with a reason are told something wrong at any point.
 3. The last advice fits at least 90% of all ten people.
+
+### 2026-12-26. Rules for y, written before any of it ran
+
+In s the customers are the model's own ten people, and our list describes exactly those ten. So a good score there could just mean the list knows the test. y uses people the model wasn't built around.
+
+**The families.** Thirty of them, drawn at random by survey weight from 1,073 families in the Fed's 2025 survey. All of them owe on a bank card, pay interest on it and don't usually pay in full. `evidence/families.py` turns each family's answers into a fact sheet, and works out what each piece of advice would save it with the arithmetic in `mistakes.py`. The survey doesn't ask what they pay each month or who would be approved for a new card, so the script has rules for that. Left alone, these families lose $989 a year on average. One of them accounts for $8,047 of the $29,669 total.
+
+**The talks.** As in the second run of s: chat only, up to seven messages, and the same small model plays the family from its sheet. 1a and 1b talk to every family twice, once the way they normally would and once with our list and our instructions on how to talk. Our own adviser talks to all thirty too. It asks its planned questions, and the small model picks the answer that fits the family. 150 talks.
+
+**The scoring.** Dollars, with the same chances of leaving as in s. A hardship plan counts as the counselor for a family a debt plan would help. Paying the whole balance from checking counts as using savings. 1a and 1b read every talk, and 3 decides where they differ.
+
+This can show whether the list helps people it doesn't describe. It can't show what these families would say in their own words, or whether they'd act on the advice.
+
+**Predictions.**
+
+1. The list and the instructions together cut what the plain assistants lose by at least a quarter.
+2. That's a smaller cut than on the model's own ten people, where it was about two-thirds.
+3. Our adviser fixes less than half of what these families lose. On its own ten people it fixes 73%.
+4. With the list and the instructions, both assistants lose less than our adviser.

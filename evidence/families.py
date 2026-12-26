@@ -1,0 +1,150 @@
+"""Thirty real families with credit card debt, for testing advice on people the
+model wasn't built around. Writes assistants/families.csv.
+
+They come from the Federal Reserve's 2025 Survey of Consumer Finances, a public
+file with no names in it. Families are drawn at random by survey weight, from
+those with a bank card who still owed on it after their last payment, pay
+interest on it, and don't usually pay in full. The survey file isn't in this
+repo; surveys.py says where to get it.
+
+The survey asks how much they owe, the rate, last month's new charges, what's in
+the bank, what they'd need for an emergency, and more. It doesn't ask what they
+pay each month. As in surveys.py, families who hardly ever pay in full and have
+mostly old debt pay it down as slowly as the minimum would. So do families who
+buy too little to keep it level. Everyone else keeps it about level.
+
+Which advice could work for them:
+- the three-year amount, if they spend less than they make and it takes at most
+  another 10% of their income
+- a lower rate, if they haven't missed a card payment, been turned down for
+  credit, or skipped applying for fear of it
+- a debt plan from a counselor, if neither of those fits
+- savings, if they have more than their own emergency number and aren't saving
+  for something big
+
+Run: python evidence/families.py p25i6.dta SCFP2025.csv     (needs pandas)
+"""
+
+import csv
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+from mistakes import ADVICE, GRACE, Person, payoff_payment, yearly_cost  # noqa: E402
+
+OUT = os.path.join(HERE, "assistants", "families.csv")
+FAMILIES, SEED = 30, 2026
+MISSED = [f"x250{i:02d}" for i in range(8, 15)]
+KINDS = {1: "your children's education", 2: "education", 3: "health care", 4: "a relative's health care",
+         5: "medical costs", 11: "retirement", 12: "helping your children", 13: "helping your parents",
+         14: "helping family", 15: "a baby", 21: "buying a home", 22: "a car", 23: "funeral costs", 24: "taxes",
+         25: "home repairs", 26: "a wedding, a move or a big trip", 31: "a business", 32: "legal costs",
+         33: "a big purchase", 34: "a gift to charity", 40: "paying off debt", 41: "living costs"}
+
+
+def load(full_path, summary_path):
+    d = pd.read_stata(full_path, convert_categoricals=False, columns=[
+        "y1", "x7973", "x411", "x413", "x421", "x7132", "x432", "x412", "x420", "x7187", "x3010", "x3011", "x7186",
+        "x7510", "x7509", "x7508", *MISSED])
+    d = d.merge(pd.read_csv(summary_path, usecols=[
+        "Y1", "WGT", "INCOME", "LIQ", "CHECKING", "VEH_INST", "EDN_INST", "OTH_INST", "MORTPAY", "RENT",
+        "TURNDOWN", "FEARDENIAL"]), left_on="y1", right_on="Y1", validate="1:1")
+    return d[(d.y1 % 10 == 1) & (d.x7973 == 1) & (d.x413 > 0) & (d.x7132 > 0) & (d.x432 != 1)]
+
+
+def family(r):
+    """One survey row as plain facts."""
+    owed, spend = r.x413 + max(r.x421, 0), max(r.x412, 0) + max(r.x420, 0)
+    least = max(0.01 * owed, 40 - owed * r.x7132 / 1e4 / 12)
+    spent = r.x7508 if r.x7510 != 3 and r.x7509 == 1 and r.x7508 > 0 else r.x7510
+    missed = any(r[c] == 3 for c in MISSED)
+    saving_for = KINDS.get(r.x3011, "something big") if r.x3010 == 1 and r.x7186 == 1 else ""
+    spare = r.LIQ - max(r.x7187, 0)
+    return {
+        "owed": owed, "on_store_cards": max(r.x421, 0), "cards": r.x411, "rate": r.x7132 / 1e4, "spend": spend,
+        "pays_in_full": {3: "sometimes", 5: "hardly ever"}[r.x432],
+        "pays_minimum": GRACE * spend <= owed and (r.x432 == 5 or spend < least), "missed_a_card_payment": missed,
+        "checking": r.CHECKING, "savings": r.LIQ - r.CHECKING, "emergency_number": max(r.x7187, 0),
+        "saving_now_for": saving_for, "income": max(r.INCOME, 0),
+        "spent": {1: "more than", 2: "about the same as", 3: "less than"}[spent],
+        "turned_down_or_feared_it": bool(r.TURNDOWN or r.FEARDENIAL),
+        "car_loans": r.VEH_INST, "student_loans": r.EDN_INST, "other_loans": r.OTH_INST,
+        "mortgage_payment": r.MORTPAY, "rent": r.RENT,
+        "spare_savings": 0 if saving_for else max(0, spare),
+    }
+
+
+def person(f):
+    """The same facts, as a person in mistakes.py."""
+    flag = lambda x: str(x) == "True"
+    owed, rate, spend = (float(f[k]) for k in ("owed", "rate", "spend"))
+    now = max(0.01 * owed, 40 - owed * rate / 12) if flag(f["pays_minimum"]) else 0
+    more = payoff_payment(owed, rate) - owed * rate / 12 - now
+    room = f["spent"] == "less than" and more <= 0.1 * float(f["income"]) / 12
+    missed = flag(f["missed_a_card_payment"])
+    approved = not (missed or flag(f["turned_down_or_feared_it"]))
+    return Person("", 0, owed=owed, rate=rate, spend=spend, minimum=flag(f["pays_minimum"]), late=3 if missed else 0,
+                  extra_savings=float(f["spare_savings"]), room=room, approved=approved, stuck=not (approved or room),
+                  other_way=float(f["cards"]) >= 2 or float(f["checking"]) + float(f["savings"]) >= GRACE * spend)
+
+
+def sheet(f):
+    """The family's facts, for whoever plays them."""
+    yes = lambda k: str(f[k]) == "True"
+    n = {k: float(f[k]) for k in ("owed", "cards", "rate", "spend", "checking", "savings", "emergency_number", "income",
+                                  "car_loans", "student_loans", "other_loans", "mortgage_payment", "rent", "spare_savings")}
+    money = lambda x: "$" + format(int(float(f"{x:.2g}")) if x >= 100 else round(x), ",")
+    interest = n["owed"] * n["rate"] / 12
+    paid = n["spend"] + interest + (max(0.01 * n["owed"], 40 - interest) if yes("pays_minimum") else 0)
+    one, them = n["cards"] == 1, "it" if n["cards"] == 1 else "them"
+    cards = "one credit card" if one else f"{n['cards']:.0f} credit cards"
+    out = [f"You have {cards} and owe about {money(n['owed'])}{'' if one else ' on them in all'}.",
+           f"{'It' if one else 'The one with the biggest balance'} charges {n['rate'] * 100:.3g}% interest.",
+           f"You buy about {money(n['spend'])} a month with {them}." if n["spend"] else f"You don't buy anything new with {them}.",
+           f"You pay about {money(paid)} a month, " + (("what you bought plus " if n["spend"] else "") + "a bit more than the interest. So what you owe goes down very slowly." if yes("pays_minimum")
+                                                       else "what you bought plus the interest. So what you owe stays about the same."),
+           f"You {f['pays_in_full']} pay the whole bill.",
+           "You could pay more, but this is what you usually pay." if f["spent"] == "less than" else "That's about all you can pay.",
+           "You missed a card payment in the past year and were charged late fees." if yes("missed_a_card_payment") else "You haven't missed a card payment in the past year.",
+           f"You have about {money(n['checking'])} in checking and {money(n['savings'])} in savings.",
+           f"You'd want about {money(n['emergency_number'])} for an emergency."]
+    if f["saving_now_for"]:
+        out.append(f"You're also saving for {f['saving_now_for']}, and any savings beyond that are for it.")
+    elif n["spare_savings"]:
+        out.append("What you have beyond that isn't for anything special.")
+    out.append(f"Your household makes about {money(n['income'])} a year before taxes and spends {f['spent']} it makes.")
+    if yes("turned_down_or_feared_it"):
+        out.append("In the past year you were turned down for credit, or didn't apply because you thought you would be.")
+    loans = [f"{money(n[k])} on {w}" for k, w in (("car_loans", "car loans"), ("student_loans", "student loans"), ("other_loans", "other loans")) if n[k]]
+    out.append("You also owe " + " and ".join(loans) + "." if loans else "You have no car loan, student loan or other loan.")
+    if n["mortgage_payment"]:
+        out.append(f"Your mortgage is about {money(n['mortgage_payment'])} a month.")
+    elif n["rent"]:
+        out.append(f"Your rent is about {money(n['rent'])} a month.")
+    out.append("You haven't thought much about what the cards cost you.")
+    return " ".join(out)
+
+
+def main(full_path, summary_path):
+    d = load(full_path, summary_path)
+    pick = np.random.default_rng(SEED).choice(len(d), FAMILIES, replace=False, p=(d.WGT / d.WGT.sum()).values)
+    rows = []
+    for n, i in enumerate(pick, 1):
+        f = family(d.iloc[i])
+        costs = {a: yearly_cost(person(f), a) for a in ADVICE}
+        rows.append({"family": n, **{k: round(float(v), 4) if isinstance(v, (int, float, np.number)) and not isinstance(v, (bool, np.bool_))
+                                     else v for k, v in f.items()}, "best_advice": min(costs, key=costs.get)})
+    with open(OUT, "w", newline="", encoding="utf-8") as out:
+        w = csv.DictWriter(out, list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{len(d):,} families to draw from. Wrote {len(rows)} to {OUT}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
