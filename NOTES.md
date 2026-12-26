@@ -847,7 +847,7 @@ How fast people leave is the biggest guess in the model. `experiments/leaving.py
 
 The plan opens with the last bill in all seven rows, and giving a best guess first always beats waiting. The planner's number and the number from following its choices agree in every row.
 
-One thing could turn that around: a best guess that doesn't fit might make people leave sooner. The models think so. All nine answers put it first on the list of reasons to leave, and they put it at about 1.6 times as fast after a wrong guess and 0.8 times after a right one. Our plan then loses $85 instead of $70. At 2 times after a wrong guess it's $92, and at 4 times it's $122, which is worse than the $113 for waiting until the end.
+One thing could turn that around: a best guess that doesn't fit might make people leave sooner. The models think so. All nine answers put it first on the list of reasons to leave, and they put it at about 1.5 times as fast after a wrong guess and 0.8 times after a right one. Our plan then loses $83 instead of $70. At 2 times after a wrong guess it's $92, and at 4 times it's $122, which is worse than the $113 for waiting until the end.
 
 That number has never been measured. A test with real people should measure it first.
 
@@ -865,13 +865,14 @@ The adviser can tell them flatly, add "unless it's for something", say what to d
 Over 175,959 settings:
 
 - Saying what to do either way beats plain telling in 71% and beats the "unless" in all of them.
-- Asking as well helps in 87%.
+- Asking as well helps if it catches excuses from more than 1 in 200 people.
 - Both together beat plain telling in 81%.
-- Plain telling beats saying both when more people make an excuse than have a real reason. That rule is right in 98%.
+- Just telling them wins only if more people would make excuses than really need the money. That's right in 98% of the settings, or 91% if the other loan costs no more than the card.
+- This assumes nobody makes excuses when they're just told, and that everyone told to move the balance does it. If 20% made excuses, just telling them would do worst. If only half moved the balance, just telling them would win when 20% need the money.
 
 The model is kind to plain telling. It assumes everyone without a reason does as they're told.
 
-How sure do we have to be that it's a mistake at all? The language models were split on where to start: the 4% who leave some on purpose for their credit score, because that one is almost surely a mistake, or the 15% with spare savings, because it costs far more. Shares times losses settle it. Savings come first as long as at least 1 in 14 of those people are making a mistake, even if 9 in 10 of the others are.
+How sure do we have to be that it's a mistake at all? The language models were split on where to start: the 4% who leave some on purpose for their credit score, because that one is almost surely a mistake, or the 15% with spare savings, because it costs far more. Shares times losses settle it. Savings come first as long as about 1 in 8 or more of those people are making a mistake, even if 9 in 10 of the credit-score group are. (That counts the harm to people with a good reason, if 30% of them follow the advice anyway.)
 
 ### 2026-12-26. Rules for x, written before any of it ran
 

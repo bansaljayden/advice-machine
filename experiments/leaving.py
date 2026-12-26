@@ -6,7 +6,7 @@ the talk again each time:
 - Three language models each guessed, three times, how many people would leave
   instead of answering each question (evidence/ai_leaving.csv).
 - Half and twice as fast as our guess.
-- Nearly everyone who leaves does it at the first question. In a health chatbot
+- Most people who leave do it at the first question. In a health chatbot
   in China, 35.6% of 47,684 sessions stopped before the result, and 56% of
   those did so in the first five rounds (Fan and others, 2021).
 - A question that takes thought puts people off five times as much as an easy one.
@@ -15,7 +15,7 @@ the talk again each time:
   others, 2008).
 
 It also checks what happens if a best guess that doesn't fit makes people leave
-sooner. The models put that at about 1.6 times as fast, and 0.8 times after one
+sooner. The models put that at about 1.5 times as fast, and 0.8 times after one
 that fits.
 
 Run: python experiments/leaving.py     (about two minutes)
@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from mistakes import BEST  # noqa: E402
-from talk import LEAVE, OPENING, QUESTIONS, Adviser  # noqa: E402
+from talk import LEAVE, OPENING, QUESTION_COST, QUESTIONS, Adviser  # noqa: E402
 
 OURS = Adviser()
 SPREAD = {k: LEAVE[k] / mean(LEAVE.values()) for k in LEAVE}   # hurried people leave this many times the average
@@ -61,6 +61,25 @@ def chance(kind, first, effort):
     return 1 - (1 - LEAVE[kind] * effort) * (1 - (OPENING[kind] if first else 0))
 
 
+def lost(messages, together=False, leave=True):
+    """The expected loss of one talk, and the chance the person leaves before it
+    ends. messages: the effort of each question asked, and the loss if they
+    follow the advice so far. `together` counts the questions in one message as
+    one, the hardest."""
+    total = gone = 0.0
+    for kind, weight in OURS.kinds.items():
+        stay, first = 1.0, True
+        for efforts, now in messages[:-1]:
+            for effort in [max(efforts)] if efforts and together else efforts:
+                go = chance(kind, first, effort) if leave else 0
+                first = False
+                total += weight * stay * (go * now + (1 - go) * QUESTION_COST * effort)
+                stay *= 1 - go
+        total += weight * stay * messages[-1][1]
+        gone += weight * (1 - stay)
+    return total, gone
+
+
 def skipping(share):
     """The same questions, but this share of people won't answer the private ones."""
     out = {}
@@ -79,7 +98,7 @@ def ways():
         "The language models' guess": Leaves(lambda k, q, first: SPREAD[k] * model[q]),
         "Half as fast as our guess": Leaves(lambda k, q, first: OURS.leaves(k, q, first) / 2),
         "Twice as fast": Leaves(lambda k, q, first: OURS.leaves(k, q, first) * 2),
-        "Nearly all of it at the first question": Leaves(
+        "Most of it at the first question": Leaves(
             lambda k, q, first: OURS.leaves(k, q, True) if first else LEAVE[k] * effort[q] / 3),
         "Five times as fast at a question that takes thought": Leaves(
             lambda k, q, first: chance(k, first, 5 if effort[q] == THOUGHT else effort[q])),
@@ -120,7 +139,7 @@ def main():
         print(f"| {name} | ${late:.0f} | ${value:.0f} | {QUESTIONS[choices[()]].wording} | {score[3]:.1f} | {score[2]:.0%} |",
               flush=True)
         if adviser is OURS:
-            annoyed = {n: loss_if_wrong_guesses_annoy(adviser, choices, *n) for n in ((1.6, .8), (2, 1), (4, 1))}
+            annoyed = {n: loss_if_wrong_guesses_annoy(adviser, choices, *n) for n in ((1.5, .8), (2, 1), (3, 1), (4, 1))}
     print("\nOur plan, if a best guess that doesn't fit makes people leave sooner:")
     for (wrong, right), loss in annoyed.items():
         print(f"  {wrong} times as fast after a wrong one, {right} times after a right one: ${loss:.0f}")

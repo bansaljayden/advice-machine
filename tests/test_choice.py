@@ -56,18 +56,24 @@ class ChoiceTests(unittest.TestCase):
 
     def test_readme_claims(self):
         grid = [i / 20 for i in range(21)]
-        n = rule = asking = 0
-        for r in grid[1:-1]:
-            for f in grid:
-                for x in grid:
-                    for p in grid:
-                        row = C.losses(r, f, x, p)
-                        n += 1
-                        rule += (row["tell"] < row["both"]) == ((1 - r) * x > r)
-                        asking += row["both, ask"] < row["both"] - 1e-9
-        self.assertIn(f"{n:,} settings", README)
-        self.assertIn(f"right in {rule / n:.0%} of", README)
-        self.assertIn(f"helps in {asking / n:.0%} of", README)
+        settings = [(r, f, x) for r in grid[1:-1] for f in grid for x in grid]
+        self.assertIn(f"{len(settings):,} settings", README)
+
+        def right():
+            rows = [(r, x, C.losses(r, f, x, .5)) for r, f, x in settings]
+            return sum((row["tell"] < row["both"]) == ((1 - r) * x > r) for r, x, row in rows) / len(rows)
+
+        self.assertIn(f"right in {right():.0%} of", README)
+        usual, C.OTHER_LOAN = C.OTHER_LOAN, C.HABIT.rate
+        self.assertIn(f"or {right():.0%} if the other loan", README)
+        C.OTHER_LOAN = usual
+        habit, needs = C.costs()
+        self.assertIn(f"1 in {habit['lower_rate'] / C.ASKING:.0f} people", README)
+        self.assertIn(f"saves them ${needs['nothing']:.0f} a year", README)
+        excuses = [C.losses(r, .3, .2, .5)["tell"] + (1 - r) * .2 * habit["nothing"] for r in (.2, .4, .6)]
+        self.assertIn("({}, {} and {})".format(*(f"${x:.0f}" for x in excuses)), README)
+        half = .8 * .2 * (habit["lower_rate"] + habit["nothing"]) / 2 + .2 * needs["nothing"] / 2
+        self.assertIn(f"against ${half:.0f})", README)
 
 
 class LeavingTests(unittest.TestCase):
@@ -86,7 +92,7 @@ class LeavingTests(unittest.TestCase):
 
     def test_readme_wrong_guesses(self):
         value, choices = L.OURS.plan(as_you_go=True)
-        for (wrong, right), words in {(1.6, .8): "raises our plan's loss to", (4, 1): "our plan would lose"}.items():
+        for (wrong, right), words in {(1.5, .8): "raises our plan's loss to", (3, 1): "At 3 times as fast it's", (4, 1): "at 4 times it's"}.items():
             loss = L.loss_if_wrong_guesses_annoy(L.OURS, choices, wrong, right)
             self.assertIn(f"{words} ${loss:.0f}", README)
 

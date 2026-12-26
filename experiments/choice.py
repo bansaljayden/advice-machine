@@ -14,8 +14,8 @@ The adviser can:
 - ask:    say one of these, then ask "What is the money for, and when do you
           need it?" and give the advice that fits.
 
-Plain telling gets its best case: everyone who has no use for the money does as
-they're told. Nobody has measured how often people do these things:
+Two of these get their best case. Everyone who has no use for the money does as
+they're plainly told, and everyone told to move the balance does it. Nobody has measured how often people do these things:
 - reason: has a use for the money
 - follow: has a use for it, but does what they're told anyway
 - excuse: has no use for it, but says or thinks they do
@@ -109,7 +109,9 @@ def main():
     for a, b in (("both", "tell"), ("both", "unless"), ("both, ask", "both"), ("both, ask", "tell, ask"), ("both, ask", "tell")):
         print(f"  \"{WAYS[a]}\" beats \"{WAYS[b]}\" in {sum(s[a] < s[b] - 1e-9 for s in every) / len(every):.0%}")
     rule = sum((row["tell"] < row["both"]) == ((1 - r) * x > r) for (r, f, x, p), row in zip(settings, every))
-    print(f"  Plain telling beats saying both exactly when excuses outnumber real reasons: right in {rule / len(every):.0%}")
+    print(f"  Plain telling beats saying both exactly when excuses outnumber real reasons: right in {rule / len(every):.0%} "
+          f"(of {len(every) // len(grid):,}, since it doesn't matter how many excuses pass)")
+    print(f"  Asking after both helps if it catches excuses from more than 1 in {habit['lower_rate'] / ASKING:.0f} people")
 
 
 if __name__ == "__main__":

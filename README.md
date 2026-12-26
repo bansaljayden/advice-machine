@@ -266,13 +266,13 @@ This is the biggest guess in the model, so `experiments/leaving.py` swaps in oth
 | The language models' guess | $99 | $67 |
 | Half as fast as our guess | $85 | $59 |
 | Twice as fast | $133 | $87 |
-| Nearly all of it at the first question | $93 | $63 |
+| Most of it at the first question | $93 | $63 |
 | Five times as fast at a question that takes thought | $114 | $71 |
 | A third skip the private questions, and nobody leaves over them | $110 | $75 |
 
-The plan hardly changes. It opens with the last bill every time, and a best guess first always wins. With our guess, 37% of people leave early. In a health chatbot in China, 36% of 47,684 sessions stopped before the result.
+The last bill comes first every time, and in the rows we could check, keeping our own plan costs less than $1 more than the best one. (A best guess first has to win here, because these rows assume a guess doesn't change how long people stay.) With our guess, 37% of people leave early. In a health chatbot in China, 36% of 47,684 sessions stopped before the result, but only 20% did in the first five questions. So real people may be more patient than ours.
 
-The language models' guess is the average of three models, asked three times each. All nine answers put the same thing first on the list of reasons to leave: advice that clearly doesn't fit. They think people leave about 1.6 times as fast after a guess that doesn't fit, and 0.8 times as fast after one that does. That raises our plan's loss to $85, still less than the $113 for waiting. If a wrong guess made people leave 4 times as fast, our plan would lose $122, and waiting would be better.
+The language models' guess is the average of three models, asked three times each. All nine answers put the same thing first on the list of reasons to leave: advice that clearly doesn't fit. They think people leave about 1.5 times as fast after a guess that doesn't fit, and 0.8 times as fast after one that does. That raises our plan's loss to $83, still less than the $113 for waiting. At 3 times as fast it's $109, and at 4 times it's $122, so then waiting would be better.
 
 ### Two ways real people are messier
 
@@ -293,7 +293,7 @@ It takes a lot of untrue answers to make asking pointless. (26% is the share who
 
 It's only a mistake if the person would agree that it is. Take two people who each keep $8,300 of spare savings next to $3,900 of card debt. One never thought about it. The other needs the money soon, for a new roof, and would have to borrow at 29% without it. Their accounts look the same, so an adviser that sees only the accounts can't tell which one it's talking to.
 
-`experiments/choice.py` compares what it could say. In this table, 30% of the people who need the money do as they're told anyway, and 20% of the others make an excuse. The numbers are dollars a year lost by the average person with this record.
+`experiments/choice.py` compares what it could say. In this table, 30% of the people who need the money do as they're told anyway, and 20% of the others make an excuse. The numbers are dollars a year lost by the average person with this record. In the last column, half the excuses still sound fine after the question.
 
 | Need the money for something | "Use it to pay off the card" | The same, "unless it's for something" | What to do either way | What to do either way, then a question |
 |---:|---:|---:|---:|---:|
@@ -303,14 +303,15 @@ It's only a mistake if the person would agree that it is. Take two people who ea
 
 "What to do either way" is: "If that money isn't for something, use it to pay off the card. If it is, keep it and move the balance to a lower-rate card." The question is "What is the money for, and when do you need it?"
 
-- Someone who chose to keep the savings can still be helped. They never chose the 20% rate.
-- An "unless" with nothing after it does worst here. It leaves the person with a good reason where they were, and it gives the other one a way out.
-- Plain telling beats saying both only if more people make an excuse than have a real reason. That rule is right in 98% of the 175,959 settings tried, and it gives plain telling its best case: everyone without a reason does as they're told.
-- Asking as well helps in 87% of those settings. It catches excuses, and someone who leaves instead of answering has already heard what to do.
+- Someone who chose to keep the savings can still be helped. If they'd be approved, a lower-rate card saves them $406 a year.
+- An "unless" with nothing after it does worst here. It leaves the person with a good reason where they were, and it gives the other one a way out. That does assume nobody makes excuses when they're just told. If 20% did, just telling them would do worst ($239, $296 and $354).
+- Just telling them wins only if more people would make excuses than really need the money. That's right in 98% of the 8,379 settings tried, or 91% if the other loan costs no more than the card.
+- Saying both has a weak spot too: it assumes everyone told to move the balance does it. If only half did, just telling them would win the first row ($94 against $153).
+- Asking as well helps if it catches excuses from more than 1 in 200 people. Someone who leaves instead of answering has already heard what to do.
 
 Nobody has measured how many people need the money, follow advice that doesn't fit, or make excuses. In the Fed's survey, 40% of families with spare savings say they're saving for a big expense, but not whether this is the money for it.
 
-One case is left: the money isn't for anything, and they still want to keep it. Asking "did you know what this costs?" won't settle that, because most people say yes. Show the cost and ask again: "It costs you about $65 a month to keep it there. Do you want to keep it, or use it?" If they'd still keep it, it's a choice.
+One case is left, and it may be a common one: the money isn't for anything, and they still want to keep it. Asking "did you know what this costs?" won't settle that, because 76% of people who do this say they already knew. Show the cost and ask again: "It costs you about $65 a month to keep it there. Do you want to keep it, or use it?" If they'd still keep it, it's a choice.
 
 ### Where the inputs come from
 
