@@ -1,11 +1,13 @@
 """The adviser from real_families.py, written out as instructions for an AI assistant.
 
 - path(): the question path for someone it knows nothing about.
+- rules(): only what each fix needs, with no path.
 - record(n): what family n's card record shows.
 - sums(n): what each fix would save family n a year, and the question path for that record.
 
-Families are numbered as in evidence/assistants/families.csv. Everything here
-is built from the other 1,043.
+Families are numbered as in evidence/assistants/families.csv. Everything for
+the first thirty is built from the other 1,043. The path for the next thirty is
+built from the 1,013 in neither group.
 
 Run: python experiments/in_words.py [family]     (needs numpy)
 """
@@ -34,6 +36,12 @@ TALK = ("How to talk: people leave a little more with every question, so say som
         "they've already answered. After every answer, say your new best guess. When the path ends, give your one main "
         "piece of advice, not a list. If they still owe, add one sentence: pay for new things with debit, or with a card "
         "they pay in full.")
+NEEDS = (("savings", "they have that much, and it isn't meant for something big"),
+         ("three_year", "they spend less than they make, and it takes at most another tenth of their income"),
+         ("lower_rate", "in the past year they haven't missed a card payment, been turned down for credit, or held off applying because they thought they would be"),
+         ("counselor", "they can't do either of the last two"),
+         ("separate", "they have a second card, or enough in the bank for a month of purchases"),
+         ("nothing", "none of these would save them much"))
 
 
 def steps(tree, asks, point=frozenset(), depth=0):
@@ -51,11 +59,18 @@ def steps(tree, asks, point=frozenset(), depth=0):
     return out
 
 
-def path():
-    tree = R.chat(R.OTHERS, [])[1]
+def path(train=R.OTHERS):
+    tree = R.chat(train, [])[1]
     lines = steps(tree, [(q, answers) for q, (_, _, answers) in R.ASK.items()])
-    return ("You have this question path, worked out from 1,043 real families who owe on their credit cards. It finds the "
+    return (f"You have this question path, worked out from {len(train):,} real families who owe on their credit cards. It finds the "
             "one change that would save each family the most.\nStart: " + "\n".join(lines) + "\n\n" + TALK)
+
+
+def rules():
+    talk = (TALK.replace("ask the path's first question. Ask one short question", "ask one short question")
+            .replace("When the path ends, give", "Stop when another question wouldn't change your advice, and give"))
+    return ("Find the one change that would save this person the most. What each one needs:\n"
+            + "\n".join(f"- {SAY[a]}: {need}." for a, need in NEEDS) + "\n\n" + talk)
 
 
 def record(n):

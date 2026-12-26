@@ -54,8 +54,10 @@ YES = {k: np.array([r[k] == "True" for r in ROWS]) for k in ("pays_minimum", "mi
 SPENT = np.array([r["spent"] for r in ROWS])
 BANK = NUM["checking"] + NUM["savings"]
 GROUP = np.random.default_rng(SEED).permutation(len(ROWS)) % GROUPS
-DRAWN = {int(r["family"]): i for i, r in enumerate(ROWS) if r["family"]}   # y's thirty
-OTHERS = np.array([i for i, r in enumerate(ROWS) if not r["family"]])
+FAMILY = np.array([int(r["family"] or 0) for r in ROWS])
+DRAWN, AGAIN = ({int(FAMILY[i]): int(i) for i in np.flatnonzero((FAMILY >= a) & (FAMILY <= b))} for a, b in ((1, 30), (31, 60)))
+OTHERS = np.flatnonzero((FAMILY == 0) | (FAMILY > 30))   # everyone but the first thirty
+REST = np.flatnonzero(FAMILY == 0)                       # everyone but both thirties
 
 
 @cache

@@ -6,7 +6,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,1974.5664,3740.0,5.0,0.26,450.0,sometimes,False,True,1800.0,1250.0,5000.0,your children's education,43135.1351,less than,True,0.0
 ,3077.8558,450.0,2.0,0.16,1000.0,hardly ever,False,False,10000.0,3000.0,60000.0,,345081.0811,more than,False,0.0
 ,13930.5013,15000.0,3.0,0.16,1000.0,sometimes,False,True,1000.0,350.0,50000.0,,179729.7297,more than,True,0.0
-,11834.5443,3000.0,3.0,0.065,1100.0,sometimes,False,False,7200.0,15005.0,10000.0,"a wedding, a move or a big trip",102702.7027,less than,False,0.0
+31,11834.5443,3000.0,3.0,0.065,1100.0,sometimes,False,False,7200.0,15005.0,10000.0,"a wedding, a move or a big trip",102702.7027,less than,False,0.0
 ,7488.4098,90.0,2.0,0.2749,350.0,sometimes,False,False,8000.0,3000.0,6000.0,buying a home,78054.0541,about the same as,False,0.0
 ,17808.8328,27000.0,10.0,0.09,800.0,hardly ever,True,False,2005.0,0.0,5000.0,,112972.973,more than,True,0.0
 ,5446.9013,100.0,3.0,0.28,700.0,sometimes,False,False,4800.0,20400.0,15000.0,,150972.973,about the same as,False,10200.0
@@ -31,7 +31,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,2149.6419,500.0,4.0,0.15,300.0,sometimes,False,True,2080.0,1000.0,15000.0,helping your children,78054.0541,about the same as,False,0.0
 ,15088.0327,100.0,3.0,0.159,140.0,sometimes,False,False,39000.0,23200.0,20000.0,,164324.3243,less than,False,42200.0
 ,2305.2355,9730.0,7.0,0.2249,1850.0,hardly ever,True,True,26050.0,0.0,15000.0,,90378.3784,less than,False,11050.0
-,16435.6413,690.0,1.0,0.14,720.0,sometimes,False,False,6400.0,0.0,5000.0,home repairs,66756.7568,about the same as,False,0.0
+43,16435.6413,690.0,1.0,0.14,720.0,sometimes,False,False,6400.0,0.0,5000.0,home repairs,66756.7568,about the same as,False,0.0
 ,5443.8619,30000.0,2.0,0.24,0.0,sometimes,True,False,3000.0,196000.0,500000.0,your children's education,1071189.1892,about the same as,False,0.0
 ,3266.8841,32000.0,3.0,0.22,2600.0,hardly ever,True,False,1950.0,100.0,12000.0,your children's education,301945.946,more than,True,0.0
 ,10297.5345,23200.0,6.0,0.1799,1050.0,hardly ever,True,False,43605.0,15500.0,12000.0,,81135.1351,less than,False,47105.0
@@ -47,7 +47,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,2401.4748,17000.0,5.0,0.29,17000.0,hardly ever,False,False,12200.0,0.0,30000.0,health care,68810.8108,more than,False,0.0
 ,2009.8492,3500.0,4.0,0.089,600.0,hardly ever,True,True,71.0,0.0,10000.0,,34918.9189,more than,True,0.0
 ,2097.0634,1500.0,3.0,0.29,420.0,sometimes,False,False,5000.0,0.0,3000.0,,69837.8378,about the same as,True,2000.0
-,9736.2022,25000.0,5.0,0.13,2500.0,hardly ever,True,False,2470.0,8100.0,35000.0,buying a home,171513.5135,less than,False,0.0
+51,9736.2022,25000.0,5.0,0.13,2500.0,hardly ever,True,False,2470.0,8100.0,35000.0,buying a home,171513.5135,less than,False,0.0
 ,5956.9555,50.0,1.0,0.02,100.0,sometimes,False,False,0.0,0.0,2000.0,,35945.9459,less than,True,0.0
 ,1997.672,1100.0,8.0,0.09,6100.0,sometimes,False,False,10000.0,320550.0,102000.0,your children's education,750756.7568,less than,False,0.0
 ,5758.3857,500.0,4.0,0.22,900.0,sometimes,False,False,9000.0,3000.0,80000.0,,236216.2162,less than,True,0.0
@@ -89,7 +89,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,13282.6673,3900.0,2.0,0.11,0.0,sometimes,True,True,3650.0,280.0,5200.0,,77027.027,less than,False,0.0
 ,2336.6767,2200.0,3.0,0.15,200.0,hardly ever,True,False,500.0,0.0,5000.0,,25675.6757,less than,False,0.0
 ,3250.014,9000.0,5.0,0.1524,0.0,hardly ever,True,True,200.0,200.0,5000.0,,14378.3784,less than,True,0.0
-,7910.398,480.0,1.0,0.1549,0.0,hardly ever,True,False,790.0,1000.0,450.0,health care,46216.2162,less than,False,0.0
+33,7910.398,480.0,1.0,0.1549,0.0,hardly ever,True,False,790.0,1000.0,450.0,health care,46216.2162,less than,False,0.0
 ,2220.9926,1300.0,1.0,0.1999,0.0,hardly ever,True,False,3000.0,5300.0,10000.0,your children's education,93459.4595,less than,False,0.0
 ,12532.6876,5000.0,2.0,0.26,0.0,hardly ever,True,False,0.0,20.0,5000.0,,44162.1622,less than,False,0.0
 ,2698.1076,300.0,1.0,0.29,200.0,sometimes,False,False,20.0,0.0,5000.0,,33891.8919,about the same as,False,0.0
@@ -99,7 +99,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,3782.3209,6000.0,2.0,0.1,3000.0,hardly ever,True,False,7000.0,2000.0,5000.0,,293729.7297,less than,False,4000.0
 ,9637.2593,29000.0,2.0,0.23,570.0,hardly ever,True,True,2000.0,100.0,30000.0,,38000.0,more than,True,0.0
 ,3979.2937,10000.0,3.0,0.25,500.0,sometimes,False,False,13400.0,5020.0,15000.0,your children's education,77027.027,about the same as,False,0.0
-,16591.7154,2000.0,3.0,0.22,400.0,hardly ever,True,False,12310.0,0.0,4000.0,,156108.1081,less than,False,8310.0
+40,16591.7154,2000.0,3.0,0.22,400.0,hardly ever,True,False,12310.0,0.0,4000.0,,156108.1081,less than,False,8310.0
 ,9154.8009,4000.0,2.0,0.22,0.0,sometimes,True,False,0.0,46500.0,20000.0,,179729.7297,less than,False,26500.0
 ,2276.1964,5000.0,2.0,0.22,3000.0,hardly ever,True,True,0.0,2000.0,5000.0,,47243.2432,less than,False,0.0
 ,14449.6337,5000.0,5.0,0.25,1500.0,sometimes,False,False,2000.0,10000.0,10000.0,,71891.8919,less than,False,2000.0
@@ -110,7 +110,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,3888.4978,1200.0,2.0,0.14,80.0,hardly ever,True,False,30.0,0.0,1000.0,living costs,35945.9459,more than,False,0.0
 ,10796.4106,6000.0,5.0,0.2,1000.0,sometimes,False,False,1530.0,7000.0,10000.0,,120162.1622,more than,False,0.0
 ,9266.0069,800.0,2.0,0.21,1900.0,hardly ever,False,False,3000.0,7000.0,10000.0,your children's education,123243.2432,less than,False,0.0
-,13387.5067,47000.0,5.0,0.23,1500.0,sometimes,False,False,1700.0,0.0,40000.0,,307081.0811,about the same as,False,0.0
+52,13387.5067,47000.0,5.0,0.23,1500.0,sometimes,False,False,1700.0,0.0,40000.0,,307081.0811,about the same as,False,0.0
 ,22219.46,7800.0,2.0,0.21,0.0,hardly ever,True,False,100.0,0.0,8000.0,,25675.6757,about the same as,False,0.0
 ,4605.438,900.0,2.0,0.29,30.0,hardly ever,True,True,100.0,0.0,1000.0,,57513.5135,more than,False,0.0
 ,16541.7315,1900.0,2.0,0.25,160.0,hardly ever,True,False,1900.0,0.0,6000.0,,54432.4324,more than,False,0.0
@@ -140,7 +140,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,4658.5538,11000.0,3.0,0.1925,200.0,hardly ever,True,True,0.0,105.0,12000.0,,61621.6216,about the same as,False,0.0
 ,2707.8696,36000.0,10.0,0.28,11000.0,hardly ever,True,False,7500.0,0.0,20000.0,,52378.3784,about the same as,True,0.0
 ,11834.5481,850.0,1.0,0.2749,200.0,hardly ever,True,False,10000.0,10100.0,10000.0,,118108.1081,less than,False,10100.0
-,16520.927,2200.0,2.0,0.27,550.0,sometimes,False,False,5020.0,2000.0,3000.0,,144810.8108,about the same as,False,4020.0
+56,16520.927,2200.0,2.0,0.27,550.0,sometimes,False,False,5020.0,2000.0,3000.0,,144810.8108,about the same as,False,4020.0
 ,8013.2784,200.0,4.0,0.069,200.0,sometimes,False,False,500.0,500.0,5000.0,,61621.6216,less than,False,0.0
 ,4164.6327,3400.0,6.0,0.035,900.0,sometimes,False,True,31000.0,1.0,50000.0,,133513.5135,more than,False,0.0
 ,2060.8281,1800.0,10.0,0.26,640.0,sometimes,False,False,2600.0,10100.0,4600.0,,182810.8108,about the same as,False,8100.0
@@ -187,7 +187,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,3494.6693,3700.0,3.0,0.1,150.0,hardly ever,True,False,11400.0,0.0,25000.0,,160216.2162,less than,False,0.0
 ,4528.8281,890.0,2.0,0.16,80.0,hardly ever,True,True,0.0,1.0,3000.0,,13351.3514,about the same as,False,0.0
 ,15562.9462,12000.0,3.0,0.2815,1500.0,sometimes,False,False,2500.0,4700.0,4000.0,,88324.3243,more than,False,3200.0
-,2335.9367,6000.0,4.0,0.24,790.0,hardly ever,True,True,600.0,0.0,5000.0,,42108.1081,about the same as,True,0.0
+47,2335.9367,6000.0,4.0,0.24,790.0,hardly ever,True,True,600.0,0.0,5000.0,,42108.1081,about the same as,True,0.0
 8,3186.3817,2500.0,2.0,0.19,700.0,sometimes,False,True,11.0,0.0,300.0,,34918.9189,more than,True,0.0
 1,18627.7149,41450.0,3.0,0.29,290.0,hardly ever,True,False,1470.0,180.0,970.0,,140702.7027,about the same as,True,680.0
 ,10902.4874,500.0,3.0,0.22,30.0,sometimes,True,False,21000.0,12000.0,750000.0,buying a home,160216.2162,less than,False,0.0
@@ -225,7 +225,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,3855.6819,4100.0,6.0,0.24,900.0,hardly ever,True,True,6000.0,200.0,10000.0,,184864.8649,about the same as,True,0.0
 ,4103.1365,9600.0,3.0,0.2999,970.0,sometimes,False,False,470.0,1700.0,42000.0,your children's education,83189.1892,about the same as,False,0.0
 30,6437.1224,20000.0,2.0,0.08,3000.0,hardly ever,True,False,10000.0,1000.0,10000.0,,102702.7027,less than,False,1000.0
-,2381.9419,500.0,1.0,0.29,1000.0,sometimes,False,False,500.0,600.0,100.0,your children's education,35945.9459,less than,False,0.0
+59,2381.9419,500.0,1.0,0.29,1000.0,sometimes,False,False,500.0,600.0,100.0,your children's education,35945.9459,less than,False,0.0
 ,11810.6922,8300.0,4.0,0.1849,300.0,hardly ever,True,False,300.0,0.0,1000.0,,42108.1081,more than,True,0.0
 ,16435.6365,2500.0,1.0,0.28,0.0,sometimes,True,False,3000.0,0.0,3000.0,,77027.027,less than,False,0.0
 ,12053.0504,7000.0,4.0,0.22,40.0,hardly ever,True,False,1010.0,1220.0,4400.0,buying a home,67783.7838,about the same as,True,0.0
@@ -316,7 +316,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,13186.4682,100.0,1.0,0.2,100.0,hardly ever,False,True,210.0,250.0,2000.0,,30810.8108,more than,True,0.0
 ,8063.2266,3400.0,2.0,0.24,150.0,hardly ever,True,False,1200.0,4400.0,5000.0,education,112972.973,less than,False,0.0
 ,2117.9014,100.0,4.0,0.2937,0.0,hardly ever,True,True,10.0,0.0,5000.0,,69837.8378,less than,False,0.0
-,13646.0678,13000.0,2.0,0.1374,90.0,hardly ever,True,False,5640.0,45600.0,10000.0,health care,170486.4865,more than,False,0.0
+37,13646.0678,13000.0,2.0,0.1374,90.0,hardly ever,True,False,5640.0,45600.0,10000.0,health care,170486.4865,more than,False,0.0
 ,2999.6514,1000.0,3.0,0.299,870.0,sometimes,False,True,240.0,580.0,20000.0,buying a home,54432.4324,about the same as,True,0.0
 ,3066.0946,4000.0,4.0,0.2,330.0,sometimes,False,True,19130.0,0.0,8000.0,your children's education,184864.8649,about the same as,True,0.0
 ,4164.6319,500.0,4.0,0.18,800.0,sometimes,False,True,400.0,5000.0,5000.0,,125297.2973,about the same as,True,400.0
@@ -385,7 +385,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,4692.0025,10000.0,6.0,0.28,300.0,sometimes,False,False,5000.0,45280.0,50000.0,,94486.4865,less than,False,280.0
 ,10260.32,500.0,1.0,0.28,0.0,sometimes,True,False,1000.0,0.0,5000.0,your children's education,52378.3784,about the same as,True,0.0
 ,3491.5738,18000.0,4.0,0.18,920.0,sometimes,False,True,2900.0,38010.0,107000.0,buying a home,60594.5946,about the same as,False,0.0
-,18126.2252,14000.0,3.0,0.3,370.0,sometimes,False,False,11000.0,17000.0,60000.0,buying a home,228000.0,about the same as,False,0.0
+55,18126.2252,14000.0,3.0,0.3,370.0,sometimes,False,False,11000.0,17000.0,60000.0,buying a home,228000.0,about the same as,False,0.0
 ,9768.1871,3300.0,7.0,0.2824,120.0,hardly ever,True,False,30.0,60.0,5000.0,,82162.1622,more than,True,0.0
 ,20865.5331,370.0,1.0,0.21,1070.0,sometimes,False,True,3000.0,12500.0,3000.0,,95513.5135,less than,False,12500.0
 25,10780.2835,16000.0,2.0,0.24,1000.0,sometimes,False,False,1500.0,300.0,30000.0,,69837.8378,more than,True,0.0
@@ -411,9 +411,9 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,1591.9316,1400.0,3.0,0.18,100.0,hardly ever,True,False,640.0,0.0,6400.0,,84216.2162,more than,True,0.0
 ,2231.5355,50.0,1.0,0.27,0.0,hardly ever,True,False,0.0,50.0,1000.0,,28756.7568,less than,False,0.0
 ,3128.5465,2700.0,2.0,0.039,1500.0,sometimes,False,False,8500.0,0.0,3500.0,,48270.2703,about the same as,True,5000.0
-,4856.0957,33000.0,2.0,0.275,400.0,hardly ever,True,True,190.0,0.0,9800.0,,62648.6486,more than,False,0.0
+41,4856.0957,33000.0,2.0,0.275,400.0,hardly ever,True,True,190.0,0.0,9800.0,,62648.6486,more than,False,0.0
 ,20562.1931,4500.0,1.0,0.2,500.0,hardly ever,True,False,5250.0,770.0,10000.0,buying a home,124270.2703,about the same as,False,0.0
-,5308.679,21000.0,3.0,0.35,500.0,hardly ever,True,True,7900.0,2000.0,2500.0,,97567.5676,less than,False,7400.0
+32,5308.679,21000.0,3.0,0.35,500.0,hardly ever,True,True,7900.0,2000.0,2500.0,,97567.5676,less than,False,7400.0
 ,1972.2629,75000.0,4.0,0.175,2500.0,hardly ever,True,False,5530.0,233130.0,50000.0,,306054.054,less than,False,188660.0
 ,4963.6344,9700.0,3.0,0.27,400.0,sometimes,False,True,1900.0,320.0,10000.0,,59567.5676,more than,True,0.0
 ,291.7193,7300.0,7.0,0.19,300.0,sometimes,False,False,2000.0,21900.0,40000.0,,112972.973,less than,True,0.0
@@ -488,7 +488,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,1974.5675,600.0,7.0,0.049,300.0,sometimes,False,False,6000.0,18000.0,20000.0,buying a home,154054.0541,less than,False,0.0
 ,8598.6775,2120.0,2.0,0.2949,20.0,hardly ever,True,True,4100.0,26700.0,5000.0,,86270.2703,about the same as,True,25800.0
 ,5127.0547,45000.0,6.0,0.27,7000.0,hardly ever,True,False,0.0,2400.0,10000.0,,102702.7027,about the same as,True,0.0
-,16397.966,10000.0,2.0,0.2099,200.0,sometimes,False,True,4400.0,21301.0,5000.0,,130432.4324,about the same as,True,20701.0
+35,16397.966,10000.0,2.0,0.2099,200.0,sometimes,False,True,4400.0,21301.0,5000.0,,130432.4324,about the same as,True,20701.0
 ,6650.6654,40000.0,10.0,0.18,1250.0,hardly ever,True,False,2100.0,40.0,25000.0,,163297.2973,less than,True,0.0
 ,12979.3055,1550.0,4.0,0.26,500.0,sometimes,False,False,3500.0,0.0,15000.0,,84216.2162,about the same as,False,0.0
 ,16076.0986,14000.0,3.0,0.29,400.0,hardly ever,True,False,5010.0,2000.0,3000.0,,84216.2162,about the same as,False,4010.0
@@ -535,7 +535,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,13384.0833,14000.0,5.0,0.26,1000.0,sometimes,False,False,5000.0,11000.0,30000.0,,123243.2432,more than,False,0.0
 ,15028.7103,8300.0,3.0,0.17,450.0,sometimes,False,False,980.0,7520.0,10000.0,,42108.1081,less than,False,0.0
 ,9811.6053,90.0,2.0,0.089,130.0,sometimes,False,False,550.0,0.0,11000.0,buying a home,82162.1622,about the same as,False,0.0
-,9137.7974,35000.0,5.0,0.2424,1000.0,hardly ever,True,False,1700.0,51.0,60000.0,,131459.4595,about the same as,False,0.0
+34,9137.7974,35000.0,5.0,0.2424,1000.0,hardly ever,True,False,1700.0,51.0,60000.0,,131459.4595,about the same as,False,0.0
 ,11252.2735,15000.0,2.0,0.24,680.0,sometimes,False,False,7700.0,500.0,10000.0,buying a home,164324.3243,more than,True,0.0
 ,9291.0178,710.0,2.0,0.29,170.0,hardly ever,True,False,91.0,151.0,1000.0,,29783.7838,more than,True,0.0
 ,9052.9274,10000.0,3.0,0.11,2000.0,hardly ever,True,False,68520.0,41800.0,25000.0,buying a home,148918.9189,less than,False,0.0
@@ -612,7 +612,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,11249.5041,3000.0,4.0,0.149,0.0,sometimes,True,True,2700.0,0.0,5000.0,,49297.2973,more than,True,0.0
 ,3499.7306,950.0,5.0,0.34,1160.0,sometimes,False,False,3500.0,0.0,5000.0,your children's education,112972.973,less than,False,0.0
 ,2755.2153,5000.0,3.0,0.2465,600.0,sometimes,False,False,2500.0,5000.0,5000.0,,51351.3514,about the same as,False,2500.0
-,5155.7873,1000.0,5.0,0.15,870.0,hardly ever,False,False,1500.0,12200.0,10000.0,,49297.2973,about the same as,False,3700.0
+39,5155.7873,1000.0,5.0,0.15,870.0,hardly ever,False,False,1500.0,12200.0,10000.0,,49297.2973,about the same as,False,3700.0
 ,2072.3707,14000.0,4.0,0.17,2000.0,hardly ever,True,False,10000.0,20000.0,100000.0,your children's education,191027.027,about the same as,False,0.0
 ,7941.3696,50.0,2.0,0.27,40.0,sometimes,False,False,0.0,200.0,800.0,,36972.973,more than,False,0.0
 ,5327.7254,290.0,1.0,0.21,0.0,sometimes,True,True,600.0,0.0,10000.0,,82162.1622,less than,True,0.0
@@ -638,7 +638,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,5064.1715,50000.0,10.0,0.119,6000.0,hardly ever,True,False,2100.0,0.0,10000.0,helping your parents,66756.7568,about the same as,False,0.0
 ,2913.7974,5500.0,2.0,0.2699,300.0,sometimes,False,False,620.0,0.0,15000.0,,78054.0541,about the same as,False,0.0
 ,5806.548,11000.0,3.0,0.24,4000.0,hardly ever,True,False,7100.0,4300.0,5000.0,,238270.2703,less than,False,6400.0
-,4274.4802,10700.0,4.0,0.24,0.0,hardly ever,True,True,4500.0,0.0,12000.0,,123243.2432,about the same as,True,0.0
+48,4274.4802,10700.0,4.0,0.24,0.0,hardly ever,True,True,4500.0,0.0,12000.0,,123243.2432,about the same as,True,0.0
 ,2705.3046,100.0,2.0,0.24,60.0,hardly ever,True,False,100.0,0.0,10000.0,,20540.5405,less than,False,0.0
 ,4650.6753,7100.0,2.0,0.18,0.0,hardly ever,True,False,8500.0,110.0,1000.0,,141729.7297,less than,True,7610.0
 ,13965.491,15100.0,6.0,0.232,400.0,hardly ever,True,False,10500.0,16800.0,15000.0,paying off debt,143783.7838,about the same as,False,0.0
@@ -672,7 +672,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,9048.2012,1100.0,7.0,0.3,700.0,sometimes,False,False,6000.0,0.0,50000.0,,63675.6757,more than,True,0.0
 ,4589.4716,3000.0,2.0,0.2224,900.0,hardly ever,True,False,1600.0,0.0,15000.0,,55459.4595,about the same as,False,0.0
 ,7071.8811,1600.0,1.0,0.28,150.0,hardly ever,True,True,20.0,70.0,10000.0,buying a home,67783.7838,about the same as,True,0.0
-,18895.1451,5300.0,3.0,0.26,400.0,hardly ever,True,False,380.0,390.0,1000.0,health care,66756.7568,about the same as,False,0.0
+38,18895.1451,5300.0,3.0,0.26,400.0,hardly ever,True,False,380.0,390.0,1000.0,health care,66756.7568,about the same as,False,0.0
 ,18895.2765,15800.0,4.0,0.12,400.0,hardly ever,True,False,500.0,5.0,10000.0,,21567.5676,more than,False,0.0
 ,2131.481,5000.0,2.0,0.15,300.0,sometimes,False,True,3500.0,20300.0,40000.0,buying a home,109891.8919,about the same as,True,0.0
 ,3240.5346,200.0,9.0,0.27,400.0,sometimes,False,False,7600.0,0.0,20000.0,,133513.5135,about the same as,False,0.0
@@ -698,7 +698,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,3699.1869,10000.0,3.0,0.23,200.0,hardly ever,True,False,150.0,1400.0,10000.0,a car,73945.9459,about the same as,True,0.0
 ,2924.1188,1000.0,2.0,0.15,200.0,hardly ever,True,True,11.0,1.0,5000.0,buying a home,64702.7027,about the same as,True,0.0
 ,20971.6572,17000.0,3.0,0.29,250.0,sometimes,False,False,17500.0,5000.0,5000.0,a car,37383.7838,about the same as,True,0.0
-,4305.6709,3700.0,1.0,0.24,600.0,hardly ever,True,True,0.0,200.0,3000.0,,102702.7027,more than,False,0.0
+57,4305.6709,3700.0,1.0,0.24,600.0,hardly ever,True,True,0.0,200.0,3000.0,,102702.7027,more than,False,0.0
 9,9910.448,37000.0,3.0,0.2599,4000.0,hardly ever,True,False,10000.0,10630.0,25000.0,,139675.6757,about the same as,False,0.0
 ,13744.238,15000.0,4.0,0.2024,300.0,hardly ever,True,False,11000.0,27000.0,15000.0,helping family,94486.4865,less than,False,0.0
 ,4305.6695,1300.0,1.0,0.05,380.0,sometimes,False,False,0.0,500.0,17000.0,,71891.8919,about the same as,False,0.0
@@ -758,7 +758,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,13304.7625,2800.0,2.0,0.1884,0.0,hardly ever,True,False,1700.0,15500.0,11000.0,,101675.6757,more than,False,6200.0
 ,2158.5006,18000.0,7.0,0.28,520.0,hardly ever,True,False,350.0,1325.0,10000.0,,52378.3784,more than,False,0.0
 ,2592.2617,250.0,1.0,0.035,670.0,hardly ever,False,True,280.0,720.0,10000.0,,35945.9459,more than,False,0.0
-,4274.4832,19000.0,6.0,0.275,1800.0,hardly ever,True,False,5000.0,350.0,7000.0,,77027.027,about the same as,False,0.0
+36,4274.4832,19000.0,6.0,0.275,1800.0,hardly ever,True,False,5000.0,350.0,7000.0,,77027.027,about the same as,False,0.0
 ,2969.2422,2000.0,4.0,0.2,1000.0,hardly ever,True,False,630.0,0.0,20000.0,a relative's health care,59567.5676,less than,False,0.0
 ,5898.0693,8000.0,4.0,0.19,1000.0,hardly ever,True,False,0.0,24000.0,15000.0,"a wedding, a move or a big trip",184864.8649,about the same as,False,0.0
 ,8728.2548,310.0,3.0,0.069,70.0,hardly ever,True,True,4670.0,5000.0,7000.0,,44162.1622,less than,True,2670.0
@@ -774,13 +774,13 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,5612.0664,5000.0,4.0,0.2999,3500.0,sometimes,False,False,17400.0,1080.0,100000.0,,0.0,more than,False,0.0
 ,11739.8636,10000.0,5.0,0.14,0.0,hardly ever,True,False,3900.0,30.0,20000.0,buying a home,130432.4324,less than,False,0.0
 ,4577.9967,400.0,1.0,0.24,700.0,sometimes,False,False,2400.0,140.0,10000.0,,31837.8378,more than,True,0.0
-,10579.7457,6100.0,6.0,0.28,210.0,hardly ever,True,False,1000.0,1400.0,3000.0,buying a home,84216.2162,less than,False,0.0
+49,10579.7457,6100.0,6.0,0.28,210.0,hardly ever,True,False,1000.0,1400.0,3000.0,buying a home,84216.2162,less than,False,0.0
 ,27075.4656,250.0,1.0,0.27,0.0,hardly ever,True,False,0.0,10.0,1000.0,,25675.6757,less than,False,0.0
 ,20334.6566,14000.0,7.0,0.0398,3000.0,hardly ever,True,True,6670.0,12050.0,12000.0,education,210540.5405,about the same as,True,0.0
-,22760.1519,30.0,1.0,0.12,750.0,sometimes,False,False,805.0,405.0,2000.0,buying a home,59567.5676,about the same as,False,0.0
+46,22760.1519,30.0,1.0,0.12,750.0,sometimes,False,False,805.0,405.0,2000.0,buying a home,59567.5676,about the same as,False,0.0
 ,2233.1047,1300.0,3.0,0.22,0.0,hardly ever,True,False,2100.0,1200.0,5000.0,a car,105783.7838,about the same as,False,0.0
 ,17290.1039,1700.0,5.0,0.3699,390.0,hardly ever,True,False,1300.0,180.0,7000.0,,38000.0,about the same as,True,0.0
-,10326.947,5500.0,2.0,0.18,1200.0,hardly ever,True,False,1800.0,28240.0,10000.0,,112972.973,more than,True,20040.0
+60,10326.947,5500.0,2.0,0.18,1200.0,hardly ever,True,False,1800.0,28240.0,10000.0,,112972.973,more than,True,20040.0
 ,2335.9355,410.0,1.0,0.27,60.0,sometimes,False,True,400.0,0.0,2500.0,,35945.9459,less than,False,0.0
 ,13995.3426,6200.0,5.0,0.2,380.0,sometimes,False,False,250.0,200.0,5000.0,,92432.4324,less than,False,0.0
 ,1908.7253,250.0,1.0,0.04,80.0,sometimes,False,False,1750.0,0.0,30000.0,buying a home,61621.6216,more than,True,0.0
@@ -801,7 +801,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,4197.2733,2800.0,3.0,0.28,30.0,sometimes,False,False,300.0,0.0,3000.0,buying a home,51351.3514,about the same as,True,0.0
 ,2221.9307,4600.0,1.0,0.2024,2300.0,hardly ever,True,False,45000.0,94570.0,50000.0,health care,246486.4865,about the same as,False,0.0
 ,2030.5282,40000.0,3.0,0.2,10000.0,sometimes,False,False,0.0,3000.0,100000.0,home repairs,959243.2432,about the same as,False,0.0
-,4231.4566,6000.0,8.0,0.3,50.0,sometimes,True,False,2690.0,940.0,10000.0,a relative's health care,123243.2432,more than,True,0.0
+45,4231.4566,6000.0,8.0,0.3,50.0,sometimes,True,False,2690.0,940.0,10000.0,a relative's health care,123243.2432,more than,True,0.0
 ,3934.7604,8600.0,5.0,0.12,1050.0,hardly ever,True,False,20200.0,9000.0,30000.0,"a wedding, a move or a big trip",230054.0541,less than,False,0.0
 ,3445.757,2200.0,3.0,0.29,1200.0,sometimes,False,False,5300.0,700.0,10000.0,,36972.973,about the same as,False,0.0
 ,10560.7019,2050.0,5.0,0.2,1100.0,sometimes,False,False,15000.0,0.0,10000.0,,52378.3784,less than,True,5000.0
@@ -863,7 +863,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,1906.2189,50000.0,10.0,0.23,4210.0,sometimes,False,False,40000.0,25000.0,250000.0,,1417297.2973,less than,True,0.0
 ,14304.6623,10000.0,4.0,0.19,450.0,sometimes,False,True,2200.0,2800.0,10000.0,,69837.8378,about the same as,False,0.0
 ,2770.1531,11000.0,2.0,0.16,600.0,hardly ever,True,False,13000.0,43000.0,60000.0,home repairs,149945.9459,less than,False,0.0
-,19190.2938,3000.0,1.0,0.22,0.0,hardly ever,True,True,7100.0,0.0,5000.0,your children's education,155081.0811,less than,False,0.0
+54,19190.2938,3000.0,1.0,0.22,0.0,hardly ever,True,True,7100.0,0.0,5000.0,your children's education,155081.0811,less than,False,0.0
 ,6312.0001,5100.0,3.0,0.19,0.0,sometimes,True,False,5500.0,12700.0,10000.0,,154054.0541,less than,False,8200.0
 ,17110.6182,8000.0,1.0,0.21,0.0,hardly ever,True,True,2500.0,400.0,10000.0,,25675.6757,about the same as,True,0.0
 ,18764.3598,12000.0,5.0,0.24,1000.0,hardly ever,True,False,200.0,0.0,500.0,,61621.6216,more than,True,0.0
@@ -965,7 +965,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,15348.0653,5100.0,4.0,0.24,80.0,hardly ever,True,True,450.0,10.0,9700.0,,42108.1081,more than,True,0.0
 ,16851.8718,250.0,1.0,0.18,50.0,hardly ever,True,False,130.0,30.0,1000.0,,12324.3243,about the same as,True,0.0
 ,2233.1052,10000.0,5.0,0.2474,200.0,sometimes,False,True,2700.0,7250.0,5000.0,,78054.0541,less than,False,4950.0
-,11894.4904,25400.0,6.0,0.249,0.0,hardly ever,True,False,1200.0,5600.0,5500.0,,107837.8378,about the same as,False,1300.0
+42,11894.4904,25400.0,6.0,0.249,0.0,hardly ever,True,False,1200.0,5600.0,5500.0,,107837.8378,about the same as,False,1300.0
 ,5396.7585,18000.0,8.0,0.2605,500.0,hardly ever,True,False,6900.0,13020.0,10000.0,,92432.4324,about the same as,False,9920.0
 ,4164.6318,4300.0,3.0,0.25,0.0,sometimes,True,False,0.0,11511.0,10000.0,your children's education,112972.973,more than,False,0.0
 ,11880.1434,12000.0,1.0,0.29,1500.0,sometimes,False,True,200.0,0.0,16000.0,,14378.3784,more than,True,0.0
@@ -978,7 +978,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,12532.6893,4000.0,5.0,0.2799,100.0,sometimes,False,False,1120.0,120.0,5000.0,,88324.3243,about the same as,False,0.0
 ,10416.0896,1000.0,1.0,0.299,1800.0,sometimes,False,False,3020.0,2100.0,10000.0,,20540.5405,less than,False,0.0
 ,11868.0685,3200.0,2.0,0.12,300.0,hardly ever,True,False,1000.0,160.0,5000.0,,73945.9459,about the same as,False,0.0
-,1929.8213,1200.0,2.0,0.1999,100.0,hardly ever,True,True,280.0,70.0,10000.0,,61621.6216,more than,True,0.0
+50,1929.8213,1200.0,2.0,0.1999,100.0,hardly ever,True,True,280.0,70.0,10000.0,,61621.6216,more than,True,0.0
 ,2752.0239,3500.0,2.0,0.24,0.0,hardly ever,True,True,2540.0,300.0,10000.0,,43135.1351,more than,False,0.0
 ,4503.8246,2000.0,5.0,0.22,0.0,hardly ever,True,False,7100.0,800.0,15000.0,,135567.5676,about the same as,False,0.0
 ,3991.3743,38700.0,10.0,0.35,940.0,sometimes,False,True,1900.0,10.0,5000.0,,79081.0811,more than,True,0.0
@@ -996,7 +996,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,4690.2233,210.0,2.0,0.1,440.0,hardly ever,False,False,700.0,3550.0,2000.0,,61621.6216,about the same as,False,2250.0
 ,2653.1307,2000.0,2.0,0.18,1800.0,sometimes,False,False,1500.0,780.0,30000.0,,31837.8378,about the same as,True,0.0
 ,13156.2291,13000.0,4.0,0.24,650.0,hardly ever,True,False,1500.0,1500.0,5000.0,your children's education,160421.6216,more than,False,0.0
-,14145.9175,10000.0,3.0,0.25,1000.0,hardly ever,True,True,4200.0,3200.0,60000.0,,130432.4324,about the same as,False,0.0
+58,14145.9175,10000.0,3.0,0.25,1000.0,hardly ever,True,True,4200.0,3200.0,60000.0,,130432.4324,about the same as,False,0.0
 ,18109.8236,10000.0,2.0,0.26,0.0,hardly ever,True,False,0.0,19200.0,10000.0,,154054.0541,less than,False,9200.0
 ,5698.3746,17320.0,4.0,0.1799,950.0,hardly ever,True,False,3200.0,8401.0,30000.0,,98594.5946,more than,True,0.0
 ,18257.1785,300.0,1.0,0.25,40.0,sometimes,False,True,0.0,1100.0,1000.0,,30810.8108,about the same as,True,100.0
@@ -1025,7 +1025,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,21843.8766,6500.0,6.0,0.25,750.0,sometimes,False,False,1.0,100.0,24000.0,,43135.1351,more than,False,0.0
 ,3775.1236,2600.0,3.0,0.12,0.0,hardly ever,True,False,200.0,300.0,10000.0,,14378.3784,about the same as,False,0.0
 ,13056.06,900.0,2.0,0.3,100.0,hardly ever,True,False,1700.0,0.0,1000.0,,22594.5946,about the same as,False,700.0
-,13186.4556,120000.0,10.0,0.3,400.0,hardly ever,True,True,23000.0,720.0,15000.0,,148918.9189,about the same as,True,8720.0
+44,13186.4556,120000.0,10.0,0.3,400.0,hardly ever,True,True,23000.0,720.0,15000.0,,148918.9189,about the same as,True,8720.0
 ,4274.4813,6300.0,2.0,0.2924,300.0,sometimes,False,False,2900.0,51.0,870.0,,154054.0541,less than,False,2081.0
 ,3738.7579,11100.0,5.0,0.199,370.0,hardly ever,True,True,76.0,10.0,50000.0,,112972.973,more than,True,0.0
 ,2773.5884,2500.0,4.0,0.09,0.0,sometimes,True,False,450.0,300.0,3000.0,buying a home,61621.6216,less than,False,0.0
@@ -1039,7 +1039,7 @@ family,weight,owed,cards,rate,spend,pays_in_full,pays_minimum,missed_a_card_paym
 ,3889.5825,3200.0,1.0,0.19,40.0,hardly ever,True,True,640.0,870.0,23000.0,,31837.8378,about the same as,True,0.0
 ,3011.5444,7000.0,1.0,0.22,500.0,hardly ever,True,False,9000.0,23000.0,25000.0,,157135.1351,less than,False,7000.0
 ,18109.8236,1200.0,3.0,0.18,3000.0,sometimes,False,False,6000.0,3800.0,10000.0,,236216.2162,less than,False,0.0
-,5064.1699,1440.0,1.0,0.2724,0.0,hardly ever,True,True,1000.0,0.0,10000.0,,78054.0541,more than,True,0.0
+53,5064.1699,1440.0,1.0,0.2724,0.0,hardly ever,True,True,1000.0,0.0,10000.0,,78054.0541,more than,True,0.0
 ,15328.4228,11300.0,3.0,0.23,800.0,hardly ever,True,False,1500.0,1400.0,20000.0,health care,111945.9459,about the same as,False,0.0
 ,9112.9184,550.0,1.0,0.25,30.0,hardly ever,True,False,400.0,3000.0,10000.0,,57513.5135,about the same as,False,0.0
 ,4123.0236,700.0,8.0,0.23,350.0,sometimes,False,False,16000.0,5900.0,5000.0,,56486.4865,less than,False,16900.0

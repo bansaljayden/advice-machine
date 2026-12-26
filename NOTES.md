@@ -32,6 +32,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] z. Our adviser is built from ten typical people. Does one built from real families do better? Yes, by a lot.
 - [ ] aa. Give today's assistants the question path that the real families taught us. Do they get better with families it wasn't built from?
 - [ ] bb. The same with the card record and our sums. The rules for both are in the log.
+- [ ] cc. Which part of the path helps: knowing what each fix needs, or the order of the questions?
+- [ ] dd. aa again with thirty new families. The rules for both are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -965,6 +967,8 @@ It beats the ten-person adviser every time, though by only a little in two rows.
 
 The survey can check part of this. It asks whether people who applied for any kind of credit in the past year got it. Of the 573 families my rule counts as approvable, 55% applied and got all of it, 3% got less than they asked for, and the rest didn't apply. But of the 179 families it leaves out only because of a missed payment, 59% also applied and got all of it. So the row where a missed payment doesn't rule out a lower rate may be closer to the truth than my rule. (That's any kind of credit, though, not a lower-rate card in particular.)
 
+Which question comes first depends on the rules too. With mine it's the missed payment, and opening with anything else costs at least $19 a year more. With the other seven it's whether they spend less than they make (three times), a missed payment (twice), being turned down for credit, or how much they owe. In all eight, the first question is about which fixes are open to the person, or how big the debt is. It's never about savings, or how often they pay in full.
+
 - People misremember. If 10% of the answers are wrong it loses $356, and at 20% it's $427. At 30% it does no better than the ten-person adviser with honest answers.
 - It takes a lot of families. Built from 50 it loses $546, from 100 $413, from 200 $337 and from 400 $279.
 
@@ -989,3 +993,23 @@ The thirty families, the player, the grades and the dollars are the same as in y
 3. With the card record and nothing else, each loses at least a quarter less than it did in the plain chats.
 4. With the record, the sums and the path, each loses less than half of what it loses with the record alone.
 5. With the sums and the path, fewer than 30% leave early.
+
+### 2026-12-26. Rules for cc and dd, written before any of it ran
+
+aa's first grades are in. With the path, the two assistants lose $172 and $176 a year on the thirty families. Talking normally they lose $733 and $871, and with our list $689 and $806. That's a big jump, so these two tests try to break it.
+
+**cc. Which part of the path does the work?** The path holds two things: what each fix needs (a lower rate needs a clean year, say), and which questions to ask, in what order. The first comes from my rules, and the same rules do the scoring. So a new version gets only that: a list of what each fix needs, and the same instructions on how to talk. It has no path. The families, player and grades are the same as in aa. 1a and 1b, 60 talks.
+
+**dd. Thirty new families.** They're drawn the same way from the other 1,043 (`evidence/families.py`, numbers 31 to 60). The path is built again without them, from the 1,013 families in neither group. 1a and 1b talk normally or get the path, 120 talks. One of the new families owes $120,000 at 30% and loses $25,054 a year, 41% of its whole group's loss. Only about 0.3% of families lose over $20,000. So the main number leaves out the family with the biggest loss, in both groups of thirty. The full average gets reported too.
+
+| Without the biggest loss | First thirty | New thirty |
+|---|---:|---:|
+| No adviser | $746 | $1,241 |
+| The path itself, with the survey's answers | $165 | $210 |
+
+**Predictions.**
+
+1. cc: knowing only what each fix needs, both assistants lose less than with our list and more than with the path.
+2. cc: it gets them at least half of the way from talking normally to the path (under $452 for 1a and $523 for 1b).
+3. dd: with the path, each assistant loses less than half of what it loses talking normally.
+4. dd: with the path, each one fixes at least 60% of what the new families lose without an adviser.

@@ -1,6 +1,7 @@
-"""Thirty real families with credit card debt, for testing advice on people the
-model wasn't built around. Writes assistants/families.csv, and card_families.csv
-with everyone they were drawn from.
+"""Real families with credit card debt, for testing advice on people the model
+wasn't built around. Writes assistants/families.csv, and card_families.csv with
+everyone they were drawn from. Families 1 to 30 are the first draw. 31 to 60 were
+drawn later, from the rest, to repeat a test.
 
 They come from the Federal Reserve's 2025 Survey of Consumer Finances, a public
 file with no names in it. Families are drawn at random by survey weight, from
@@ -41,7 +42,7 @@ from mistakes import ADVICE, GRACE, Person, payoff_payment, yearly_cost  # noqa:
 OUT = os.path.join(HERE, "assistants", "families.csv")
 EVERYONE = os.path.join(HERE, "card_families.csv")
 LEFT_OUT = ("on_store_cards", "car_loans", "student_loans", "other_loans", "mortgage_payment", "rent")
-FAMILIES, SEED = 30, 2026
+DRAWS = ((30, 2026), (30, 2027))   # families, seed
 MISSED = [f"x250{i:02d}" for i in range(8, 15)]
 KINDS = {1: "your children's education", 2: "education", 3: "health care", 4: "a relative's health care",
          5: "medical costs", 11: "retirement", 12: "helping your children", 13: "helping your parents",
@@ -155,7 +156,10 @@ def save(path, rows):
 
 def main(full_path, summary_path):
     d = load(full_path, summary_path)
-    pick = list(np.random.default_rng(SEED).choice(len(d), FAMILIES, replace=False, p=(d.WGT / d.WGT.sum()).values))
+    pick = []
+    for many, seed in DRAWS:
+        w = d.WGT.where(~np.isin(np.arange(len(d)), pick), 0)
+        pick += list(np.random.default_rng(seed).choice(len(d), many, replace=False, p=(w / w.sum()).values))
     everyone = [{k: tidy(v) for k, v in family(d.iloc[i]).items()} for i in range(len(d))]
     drawn = []
     for n, i in enumerate(pick, 1):
