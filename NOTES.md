@@ -36,6 +36,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] dd. aa again with thirty new families. The rules for both are in the log.
 - [ ] ee. What does the customer take away from a chat? The scoring assumes it's the one main thing the assistant said. The rules are in the log.
 - [ ] ff. What if the family has a reason to say no to the best fix? Does the path still help, and is it worth asking? The rules are in the log.
+- [ ] gg. What if people don't do what they're told? The best fixes are the hard ones.
+- [ ] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. The rules for both are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1059,3 +1061,25 @@ Three versions, 1a and 1b, 156 chats:
 1. The path still helps: with it, each assistant loses less than two thirds of what it loses talking normally.
 2. The extra question cuts that by less than 20%, because people already say no when they hear the advice.
 3. The path saves a smaller share of the money than it did in aa, for both assistants.
+
+### 2026-12-26. Rules for gg and hh, written before any of it ran
+
+Two of the language models read all the results so far and were asked what a skeptic would attack first. Both gave the same answer: the families do whatever they're told, and the best fixes are the hard ones. Both also said that the rules that plan the path are the rules that keep the score. (Their other points were leaving, doing only one thing, and wrong answers. y, ee and z already test those.)
+
+**gg. What if people don't do it?** This needs no new chats. A new card, a debt plan and the three-year amount take an application or years of effort, so they count as hard. Everything else counts as easy. That favors talking normally, because its usual tip is an easy one. If someone doesn't do the fix, nothing changes for them.
+
+- Easy fixes always get done. Hard ones get done less and less often. When is the path's lead over talking normally gone? This uses the 240 chats of y, aa and dd.
+- The adviser from z plans again, knowing how often each fix gets done. The numbers come from published studies, and they go in this log before the result does. Does the path change, and what is that worth?
+
+**hh. Is it the asking or the picking?** The assistant gets a family's whole fact sheet at once, with no chat. It picks the one change that would save the family the most over the next three years, counting only what the family could really do. It's the same list of changes as in ee, without "something else", in a random order. 1a and 1b do this twice for all sixty families, and once more with the list from cc of what each fix needs. 360 questions.
+
+If its picks are good, the assistants already know enough, and what goes wrong is the chat. The picks are also a way to keep score without my rules: does a chat end on the advice the assistant itself would give if it knew everything?
+
+**Predictions.**
+
+1. gg: the path keeps its lead until the hard fixes get done less than a third as often as the easy ones, for both assistants and both groups of families.
+2. gg: with the published numbers, the path still loses less than talking normally, for both assistants.
+3. gg: the adviser that knows those numbers starts with a different question and loses at least 10% less.
+4. hh: with every fact in hand, each assistant's pick loses less than half of what its normal chats lose at the end.
+5. hh: by the assistant's own pick, its chats with the path end right more often than its normal chats, by at least 20 points.
+6. hh: knowing what each fix needs cuts the loss from its picks by at least half.
