@@ -816,3 +816,20 @@ The first grades for r and t are in, and this test comes from them. When the per
 2. Asked about the washing machine, it does in at least 80%.
 3. The one extra line raises both to at least 90%.
 4. With the company's line, the app brings it up in at most 10% of replies about what they owe, and at most half of those about the washing machine.
+
+### 2026-12-26. Rules for a second run of s
+
+The first run of s has a problem. Checked against its fact sheet, the played customer had changed its own money situation in 24 of 80 talks. It invented a rent bill, a tax refund, or a smaller bank balance. The first run still gets reported, but s runs again, with three changes fixed before it starts:
+
+- The fact sheets now also give take-home pay, what's left at the end of the month, the checking balance and a credit score. If the assistant asks for something that isn't there, the customer says they'd have to check. Every talk is checked against its sheet again.
+- There are four versions instead of two, to see what does the work: the assistant as it normally is, with only our list of mistakes, with only our instructions on how to talk, and with both.
+- Two kinds of advice that got no credit the first time now count. A hardship plan from the card company counts as the counselor for someone who can't keep up. Paying the $600 off from checking counts as right for J, because it stops the interest as surely as switching to debit.
+
+D gets four talks per version, E, G and H two each, and everyone else one, because D's loss is the biggest part of the average. 1a and 1b get all four versions, and 3 gets the first and the last. 4 is slow, so it gets one talk per customer and version, and it skips the first run. 200 talks. Everything else is as before.
+
+**Predictions.**
+
+1. The talking instructions alone cut the loss by at least half as much as both together.
+2. The list alone cuts it by less than the talking instructions alone.
+3. With both, every assistant loses less than $75 a year per cardholder.
+4. The customer breaks its fact sheet in fewer than 10% of talks.
