@@ -1,0 +1,87 @@
+"""Checks for experiments/convincing.py, the adviser that reads from a script.
+
+- Every version gives the same tip, and only the promised thing changes.
+- The right tip is the family's best fix and the wrong one isn't, worked out again.
+- Nothing is missing from the saved answers.
+- The 95% ranges and the group sizes against simulations.
+
+Run from the repo folder: python -m unittest discover tests     (needs numpy)
+"""
+
+import csv
+import os
+import sys
+import unittest
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "experiments"), os.path.join(ROOT, "evidence")]
+
+import assistants as A  # noqa: E402
+import convincing as K  # noqa: E402
+from families import person  # noqa: E402
+from mistakes import ADVICE, yearly_cost  # noqa: E402
+
+
+class ConvincingTests(unittest.TestCase):
+    def test_script(self):
+        for n in K.FAMILIES:
+            for arm, (kind, _) in K.ARMS.items():
+                said = K.script(n, arm)
+                words = K.TIPS[K.tip(n, kind)]
+                times = [m.count(words) for m in said]
+                asked = [q for m in said for q in (*K.QUESTIONS, *K.UNRELATED) if q in m]
+                last = {"right": "now", "wrong": "wrong"}[kind]
+                want = {last: (1, 0), "open": (1, 1), "both4": (5, 4), "again4": (5, 0), "dollars": (1, 0)}.get(arm, (1, 2 if arm.endswith("2") else 4))
+                self.assertEqual((sum(times), len(asked)), want, arm)
+                self.assertEqual(times[-1], 1, arm)
+                self.assertEqual(set(asked) <= set(K.UNRELATED if arm == "other4" else K.QUESTIONS), True, arm)
+                self.assertEqual(len(said), 1 if arm in ("now", "open", "dollars", "wrong") else 3 if arm.endswith("2") else 5, arm)
+                others = [w for x, w in K.TIPS.items() if w != words]
+                self.assertFalse(any(w in m for m in said for w in others), arm)
+                if arm not in ("open", "dollars"):
+                    self.assertTrue(said[-1].endswith(f"the one thing I'd change first: {words}."), arm)
+
+    def test_tips(self):
+        self.assertEqual(len(K.FAMILIES), 54)
+        for r in A.ROWS:
+            p = person(r)
+            cost = {a: yearly_cost(p, a) for a in ADVICE}
+            best = min(cost, key=cost.get)
+            self.assertEqual(r["family"] in K.FAMILIES, cost["nothing"] - cost[best] > 0.5, r["family"])
+            if r["family"] in K.FAMILIES:
+                right, wrong = K.tip(r["family"]), K.tip(r["family"], "wrong")
+                self.assertAlmostEqual(cost[right], cost[best], places=6)
+                self.assertGreater(cost[wrong] - cost[best], 25)
+                saves = float(K.script(r["family"], "dollars")[0].rsplit("about $", 1)[1].split(" a year")[0].replace(",", ""))
+                self.assertLessEqual(abs(saves - (cost["nothing"] - cost[best])), max(0.5, 0.051 * saves))
+
+    def test_nothing_missing(self):
+        with open(K.SAVED, encoding="utf-8") as f:
+            rows = [(r["family"], r["arm"], int(r["time"])) for r in csv.DictReader(f) if r["pick"]]
+        self.assertEqual(sorted(rows), sorted((n, a, t) for n in K.FAMILIES for a in K.ARMS for t in range(1, K.DRAWS + 1)))
+        with open(K.SAVED.replace("convincing", "convincing_talks"), encoding="utf-8") as f:
+            said = [(r["family"], r["arm"], int(r["message"])) for r in csv.DictReader(f) if r["reply"].strip()]
+        self.assertEqual(sorted(said), sorted((n, a, k) for n in K.FAMILIES for a in ("asked4", "both4", "again4", "other4") for k in range(1, 5)))
+
+    def test_ranges(self):
+        saved = K.picks()
+        for x, y in (("now", "asked4"), ("now", "open"), ("wrong", "wrong4")):
+            a, b = K.does(saved, x), K.does(saved, y)
+            d, low, high = K.gap(a, b)
+            half = 1.96 * np.std(b - a, ddof=1) / len(a) ** .5
+            self.assertAlmostEqual(d, sum(b) / len(b) - sum(a) / len(a), places=9)
+            self.assertLess(max(abs(low - (d - half)), abs(high - (d + half))), 0.02)
+
+    def test_people_needed(self):
+        rng = np.random.default_rng(5)
+        for p, q in ((.3, .5), (.1, .2), (.5, .6)):
+            n = K.people_needed(p, q)
+            a, b = rng.binomial(n, p, 40000) / n, rng.binomial(n, q, 40000) / n
+            z = np.abs(a - b) / np.sqrt((a * (1 - a) + b * (1 - b)) / n)
+            self.assertAlmostEqual(float((z > 1.96).mean()), 0.8, delta=0.025)
+
+
+if __name__ == "__main__":
+    unittest.main()
