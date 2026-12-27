@@ -1116,3 +1116,17 @@ To time the code, one tenth of one cell (can ask, 50%) ran before these rules we
 2. At 50%, being able to ask cuts the loss by at least 10%.
 3. Saying what to do either way beats asking at every share.
 4. The question never comes first.
+
+### 2026-12-26. gg: the published numbers, written before the result
+
+How often does a hard fix really get done?
+
+| The fix | Gets done | Where that comes from |
+|---|---:|---|
+| A lower-rate card, for people our rules count as approved | 87% | In the New York Fed's credit survey, 13% of people who carried a balance, hadn't been late in the past year and applied for a card were turned down (1,966 answers, 2022 to 2025). It leaves out people who never apply |
+| A debt plan | 14% | In a trial with 79,739 people who had called a nonprofit counselor (2005 and 2006), 32% of those offered the usual terms started a plan and 14% finished one |
+| The three-year amount | 14% | We found no study of people who were told to pay it. When the law put that amount on every statement, the share of accounts paying exactly that went up by 0.4 points. It means years of fixed payments, like a debt plan, so it gets the same number |
+
+The worst case is 14% for all three. Both cases are harsh in one way: someone who starts and then stops gets nothing.
+
+The same survey says our rule about missed payments is too strict. 53% of the applicants who had been late were turned down, so 47% weren't.
