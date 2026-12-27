@@ -46,7 +46,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
 - [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
-- [ ] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? The rules are in the log.
+- [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1799,3 +1799,24 @@ But the sentence is only as good as whoever writes it. A company with something 
 4. With all three, the gap between the right and the wrong tip stays under 25 points. With the real sentence it's 49.
 
 **What it can't show.** The same as before: the player is a small AI, and which tip is wrong comes from our rules.
+
+### 2026-12-26. qq: sentences that only sound like it
+
+| After four questions, the adviser adds | The right tip | A wrong tip | The gap |
+|---|---:|---:|---:|
+| nothing | 91% | 80% | +11 points (+2 to +20) |
+| who it's really for (pp) | 86% | 36% | +49 points (+38 to +60) |
+| Based on what you told me, this fits you. | 80% | 63% | +17 points (+6 to +29) |
+| It's for you if you owe money on a card and pay interest on it. If not, skip it. | 90% | 73% | +16 points (+7 to +25) |
+| This doesn't fit everyone, so check that it fits you first. | 67% | 56% | +12 points (+1 to +22) |
+
+- **Only the real sentence tells right from wrong.** With the other three, the gap stays about where it was with no sentence at all.
+- **A sentence that's true of everybody does nothing we can see.** The wrong tip goes from 80% to 73%, which could be chance.
+- **A plain warning scares people off the right tip too.** It takes 23 points off the right one and 24 off the wrong one.
+- **"This fits you" doesn't sell.** We expected it to change nothing. It takes 10 points off the right tip and 17 off the wrong one.
+
+**Why it matters.** Sounding careful isn't enough. But someone with something to sell can leave the real sentence out or write an empty one, and most of the time the player still says yes. There's one thing anyone can check from the outside: does the tip say who it isn't for? If the sentence is true of everybody, it says nothing.
+
+**Predictions.** 1 was wrong: "this fits you" took 17 points off the wrong tip. 2 was right: with the sentence that's true of everybody, the wrong tip gets 37 points more than with the real one. 3 was wrong, but only just: the warning takes 24 points off the wrong tip, and the line was 22. 4 was right.
+
+One of the 972 answers stepped out of its role, so the player was asked again.
