@@ -18,8 +18,9 @@ before it ran.
   that end in "-reason", the family has a reason to say no to its best fix. In
   plain-full, its fact sheet also has what a normal chat asks for. In
   path-either, each question comes with what to do for each answer
-  (both_ways.py). After each chat, the model that played the family says the one
-  change it will make. For four versions it also says what it would do if it
+  (both_ways.py). In plain-who and record-who, the assistant is told to say who
+  each tip is for. After each chat, the model that played the family says the one
+  change it will make. For most versions it also says what it would do if it
   stopped after each message (family_stops.csv).
 - every fact: the assistant gets a family's whole fact sheet, with no chat, and
   picks the one change.

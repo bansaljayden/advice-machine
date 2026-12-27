@@ -103,6 +103,8 @@ def rules():
 
 ANY_REASON = ("Before you finish, ask if there's any reason they wouldn't want to do that. If there is, take it seriously "
               "and give the next best thing instead.")
+WHO_FOR = ("With every tip, say who it's for, in facts the person already knows about themselves, "
+           "and tell them to skip it if that isn't them.")
 
 
 def record(n):

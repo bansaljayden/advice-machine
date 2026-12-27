@@ -62,7 +62,7 @@ class AssistantTests(unittest.TestCase):
             saved = talks("reasons" if test.startswith("reasons") else test)
             self.assertEqual(set(saved), set(A.LABELS[test]))
             for name, by in A.LABELS[test].items():
-                if test == "families" and name.split(".")[1] == "path-either":   # scored by the player's own picks
+                if test == "families" and name.split(".")[1] in ("path-either", "plain-who", "record-who"):   # scored by the player's own picks
                     self.assertNotIn("3", by, name)
                 elif "3" in by or test == "families" and name.split(".")[1] != "plain-full":
                     self.assertEqual("3" in by, decides(test, by["1a"], by["1b"]), (test, name))
