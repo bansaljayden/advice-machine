@@ -48,6 +48,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
 - [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
 - [x] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? Not much. A normal chat gets a little better (14% and 6% less lost). With the card record it gets worse. The sentence is only as good as what the assistant knows about who a fix is for. Done (see the log).
+- [ ] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1891,3 +1892,20 @@ What the average family loses a year by its own picks, without the biggest loss.
 **Check.** The player changed a fact that could change the advice in 12 of the 120 new chats. Without those, and the same families' old ones, the sentence takes $90 ($17 to $182) and $40 (-$4 to $94) off a normal chat, and adds $95 ($5 to $200) and $82 (-$105 to $293) with the record.
 
 **Predictions.** 1 was right. 2 was wrong: we expected at least 25% less with the card record and got 15% and 23% more. 3 was wrong: 10 of 33 first picks are right, not half. 4 was right.
+
+### 2026-12-26. Rules for ss, written before any of it ran
+
+**Why.** Everything in oo to qq rests on one small AI model that plays the families. Maybe that one is just easy to talk into things.
+
+**The test.** The same chats, word for word, with the answers the small model gave. Only the last step changes. Another model reads the family's fact sheet and the chat, and says which one change it would make. There are two of them: 1b, which is bigger and from the same company, asked three times per chat, and 4, the free model from another company, asked once per chat. Six versions: the tip at once, after four questions, and after four questions with who it's for, each with the right tip and the wrong one. The same 54 families. That's 972 answers from 1b and 324 from 4.
+
+**What counts.** The share of answers that pick the adviser's tip, as in oo.
+
+**Predictions.** Each one has to hold for both models.
+
+1. Four questions first add at least 10 points for the right tip.
+2. They add at least 10 points for the wrong tip too.
+3. After four questions, at least half of the answers go with the wrong tip.
+4. Saying who the tip is for takes at least 20 points off the wrong tip and less than 10 off the right one.
+
+**What it can't show.** Three AI models can share a habit that people don't have.
