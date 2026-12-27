@@ -4,7 +4,8 @@ A new card, a debt plan and the three-year amount take an application or years o
 effort. This scores the adviser from real_families.py (chat only) with how often
 each of those gets done in published studies (NOTES.md has the sources), and
 plans it again for those rates. Then it lets the adviser name a backup for when
-the first fix falls through, and shows what it's worth if more people finish.
+the first fix falls through, and shows what it's worth if more people finish or
+if someone helps them with the paperwork.
 
 The written path (in_words.py) adds one easy sentence to every fix: pay for new
 things another way. Someone who drops the hard fix still does that part.
@@ -89,6 +90,11 @@ def main():
         value = R.average(planned, followed({**PUBLISHED, a: PUBLISHED[a] + .1}))
         print(f"  {a}: ${value:,.0f} (${base - value:,.0f} less)")
     print("Ends, planned for the published rates:", ends(planned, R.NAMES))
+    print("\nNot everyone applies for the cheaper card (87% of those who do get it). The path as it is:")
+    as_it_is = advised(R.LOSS)[1]
+    for share, plan in ((1, .14), (.6, .14), (.3, .14), (.3, .28), (.6, .28)):
+        value = R.average(as_it_is, followed({**PUBLISHED, "lower_rate": .87 * share, "counselor": plan}))
+        print(f"  {share:.0%} apply, and {plan:.0%} finish a debt plan: ${value:,.0f}")
     tree = R.chat(R.OTHERS, [], followed(PUBLISHED))[1]
     print("First question, planned for them:", list(R.ASK)[tree.points[frozenset()][2]])
 

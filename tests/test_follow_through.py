@@ -91,6 +91,11 @@ class FollowThroughTests(unittest.TestCase):
         for name, cells in rows.items():
             self.assertTrue(f"| {name} | {' | '.join(cells)} |" in README, (name, cells))
 
+    def test_help_with_the_form(self):
+        path = F.advised(R.LOSS)[1]
+        lost = [R.average(path, F.followed({**F.PUBLISHED, "lower_rate": .87 * share})) for share in (.3, .6)]
+        self.assertIn(f"if only 30% of people apply for the cheaper card, the path loses ${lost[0]:,.0f}. If help with the form gets that to 60%, it's ${lost[1]:,.0f}.", README)
+
 
 class WouldYouTests(unittest.TestCase):
     def test_table(self):

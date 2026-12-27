@@ -89,6 +89,11 @@ class BothWaysTests(unittest.TestCase):
             self.assertLess(B.average(both, wrong=wrong, right=right), B.average(path, wrong=wrong, right=right) - 40)
         self.assertLess(B.average(both, mixed=.2), B.average(path))
         self.assertLess(abs(B.average(again) - B.average(both)), 20)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read()
+        fast = [B.average(x, wrong=2) for x in (path, both)]
+        self.assertIn(f"the loss goes from ${B.average(path):,.0f} to ${B.average(both):,.0f}.", words)
+        self.assertIn(f"twice as fast after advice that doesn't fit, it goes from ${fast[0]:,.0f} to ${fast[1]:,.0f}", words)
         times = B.break_even(both, B.average(path))
         self.assertAlmostEqual(B.average(both, faster=times), B.average(path), places=1)
 
