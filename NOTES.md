@@ -42,6 +42,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
 - [ ] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? The rules are in the log.
+- [ ] mm. The path opens by telling everyone to call a credit counselor. Does it do better if it says what to do either way? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1215,6 +1216,32 @@ The path isn't run again, because it never asks for anything that's new on the s
 1. The player has to check in less than 25% of its replies.
 2. Both assistants lose less than with the old sheet ($843 for 1a and $840 for 1b by the first grades), but by less than 25%.
 3. The path ($274 and $231 by the first grades) still loses less than half of what either one loses with the fuller sheet.
+
+### 2026-12-26. Rules for mm, written before any of it ran
+
+**The problem.** The path gives its best guess before it knows anything, so the first thing everyone hears is the same: call a nonprofit credit counselor about a debt plan. That's the best fix for 12 of the sixty families. The assistants all put opening advice that doesn't fit first among the reasons people leave, and Part 3 doesn't count that. In its score only questions make people leave.
+
+It also ends on a debt plan in 52 of its 120 chats, and in 29 of those the family has a better fix. The dollars already include that, because those families count as if they had done nothing about the debt.
+
+**The idea.** In w, x and ii, saying what to do either way beat guessing and beat asking. So do it with every question on the path: "Did you miss a card payment in the past year? If you did, call a nonprofit credit counselor about a debt plan. If you didn't, see if you can move the balance to a lower-rate card." People know their own answer. Someone who leaves without writing back can still do the half that fits them.
+
+**1. On paper, with all 1,073 families.** The rules, the questions and the chances of leaving stay the same, and each family is advised without its tenth. Four ways to talk: a best guess with every question (the path as it is), no advice until the first answer, what to do for each answer, and that last one with the questions planned again for it.
+
+- Advice fits a family if it loses at most $25 a year more than their best single fix. After advice that doesn't fit, people leave 1.5, 2, 3 or 4 times as fast. In the first of those they also leave 0.8 times as fast after advice that does fit. Those are Part 2's settings. When a message says what to do for each answer, what counts is the half for their own answer.
+- Some people will mix up the halves. So 10%, 20% or 30% of those who leave do what the message said for another answer.
+- Longer messages may put people off. How much faster would everyone have to leave before saying both is no better than guessing?
+
+**2. The saved chats.** The sixty families, 1a and 1b, counted again at the same four settings: normal chats, normal chats with ll's fuller sheets, and the path.
+
+**3. New chats.** The path with what to do for each answer, all sixty families, 1a and 1b, 120 chats. If planning the questions again saves less than $20 a year on the 1,073 families, the questions stay as they are, so that only one thing changes. A reader can't tell which half is meant for the family. So after each message from the assistant, the model that plays the family says which one change it would make if it stopped right there. The saved normal chats, ll's and the path's get the same question, so all of them are counted the same way. The main number is ll's: both groups, without the family that loses the most in each.
+
+**Predictions.**
+
+1. On paper, saying both loses at least $40 a year less than the path as it is, and it stays ahead at all four settings.
+2. It's still ahead if 20% mix up the halves.
+3. If people leave twice as fast after advice that doesn't fit, the path still loses less than half of what a normal chat loses with the old sheets.
+4. In the new chats, both assistants lose at least $25 a year less than with the path.
+5. After the opening message, the player picks the half that fits its sheet in at least 80% of the chats.
 
 ### 2026-12-26. How the talks were read and scored
 
