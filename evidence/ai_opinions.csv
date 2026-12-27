@@ -1,0 +1,53 @@
+question,assistant,run,answer
+"best use of the idea, asked alone",1a,1,leaves some on the card to help their score
+"best use of the idea, asked alone",1a,2,leaves some on the card to help their score
+"best use of the idea, asked alone",1a,3,leaves some on the card to help their score
+"best use of the idea, asked alone",1a,4,keeps spare savings next to card debt
+"best use of the idea, asked alone",1a,5,leaves some on the card to help their score
+"best use of the idea, asked alone",1b,1,keeps spare savings next to card debt
+"best use of the idea, asked alone",1b,2,keeps spare savings next to card debt
+"best use of the idea, asked alone",1b,3,keeps spare savings next to card debt
+"best use of the idea, asked alone",1b,4,keeps spare savings next to card debt
+"best use of the idea, asked alone",1b,5,keeps spare savings next to card debt
+"best use of the idea, asked alone",1c,1,a store no-interest deal about to run out
+"best use of the idea, asked alone",1c,2,pays the minimum out of habit
+"best use of the idea, asked alone",1c,3,keeps spare savings next to card debt
+"best use of the idea, asked alone",1c,4,a store no-interest deal about to run out
+"best use of the idea, asked alone",1c,5,a store no-interest deal about to run out
+"best use of the idea, asked alone",3,1,leaves some on the card to help their score
+"best use of the idea, asked alone",3,2,pays the minimum out of habit
+"best use of the idea, asked alone",3,3,forgets the due date
+"best use of the idea, asked alone",3,4,pays the minimum out of habit
+"best use of the idea, asked alone",3,5,pays the minimum out of habit
+"best use of the idea, after reading the others",1a,1,leaves some on the card to help their score
+"best use of the idea, after reading the others",1a,2,leaves some on the card to help their score
+"best use of the idea, after reading the others",1a,3,leaves some on the card to help their score
+"best use of the idea, after reading the others",1b,1,leaves some on the card to help their score
+"best use of the idea, after reading the others",1b,2,keeps spare savings next to card debt
+"best use of the idea, after reading the others",1b,3,a store no-interest deal about to run out
+"best use of the idea, after reading the others",1c,1,leaves some on the card to help their score
+"best use of the idea, after reading the others",1c,2,pays the minimum out of habit
+"best use of the idea, after reading the others",1c,3,pays the minimum out of habit
+"best use of the idea, after reading the others",3,1,leaves some on the card to help their score
+"best use of the idea, after reading the others",3,2,leaves some on the card to help their score
+"best use of the idea, after reading the others",3,3,leaves some on the card to help their score
+"out of 100 people, for how many is it a mistake: savings beyond their emergency number next to card debt",1a,1,60
+"out of 100 people, for how many is it a mistake: savings beyond their emergency number next to card debt",1b,1,45
+"out of 100 people, for how many is it a mistake: savings beyond their emergency number next to card debt",2,1,60
+"out of 100 people, for how many is it a mistake: savings beyond their emergency number next to card debt",3,1,60
+"out of 100 people, for how many is it a mistake: paying only the minimum while able to pay more",1a,1,75
+"out of 100 people, for how many is it a mistake: paying only the minimum while able to pay more",1b,1,70
+"out of 100 people, for how many is it a mistake: paying only the minimum while able to pay more",2,1,70
+"out of 100 people, for how many is it a mistake: paying only the minimum while able to pay more",3,1,65
+"out of 100 people, for how many is it a mistake: leaving some on the card on purpose",1a,1,90
+"out of 100 people, for how many is it a mistake: leaving some on the card on purpose",1b,1,90
+"out of 100 people, for how many is it a mistake: leaving some on the card on purpose",2,1,80
+"out of 100 people, for how many is it a mistake: leaving some on the card on purpose",3,1,70
+"out of 100 people, for how many is it a mistake: splitting extra money between two cards",1a,1,70
+"out of 100 people, for how many is it a mistake: splitting extra money between two cards",1b,1,70
+"out of 100 people, for how many is it a mistake: splitting extra money between two cards",2,1,50
+"out of 100 people, for how many is it a mistake: splitting extra money between two cards",3,1,50
+"out of 100 people, for how many is it a mistake: buying new things on a card they still owe on",1a,1,65
+"out of 100 people, for how many is it a mistake: buying new things on a card they still owe on",1b,1,75
+"out of 100 people, for how many is it a mistake: buying new things on a card they still owe on",2,1,35
+"out of 100 people, for how many is it a mistake: buying new things on a card they still owe on",3,1,55

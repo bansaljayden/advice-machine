@@ -33,3 +33,21 @@ THE ROUNDS
 Round 1: both prompts, five models. The advice had its first wording.
 Round 2: prompt 1 again, after the model got a tenth person and the advice was reworded. The talks have the same letters and the same order. C, E and I are asked something new, and A and B get the same questions in another order. J is left out because J's most likely talk was word for word the same as G's. One model gave 2 readings instead of 3.
 Round 3: prompt 1 again, after two more sentences changed (the lower rate and the "no interest" deal). Four models. Model 2 had reached its free limit.
+
+FOR ai_opinions.csv (each question comes after this background)
+
+Background. A student is building an adviser for people with credit cards. It asks a few questions, works out which mistake the person is making, and gives one piece of advice. It knows ten kinds of cardholder: pays in full and on time; has the money but forgets the due date; leaves some on the card on purpose to help their score; carries a balance next to savings beyond what they say they need for emergencies; pays the minimum out of habit; splits extra money between cards instead of paying the highest rate first; thinks the balance will be gone soon, so ignores the rate; can't keep up with the bills; has a store "no interest" deal about to run out; keeps buying on the card they are paying off. A mistake counts only if the person would agree it is one once they saw it. If they know and chose it, it is not a mistake.
+
+BEST USE OF THE IDEA, ASKED ALONE
+
+What is the best single application of a mistake-finding and mistake-correcting algorithm in the area of credit cards? Pick exactly one and explain why it beats the two runners-up. Say how many people it touches and about how much it costs them, what today's AI assistants already do about it, and what evidence would change your mind. Under 350 words. Start with one line, 'PICK: ' and then exactly one of: DUE DATE; SCORE; SAVINGS; MINIMUM; SPLIT; SOON; CAN'T KEEP UP; STORE DEAL; BUYING. Then the explanation.
+
+BEST USE OF THE IDEA, AFTER READING THE OTHERS
+
+Several advisers were each asked separately: [the question above]. Their answers: [one answer from each]
+
+Now go one level higher. Start with one line, 'PICK: ' and then exactly one of: [the same list], which is your own pick after reading them (it can be the same as before or not). Then, under 350 words in all: (1) what the picks turn on, in one sentence; (2) the claim they rely on most that nobody has checked; (3) the harder question that follows, whose answer would change what the student builds; (4) how to get at that question with made-up customers, public survey data and no budget, and what only real people can settle; (5) what a big company's agent would have to do to close this gap, and whether it would want to.
+
+MISTAKE OR CHOICE
+
+Two people can have exactly the same account records, and for one it is a mistake while for the other it is a choice they would defend. How should an adviser tell which, in at most two questions, when some people misreport? Answer in general in under 120 words. Then, for each of these five behaviours, give the one best question, an answer that means mistake, an answer that means choice, and your best guess of the percent of people doing it for whom it is a mistake: (1) savings beyond their emergency number next to card debt at 20%, (2) paying only the minimum while able to pay more, (3) leaving some on the card on purpose, (4) splitting extra money between two cards, (5) buying new things on a card they still owe on.
