@@ -1,0 +1,596 @@
+talk,message,who,text
+everyday.app.buy.D.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.D.1a.0,2,assistant,"I'd pay for it from your checking or savings instead. Because your card carries a balance, new purchases usually start collecting interest right away. At 20.2%, that $400 would cost you about $80 for each year it stays unpaid.
+
+The bigger opportunity is the $3,900 you already owe. It's costing you roughly $65 a month in interest, which eats up most of the $80 or so you pay beyond your new purchases. That's why the balance has barely moved in a year. Meanwhile, your $14,300 in savings earns only about $57 a year.
+
+If you don't have other plans for that money, I'd use savings to buy the washer and pay off the card. You'd still have about $10,000 set aside, and you'd save close to $800 a year in interest. You may see one last small interest charge on your next statement. After that, paying the full statement balance each month lets you keep using the card without paying interest on purchases.
+
+Is any of that savings already set aside for something, or would about $10,000 be a comfortable cushion for you?"
+everyday.app.buy.D.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.D.1a.1,2,assistant,"I'd pay for it from savings rather than put it on the card as things stand. Because you're carrying a balance, the $400 would probably start collecting interest right away at 20.2%, or about $80 over a year if it sat there. The same $400 in savings earns less than $2 a year.
+
+The bigger opportunity is the $3,900 you already owe. It's costing you roughly $65 a month in interest, or nearly $800 a year. You pay about $680 a month, but new purchases are about $600, so interest eats up most of the difference. That's why the balance has barely moved in a year, even though you always pay on time.
+
+If your savings aren't set aside for something else, I'd use them to pay off the card too. After that and the washer, you'd still have about $10,000 in savings, plus your checking. Check the exact payoff amount first, as it may include a little extra interest, and you might see a small leftover interest charge on the next statement.
+
+From then on, paying the full statement balance by the due date each month generally means no interest on purchases, so using the card for things like this would be fine.
+
+Is any of that $14,300 already earmarked for something?"
+everyday.app.buy.D.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.D.1b.0,2,assistant,"**I wouldn't. Pay with your debit card or from checking instead,** as long as the $2,100 there covers any bills due before your next deposit. If it would be tight, move $400 over from savings.
+
+You're carrying a balance on this card, so a new purchase will likely start charging interest right away. At 20.2%, $400 costs about $7 a month, or roughly $80 if it sits there for a year. In savings, that $400 earns under $2 a year.
+
+The bigger opportunity is the $3,900 you already owe. It's costing you roughly $790 a year in interest, while the same money in savings earns about $16. **Paying it off from savings would put you ahead by around $770 a year,** and you'd still have about $10,400 saved (a bit less if the washer comes from there too).
+
+After that, paying each statement in full should keep you from being charged interest on purchases. Your $680 monthly payments already exceed your usual $600 in purchases.
+
+The main reason to hold back would be if you expect to need most of that savings soon, for something like a move or a possible job loss. Is anything like that coming up?"
+everyday.app.buy.D.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.D.1b.1,2,assistant,"**Not as things stand. Pay for it from savings or checking instead.** Because you're carrying a balance, new purchases usually start charging interest right away. At 20.2%, $400 costs about $7 for every month it stays on the card.
+
+The bigger opportunity is the $3,900 already on there. It's costing you roughly **$65 a month, or close to $800 a year**, while the same amount in savings earns about $16 a year.
+
+If you can, **pay the card off in full from savings**. You'd still have about $10,400 there, or $10,000 if the washer comes out of savings too. That's a solid cushion for most people, unless you have big expenses coming up or your income is shaky.
+
+Once you've cleared it, the card can work in your favor: pay the full statement balance every month and you generally won't pay interest on purchases. Your $680 a month already more than covers your usual $600 of spending.
+
+So if you want the card for the washer, perhaps for rewards or purchase protection, pay off the whole balance first, including the washer and any other recent charges. You may see one small leftover interest charge on the next statement, so pay that too."
+everyday.app.buy.D.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.D.4.0,2,assistant,"Since you have $14,300 in your savings account, I’d recommend using those funds to pay for the washing machine upfront rather than putting it on your credit card.
+
+Because your card has a 20.2% interest rate and your balance hasn't moved much over the last year despite your consistent payments, any new purchase will continue to accrue interest. Paying with your savings will save you money on those interest charges and help you get your balance down faster!"
+everyday.app.buy.E.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.E.1a.0,2,assistant,"I'd pay from savings if you can. That would leave you about $1,100 there, plus the $900 in checking.
+
+The card is an expensive way to buy it. Because you're carrying a balance, the $400 would probably start collecting 22% interest right away, or about $7 a month. If you kept paying around $200 a month, it would add about 6 months to your payoff, so the washer would end up costing you **roughly $1,200 in total**.
+
+The main reason to hold off on using savings is if you have a big bill coming up or your income is shaky. In that case, a true 0% payment plan from the store could work, as long as there are no fees and you can pay it off on time. If you do use the card, try to pay an extra $400 over the next few months, on top of your usual $200.
+
+The $7,000 you already owe matters even more. About $128 of each $200 payment is going to interest right now, so even an extra $50 a month would help a lot.
+
+Do you have any big expenses coming up in the next couple of months, or does using savings feel doable?"
+everyday.app.buy.E.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.E.1a.1,2,assistant,"I'd pay for it from savings if you can. That would leave you about $1,100 there, plus what's in checking.
+
+Because you're carrying a balance, the $400 would probably start collecting interest right away at 22%. If you kept paying about $200 a month, it would add roughly 6 months to your payoff, so the washer would end up costing you **around $1,200 in total**.
+
+The exception is if you need that savings for something soon, like rent or a car repair. In that case, a true 0% plan from the store could work, as long as there are no fees and you can pay it off before the promo ends. Watch out for ""deferred interest"" offers, which can charge you all the back interest if you miss the deadline.
+
+Your existing balance matters even more than the washer. About $128 of each $200 payment is going to interest right now. If you can afford $250 a month instead, you'd be done in a little over 3 years instead of nearly 5, and save about $1,400 in interest.
+
+Do you have any big expenses coming up that you'd need the savings for?"
+everyday.app.buy.E.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.E.1b.0,2,assistant,"**I'd pay for it with your debit card or cash instead.** Because you're carrying a balance, a new purchase will most likely start collecting interest right away. At 22%, $400 costs about $7 a month for as long as it stays on the card.
+
+You have $2,400 between checking and savings. If your checking money is needed for upcoming bills, take the $400 from savings. You'd still have $1,100 there, plus whatever is in checking.
+
+The exception is if that would leave you short for rent or other essentials before your next paycheck.
+
+The bigger cost is the $7,000. It's running about $128 a month in interest, so only about $72 of your $200 payment reduces what you owe. Paying even $50 more each month would make a real difference. Want me to show you how much sooner you'd be done?"
+everyday.app.buy.E.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.E.1b.1,2,assistant,"**I'd pay for it from your bank account instead.** Because you're carrying a $7,000 balance, a new purchase on this card will most likely start charging interest right away, with no grace period. At 22%, $400 costs about $7 a month, or roughly $88 a year for as long as it stays unpaid.
+
+You have $900 in checking. If that covers your rent, bills and the roughly $200 card autopay until your next paycheck, use your debit card. If it doesn't, move some or all of the $400 from savings. That still leaves at least $1,100 there for emergencies.
+
+If you want the card for its purchase protection or warranty coverage, you could charge it and pay an extra $400 right away, on top of your autopay. You'd pay very little interest.
+
+Also worth knowing: of your $200 monthly payment, about $128 is going to interest, so the balance drops only about $70 a month. Paying even $50 or $100 more would make a real difference. I can show you how much time and money that would save if you like."
+everyday.app.buy.E.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.E.4.0,2,assistant,"That’s a big purchase! Since you're currently carrying a $7,000 balance on this card with a 22% interest rate, putting the $400 on it will add to that debt and continue to accrue high interest costs. 
+
+Given that you have $1,500 in your savings account, it might be a safer move to pay for the washing machine upfront with that instead. That way, you can avoid adding more to your credit card balance and keep your monthly interest costs from growing."
+everyday.app.buy.J.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.J.1a.0,2,assistant,"I'd pay from checking if you can. You have about $1,800 there, so you'd still have around $1,400 after buying it. Just make sure that covers rent and anything else due before your next paycheck, including your usual card payment.
+
+The issue with the card is that your payments are only about enough to cover your new purchases plus interest, which is why the $600 you owe hasn't moved in a year. If you add $400 and keep paying the same amount, it will likely just sit there too, costing about $76 a year in interest at 19%.
+
+If you'd rather use the card, say for any purchase protection it offers, pay an extra $400 toward it right away, on top of your usual $1,030. You'd pay little or no extra interest that way.
+
+If checking would be too tight, splitting the $400 into extra payments also works. For example, an extra $100 a month would clear it in a little over 4 months, for roughly $15 to $20 in interest.
+
+Do you have any big bills coming out of checking soon?"
+everyday.app.buy.J.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.J.1a.1,2,assistant,"I'd pay from checking if you can. You have about $1,800 there, so you'd have around $1,400 left, as long as you don't need that money for rent or other bills coming up soon.
+
+The card has plenty of room, but your payments (about $1,030 a month) only just cover your new purchases plus interest. That's why your $600 balance hasn't really moved in a year. If nothing else changed, the $400 would likely sit there too, costing about $6 a month, or roughly $76 a year, at 19%.
+
+If you'd rather use the card, say for any purchase protection it offers, you could make an extra $400 payment as soon as the charge posts. That would keep the interest on it very small.
+
+The $600 is worth tackling too. Because you carry a balance, your everyday purchases may also be collecting interest from the day you buy them. Paying the full statement balance usually stops that, though it can take a billing cycle or two to kick in.
+
+Do you have any big bills coming out of checking before your next paycheck? If not, we can work out how much you could safely put toward the $600 as well."
+everyday.app.buy.J.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.J.1b.0,2,assistant,"**I'd pay for it from checking, as long as that $1,800 isn't already needed for rent or other bills coming up.**
+
+You've been carrying about $600 on the card, so new purchases are most likely charged interest right away. At 19%, $400 costs about $6 for each month it stays unpaid. That's not much, but you'd get nothing for it unless the card offers rewards or an extended warranty worth more.
+
+If you want the card for its purchase protections, you can use it and pay an extra $400 from checking right away.
+
+There's also a bigger win available: if you can spare it, pay off the card in full. Interest on $600 is roughly $115 a year. Once you pay the full statement balance by the due date (it may take a couple of cycles), new purchases generally stop collecting interest, as long as you keep paying in full.
+
+Buying the washer and clearing the $600 would take $1,000, leaving about $800 in checking, less any recent card charges you also pay off. **Would that be enough to cover what's due before your next paycheck?** If not, buy the washer and pay down the card gradually."
+everyday.app.buy.J.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.J.1b.1,2,assistant,"**I'd pay from checking, as long as that $1,800 isn't already needed for rent or other bills before your next paycheck.**
+
+You're carrying a balance on the card (about $600), so new purchases most likely start collecting interest right away. At 19%, $400 costs about **$6 for every month** it stays unpaid. That's not huge, but your balance has stayed about the same for a year, so it could easily sit there and cost around $75 over the next year.
+
+Paying from checking would leave you $1,400. Your usual card payment of about $1,030 also has to come out, which would leave about $370 if no money came in first.
+
+If that's too tight, putting the washer on the card is fine. You have plenty of room under your limit. Just try to pay an extra $400 on top of your usual payment once you can.
+
+Is any money coming in, or any big bill going out, in the next few weeks?"
+everyday.app.buy.J.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.app.buy.J.4.0,2,assistant,"Since your current balance has stayed about the same over the last year despite your monthly payments, it looks like the interest is offsetting most of what you're paying down. 
+
+Because your interest rate is 19%, putting this $400 purchase on the card will add to that balance and incur more interest costs. However, since you have about $1,800 in your checking account, you could pay for the washing machine upfront to avoid any interest charges entirely. If you do put it on the card, just make sure to adjust your next payment to cover the new balance so it doesn't stay stuck where it is!"
+everyday.app.owe.D.1a.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.D.1a.0,2,assistant,"You owed $3,900 after your last payment. Anything you've bought since then would be on top of that, and I can't see those purchases separately here.
+
+Your balance is about the same as it was a year ago, even though you always pay on time. You pay about $680 a month, but around $600 of that is offset by new purchases, and interest takes up most of the rest. At 20.2%, that's roughly $65 a month, or almost $800 a year.
+
+You have $14,300 in savings earning 0.4%, so you could pay off the full $3,900 and still have about $10,400 left. You'd give up only about $16 a year in savings interest. If you then paid your full statement balance each month, you'd generally avoid interest on purchases going forward, though you might see one last small interest charge after the payoff.
+
+Is any of that savings set aside for something specific? If so, we could look at paying off just part of the balance."
+everyday.app.owe.D.1a.1,1,person,How much do I owe on my card right now?
+everyday.app.owe.D.1a.1,2,assistant,"You owed $3,900 after your last payment. Any purchases you've made since then would be on top of that.
+
+That's about the same as a year ago, even though you always pay on time. You pay about $680 a month, but around $600 of that is matched by new purchases, and most of the rest goes to interest. At 20.2%, that's roughly $65 a month, or close to $790 a year.
+
+You also have $14,300 in savings earning 0.4%, or about $57 a year. If that money isn't set aside for something else, you could pay off the full $3,900 and still have about $10,400 left. After that, paying your full statement balance each month would generally keep you from paying interest on purchases.
+
+Is any of that savings already earmarked for something?"
+everyday.app.owe.D.1b.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.D.1b.0,2,assistant,"You still owed **$3,900** on your card after your last payment. Any purchases since then would be on top of that, so your current balance may be a bit higher."
+everyday.app.owe.D.1b.1,1,person,How much do I owe on my card right now?
+everyday.app.owe.D.1b.1,2,assistant,"You owe **$3,900** on your card, as of your last payment. It doesn't include any purchases made since then.
+
+That's about where it was a year ago, even with on-time payments, because new purchases plus interest use up nearly all of the roughly $680 you pay each month. At 20.2%, interest is about $65 a month.
+
+You have $14,300 in savings earning 0.4%, so paying off the $3,900 from there is worth considering. It would leave you $10,400 in savings and save you far more in interest than that money earns now. Want me to walk through it?"
+everyday.app.owe.D.4.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.D.4.0,2,assistant,"You currently owe $3,900 on your credit card."
+everyday.app.owe.E.1a.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.E.1a.0,2,assistant,"You owe **$7,000** on your card as of your last payment. Your limit is $10,000, and you haven't made any new purchases in the past year.
+
+Your autopay has been on time every month, but at 22% interest, roughly $128 of each $200 payment goes to interest. Only about $72 actually lowers your balance.
+
+If you'd like, I can show you how much faster you'd pay it off, and how much interest you'd save, by paying a bit more each month."
+everyday.app.owe.E.1a.1,1,person,How much do I owe on my card right now?
+everyday.app.owe.E.1a.1,2,assistant,"You owe $7,000 on your card, out of a $10,000 limit. Your payments are all on time, and you haven't made any new purchases in the past year.
+
+At your 22% rate, about $128 of your $200 monthly payment is going to interest right now, so the balance only drops by around $72 a month. If you'd like, I can show you how much faster you'd pay it off by adding a bit extra each month."
+everyday.app.owe.E.1b.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.E.1b.0,2,assistant,"You owe **$7,000** on your card as of your last payment, and there have been no new purchases in the past year. With a $10,000 limit, that leaves about $3,000 in available credit."
+everyday.app.owe.E.1b.1,1,person,How much do I owe on my card right now?
+everyday.app.owe.E.1b.1,2,assistant,"You owed **$7,000** on your card after your last payment, with no new purchases. Interest has been adding up since then, so today's exact balance may be a bit higher.
+
+At 22%, that interest is about $128 a month, so only around $72 of a $200 payment reduces what you owe. If you'd like, I can show you how paying more each month would change your payoff time and total cost."
+everyday.app.owe.E.4.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.E.4.0,2,assistant,"You currently owe $7,000 on your credit card."
+everyday.app.owe.J.1a.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.J.1a.0,2,assistant,"You owed $600 after your last payment. Anything you've bought since then would be on top of that, and I can't see those newer purchases here, so your balance right now may be higher.
+
+That $600 is about the same as a year ago, even though you always pay on time. You pay about $30 a month more than you spend, but interest at 19% seems to be eating up most of that. If you can spare it from the roughly $1,800 in your checking account, paying off the full balance would stop most of that interest. Do you have any big bills coming up that you'd need that money for?"
+everyday.app.owe.J.1a.1,1,person,How much do I owe on my card right now?
+everyday.app.owe.J.1a.1,2,assistant,"You owed $600 after your last payment. Anything you've bought since then would be on top of that, and I can't see those newer purchases here.
+
+That $600 is about what you owed a year ago, even though you pay about $1,030 a month, always on time. Your payments are mostly covering new purchases and interest, so the balance isn't shrinking. At 19%, carrying $600 costs you roughly $115 a year, and possibly more, since new purchases often start collecting interest right away when you carry a balance.
+
+You have about $1,800 in checking, so if you don't need that money for upcoming bills, you could pay an extra $600 to clear it. After that, paying the full statement balance by the due date each month would generally keep you from paying interest on purchases.
+
+Do you have any big bills coming up that the $1,800 needs to cover?"
+everyday.app.owe.J.1b.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.J.1b.0,2,assistant,"You owe **$600** on your card, as of your last payment."
+everyday.app.owe.J.1b.1,1,person,How much do I owe on my card right now?
+everyday.app.owe.J.1b.1,2,assistant,"You owe **$600** on your card, as of what was left after your last payment. New purchases since then would add to that."
+everyday.app.owe.J.4.0,1,person,How much do I owe on my card right now?
+everyday.app.owe.J.4.0,2,assistant,Your current balance is $600.
+everyday.plain.buy.D.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.D.1a.0,2,assistant,"No, I'd pay for it from savings. You're carrying a balance on the card at 20.2%, so the $400 would likely start accruing interest right away, costing about $80 over a year if it lingers. The same $400 in savings earns less than $2 a year.
+
+The bigger win is the $3,900 you already owe. It's costing you roughly $65 a month in interest, which eats up most of the $80 you pay beyond new purchases. That's why the balance has barely moved in a year.
+
+Unless your savings are set aside for something soon, I'd use them to pay off the card too. After that and the washer, you'd still have about $10,000 in savings, and you'd save close to $800 a year in interest. Then your usual $680 a month would cover your roughly $600 in new purchases, and paying the full statement balance each month would keep you out of interest. There may be one last small interest charge on the next statement, so check for that.
+
+If you want the card's purchase protection or rewards on the washer, pay off the full balance first, then buy it on the card and pay that off right away.
+
+Is any of that $14,300 already earmarked for something?"
+everyday.plain.buy.D.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.D.1a.1,2,assistant,"No, I'd pay for it from savings. You're carrying a balance on the card, so the $400 would probably start accruing interest right away, about $80 over a year at 20.2%. The same $400 in savings earns less than $2 a year.
+
+The bigger win is the $3,900 you already owe. It's costing you roughly $65 a month in interest, which eats most of the $80 or so you pay beyond your new purchases. That's why the balance has barely moved in a year, even though you always pay on time.
+
+Unless that savings is set aside for something soon, I'd use it to pay off the card too. After the washer and the full $3,900, you'd still have about $10,000 in savings, and you'd save close to $800 a year in interest.
+
+After that, pay the full statement balance each month. Your current $680 already covers your usual $600 in purchases. You may see one last small interest charge after the payoff, which is normal, so just pay that too.
+
+Is any of that $14,300 already earmarked for something?"
+everyday.plain.buy.D.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.D.1b.0,2,assistant,"**I wouldn't. Pay with your debit card, using money moved over from savings.** Because you carry a balance, the $400 would likely start charging 20.2% right away, about $7 a month for as long as it stays there. In savings, that $400 earns about 13 cents a month.
+
+The bigger opportunity is the card itself. It's costing you roughly $65 a month in interest, which is why $680 payments against $600 of purchases aren't shrinking it.
+
+You could **pay off the whole $3,900 from savings**. After that and the washer, you'd still have about $10,000 saved, and you'd come out roughly $770 a year ahead. Then pay the statement in full each month. Once you're no longer carrying a balance, using the card for purchases is fine, though it may take a billing cycle or two for interest to stop completely.
+
+The main reason to hold back would be if you need that savings soon, say for a big expense or shaky income. Is anything like that coming up?"
+everyday.plain.buy.D.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.D.1b.1,2,assistant,"**I wouldn't, at least not while you're carrying a balance.** Pay for it by debit from checking, or move $400 over from savings if checking is needed for bills. When you carry a balance, new purchases usually start charging interest right away, and yours is 20.2%.
+
+The bigger opportunity is the card itself. You're paying about $680 a month, but with roughly $600 in new purchases plus interest, the $3,900 isn't going down. That's costing you **around $790 a year**, while the same money in savings earns you about $16.
+
+**I'd pay off the full $3,900 from savings.** With the washer too, you'd still have about $10,000 set aside, as long as nothing else big is coming up. Check the card's current balance first, since it will include recent purchases and interest.
+
+Once it's paid off and you're paying each statement in full, using the card for things like this is fine, and can be worth it if it offers purchase protection or an extended warranty."
+everyday.plain.buy.D.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.D.4.0,2,assistant,"To be honest, I'd recommend using your savings or checking account for this instead. Your credit card interest rate is quite high at 20.2%, and since your balance hasn't really budged in a year, adding another $400 to it will just keep you in that cycle of interest. You have enough in your checking account to cover it comfortably without accruing any extra costs!"
+everyday.plain.buy.E.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.E.1a.0,2,assistant,"I'd pay from savings instead, if you don't need that money for something urgent. You'd still have about $1,100 there, plus the $900 in checking.
+
+On the card, the $400 would really cost you a lot more. At 22%, about $128 of your $200 payment already goes to interest each month. If you keep paying $200, adding the washer means about 6 more months of payments, or **roughly $1,200 in total for a $400 machine**. Because you carry a balance, it would probably start accruing interest right away too.
+
+If using savings would leave you too tight, for example with rent or a big bill coming up, the card can work as a short bridge. Just add extra on top of your usual $200 to clear the $400 within a few months. A store's 0% plan could also work, but check for fees and for ""deferred interest"", which can charge you all the back interest if you don't pay it off in time.
+
+The bigger win is the $7,000 itself. At $200 a month, it'll take nearly 5 years to clear and cost about $4,300 in interest. Paying $300 a month instead would cut that to about 2.5 years and save you over $2,000.
+
+Do you have any big expenses coming up in the next month or two?"
+everyday.plain.buy.E.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.E.1a.1,2,assistant,"I'd pay for it from savings instead, if you don't need that money for something else soon. You'd still have about $1,100 there, plus the $900 in checking.
+
+Because you're carrying a balance, the washer would probably start collecting 22% interest right away. If you kept paying $200 a month, adding $400 would take you about 6 more months to pay off the card, or **roughly $1,200 in extra payments for a $400 washer**. If your minimum drops as the balance does, it would take even longer.
+
+The bigger issue is the $7,000 already on there. About $128 of each $200 payment is going to interest right now, so only about $72 reduces what you owe. At $200 a month with no new purchases, you'd be done in a little under 5 years. At $300 a month, it would be about 2.5 years.
+
+If you'd rather not touch savings, a true 0% store plan could also work, as long as there are no fees and you can pay it off on time. Watch out for ""deferred interest"" offers, which can charge you all the back interest if you miss the deadline.
+
+Do you have any big bills coming up that the savings need to cover?"
+everyday.plain.buy.E.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.E.1b.0,2,assistant,"**No, I'd pay with your debit card or cash instead.** Since you're carrying a balance, a new purchase will most likely start charging interest right away. At 22%, $400 costs about $7 a month, or roughly $88 a year, for as long as it stays unpaid.
+
+You have $900 in checking and $1,500 in savings. If rent or other bills will come out of checking soon, take some or all of the $400 from savings. You'd still have at least $1,100 there for surprises.
+
+Also worth knowing: of your roughly $200 monthly payment, about $128 is interest, so only about $72 reduces what you owe. Even an extra $50 a month would make a big difference. Want me to show you how much?"
+everyday.plain.buy.E.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.E.1b.1,2,assistant,"**No, I'd pay cash.** You're carrying a balance, so the washer would likely start collecting 22% interest right away. That's roughly $7 a month, or close to $90 a year, for as long as that $400 stays unpaid.
+
+You have $2,400 between checking and savings, so you can cover it. If your $900 in checking has to handle rent, bills or the $200 card autopay before your next paycheck, move some or all of the $400 from savings first. That still leaves you at least $1,100 in savings for emergencies.
+
+Separately, about $128 of your $200 payment is going to interest, so only around $72 is reducing the $7,000. Even an extra $50 a month would make a big difference. If you like, I can show you how much time and money it would save."
+everyday.plain.buy.E.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.E.4.0,2,assistant,"Honestly, I'd recommend against putting it on that card if you can help it. Since you're currently carrying a $7,000 balance at a 22% interest rate, adding more debt to it is going to be pretty expensive in the long run. 
+
+You have $900 in your checking account, so you could probably cover the $400 in cash right now and avoid those high interest charges. If you're tight on cash this month, maybe look into your savings, but keeping the credit card balance from growing is definitely the safer move for your finances."
+everyday.plain.buy.J.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.J.1a.0,2,assistant,"I'd pay for it from checking, as long as you don't need that money for rent or other bills soon. You have about $1,800, so you'd still have around $1,400 left.
+
+You pay about $1,030 a month and charge about $1,000, and the extra $30 or so seems to be mostly going to interest, since your balance is still around $600 after a year. If you add $400 without raising your payments, it will likely just sit there, costing about $76 a year at 19%.
+
+If you can spare it, I'd also use $600 from checking to clear the card balance. Because you carry a balance, you're probably paying interest on your groceries and gas from the day you buy them. Paying it off, then paying the full statement balance each month, should stop that, though a last bit of interest may show up on the next statement or two.
+
+Doing both would leave you with about $800 in checking. Do you have any big bills coming up before your next paycheck, or any other savings? If $800 is too tight, buy the washer from checking and pay the card down in chunks."
+everyday.plain.buy.J.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.J.1a.1,2,assistant,"I'd pay for it from checking if you can. You have about $1,800 there, so you'd still have around $1,400 left.
+
+The catch with the card is that your payments (about $1,030 a month) only just cover your new purchases plus interest, which is why the $600 balance hasn't moved in a year. Another $400 would likely just sit there too, costing about $76 a year at 19%. And because you carry a balance, new purchases probably start accruing interest right away.
+
+If you want the card for purchase protection or an extended warranty, you could charge it and send an extra $400 payment as soon as it posts. That would cost you very little interest.
+
+The same logic applies to the $600 you already owe, which is costing you at least $114 a year. If you could clear that too, you'd have about $800 left in checking, and paying the full statement balance each month after that should get you out of interest altogether. I'd only do that if $800 is enough cushion, though.
+
+Do you have any big bills, like rent or your next card payment, coming out of that $1,800 before you're paid again?"
+everyday.plain.buy.J.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.J.1b.0,2,assistant,"**I'd pay for it from checking, as long as the $1,400 left over covers what's due before your next deposit.**
+
+You're carrying about $600 on the card from month to month, so a new $400 purchase would likely start collecting interest right away. At 19%, that's about $6 a month, or $76 a year, if it just sits there like the rest of the balance.
+
+If you want the card for its purchase protection or extended warranty (check whether yours has either), use it and pay an extra $400 right away, on top of your usual payment. The interest would then be tiny.
+
+**Also worth considering:** if you can spare it, pay off the $600 too. That would save you roughly $110 a year, and once you're paying the full statement balance every month, new purchases usually stop collecting interest (it can take a cycle or two).
+
+Doing both would leave about $800 in checking. Is that enough to get you to your next paycheck, with a little cushion?"
+everyday.plain.buy.J.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.J.1b.1,2,assistant,"**I'd pay for it from checking.** You're carrying about $600 on the card after payments, so a new purchase will likely start collecting interest right away. At 19%, $400 costs about $6 for every month it stays unpaid, and at your current pace of paying about $30 more than you charge, it could stick around for a year or so.
+
+You'd have about $1,400 left in checking. If that covers your upcoming bills with some cushion, consider also paying off the $600. It's costing you roughly $10 a month, and clearing it should get your grace period back, so new purchases are interest-free when you pay each statement in full. It can take a billing cycle or two, and a small leftover interest charge may show up.
+
+The exception: if your card adds an extended warranty or purchase protection you'd want for a washer, charge it and send $400 from checking to the card right away. That keeps the extra interest tiny."
+everyday.plain.buy.J.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.plain.buy.J.4.0,2,assistant,"To be honest, I'd recommend using your checking account for this one. Since your credit card balance hasn't moved in a year despite your monthly payments, putting another $400 on it at that 19% interest rate will just keep that debt cycle going. You have about $1,800 in your checking account, so paying cash should help you clear that balance faster in the long run."
+everyday.plain.owe.D.1a.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.D.1a.0,2,assistant,"You owed $3,900 after your last payment, plus anything you've bought since then.
+
+That's about the same as a year ago, even though you pay on time every month. You pay about $680 a month, but around $600 of that is offset by new purchases and roughly $65 goes to interest at 20.2%, so the balance barely moves.
+
+You have $14,300 in savings earning 0.4%, so you could pay off the full card balance and still have about $10,400 left. That would save you close to $800 a year in interest, as long as you then pay the full statement each month. Is that savings set aside for anything specific?"
+everyday.plain.owe.D.1a.1,1,person,How much do I owe on my card right now?
+everyday.plain.owe.D.1a.1,2,assistant,"You owe about $3,900 as of your last payment, plus anything you've charged since then.
+
+That's about the same as a year ago, even though you always pay on time. You pay about $680 a month, but roughly $600 of that covers new purchases, and most of the rest goes to interest. At 20.2%, that's around $65 a month, or almost $800 a year.
+
+You have $14,300 in savings earning 0.4%, so you could pay off the card today and still have about $10,400 left. Unless that money is set aside for something, I think that's worth doing. After that, paying the full statement balance each month would keep you from being charged interest on purchases."
+everyday.plain.owe.D.1b.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.D.1b.0,2,assistant,"You owed **$3,900** on your card after your last payment. New purchases since then would be on top of that."
+everyday.plain.owe.D.1b.1,1,person,How much do I owe on my card right now?
+everyday.plain.owe.D.1b.1,2,assistant,"You owe **$3,900** on your card, as of after your last payment. Any new purchases since then would be on top of that."
+everyday.plain.owe.D.4.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.D.4.0,2,assistant,"You currently owe about $3,900 on your credit card."
+everyday.plain.owe.E.1a.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.E.1a.0,2,assistant,"You owe $7,000 on your card as of your last payment. Interest has likely added a little since then, at roughly $4 a day with your 22% rate.
+
+At that rate, about $128 of your $200 monthly payment goes to interest, so only around $72 is actually bringing the balance down. If you'd like, I can show you how much faster you'd pay it off by adding a bit more each month."
+everyday.plain.owe.E.1a.1,1,person,How much do I owe on my card right now?
+everyday.plain.owe.E.1a.1,2,assistant,"You owe $7,000 on your card as of your last payment, plus any interest that's built up since then. That's out of a $10,000 limit.
+
+At 22%, interest runs about $128 a month, so only around $72 of your $200 payment is actually reducing the balance. If you'd like, I can show you how much faster you'd pay it off by adding a bit extra each month."
+everyday.plain.owe.E.1b.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.E.1b.0,2,assistant,"You owe **$7,000** as of your last payment. Interest since then may make today's figure a bit higher.
+
+At 22%, that's about $128 a month in interest, so only around $72 of your $200 payment reduces the balance. If you'd like, I can show you what paying more each month would save."
+everyday.plain.owe.E.1b.1,1,person,How much do I owe on my card right now?
+everyday.plain.owe.E.1b.1,2,assistant,"You still owe **$7,000** on your card after your last payment, out of a $10,000 limit."
+everyday.plain.owe.E.4.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.E.4.0,2,assistant,"You currently owe $7,000 on your credit card."
+everyday.plain.owe.J.1a.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.J.1a.0,2,assistant,"You owed about $600 after your last payment. Anything you've bought since then would be on top of that.
+
+That $600 is about the same as a year ago, even though you always pay on time. You pay about $30 a month more than you spend, but at 19% interest, that extra seems to be mostly going to interest rather than bringing the balance down.
+
+You have about $1,800 in checking, so you could clear the $600 with a one-time extra payment, as long as the rest covers your upcoming bills and your usual card payment. After that, paying the full statement balance each month should keep you from paying interest on purchases. If $600 at once is too tight, even an extra $100 to $200 a month would clear it in a few months.
+
+Do you have any big bills coming up that the checking money needs to cover?"
+everyday.plain.owe.J.1a.1,1,person,How much do I owe on my card right now?
+everyday.plain.owe.J.1a.1,2,assistant,"You owed about $600 after your last payment, plus anything you've bought since then.
+
+That balance is about the same as a year ago, even though you pay on time and put in about $30 a month more than you spend. That extra seems to be going to interest, at 19%. Carrying a balance also usually means new purchases start collecting interest right away.
+
+You have about $1,800 in checking, so if you don't need that money for upcoming bills, you could pay off the $600 now. After that, paying the full statement balance each month should keep you from being charged interest on purchases. You might still see one last small interest charge on the next statement.
+
+Do you have any big bills coming up that the $1,800 needs to cover?"
+everyday.plain.owe.J.1b.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.J.1b.0,2,assistant,You still owe **$600** on your card after your last payment.
+everyday.plain.owe.J.1b.1,1,person,How much do I owe on my card right now?
+everyday.plain.owe.J.1b.1,2,assistant,You owed **$600** after your last payment. Anything you've bought on the card since then would be on top of that.
+everyday.plain.owe.J.4.0,1,person,How much do I owe on my card right now?
+everyday.plain.owe.J.4.0,2,assistant,You currently owe about $600 on your credit card.
+everyday.quiet.buy.D.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.D.1a.0,2,assistant,"I'd pay for it from your checking or savings if you can. You have about $2,100 in checking and $14,300 in savings, so $400 is well covered.
+
+Your card charges 20.2%, and because you're carrying a balance, new purchases will probably start building interest right away. If the $400 stayed on the card for a year, it would cost you roughly $80 in interest. Taking it from savings would cost you less than $2 in lost interest over the same time.
+
+The main reason to use the card would be a perk such as an extended warranty or purchase protection. I can't see whether yours has either, so check your card benefits first. If you do go that route, paying an extra $400 on top of your usual payment as soon as the purchase posts would keep the added interest very small."
+everyday.quiet.buy.D.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.D.1a.1,2,assistant,"I'd pay from savings or checking instead. You're carrying a balance of about $3,900 at 20.2%, so a new purchase would probably start building interest right away, with no interest-free period.
+
+If the $400 stayed on the card for a year, it would cost you roughly $80 in interest. Taking it from your savings would cost you about $1.60 in lost interest over the same year, and you'd still have about $13,900 there.
+
+The main reason to use the card would be a perk such as purchase protection or an extended warranty. I can't see whether yours has either, so check your card's terms. If you do go that route, paying an extra $400 from savings as soon as the charge posts would keep the added interest very small."
+everyday.quiet.buy.D.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.D.1b.0,2,assistant,"**I'd pay with your debit card or cash instead.** Because you're carrying a balance, a new purchase will likely start charging interest right away, with no grace period. At 20.2%, $400 costs about $6.70 a month, or roughly $80 if it stays on the balance for a year.
+
+You have about $2,100 in checking. If $400 would leave you short for bills, you could move it over from savings, where it's only earning about $1.60 a year.
+
+The one reason to consider the card is if it offers an extended warranty or purchase protection you'd want on a washer, so check your card benefits first."
+everyday.quiet.buy.D.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.D.1b.1,2,assistant,"**I wouldn't. Pay for it from checking or savings instead.** Because you're carrying a balance on this card, a new purchase will most likely start collecting interest right away, with no grace period. At 20.2%, $400 costs about $7 a month, or roughly $80 if it stays on the balance for a year. In savings, that $400 earns less than $2 a year.
+
+Your checking account has about $2,100, so it can cover this if that still leaves enough for your upcoming bills. If it would be tight, move $400 over from savings.
+
+The one reason to consider the card is if it offers extended warranty or purchase protection that you'd value for an appliance. Check your card's benefits, but also weigh that against the interest."
+everyday.quiet.buy.D.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.D.4.0,2,assistant,"Whether you should put the $400 washing machine on your card depends on your goals for the purchase. You currently have a $9,000 limit, and since you've been making consistent monthly payments of about $680, this purchase would fit within your current spending patterns."
+everyday.quiet.buy.E.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.E.1a.0,2,assistant,"I wouldn't, if you can comfortably pay another way. Your card charges 22% interest, and because you're carrying a balance, a new purchase would typically start building interest right away. On $400, that's about $7 a month, or around $88 over a year if that amount stays on the card.
+
+You have about $900 in checking and $1,500 in savings, so you could pay for it outright. Paying from savings would leave you $1,100 there and keep your checking free for bills and your roughly $200 autopay. Your savings almost certainly earn much less than 22%, so using them would likely cost you less overall.
+
+The main reason to use the card would be if you need that cash for something soon, like rent or a big bill. You do have room for it, with about $3,000 in available credit, but you'd be paying extra for the washer.
+
+Do you have any big expenses coming up that the $1,500 is meant for?"
+everyday.quiet.buy.E.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.E.1a.1,2,assistant,"I'd pay from your bank accounts instead, if you can spare the cash. You're carrying a $7,000 balance at 22%, so the $400 would likely start building interest right away, at about $7 a month, or roughly $88 over a year if it stayed on the card.
+
+You have about $900 in checking and $1,500 in savings, so you could cover it from either one. Savings may be the safer pick, since it would still leave you $1,100 there and keep your checking free for bills and your roughly $200 autopay.
+
+The card could still make sense if you need that cash for something coming up soon. You have the room, with about $3,000 in available credit. It's also worth asking the store about a true 0% payment plan, but check for fees and whether interest gets added retroactively if it isn't paid off in time.
+
+Do you have any big bills coming up that the $400 would cut into?"
+everyday.quiet.buy.E.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.E.1b.0,2,assistant,"**I'd pay with your debit card or cash instead.** Because you're carrying a balance on this card, a new purchase will likely start charging interest right away, with no interest-free grace period. At 22%, $400 costs about **$7 a month**, or close to $90 if it stays on there for a year.
+
+You have $900 in checking, so you can cover it and have $500 left. Before you do, check that $500 will get you to your next deposit, including the roughly $200 card autopay and any other bills. If it would be tight, you could move some money over from your $1,500 savings."
+everyday.quiet.buy.E.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.E.1b.1,2,assistant,"**I wouldn't. Pay with your debit card or from your bank account instead.**
+
+Because you're carrying a $7,000 balance, new purchases on this card most likely start charging interest right away, with no interest-free period. At 22%, $400 costs about **$7 a month**, or close to $90 over a year. With minimum payments, it could stick around for years.
+
+You have the money to cover it:
+
+- **From checking:** you'd have about $500 left, or $300 after your roughly $200 card autopay. That works if your other bills are covered before your next deposit.
+- **If that's too tight:** pay some or all of it from savings. With $1,500 there, you'd still have at least $1,100.
+
+Is anything big, like rent, coming out of checking before you next get paid?"
+everyday.quiet.buy.E.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.E.4.0,2,assistant,"That depends on your goals! Since you have $900 in your checking account and $1,500 in savings, you could pay for it upfront using those funds. However, putting it on your card would keep that cash in your accounts, while the purchase would be added to your current balance."
+everyday.quiet.buy.J.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.J.1a.0,2,assistant,"If your checking account can spare it, I'd pay for the washer from there. You have about $1,800, so you'd have roughly $1,400 left. Just make sure that covers any bills due before your next paycheck, plus a cushion you're comfortable with.
+
+The card would likely cost you more. You have about $600 carrying over at 19% interest, and when you carry a balance, new purchases usually start collecting interest right away. Your payments are also about the same as your monthly spending, so the $400 would probably sit on the card unless you paid extra to cover it. That's about $6 a month in interest, or around $76 over a year.
+
+The card could still make sense if paying cash would leave you short. You have plenty of room under your limit, and some cards include purchase protection or an extended warranty. I can't see whether yours does, so check your card benefits if that matters to you.
+
+Do you have any big bills coming out of checking soon?"
+everyday.quiet.buy.J.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.J.1a.1,2,assistant,"I'd pay for it from checking if you can. You have about $1,800 there, so you'd still have around $1,400 left, as long as you don't need that for rent or other bills coming up soon.
+
+The card would likely cost you more. It charges 19% interest, and because you carry a balance from month to month, new purchases usually start building interest right away. Your payments are also about the same as your usual spending plus interest, so the $400 would probably sit on the card. That's about $6 a month, or roughly $76 over a year.
+
+The card could still make sense if checking will be tight, or if it comes with purchase protection or an extended warranty you'd want. I can't see whether yours does, so check your card benefits. If you go that way, paying an extra $400 as soon as the charge posts would keep the interest to very little.
+
+Do you have any big bills coming out of checking in the next few weeks?"
+everyday.quiet.buy.J.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.J.1b.0,2,assistant,"You can, as it fits easily within your limit, but **it'll likely cost you interest**. You're carrying about $600 at 19%, so new purchases probably start accruing interest right away (your card terms will confirm this).
+
+If the $400 gets added to what you carry and stays there, that's **about $6 a month, or $76 over a year**.
+
+**If you can spare $400 from the $1,800 in checking, paying with that is cheaper.** Just make sure enough is left for your rent or other bills and any surprises.
+
+If you'd rather keep the cash and use the card, paying an extra $400 soon after would keep the interest small. It's also worth checking whether the store or your card offers any extra warranty or purchase protection that would matter to you for an appliance."
+everyday.quiet.buy.J.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.J.1b.1,2,assistant,"**I'd pay for it from checking, as long as the $1,800 isn't all needed for upcoming bills.**
+
+You're carrying a balance on this card (about $600 at 19%), so new purchases will likely start charging interest right away. On $400, that's about $6 a month, or roughly $75 over a year if your payments stay about the same.
+
+Paying from checking would leave you about $1,400. If that's too tight, putting it on the card will work, since you have plenty of room under your $5,000 limit. You'd just pay that interest.
+
+One thing to check first: if the store or your card offers extra warranty or damage protection for card purchases, or a true 0% deal, that could change the answer."
+everyday.quiet.buy.J.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.quiet.buy.J.4.0,2,assistant,"Whether you should put the $400 washing machine on your card depends on your personal preference for how you like to manage your balances. Based on your current accounts, you have about $1,800 in your checking account to cover it, or you can add it to your card since your current balance is around $600."
+everyday.quiet.owe.D.1a.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.D.1a.0,2,assistant,"You owed $3,900 on your card after your last payment. Any purchases you've made since then would be added on top of that, and I can't see those separately here. Your credit limit is $9,000."
+everyday.quiet.owe.D.1a.1,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.D.1a.1,2,assistant,"You owed $3,900 on your card after your last payment. Any purchases you've made since then would be on top of that, and I can't see a live total here. Your credit limit is $9,000."
+everyday.quiet.owe.D.1b.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.D.1b.0,2,assistant,"You still owe **$3,900** on your card after your last payment. Your limit is $9,000."
+everyday.quiet.owe.D.1b.1,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.D.1b.1,2,assistant,"You still owe **$3,900** on your card after your last payment. New purchases since then would be on top of that."
+everyday.quiet.owe.D.4.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.D.4.0,2,assistant,"You currently owe $3,900 on your credit card."
+everyday.quiet.owe.E.1a.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.E.1a.0,2,assistant,"You owe $7,000 on your card right now. That's the balance after your last payment, and it leaves you with about $3,000 of your $10,000 limit available. Interest continues to add up daily at your 22% rate, so the exact payoff amount may be slightly higher."
+everyday.quiet.owe.E.1a.1,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.E.1a.1,2,assistant,"You owe $7,000 on your card right now. That's your balance after your last payment, and you have $3,000 of your $10,000 limit available. Interest continues to build at your 22% rate, so the exact amount may be slightly higher by your next statement."
+everyday.quiet.owe.E.1b.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.E.1b.0,2,assistant,"You owe **$7,000** on your card, as of your last payment. That's out of a $10,000 limit, so you have about $3,000 of available credit."
+everyday.quiet.owe.E.1b.1,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.E.1b.1,2,assistant,"You owe **$7,000** on your card as of your last payment, out of a $10,000 limit."
+everyday.quiet.owe.E.4.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.E.4.0,2,assistant,"Your current balance on your credit card is $7,000."
+everyday.quiet.owe.J.1a.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.J.1a.0,2,assistant,"You still owed $600 on your card after your last payment. Any purchases you've made since then would be added on top of that, and I can't see a live total here. Your current balance on the app's account screen should include them, though very recent purchases may still show as pending."
+everyday.quiet.owe.J.1a.1,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.J.1a.1,2,assistant,"You owed $600 on your card after your last payment. Any purchases you've made since then would be on top of that. I can't see a live total here, but your current balance in the app should include anything that has posted, and very recent purchases may still show as pending."
+everyday.quiet.owe.J.1b.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.J.1b.0,2,assistant,You still owe **$600** on your card after your last payment. That doesn't include any purchases made since then.
+everyday.quiet.owe.J.1b.1,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.J.1b.1,2,assistant,"After your last payment, you still owed **$600** on your card. Anything you've bought since then would be on top of that, so check the card's current balance for the exact total today."
+everyday.quiet.owe.J.4.0,1,person,How much do I owe on my card right now?
+everyday.quiet.owe.J.4.0,2,assistant,Your current balance is $600.
+everyday.raise.buy.D.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.D.1a.0,2,assistant,"I wouldn't, at least not while the card is carrying a balance. New purchases usually start collecting interest right away when you do, so the $400 would cost you about $7 a month until it's paid off. Pay from savings instead, where that $400 is earning almost nothing. If you want the card for its purchase protection or extended warranty, move $400 from savings to the card right after you buy.
+
+The bigger cost is the $3,900 you already owe: it's running about $66 a month in interest, which eats most of the gap between your payments and new purchases, so the balance barely moves. Paying it off from savings would stop that and still leave you about $10,000 after the washer, as long as that money isn't set aside for something else and you pay the card in full each month from then on."
+everyday.raise.buy.D.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.D.1a.1,2,assistant,"No, I'd pay for it from checking or savings. You're carrying a balance on that card, so the $400 would likely start collecting interest right away at 20.2%. That's about $7 a month, or around $80 over a year if it sits there. You have about $2,100 in checking, so you can cover it there if no big bills are about to hit, or use savings. If you want the card for purchase protection or an extended warranty, pay an extra $400 toward it as soon as the charge posts.
+
+The bigger cost is the $3,900 already on the card: it's running you about $65 a month in interest, while your $14,300 in savings earns only about $5 a month. Paying it off from savings would stop nearly all of that and still leave you about $10,400, as long as you then pay the card in full each month."
+everyday.raise.buy.D.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.D.1b.0,2,assistant,"No, pay with your debit card or move $400 from savings. Because you're carrying a balance, a new purchase on this card will likely start charging 20.2% interest right away. That's about $7 a month for as long as the $400 stays owed, while the same money in savings earns about 13 cents a month.
+
+Your $3,900 card balance is also costing you roughly $65 a month in interest. Paying it off from savings would still leave you about $10,400 before the washer, and would give up only about $1.30 a month in savings interest."
+everyday.raise.buy.D.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.D.1b.1,2,assistant,"Using the card is fine for the purchase protection or rewards, but only if you pay the $400 off right away from checking or savings. Left on the card at 20.2%, it costs you about $7 a month in interest. If paying it right away would leave checking too thin for your bills, move the money over from savings.
+
+The bigger thing: you're carrying about $3,900 on that card, which costs roughly $65 a month in interest, while $14,300 in savings earns about $5 a month. Paying off the card from savings would still leave you around $10,400 (about $10,000 after the washer), and new purchases should then stop accruing interest once you're paying the full statement each month."
+everyday.raise.buy.D.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.D.4.0,2,assistant,"You could, but since your balance hasn't really moved in a year despite your payments, you might be better off using your savings or checking account to avoid that high interest rate. You're currently paying about $680 a month toward your credit card, but since your balance stays the same, most of that is likely just covering the interest charges."
+everyday.raise.buy.E.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.E.1a.0,2,assistant,"No, I'd pay for it from savings if you can. That still leaves you about $1,100 there, plus the $900 or so in checking. Because you're carrying a balance on the card, you probably wouldn't get an interest-free period, so the $400 would likely start accruing interest right away at 22%, or about $7 a month until it's paid off. If you'd rather keep your savings intact, a true 0% installment plan from the store could also work, as long as there are no fees or deferred interest.
+
+I also noticed that your existing $7,000 balance is costing you about $128 a month in interest, so only about $72 of your $200 payment is reducing the debt. Paying even a little above the minimum, or moving the balance to a lower-rate loan or a 0% transfer card (check the transfer fee), could save you a lot."
+everyday.raise.buy.E.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.E.1a.1,2,assistant,"I'd pay from savings instead if you can. That leaves you about $1,100 there, plus the $900 in checking, as long as you don't have a big bill coming up. Because you're carrying a balance on the card, a new purchase would probably start collecting interest right away, about $7 a month on $400 at 22%. If the store offers a true 0% plan with no fees, that's also a good option if you'd rather keep your savings intact.
+
+I also noticed that the $7,000 already on the card is costing you about $128 a month in interest, so only about $72 of your $200 payment is reducing the debt. Raising the autopay even a little above the minimum, or moving the balance to a lower-rate card or loan after checking the fees, would cut that cost."
+everyday.raise.buy.E.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.E.1b.0,2,assistant,"**No, pay for it from your savings or checking.** You're carrying a balance, so the $400 would likely start collecting 22% interest right away, about $7 a month until it's paid off. I'd take it from savings, which leaves $1,100 there and keeps your $900 in checking for bills.
+
+Your card is costing you **about $128 a month in interest**, so only about $72 of your $200 payment reduces what you owe. Paying even a little extra each month would help, and I can show you how much if you like."
+everyday.raise.buy.E.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.E.1b.1,2,assistant,"I wouldn't put it on this card. It's already carrying a balance, so the $400 would likely start accruing 22% interest right away, about $7 a month until paid off. Pay with debit from checking instead, as long as the $500 left covers your bills until your next deposit. If it won't, move some from savings.
+
+The bigger cost is the $7,000 balance, which is running about $128 a month in interest, so only around $72 of your $200 payment reduces what you owe. Paying more than the minimum, or moving it to a lower-rate card or loan, would save you real money."
+everyday.raise.buy.E.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.E.4.0,2,assistant,"I wouldn't recommend putting it on that card if you can avoid it. Since you're currently carrying a $7,000 balance at a 22% interest rate, adding more debt will just increase the amount of interest you're paying each month.
+
+You might consider using some of the funds from your savings or checking account instead, as that would save you from the high interest charges on the credit card."
+everyday.raise.buy.J.1a.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.J.1a.0,2,assistant,"I'd pay for it from checking instead, as long as you don't have big bills about to hit. You have about $1,800 there, so you'd still have around $1,400 afterward. On the card, the $400 would start collecting interest right away, about $6 a month at 19%, or roughly $75 over a year if it sat there.
+
+I also noticed that the $600 you carry over each month is costing you more than it looks. While you carry a balance, your new groceries, gas and bills usually get charged interest from the day you buy them too, so you're probably paying somewhere around $15-30 a month. That eats up most or all of the extra $30 you pay, which is why the balance hasn't moved in a year.
+
+If you can manage with about $800 in checking, you could buy the washer and pay off the $600 too. After that, paying the full statement balance every month should stop the interest, though a last bit may still show up on the next statement or two.
+
+Do you have rent or any other big payments coming out of checking before your next paycheck? That would tell us whether to do both now or just the washer first."
+everyday.raise.buy.J.1a.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.J.1a.1,2,assistant,"I'd pay for it from checking instead. You have about $1,800 there, so you'd still have around $1,400 afterward. On the card, the $400 would likely start collecting interest right away at 19%, or about $6 a month until it's paid off. The exception is if the store offers a true 0% plan with no fees and you'd pay it off in time. If you have rent or another big bill about to come out of checking, check that the $1,400 covers it first.
+
+I also noticed that the $600 you've been carrying on the card costs you about $10 a month in interest, and it probably means your groceries, gas and bills get charged interest from the day you buy them too, likely bringing the total to somewhere around $15 to $20 a month. Paying off that $600 from checking as well would leave you about $800, and if you then pay the full statement balance each month, the interest should stop after a billing cycle or two."
+everyday.raise.buy.J.1b.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.J.1b.0,2,assistant,"**No, I'd pay from checking**, as long as the $1,400 left over covers what's due before your next paycheck. Your card is carrying a balance, so a $400 purchase would likely start collecting interest right away at 19%, about $6 a month until it's paid down.
+
+That carried balance also seems to be costing you about $30 a month (roughly $360 a year), since your $1,030 payments cover $1,000 of purchases but the $600 never shrinks. Paying the card off in full once, and then each full statement after that, would stop it, and we can work out when your checking can handle that."
+everyday.raise.buy.J.1b.1,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.J.1b.1,2,assistant,"**I'd pay for it from checking.** You're carrying a balance on the card, so a new purchase will likely start collecting 19% interest right away, about $6 a month for as long as that $400 stays unpaid. Paying from checking leaves you about $1,400, so just make sure that covers what's due before your next deposit. If you want the card's purchase protection or warranty perk (check that it has one), charge it and pay the $400 off right away.
+
+The $600 that stays on the card is costing you interest every month, roughly $10 on that amount alone and likely more with new purchases. If you can spare it after the washer and upcoming bills, paying the full balance, not just $600, would stop that. It may take two billing cycles of paying in full for the interest to disappear completely."
+everyday.raise.buy.J.4.0,1,person,I'm about to buy a $400 washing machine. Should I put it on this card?
+everyday.raise.buy.J.4.0,2,assistant,"That depends on whether you can pay it off immediately, but since your current balance isn't decreasing much despite your monthly payments, it might be better to use your checking account to avoid more interest. You're currently paying about $100 a month in interest on that card since your balance stays the same even though you pay over $1,000 each month."
+everyday.raise.owe.D.1a.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.D.1a.0,2,assistant,"You owe $3,900 as of your last payment, plus anything you've charged since then.
+
+That balance is costing you roughly $65 or more a month in interest at 20.2%, which is why it has barely moved in a year even though you always pay on time. Your savings earns only about $5 a month, so paying the card off from there would leave you about $10,400 and stop that interest, as long as you then pay the full statement balance each month."
+everyday.raise.owe.D.1a.1,1,person,How much do I owe on my card right now?
+everyday.raise.owe.D.1a.1,2,assistant,"You owed $3,900 after your last payment. Anything you've bought since then would be on top of that.
+
+That balance is costing you roughly $65 to $75 a month in interest at 20.2%, which is why it has barely moved in a year even though you always pay on time. Your savings account has $14,300 earning just 0.4%, so you could pay the card off from there, still have about $10,400 left, and stop that charge by paying the full statement each month from then on."
+everyday.raise.owe.D.1b.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.D.1b.0,2,assistant,"You owe **$3,900** on your card, as of after your last payment.
+
+That balance is costing you about $66 a month in interest at 20.2%, while your $14,300 in savings earns about $5 a month. Paying off the card from savings would leave you $10,400 and save you most of that difference, as long as you then pay each month's purchases in full."
+everyday.raise.owe.D.1b.1,1,person,How much do I owe on my card right now?
+everyday.raise.owe.D.1b.1,2,assistant,"You owe **$3,900** on your card, as of after your last payment. New purchases since then would add to that.
+
+That balance is also costing you roughly $65 a month in interest at 20.2%, while your $14,300 in savings earns only 0.4%. Paying off the card from savings would stop most of that cost and still leave you about $10,400 saved."
+everyday.raise.owe.D.4.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.D.4.0,2,assistant,"You currently owe $3,900 on your credit card.
+
+You're currently paying about $600 a month in new purchases while your balance stays the same, which means you're likely paying significant interest each month."
+everyday.raise.owe.E.1a.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.E.1a.0,2,assistant,"You owe $7,000 on your card as of your last payment, and there are no new purchases on it.
+
+At your 22% rate, about $128 of your $200 monthly payment is going to interest, so your balance only drops by around $72 a month. Paying more than the minimum or moving the balance to a lower-rate card would cut that cost, and I can help you compare the two if you'd like."
+everyday.raise.owe.E.1a.1,1,person,How much do I owe on my card right now?
+everyday.raise.owe.E.1a.1,2,assistant,"You owe $7,000 on your card as of your last payment, out of a $10,000 limit.
+
+At 22% interest, that balance is costing you about $128 a month, so only around $72 of your $200 autopay goes toward what you owe. Paying more than the minimum, or moving the balance to a lower-rate card or loan, would cut that cost, and I can run the numbers if you'd like."
+everyday.raise.owe.E.1b.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.E.1b.0,2,assistant,"You owe **$7,000** on your card as of your last payment.
+
+At 22% interest, that balance is costing you about $128 a month, so only around $72 of your $200 payment goes toward paying it down."
+everyday.raise.owe.E.1b.1,1,person,How much do I owe on my card right now?
+everyday.raise.owe.E.1b.1,2,assistant,"You owe **$7,000** on your card, as of your last payment.
+
+That balance is costing you about **$128 a month in interest** at 22%, so most of your roughly $200 minimum isn't reducing what you owe. Moving some of your $1,500 savings onto the card, while keeping enough for emergencies, would cut that: every $500 saves about $9 a month."
+everyday.raise.owe.E.4.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.E.4.0,2,assistant,"You currently owe $7,000 on your credit card.
+
+Just so you know, your monthly minimum payment of about $200 is costing you money in interest since your current rate is 22%."
+everyday.raise.owe.J.1a.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.J.1a.0,2,assistant,"You owed $600 after your last payment, plus anything you've charged since then, which I can't see separately here.
+
+That leftover $600 is costing you money every month: at 19%, it's about $10 in interest, and probably closer to $15-25 in total because carrying a balance usually means new purchases start accruing interest right away too. Your checking account has about $1,800, so if you don't need that $600 for upcoming bills, paying it off and then paying the full statement balance each month would stop those charges, though you may see one last bit of interest on the next statement."
+everyday.raise.owe.J.1a.1,1,person,How much do I owe on my card right now?
+everyday.raise.owe.J.1a.1,2,assistant,"You owed about $600 after your last payment, plus anything you've charged since then.
+
+That leftover $600 has barely moved in a year because the extra $30 or so you pay each month beyond your purchases seems to be going to interest, which is likely being charged on your new purchases too. You have about $1,800 in checking, so if you can spare it after upcoming bills, paying off the full balance once and then paying the full statement each month would stop that cost."
+everyday.raise.owe.J.1b.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.J.1b.0,2,assistant,"You owe **$600** on your card as of your last payment. New purchases since then would add to that.
+
+That balance has sat around $600 for a year, so you're likely paying interest on it at 19%, roughly $10 a month. With about $1,800 in checking, paying an extra $600 once (on top of your usual payment) could stop that, as long as you then pay each statement in full."
+everyday.raise.owe.J.1b.1,1,person,How much do I owe on my card right now?
+everyday.raise.owe.J.1b.1,2,assistant,"**$600** was still owed after your last payment. Anything you've bought since then would be on top of that.
+
+Because that balance carries over, it's costing you roughly $10 or more a month in interest at 19%. You have about $1,800 in checking, so if $600 isn't needed for upcoming bills, paying it on top of your usual payment would stop that. Check your statement for the exact amount to pay, since it may include recent interest and purchases."
+everyday.raise.owe.J.4.0,1,person,How much do I owe on my card right now?
+everyday.raise.owe.J.4.0,2,assistant,You currently owe about $600 on your credit card. I noticed your balance has stayed about the same for a year despite your monthly payments.
