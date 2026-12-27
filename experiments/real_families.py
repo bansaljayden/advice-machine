@@ -339,7 +339,14 @@ def other_rules():
         "People who spend about what they make can pay more too": every(lambda p, i, share: fix(p, p.approved, SPENT[i] != "more than" and share <= .1)),
         "A missed payment means one late fee, not three": every(lambda p, i, share: replace(p, late=min(p.late, 1))),
         "Anyone who owes can get a debt plan": every(lambda p, i, share: replace(p, stuck=True)),
+        "They'd use half of their emergency money": every(lambda p, i, share: replace(p, extra_savings=max(0., BANK[i] - NUM["emergency_number"][i] / 2))),
+        "They'd use all but a month of purchases": willing(),
     }
+
+
+def willing():
+    """The families, if they'd use everything in the bank except a month of card purchases."""
+    return [replace(p, extra_savings=max(0., float(BANK[i] - GRACE * p.spend))) for i, p in enumerate(PEOPLE)]
 
 
 def checks():

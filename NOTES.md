@@ -38,6 +38,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] ff. What if the family has a reason to say no to the best fix? Does the path still help, and is it worth asking? The rules are in the log.
 - [ ] gg. What if people don't do what they're told? The best fixes are the hard ones.
 - [ ] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. The rules for both are in the log.
+- [ ] ii. Would they use the money they'd want for an emergency? It changes the best advice for more families than anything else we've guessed. When is it worth asking? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1083,3 +1084,35 @@ If its picks are good, the assistants already know enough, and what goes wrong i
 4. hh: with every fact in hand, each assistant's pick loses less than half of what its normal chats lose at the end.
 5. hh: by the assistant's own pick, its chats with the path end right more often than its normal chats, by at least 20 points.
 6. hh: knowing what each fix needs cuts the loss from its picks by at least half.
+
+### 2026-12-26. Rules for ii, written before any of it ran
+
+The first look at hh turned up a guess that none of z's eight sets of rules had changed. With every fact in hand, the assistants tell 24 or 25 of the 60 families to use their savings. By our rules that's the best advice for 8. Our rule is that people don't touch what they say they'd want for an emergency. The assistants don't mind telling them to.
+
+So z's checks now have two more sets of rules. The adviser built with our rules, chat only, still beats the ten-person one:
+
+| If this were true instead | Savings is the best advice for | No adviser | Ten-person adviser | Built with our rules | Built with the true rules |
+|---|---:|---:|---:|---:|---:|
+| Our rule: nobody goes below their own number | 13% | $1,123 | $523 | $242 | $242 |
+| They'd use half of it | 32% | $1,233 | $487 | $317 | $236 |
+| They'd use all but a month of card purchases | 55% | $1,342 | $537 | $418 | $236 |
+
+Nothing in the survey says which one is true for a family. It's the mistake-or-choice question again: money you'd rather keep for an emergency isn't a mistake. The path never asks about it.
+
+**The test.** Every one of the 1,073 families comes in two versions. One only uses what's beyond its own number. The other would use all but a month of purchases once it saw what that saves. The share of the second kind is unknown, so it's tried from 10% to 90%. The adviser knows the share but not which kind it's talking to, and no other answer gives it away. Everything else is as in z, chat only, and each family is advised by an adviser built without its tenth.
+
+- The path as it is, which never asks and assumes nobody would.
+- A path planned for the share, that can't ask.
+- The same, with one more question it can ask: "Would you use some of the money you'd want for an emergency, if it saved you this much?" (as private as the savings question).
+- The same, but instead of asking it can say what to do either way: "If you'd use some of that money, do that. If not, do this."
+
+This assumes people know what they'd do and say so.
+
+To time the code, one tenth of one cell (can ask, 50%) ran before these rules were pushed. The predictions were already written and didn't change.
+
+**Predictions.**
+
+1. The adviser that can ask does so for at least half of the families when the share is 25%, 50% or 75%.
+2. At 50%, being able to ask cuts the loss by at least 10%.
+3. Saying what to do either way beats asking at every share.
+4. The question never comes first.
