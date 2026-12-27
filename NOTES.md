@@ -45,6 +45,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
+- [ ] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1719,3 +1720,33 @@ This is a small AI, and it nearly always goes along. But there are signs of the 
 **Predictions.** 1 was right, 2 was right and 3 was right (repeating didn't help less, it hurt). 4 was wrong: the unrelated questions get 72% of the gain, not less than half. 5 was wrong: their own dollars get 19 points less, not at least 10 more. 6 was right.
 
 One of the 1,782 answers stepped out of its role and wasn't a pick, so the player was asked again.
+
+### 2026-12-26. Rules for pp, written before any of it ran
+
+**Why.** In oo the player takes a wrong tip nearly as often as the right one once it's been asked something. So a yes doesn't show that the tip is right. One thing might help: say who the tip is for, so the person can check it against what they know. ("It's for you if you haven't missed a card payment or been turned down for credit in the past year. If not, skip it.") oo also left two things open. Why does a best guess with a question after it get so little, and why did the family's own dollars make it worse?
+
+**How.** The same 54 families, the same player and the same closing question as in oo, asked three times. Eight new versions, each compared with one from oo:
+
+1. The right tip at once, and who it's for.
+2. The right tip after four questions, and who it's for.
+3. The wrong tip at once, and who it's for.
+4. The wrong tip after four questions, and who it's for.
+5. The right tip at once as a best guess, with no question after it.
+6. The right tip at once, said plainly, with a question after it.
+7. The right tip at once, and only what it would save them a year.
+8. The right tip after four questions, with the family's own dollars.
+
+The four questions and the family's replies to them are the ones from oo. The right tip is for every family that gets it. The wrong one isn't for 43 of the 54. The other 11 could do it, but another fix saves them more, so saying who it's for can't help there. They're also counted separately.
+
+**What counts.** The same as in oo: the share of answers that pick the adviser's tip, averaged over the families, and a 95% range for each difference.
+
+**Predictions.**
+
+1. After four questions, saying who it's for cuts the wrong tip by at least 20 points and the right tip by less than 10.
+2. So the gap between the right and the wrong tip after four questions, 11 points in oo, grows to at least 30.
+3. Of the 43 families the wrong tip isn't for, fewer than half still take it after four questions.
+4. The question does more harm than the word "guess": the plain tip with a question gets less than the guess without one.
+5. Only what it would save them gets at least 10 points more than all the dollars did (46%).
+6. After four questions the dollars do no harm: less than 10 points below the same tip without them.
+
+**What it can't show.** Who a tip is for comes from our rules, and so does which tip is wrong. A company with something to sell can leave that sentence out, or get it wrong. And the player is still a small AI.
