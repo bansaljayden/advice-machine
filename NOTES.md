@@ -39,6 +39,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] gg. What if people don't do what they're told? The best fixes are the hard ones.
 - [ ] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. The rules for both are in the log.
 - [ ] ii. Would they use the money they'd want for an emergency? It changes the best advice for more families than anything else we've guessed. When is it worth asking? The rules are in the log.
+- [ ] jj. When the first fix falls through, how much does a backup get back? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1130,3 +1131,17 @@ How often does a hard fix really get done?
 The worst case is 14% for all three. Both cases are harsh in one way: someone who starts and then stops gets nothing.
 
 The same survey says our rule about missed payments is too strict. 53% of the applicants who had been late were turned down, so 47% weren't.
+
+### 2026-12-26. Rules for jj, written before any of it ran
+
+Two of the language models read the first results of ff, gg, hh and ii and were asked what to work on next. Both picked the same question: when the first fix is refused, turned down or dropped, what should the adviser do next? Both think it's worth more than better questions.
+
+**The test.** Same families and same rates as gg (87% for a lower rate, 14% for a debt plan and for the three-year amount). The adviser can now add a backup to its advice: "If that falls through, do this instead." If the first fix doesn't get done, they try the backup. Someone who dropped one fix may well drop the next, so the backup gets done as often as usual, half as often, or a quarter as often. Trying twice costs two hours instead of one. Each family is advised by an adviser built without its tenth.
+
+For comparison, the script also works out what it's worth if 10 more people in 100 finish each of the three hard fixes.
+
+**Predictions.** We don't expect the models to be right, because the families that lose the most have only one fix that works for them.
+
+1. Even if it gets done as often as usual, a backup cuts the loss by less than 10%, compared with the best path for these rates without one.
+2. 10 more people in 100 finishing a debt plan is worth more than the backup.
+3. It's also worth more than 10 more in 100 on either of the other two hard fixes.
