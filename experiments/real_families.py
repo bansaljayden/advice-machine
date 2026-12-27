@@ -310,6 +310,14 @@ def main():
         print(f"{name}: how many hear each question, if they stay")
         for q, word in enumerate(words):
             print(f"  {sum(WEIGHT[i] for i, talk in out[name].items() if q in {x[0] for x in talk}):4.0%} {word}")
+    savings, separate = NAMES.index("savings"), NAMES.index("separate")
+    about = {q for q, words in enumerate(ASK) if "sav" in words}
+    blind = [i for i, talk in out["Built from families, chat only"].items() if talk[-1][2] == savings and not about & {x[0] for x in talk}]
+    total = sum(WEIGHT[blind])
+    print(f"Chat only: {total:.0%} are told to use savings with no question about them. "
+          f"{sum(WEIGHT[i] for i in blind if PEOPLE[i].extra_savings > 0) / total:.0%} of those have some to spare. "
+          f"They lose ${WEIGHT[blind] @ LOSS[blind, savings] / total:,.0f} a year. "
+          f"Told only to pay for new things another way, it's ${WEIGHT[blind] @ LOSS[blind, separate] / total:,.0f}")
     print("The thirty, when a small model playing the family picks the answers:",
           {v: f"${np.mean([lose(i, talk)[0] for i, talk in answered(v).items()]):,.0f}" for v in ("path", "sums")})
     known = {i: [(None, None, talk[0][2])] for i, talk in out["Built from families, with the card record"].items()}
