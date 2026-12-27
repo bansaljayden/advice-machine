@@ -40,14 +40,14 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. Both, about evenly. Done (see the log).
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
-- [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
+- [x] kk. Can a free open model with our question path do better than two paid ones without it? Yes. On the first thirty families it loses $273 a year with the path, and the paid ones lose $628 and $624 talking normally. Done (see the log).
 - [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 18% less is lost. The path still loses about a third as much. Done (see the log).
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
 - [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
 - [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
-- [ ] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? The rules are in the log.
+- [x] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? Not much. A normal chat gets a little better (14% and 6% less lost). With the card record it gets worse. The sentence is only as good as what the assistant knows about who a fix is for. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1842,3 +1842,52 @@ Also the first message: with the card record, the player would act on it in 43 o
 4. The path still loses less than both new versions, with both.
 
 **What it can't show.** One chat per family and assistant, and a small AI playing the family.
+
+### 2026-12-26. kk: a free model with the path against two paid ones without it
+
+|  | Without the biggest loss | With everyone | If nobody left | Leave early | Right at the end, of 30 |
+|---|---:|---:|---:|---:|---:|
+| Talking normally, 1a | $628 | $733 | $533 | 67% | 14 |
+| Talking normally, 1b | $624 | $870 | $788 | 61% | 11 |
+| Talking normally, 4 | $587 | $836 | $788 | 38% | 10 |
+| With the path, 1a | $167 | $172 | $26 | 40% | 23 |
+| With the path, 1b | $170 | $176 | $55 | 39% | 19 |
+| With the path, 4 | $273 | $469 | $437 | 39% | 17 |
+
+With no adviser it's $746, or $989 with everyone. The rest of this entry counts everyone, like the predictions, unless it says otherwise.
+
+So here the questions matter more than the model. With the path, the free model loses $263 a year less than 1a talking normally and $401 less than 1b. With 95% ranges that's $263 (-$36 to $567) and $401 ($158 to $678). So against 1a it could still be chance. One family makes most of that range: it needs a debt plan, and the free model sent it to a cheaper card. Without that family it's $355 ($125 to $629) and $351 ($124 to $626). Against its own normal chats, the path saves the free model $367 ($144 to $628).
+
+**Predictions.** 1 was right. 2 was wrong: $469 against $836. 3 was right: it loses $297 more than 1a and $294 more than 1b lose with the path.
+
+**Checks.** The player changed a fact that could change the advice in 4 of the 30 normal chats and 8 of the 30 with the path. Without those families it's $297 with the path and $574 without, for the 19 that are left. Under z's 10 sets of rules, the free model with the path beats both paid ones without it in all 10. With the published follow-through it loses $678, against $866 and $883.
+
+It's one free model, one run and thirty families.
+
+### 2026-12-26. rr: telling real assistants to say who each tip is for
+
+|  | 1a | 1b | The last pick is right, of 60 |
+|---|---:|---:|---:|
+| Talking normally | $614 | $598 | 23 |
+| ... and says who each tip is for | $530 | $565 | 20 |
+| Sees the card record | $498 | $415 | 29 |
+| ... and says who each tip is for | $574 | $509 | 21 |
+| The path | $200 | $190 | 39 |
+
+What the average family loses a year by its own picks, without the biggest loss. With no adviser it's $746. Below, the brackets are 95% ranges.
+
+- **In a normal chat the sentence helps a little.** It takes $84 ($16 to $170) off 1a's loss. For 1b it's $33 (-$7 to $82), which could be chance.
+- **With the card record it makes things worse.** 1a loses $76 ($9 to $154) more. For 1b it's $94 (-$83 to $288), which could be chance too.
+- **After the first message** the player would act in 33 of the 60 chats with the record, not 43. But the picks aren't better: 10 of 33 are right, against 13 of 43.
+- By the assistants' main advice it's the same story: $559 and $579 against $628 and $624 in normal chats, and $546 and $491 against $491 and $487 with the record.
+
+**Why it doesn't work here.** We looked at this after seeing the results. We read two whole chats, and what the first message says about a cheaper card or loan in all 60 chats with the record.
+
+- **They put it on everything.** "Check the year-to-date totals on your latest statement. This is for you if you don't know what you've paid in interest." The tip that matters gets lost among small tasks. At the end of 16 of the 60 chats the player would do something that isn't one of our fixes, against 7 without the sentence.
+- **They often pick the wrong facts.** 16 of the 60 first messages suggest moving the debt to a cheaper card or loan. 12 of those say to skip it if you might spend on the cards again. 8 mention good credit, and 2 ask if you've been turned down lately. The fact sheets don't say if a family would be tempted, so the player can't check that. For real people it may be a good warning.
+
+**What it means.** In pp the sentence worked because we wrote it, from the rules that say which fix works for whom. An assistant that doesn't know those rules can't write it, even if it's told to. So the useful part is knowing which facts decide, and then saying them about the one tip that matters. That's what the path carries, and it still loses less than half as much as any of the four.
+
+**Check.** The player changed a fact that could change the advice in 12 of the 120 new chats. Without those, and the same families' old ones, the sentence takes $90 ($17 to $182) and $40 (-$4 to $94) off a normal chat, and adds $95 ($5 to $200) and $82 (-$105 to $293) with the record.
+
+**Predictions.** 1 was right. 2 was wrong: we expected at least 25% less with the card record and got 15% and 23% more. 3 was wrong: 10 of 33 first picks are right, not half. 4 was right.
