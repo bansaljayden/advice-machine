@@ -38,8 +38,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] ff. What if the family has a reason to say no to the best fix? Does the path still help, and is it worth asking? The rules are in the log.
 - [ ] gg. What if people don't do what they're told? The best fixes are the hard ones.
 - [ ] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. The rules for both are in the log.
-- [ ] ii. Would they use the money they'd want for an emergency? It changes the best advice for more families than anything else we've guessed. When is it worth asking? The rules are in the log.
-- [ ] jj. When the first fix falls through, how much does a backup get back? The rules are in the log.
+- [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
+- [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1145,3 +1145,45 @@ For comparison, the script also works out what it's worth if 10 more people in 1
 1. Even if it gets done as often as usual, a backup cuts the loss by less than 10%, compared with the best path for these rates without one.
 2. 10 more people in 100 finishing a debt plan is worth more than the backup.
 3. It's also worth more than 10 more in 100 on either of the other two hard fixes.
+
+### 2026-12-26. ii: would they use their emergency money?
+
+Dollars lost a year, by how many families would use the money once they saw what it saves.
+
+| | 10% | 25% | 50% | 75% | 90% |
+|---|---:|---:|---:|---:|---:|
+| No adviser | $1,145 | $1,178 | $1,232 | $1,287 | $1,320 |
+| The path as it is, which assumes nobody would | $260 | $286 | $330 | $374 | $401 |
+| Planned for the share, can't ask | $256 | $255 | $259 | $244 | $239 |
+| Planned for the share, can ask | $257 | $252 | $243 | $226 | $229 |
+| Says what to do either way | $239 | $237 | $226 | $220 | $234 |
+
+Most of the gain comes from knowing the share. Asking each person adds little, because it's a private question and some people leave when they hear it. Saying what to do either way costs nothing and beats asking at four of the five shares. That's the same answer as in w, with a different decision and a different set of people.
+
+**Predictions.** 1 was wrong: 23%, 40% and 34% of families hear the question at the three middle shares, not half. 2 was wrong: at 50% it cuts the loss by 6%, not 10%. 3 was right at every share but 90%. 4 was right.
+
+Checked against 400,000 made-up people at 50%: $242 give or take $3 for asking, and $225 give or take $3 for saying both. The tables behind it are tested against `mistakes.py` in `tests/test_follow_through.py`.
+
+### 2026-12-26. jj: a backup for when the first fix falls through
+
+With the published rates, the best path without a backup loses $544.
+
+| The backup gets done | Loses a year | Cut |
+|---|---:|---:|
+| as often as if it came first | $520 | 4% |
+| half as often | $541 | 1% |
+| a quarter as often | $545 | 0% |
+
+| 10 more people in 100 finish | Saves a year |
+|---|---:|
+| a debt plan | $22 |
+| moving to a lower rate | $17 |
+| the three-year amount | under $1 |
+
+**Predictions.** 1 was right. 2 was wrong, just: at its best the backup saves $24, and 10 more in 100 finishing a debt plan saves $22. If the backup gets done half as often, it was right. 3 was right.
+
+So the models' idea doesn't pay, and the reason is who's left. For a fifth of the families the best fix is a debt plan, and they hold 48% of the loss. By our rules none of them can get a lower rate or pay more, so there's little to fall back on. At the published rates they're also 89% of what an adviser that knows everything can't fix.
+
+**Two things changed after the first run.** It scored a dropped debt plan as if it came without the extra sentence about new purchases. The written path does give that sentence with a debt plan, and gg had scored it that way, so it was put back. The first run's numbers were $568 without a backup and $520 with one. It also planned the adviser again for each "10 more in 100", which gave $1 for a debt plan, $12 for a lower rate and $3 for the three-year amount, so prediction 3 looked wrong. Now the adviser stays the same. Planned again with the right scoring, it's $17, $15 and under $1, so the answers are the same either way.
+
+Scored without the easy sentence, the path as it is loses $674 instead of $579. So when a debt plan falls through, that one sentence is worth $95 a year for each family.

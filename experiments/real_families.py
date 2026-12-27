@@ -240,9 +240,9 @@ def ten_people():
     return out
 
 
-def one_tip(train, test):
+def one_tip(train, test, loss=LOSS):
     """The single piece of advice that loses the other families the least, for everyone."""
-    a = int((WEIGHT[train] @ LOSS[train]).argmin())
+    a = int((WEIGHT[train] @ loss[train]).argmin())
     return {i: [(None, None, a)] for i in test}
 
 
