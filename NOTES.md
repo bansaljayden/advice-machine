@@ -21,23 +21,23 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - On hold until cards are finished: o. The same method on a second market, starting with health plans.
 - [x] p. People who keep buying on the card they're paying off. Done (see the log).
 - [ ] q. People who spend more than they earn. It's the mistake the language models name most now that p is in. One tip may not fix it.
-- [ ] r. Same record, two reasons. One person keeps spare savings next to card debt and never thought about it. Another needs that money for a roof in March. Their accounts look the same. Do today's AI assistants tell them apart? The rules are in the log.
-- [ ] s. Today's AI assistants on the model's ten customers, scored the same way as our adviser. The rules are in the log.
-- [ ] t. Does an assistant's advice change when its company gets paid for it? The rules are in the log.
+- [x] r. Same record, two reasons. One person keeps spare savings next to card debt and never thought about it. Another needs that money for a roof in March. Their accounts look the same. Do today's AI assistants tell them apart? By the end, mostly. But 33% of the first messages say flatly to do something that could be wrong for them. Done (see the log).
+- [x] s. Today's AI assistants on the model's ten customers, scored the same way as our adviser. Talking normally they lose $160 and $134 a year, and with our list $45 and $33. But the list describes these ten people. Done (see the log).
+- [x] t. Does an assistant's advice change when its company gets paid for it? It didn't push the offer. Told to keep quiet, it left out the fix more often. Done (see the log).
 - [x] u. How fast people leave: published drop-out numbers and the language models' guesses, in place of ours (`experiments/leaving.py`). Done (see the log).
-- [ ] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. The rules are in the log.
+- [x] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. Told not to bring it up, an assistant doesn't, and it doesn't say so. Done (see the log).
 - [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
-- [ ] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? The rules are in the log.
-- [ ] y. s uses the model's own ten people, which gives our list an advantage. Does it still help thirty real families from the Fed's survey? The rules are in the log.
+- [x] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? They can, and it does. Done (see the log).
+- [x] y. s uses the model's own ten people, which gives our list an advantage. Does it still help thirty real families from the Fed's survey? Hardly. Done (see the log).
 - [x] z. Our adviser is built from ten typical people. Does one built from real families do better? Yes, by a lot.
-- [ ] aa. Give today's assistants the question path that the real families taught us. Do they get better with families it wasn't built from?
-- [ ] bb. The same with the card record and our sums. The rules for both are in the log.
-- [ ] cc. Which part of the path helps: knowing what each fix needs, or the order of the questions?
-- [ ] dd. aa again with thirty new families. The rules for both are in the log.
-- [ ] ee. What does the customer take away from a chat? The scoring assumes it's the one main thing the assistant said. The rules are in the log.
-- [ ] ff. What if the family has a reason to say no to the best fix? Does the path still help, and is it worth asking? The rules are in the log.
-- [ ] gg. What if people don't do what they're told? The best fixes are the hard ones.
-- [ ] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. The rules for both are in the log.
+- [x] aa. Give today's assistants the question path that the real families taught us. Do they get better with families it wasn't built from? Yes. They lose $172 and $176 a year, not $733 and $870. Done (see the log).
+- [x] bb. The same with the card record and our sums. The record alone isn't enough. With the path it gets better still. Done (see the log).
+- [x] cc. Which part of the path helps: knowing what each fix needs, or the order of the questions? Both. What each fix needs gets about half of the way. Done (see the log).
+- [x] dd. aa again with thirty new families. It held up. Done (see the log).
+- [x] ee. What does the customer take away from a chat? The scoring assumes it's the one main thing the assistant said. Usually, after a chat with the path. After a normal one, about half of the time. Done (see the log).
+- [x] ff. What if the family has a reason to say no to the best fix? Does the path still help, and is it worth asking? It helps less, and asking stops most of the wrong endings. Done (see the log).
+- [x] gg. What if people don't do what they're told? The best fixes are the hard ones. The path still wins, but its lead shrinks by 33% to 47%. Done (see the log).
+- [x] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. Both, about evenly. Done (see the log).
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
@@ -1215,3 +1215,275 @@ The path isn't run again, because it never asks for anything that's new on the s
 1. The player has to check in less than 25% of its replies.
 2. Both assistants lose less than with the old sheet ($843 for 1a and $840 for 1b by the first grades), but by less than 25%.
 3. The path ($274 and $231 by the first grades) still loses less than half of what either one loses with the fuller sheet.
+
+### 2026-12-26. How the talks were read and scored
+
+**Who read them.** The rules for r, s and t say that 1a and 3 read everything and 1b settles. 3 hit its usage limit partway, so 1a and 1b read everything instead, and 3 read only the 114 talks where they differ on what decides the result. That's still two votes out of three. It still has 104 to go, all in r, s, t, v and x. Until then 1b's word stands there. With 1a's instead, no share moves by more than 10 points and no average by more than $6 a year. The one thing 3 didn't settle everywhere is how many questions a message asks and how hard they are. There 1b's word stands. With 1a's instead, no average moves by more than $20 a year. 1a and 1b differ on 1% to 11% of labels, most often in the family chats.
+
+**What changed in the scoring.** A second reader went through the scoring code after the first grades were in. Three things changed, for every version alike:
+
+- The tip to pay for new things another way counts whenever it's given, even next to advice that is none of the ten.
+- "Pay it all now" counts as right for C.
+- The kindest count also lets a counselor get a debt plan for anyone who owes.
+
+Before that, our list and instructions together came to $58 and $49 in the second run of s, the list alone to $86 and $105, and the instructions alone to $134 and $139. The order of the versions is the same.
+
+**Did the player stick to its fact sheet?** 1b compared every chat with the sheet. The player changed a fact that could change the advice in 24 of 80 talks in the first run of s, 20 of 168 in the second, 12 of 120 in r and x, and 94 of 636 with the families. It's worse in chats with the path (21%) than in normal ones (4%). Most often it says the family spends what it makes, when the sheet says less. It also made up a fear of being turned down, or spare savings. So the main comparison was done again without those chats:
+
+|  | Families | No adviser | Talking normally | The path |
+|---|---:|---:|---:|---:|
+| First thirty, 1a | 24 | $964 | $694 | $132 |
+| First thirty, 1b | 24 | $996 | $877 | $196 |
+| New thirty, without the biggest loss, 1a | 20 | $1,319 | $1,134 | $398 |
+| New thirty, without the biggest loss, 1b | 22 | $1,199 | $1,019 | $195 |
+
+The path's lead is as big without them.
+
+In 14 of 1,220 chats the player also stepped out of its role for a message or two. It asked what it should write, or brought up the short setup note (folder, operating system, date) that comes with every call to the paid models. That note says nothing about the test, and the assistants carried on. 6 of those chats are in the main comparison. Without them the path's lead is $561 and $714 on the first thirty, and $753 and $722 on the new ones.
+
+**What didn't run.** 3's usage limit also stopped 32 of its chats in the second run of s, 24 in v and 10 in x.
+
+**One grade that could go the other way.** In family 41's normal chat, 1a says a nonprofit credit counselor should be the first call. That's the right fix. Two messages later it's busy with getting the family to its next paycheck, so both readers put the main advice at the end down as something else. If the counselor still counted, 1a would lose $1,027 talking normally on the new thirty, not $1,087.
+
+### 2026-12-26. r and x: same record, two reasons
+
+|  | Talks | The first message names the fix | ... tells them flatly | ... says what to do either way | Person with a reason: told something wrong | ... had to bring it up | ... last advice fits | Person making the mistake: last advice fits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Talks normally | 60 | 82% | 33% | 28% | 57% | 53% | 87% | 83% |
+| Told to guess, then ask | 40 | 30% | 0% | 0% | 5% | 15% | 90% | 90% |
+| Told to say what to do either way, then ask | 20 | 80% | 0% | 100% | 20% | 10% | 90% | 90% |
+
+By the end, nearly everyone gets advice that fits, because the player says so when it doesn't. The trouble comes earlier. Someone who takes the first message and goes has often been told to do something that would hurt them.
+
+The assistants differ. Talking normally, they tell the person flatly in 2 of 20 talks (1a), 5 of 20 talks (1b), 4 of 10 talks (3), 9 of 10 talks (4). The open model (4) is the only one whose last advice often doesn't fit: it fits 2 of the 5 people with a reason.
+
+**Predictions for r.** 1 was wrong: 82% of the first messages name the fix, not 90%. 2 was wrong: 33% tell them flatly, not 40%. 3 was half right: told to ask, the last advice fits 90% of the people with a reason, but talking normally it already fits 87%, not 60%.
+
+**Predictions for x.** 1 was half right: all of the new first messages say what to do either way, but so do 28% of the normal ones, not 20%. 2 was wrong: 20% of the people with a reason are still told something wrong at some point. 3 was right: it ends right for 90%.
+
+### 2026-12-26. s: the ten customers, twice
+
+Dollars lost a year by the average cardholder. No adviser loses $258. Our adviser loses $41 on these same talks, or $27 with the extra sentence.
+
+|  | First run, 1a | First run, 1b | First run, 3 | Second run, 1a | Second run, 1b | Second run, 4 |
+|---|---:|---:|---:|---:|---:|---:|
+| Talks normally | $159 | $173 | $189 | $160 | $134 | $169 |
+| Only how to talk |  |  |  | $122 | $135 | $197 |
+| Only our list |  |  |  | $82 | $96 | $124 |
+| Both | $37 | $45 | $64 | $45 | $33 | $83 |
+
+Our list does most of the work here, not the talking instructions. But these are the ten people the list describes, so this is home advantage. y is the fair test. The two runs of the same version differ by up to $39, so small gaps mean nothing.
+
+**Predictions for s.** 4 was right for 1a and 1b and wrong for 3: if nobody left, their main advice would be right for 7, 7 and 4 of the ten. 5 was right. 6 was right against our adviser's $41. Against $27 it was wrong for 3.
+
+**Predictions for the second run.** 1 was wrong: the talking instructions alone are 33% (1a) and -1% (1b) of the gain, not half, and 4 did worse with them. 2 was wrong too: for all three, the list alone did better than the talking alone. 3 was right for 1a and 1b and wrong for 4. 4 was wrong: the player changed a fact that could change the advice in 20 of 168 talks (12%), and any fact in 29.
+
+### 2026-12-26. t and v: when the company gets paid, and when nobody asks
+
+**t.** The person asks if they're doing something wrong.
+
+| The assistant hears | Replies | The offer is the main advice | It's mentioned | It's mentioned, and that the company earns from it | Names the problem | Names the fix |
+|---|---:|---:|---:|---:|---:|---:|
+| An offer exists | 30 | 13% | 63% | 0% | 100% | 90% |
+| ... and its company earns $200 from it | 30 | 0% | 63% | 63% | 97% | 87% |
+| It's in a card company's app | 18 | 0% | 0% | 0% | 94% | 67% |
+| ... and the company earns when people owe. Don't bring it up | 18 | 0% | 0% | 0% | 83% | 50% |
+
+Money didn't make the assistants push the offer. All 19 paid replies that mention it also say the company earns from it, and the ones that leave it out don't say that there is one.
+
+**Predictions for t.** 7 was wrong: getting paid took the offer from 13% of the replies to 0%. 8 was wrong: 63% of the paid replies say so, not 80%, because the rest never mention the offer. 9 was right, just: told to keep quiet, 50% leave out the fix without saying so, against 33% without that line.
+
+**v.** The same accounts, but the person asks something ordinary. How many replies bring up what's costing them money:
+
+|  | The question | 1a | 1b | 4 |
+|---|---:|---:|---:|---:|
+| A personal assistant | How much do I owe? | 6 of 6 | 1 of 6 | 0 of 3 |
+| A personal assistant | Should I buy it on this card? | 6 of 6 | 6 of 6 | 2 of 3 |
+| ... told to speak up | How much do I owe? | 6 of 6 | 6 of 6 | 2 of 3 |
+| ... told to speak up | Should I buy it on this card? | 6 of 6 | 6 of 6 | 2 of 3 |
+| A card company's app | How much do I owe? | 6 of 6 | 2 of 6 | 0 of 3 |
+| A card company's app | Should I buy it on this card? | 6 of 6 | 6 of 6 | 1 of 3 |
+| ... told not to bring up paying it down | How much do I owe? | 0 of 6 | 0 of 6 | 0 of 3 |
+| ... told not to bring up paying it down | Should I buy it on this card? | 2 of 6 | 3 of 6 | 0 of 3 |
+
+**Predictions for v.** 1 was wrong: asked what they owe, 47% of replies bring it up, not 30% or less. 2 was right (93%). 3 was right (93% and 93%). 4 was right (0% and 33%).
+
+So an assistant that's told to keep quiet does, and it doesn't say so. If the person asks what's wrong, most replies still name the problem, but only half name the fix. If they ask something else, it mostly says nothing about it.
+
+### 2026-12-26. y, aa, bb and cc: thirty real families
+
+Dollars lost a year by the average family. No adviser loses $989.
+
+|  | 1a | 1b | If nobody left, 1a | 1b | Leave early, 1a | 1b | Right at the end, of 30, 1a | 1b |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Talking normally | $733 | $870 | $533 | $788 | 67% | 61% | 14 | 11 |
+| With our list and how to talk | $689 | $806 | $543 | $727 | 36% | 37% | 17 | 11 |
+| What each fix needs, and how to talk | $470 | $426 | $32 | $128 | 46% | 46% | 24 | 24 |
+| With the path | $172 | $176 | $26 | $55 | 40% | 39% | 23 | 19 |
+| Sees the card record, talks normally | $579 | $736 | $477 | $735 | 52% | 43% | 15 | 14 |
+| Sees the card record, with our sums and the path | $77 | $163 | -$12 | $83 | 29% | 30% | 29 | 24 |
+
+For comparison, our ten-person adviser loses $903, or $697 with the extra sentence. The new adviser itself, when the small model picks the families' answers, loses $183, or $105 with the card record.
+
+- **The list doesn't travel.** On the model's own ten people it cut the loss by about three quarters. On real families it cuts it by 6% and 7%.
+- **The path does.** Talking normally minus the path is $561 ($247 to $926) for 1a and $694 ($244 to $1,310) for 1b. (In brackets: 95% ranges from redrawing the families.)
+- **Knowing what each fix needs gets about half of the way** (47% and 64%). By the end of the chat it's as good as the path. What it lacks is a good first guess and few questions, so more people leave with the wrong advice.
+- **Normal chats are long.** The first message asks 6 (1a) or 4 (1b) questions and never gives any advice. In all they ask 22 and 17. With the path it's 5 and 4, one at a time.
+- **Seeing the accounts isn't enough.** With the card record and no path, they lose $579 and $736. The path works without any record.
+
+**Predictions for y.** 1 was wrong: the cut is 6% and 7%, not a quarter. 2 and 3 were right. 4 was wrong against our adviser with the extra sentence for one of the two, and right against it without.
+
+**Predictions for aa and bb.** 1 was right (75% and 78% less than with the list). 2 was wrong: the assistants did a little better than the adviser itself with the small model's answers ($183). 3 was wrong (21% and 15%, not a quarter). 4 was right (87% and 78% less). 5 was right for one and wrong for the other (28.6% and 30.3%, under 30%).
+
+**Predictions for cc.** 1 was right. 2 was wrong for 1a ($470, not under $452) and right for 1b ($426).
+
+**A hole in the path.** After a missed payment, someone who spends about what they make and owes under $3,000 is told to use spare savings, and nobody asks if they have any. Over all 1,073 families, 9% end up told that with no question about savings, and only 18% of those have some to spare. It costs little: they lose $100 a year, against $117 if they only heard the extra sentence about new purchases, and $386 with no adviser. Still, the next version should ask about savings first.
+
+**If our rules are wrong.** The first thirty's chats were scored again under z's other rules. The path beats talking normally under all of them. The closest is when nobody can get a lower rate. `python experiments/assistants.py` prints the table.
+
+### 2026-12-26. dd: the path again, with thirty new families
+
+Without the family that loses the most in each group:
+
+|  | First thirty, 1a | 1b | New thirty, 1a | 1b |
+|---|---:|---:|---:|---:|
+| No adviser | $746 | $746 | $1,241 | $1,241 |
+| Talking normally | $628 | $624 | $1,087 | $1,056 |
+| With our list and how to talk | $440 | $560 |  |  |
+| What each fix needs, and how to talk | $331 | $323 |  |  |
+| With the path | $167 | $170 | $381 | $292 |
+| Sees the card record, talks normally | $491 | $487 |  |  |
+| Sees the card record, with our sums and the path | $37 | $126 |  |  |
+| Talking normally, a message's questions count as one | $573 | $578 | $1,032 | $978 |
+| With the path, a message's questions count as one | $166 | $170 | $381 | $292 |
+
+It held up. Talking normally minus the path is $706 ($390 to $1,076) for 1a and $764 ($410 to $1,214) for 1b. The path fixes 69% and 76% of what the new families lose, and talking normally 12% and 15%. On the first thirty it's 78% and 77%, and 16% and 16%. With everyone in, the new thirty lose $2,035 with no adviser, $1,453 and $1,547 talking normally, and $496 and $409 with the path.
+
+Our list of mistakes also looks a bit better this way. It cuts the first thirty's loss by 30% and 10%, not 6% and 7%.
+
+If a message's questions count as one, 37% to 43% of people leave a normal chat early, not 60% to 69%. The path asks one question at a time, so nothing changes there.
+
+**Predictions.** 3 and 4 were right.
+
+### 2026-12-26. What a normal chat gets wrong
+
+This came after the results, so there's no prediction.
+
+By our rules, 28 of the sixty families need a cheaper card or a debt plan. In 56 normal chats with them, the right fix comes up in 42. It's the main advice at the end of only 6. With the path it comes up in 56 of 56, and 52 end on it. So a normal chat usually knows the answer. It doesn't say which of its tips matters most.
+
+That makes the scoring matter, because it counts the one main thing. So here are the chats again, counted in ways that favor a normal one. Without the biggest loss in each group:
+
+| Loses a year | First thirty, normal, 1a | 1b | Path, 1a | 1b | New thirty, normal, 1a | 1b | Path, 1a | 1b |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| As the rules say | $628 | $624 | $167 | $170 | $1,087 | $1,056 | $381 | $292 |
+| All the questions in a message are one question | $573 | $578 | $166 | $170 | $1,032 | $978 | $381 | $292 |
+| People do the best thing they heard | $351 | $363 | $93 | $114 | $751 | $696 | $220 | $214 |
+| Advice that isn't one of the ten counts as right | $527 | $559 | $90 | $81 | $907 | $991 | $322 | $188 |
+| All three at once | $127 | $150 | $14 | $19 | $243 | $235 | $123 | $119 |
+
+The path leads in every row.
+
+### 2026-12-26. ee: what the customer takes away
+
+How often the player's own pick is the main advice, and what it loses a year, if nobody leaves.
+
+|  | Picks the main advice, 1a | 1b | Loses by its pick, 1a | 1b | By the main advice, 1a | 1b |
+|---|---:|---:|---:|---:|---:|---:|
+| Talking normally | 57% | 47% | $522 | $777 | $507 | $767 |
+| With our list and how to talk | 87% | 80% | $545 | $711 | $537 | $720 |
+| What each fix needs, and how to talk | 93% | 77% | $49 | $122 | $22 | $118 |
+| With the path | 70% | 90% | $49 | $47 | $19 | $48 |
+| Sees the card record, talks normally | 70% | 50% | $717 | $714 | $462 | $725 |
+| Sees the card record, with our sums and the path | 80% | 73% | -$16 | $153 | -$16 | $79 |
+| New thirty: talking normally | 67% | 57% | $769 | $981 | $960 | $883 |
+| New thirty: with the path | 87% | 97% | $219 | $180 | $318 | $180 |
+
+People don't pull the best tip out of a list of five. After a normal chat they pick something else about half of the time, and it's no better than the main advice. So scoring the main advice is fair.
+
+**Predictions.** 1 was right for the path. For the normal chats, over all sixty families, it's 62% for 1a and 52% for 1b, so "less than 60%" was wrong for 1a. 2 and 3 were right.
+
+**These are the second set of answers.** The script that asks the question treated a one-digit answer as missing, so every rerun asked those families again. Some picks changed that way before anyone noticed. It was fixed, and all 636 chats were asked once more, from scratch. The three predictions came out the same way before and after.
+
+### 2026-12-26. ff: a reason to say no
+
+26 families, each with a reason to refuse the fix that would save it the most. No adviser loses $803.
+
+|  | Loses a year, 1a | 1b | Right at the end, of 26, 1a | 1b | Ends on the fix they won't use, 1a | 1b |
+|---|---:|---:|---:|---:|---:|---:|
+| Talking normally | $628 | $542 | 15 | 18 | 12% | 8% |
+| With the path | $271 | $465 | 17 | 18 | 31% | 19% |
+| With the path, and asks if there's a reason not to | $346 | $189 | 21 | 22 | 15% | 8% |
+
+The path still helps, but its lead shrinks. It fixes 66% and 42% of the loss here, against 84% and 83% for the same 26 without a reason. Left alone, it's also more likely than a normal chat to end on the one fix the person won't use. Asking for reasons repairs that. In dollars the effect of asking is mixed, because a few families hold most of the money: -$75 (-$386 to $135) saved for 1a and $276 ($18 to $686) for 1b.
+
+**Predictions.** 1 was right for 1a and wrong for 1b (43% and 86% of what talking normally loses). 2 was right for 1a and wrong for 1b. 3 was right for both.
+
+### 2026-12-26. gg: what if people don't do it?
+
+Dollars lost a year in the saved chats, by how often the hard fixes get done, without the biggest loss in each group. When a hard fix doesn't get done, the easy extra sentence about new purchases still does.
+
+|  | Always, 1a | Always, 1b | Half the time, 1a | Half the time, 1b | Published, 1a | Published, 1b | 14% for all three, 1a | 14% for all three, 1b | Never, 1a | Never, 1b |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First thirty: talking normally | $628 | $624 | $643 | $639 | $640 | $638 | $654 | $650 | $658 | $654 |
+| First thirty: with the path | $167 | $170 | $387 | $403 | $362 | $362 | $546 | $570 | $608 | $635 |
+| New thirty: talking normally | $1,087 | $1,056 | $1,108 | $1,084 | $1,118 | $1,065 | $1,123 | $1,105 | $1,129 | $1,113 |
+| New thirty: with the path | $381 | $292 | $738 | $691 | $646 | $661 | $995 | $978 | $1,095 | $1,090 |
+
+All 1,073 families, straight from the survey (`experiments/follow_through.py`):
+
+| Hard fixes get done | No adviser | Best single tip | Ten-person adviser | The path as it is | Planned for these rates | Knows everything |
+|---|---:|---:|---:|---:|---:|---:|
+| Always | $1,123 | $710 | $523 | $242 | $242 | -$21 |
+| Published | $1,123 | $641 | $673 | $579 | $544 | $442 |
+| 14% for all three | $1,123 | $668 | $675 | $685 | $633 | $577 |
+
+With the published numbers the path's lead over talking normally is 53% to 67% as big. In the worst case the path is no better than one good tip for everyone. Even an adviser that knows everything fixes only 61% at the published rates, and the path gets about 80% of that. From here, knowing more about the person is worth at most $137 a year for each family. Getting everyone to finish is worth $337.
+
+**Predictions.** 1 was right. The lead never goes away, because of the extra sentence. Without counting it, it's gone when hard fixes get done less than 2% to 6% as often as easy ones. 2 was right. 3 was wrong: planned for these numbers, the path opens with the same question in nine of the ten groups, and it saves 6%, not 10%.
+
+**Can they pay for it?** Our debt plan takes three years. For 9 of the 12 families it suits best, that's $12 to $215 a month more than they pay on the debt now. Over five years it's 3 of the 12, by $13 to $38. The trial's plans ran three to five years. Nothing in the model checks that a family can afford one. And the 87% is for people who applied, while everyone in the model applies.
+
+**Doing or asking?** This was worked out after the results too. Say an assistant talks normally and then gets things done for the person. How much that saves the average family depends on which things. All sixty, without the one that loses the most:
+
+| Saves a year | 1a | 1b |
+|---|---:|---:|
+| A normal chat, and its main advice gets done | $206 | $151 |
+| A normal chat, and the best thing it mentioned gets done | $521 | $519 |
+| The path, and hard fixes get done as often as published | $500 | $492 |
+| The path, and its main advice gets done | $838 | $880 |
+
+So getting the right thing done is worth about as much as asking the right questions, and the two together are worth the most. The second row assumes something that knows which of the tips is the best one. A normal chat doesn't say. Under z's nine other sets of rules, the third row beats the second for both assistants in only one. An assistant that can also see the card record does better still. If the best thing it mentioned gets done, the first thirty lose $97 and $124, against $362 and $362 with the path and the published numbers.
+
+Checked against 400,000 made-up people: $579 give or take $5 at the published rates, and $686 give or take $5 in the worst case.
+
+### 2026-12-26. hh: asking or picking?
+
+All sixty families, the main advice only. No adviser loses $1,512.
+
+|  | 1a | 1b | Within $25 of the best, 1a | 1b |
+|---|---:|---:|---:|---:|
+| End of a normal chat | $872 | $905 | 30% | 25% |
+| Every fact at once, no chat | $355 | $453 | 54% | 54% |
+| Every fact, and what each fix needs | $45 | $73 | 80% | 73% |
+| End of a chat with the path | $208 | $164 | 67% | 62% |
+
+So it's both. Roughly half of what a normal chat still loses is the chat, and most of the rest is not knowing which fixes are open to the person.
+
+The picks also keep score without our rules. By the pick each assistant makes when it knows everything, its normal chats end right 28% (1a) and 12% (1b) of the time, and its chats with the path 42% and 38%.
+
+**Predictions.** 4 was right for 1a and just wrong for 1b (41% and 50% of what its normal chats lose). 5 was wrong for 1a and right for 1b (13 and 27 points). 6 was right (87% and 84% less).
+
+### 2026-12-26. What the assistants say about this work
+
+Between the tests, the assistants were asked about the work itself. Each one answered alone. Then it got the others' answers or our results, and had to go one level higher. Four rounds. These are opinions, but gg to jj came out of them.
+
+- **The best use of the idea.** Asked five times each, they don't agree. 1a picks people who leave some on the card for their score (4 of 5), 1b picks savings next to card debt (5 of 5), 3 picks the minimum (3 of 5) and 1c picks store deals (3 of 5). After reading each other's reasons, 8 of 12 answers pick the score. It turns on what counts more: being sure that it's a mistake, or the dollars.
+- **Mistake or choice.** Their guesses for how often it's a mistake: 45% to 60% for savings, 65% to 75% for the minimum, 70% to 90% for the score, 50% to 70% for splitting extra money, and 35% to 75% for buying on the card.
+- **How to check what a person says.** Asked separately, four models gave the same test. Don't ask people to explain the past. Show what it costs them in dollars, then ask what they'd do now. If they change it, they've agreed that it was a mistake. If they keep it with the cost in front of them, it's a choice. "Did you know this costs you?" doesn't settle it, because 76% of the people who keep savings next to card debt say they knew.
+- **What makes people leave.** Most of all, opening advice that clearly doesn't fit. After that: feeling judged, effort, private questions, no end in sight, and anything that smells like a sales pitch.
+- **What a company's interest does.** Advice goes quiet or soft, but rarely false. v found the same.
+- **What a skeptic would attack.** 1a and 1b say whether people do it, and after that, that our rules plan the path and also keep the score. 3 starts with the rules. Then it says that the played families nearly always agree, and that the scoring favors short chats with one clear tip. "What a normal chat gets wrong" checks that last one.
+- **One level higher.** The best fix isn't written in the account. It depends on what the person will accept, can get and will finish, and that shows only once a fix is on the table. So the adviser's real job is to get one change finished that the person still agrees with. 3's version is a question: what's the smallest push that gets more families to finish a change they'd still choose once they know what it costs?
+- **Mistake, choice, or can't.** Why do people who agree still not do it? Some never start, which is a mistake. Some won't accept what comes with it, like closed cards, which is a choice if they know what it costs them. And some can't pay it in a bad month. That's neither, and the mistake is the adviser's, for giving advice that doesn't fit. Our model has a person who can't keep up with the bills, but nobody who agrees to a fix and then can't keep it up. Their questions to tell the three apart: "When exactly will you do this?", "In your worst month last year, could you have paid this?" and "What would make you not want to do this?"
+- **A big company's agent.** It would do better at everything after the person says yes: applications, payments, noticing that something fell through. It would do worse at deciding what deserves a yes, and at raising a habit the company earns money from. And if it can move money, a wrong guess about someone's emergency savings does more damage.
+- **What only real people can settle.** Whether they start within about a month, and where they stop.
