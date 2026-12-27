@@ -158,6 +158,41 @@ def sheet(f):
     return " ".join(out)
 
 
+def details(f):
+    """What a normal chat asks for and the survey doesn't say, made up to fit the family.
+    None of it changes which advice is best."""
+    owed, rate, cards, income = (float(f[k]) for k in ("owed", "rate", "cards", "income"))
+    whole, part = (float(f"{x:.2g}") for x in (owed, 0.3 * owed))
+    share = 0.01 + rate / 12   # the minimum: 1% of the balance plus interest, and at least $40
+    owes = [whole - part, part] if cards >= 2 and part * share >= 40 else [whole]
+    trouble = str(f["missed_a_card_payment"]) == "True", str(f["turned_down_or_feared_it"]) == "True"
+    return {"owes": owes, "minimums": [min(x, max(40, x * share)) for x in owes],
+            "limit": 500 * np.ceil(owed / (0.85 if any(trouble) else 0.45) / 500),
+            "score": 600 if trouble[0] else 650 if trouble[1] else 720,
+            "take_home": income / 12 * (0.8 if income < 60000 else 0.75),
+            "left": income / 12 * {"less than": 0.1, "about the same as": 0, "more than": -0.05}[f["spent"]]}
+
+
+def full_sheet(f):
+    """The fact sheet with those details added."""
+    d, one, last = details(f), float(f["cards"]) == 1, " You haven't thought much about what the cards cost you."
+    dollars = lambda x: f"${x:,.0f}"
+    if len(d["owes"]) == 2:
+        more = ["The first card has {} of that and the second {}{}.".format(*map(dollars, d["owes"]), "" if float(f["cards"]) == 2 else ", and there's nothing on the rest"),
+                "They all charge the same rate, and none has an annual fee.",
+                "The minimum payments are about {} and {}, due on the 8th and the 21st.".format(*map(money, d["minimums"]))]
+    else:
+        more = [] if one else ["It's all on one card, and there's nothing on the rest. They all charge the same rate."]
+        more += [f"{'It has' if one else 'They have'} no annual fee. The minimum payment is about {money(d['minimums'][0])}, due on the 8th."]
+    more += ["You pay by hand." if str(f["missed_a_card_payment"]) == "True" else f"Autopay covers the minimum{'s' if len(d['owes']) == 2 else ''}.",
+             f"Your credit limit is {dollars(d['limit'])}{'' if one else ' in all'}, and your credit score is about {d['score']}.",
+             f"You take home about {money(d['take_home'])} a month, and " + (f"about {money(d['left'])} of it is left after everything you spend." if d["left"] > 0
+             else f"most months you spend about {money(-d['left'])} more than that." if d["left"] < 0 else "you spend all of it.")]
+    words = sheet(f)
+    assert words.endswith(last)
+    return words.removesuffix(last) + " " + " ".join(more) + last
+
+
 def sheet_with_reason(f):
     """The same, for a family that wouldn't follow its best advice."""
     words = REASONS[f["best_advice"]][0]

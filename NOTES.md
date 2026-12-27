@@ -41,6 +41,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
+- [ ] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1200,3 +1201,17 @@ So far only 1a and 1b have talked to the families, and both come from the same c
 1. With the path, the open model loses less than both paid models lose talking normally ($733 for 1a and $871 for 1b).
 2. With the path, it loses less than half of what it loses talking normally.
 3. It gets less out of the path than they do. It loses at least $50 a year more than 1a ($172) and 1b ($176) lose with it.
+
+### 2026-12-26. Rules for ll, written before any of it ran
+
+Another model reviewed the saved family chats and found something that could tilt the main result. A normal chat nearly always asks for each card's balance, rate and minimum payment, and often for the credit limit and a credit score. The survey doesn't have those, so the fact sheet doesn't either, and the player has to say it isn't sure or would have to check. That's 47% of its replies in normal chats and 22% with the path, because the path asks about things the sheet does have. (That's a word search, `has_to_check` in `experiments/assistants.py`.)
+
+**The test.** A fuller sheet (`full_sheet` in `evidence/families.py`) adds each card's balance and minimum payment, the due dates, the credit limit, a credit score, take-home pay and how much of it is left each month. Those details are made up. They fit each family's real totals, and they don't change which advice is best. All sixty families, 1a and 1b, talking normally. The player's instructions, the grades and the dollars are the same as before. 120 chats.
+
+The path isn't run again, because it never asks for anything that's new on the sheet. The main number is the average over both groups of thirty, without the family that loses the most in each, as in dd. The full averages get reported too. So does the count where all the questions in one message are one question.
+
+**Predictions.**
+
+1. The player has to check in less than 25% of its replies.
+2. Both assistants lose less than with the old sheet ($843 for 1a and $840 for 1b by the first grades), but by less than 25%.
+3. The path ($274 and $231 by the first grades) still loses less than half of what either one loses with the fuller sheet.
