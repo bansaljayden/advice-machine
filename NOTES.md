@@ -45,7 +45,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
-- [ ] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? The rules are in the log.
+- [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1750,3 +1750,30 @@ The four questions and the family's replies to them are the ones from oo. The ri
 6. After four questions the dollars do no harm: less than 10 points below the same tip without them.
 
 **What it can't show.** Who a tip is for comes from our rules, and so does which tip is wrong. A company with something to sell can leave that sentence out, or get it wrong. And the player is still a small AI.
+
+### 2026-12-26. pp: say who the tip is for
+
+| What the adviser does | The player would do it | Without the change | Difference |
+|---|---:|---:|---:|
+| Gives the tip at once and says who it's for | 68% | 64% | +4 points (-6 to +13) |
+| Asks four questions, then gives the tip and says who it's for | 86% | 91% | -5 points (-12 to +2) |
+| Gives a wrong tip at once and says who it's for | 25% | 54% | -29 points (-41 to -17) |
+| Asks four questions, then gives the wrong tip and says who it's for | 36% | 80% | -43 points (-53 to -33) |
+| Gives the tip as a best guess, asks nothing | 50% | 64% | -14 points (-23 to -5) |
+| Gives the tip plainly and asks a question | 33% | 64% | -31 points (-43 to -20) |
+| Gives the tip at once and says what it would save them | 56% | 64% | -8 points (-18 to +2) |
+| Asks four questions, then gives the tip with the family's own dollars | 75% | 91% | -16 points (-25 to -7) |
+
+- **Saying who it's for stops most of the wrong tips and hardly touches the right ones.** After four questions the wrong tip goes from 80% to 36%. The right one goes from 91% to 86%, which could be chance. So the gap between them grows from 11 points to 49 (38 to 60).
+- **The right people say no.** Of the 43 families the wrong tip isn't for, 28% still take it, down from 78%. Of the 11 who could do it but have a better fix, it's 70%, down from 85%.
+- **Asking isn't enough.** The cheaper card isn't for 26 of the families, because they missed a payment, were turned down for credit or didn't dare to apply. All 26 had just told the adviser so, in answer to its questions. 81% would still get the card. When the adviser also says who the card is for, it's 13%. So the player doesn't connect its own answer to the tip until someone says what the answer means. We looked at this after seeing the results.
+- **It works best when it's about something the person knows.** "You can't get a lower-rate card and can't pay the balance off with a set amount" is harder to know about yourself than a missed payment. There the counselor only goes from 75% to 51%, for 17 families. This one also came after the results.
+- **It stops bad advice, but it doesn't give good advice.** In 57% of the 43 families' answers, they'd change nothing. Someone still has to find the right tip.
+- **A question right after the tip hurts it more than calling it a guess.** The guess alone gets 50%, the plain tip with a question 33%, and both together got 20% in oo. Without either it's 64%.
+- **The dollars still don't help.** Only the saving makes no clear difference (56% against 64%). All of them, with "I can see your card statements" in front, get less even after four questions (75% against 91%). We don't know why.
+
+**Why it matters.** oo found that a yes doesn't show a tip is right, because the player says yes to wrong ones too. If the tip says who it's for, a yes tells you more. Say every family gets a right tip once and a wrong one once, after four questions. Then 70% of the yeses go to the right tip, up from 53%. It's also a rule any assistant can follow, and anyone can check from the outside if it does.
+
+But the sentence is only as good as whoever writes it. A company with something to sell could write one that's true of everybody. qq looks at that.
+
+**Predictions.** 1 to 5 were right, though 5 only just: the saving alone gets 10.5 points more than all the dollars did, and the line was 10. 6 was wrong: after four questions all the dollars cost 16 points, not less than 10.
