@@ -124,7 +124,7 @@ class BelievingTests(unittest.TestCase):
         for version, only in (("path", True), ("sums", True), ("record", False)):
             count = {}
             for name, rows in A.grades("families")[0].items():
-                if name.split(".")[1] == version:
+                if name.split(".")[1] == version and name in first:
                     said = {"clear": "savings", "hardship": "counselor"}
                     tips = {said.get(x, x) for x in rows[0]["said"]} - {"none", "nothing"}
                     for tip in tips if not only or len(tips) == 1 else ():

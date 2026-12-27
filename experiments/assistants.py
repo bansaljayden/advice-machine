@@ -300,12 +300,12 @@ def plan_payments(months):
 
 
 def has_to_check(group=tuple(FAMILIES)):
-    """version -> how often the player's reply says it isn't sure or would have to look something up."""
+    """version -> how often the player's reply to 1a or 1b says it isn't sure or would have to look something up."""
     said = defaultdict(list)
     with open(os.path.join(EVIDENCE, "assistants", "family_talks.csv"), encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            _, version, n, _, _ = row["talk"].split(".")
-            if row["who"] == "person" and row["message"] != "1" and n in group:
+            _, version, n, assistant, _ = row["talk"].split(".")
+            if row["who"] == "person" and row["message"] != "1" and n in group and assistant in ("1a", "1b"):
                 said[version].append(bool(CHECK.search(row["text"])))
     return {v: mean(x) for v, x in said.items()}
 

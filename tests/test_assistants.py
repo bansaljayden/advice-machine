@@ -64,7 +64,7 @@ class AssistantTests(unittest.TestCase):
             for name, by in A.LABELS[test].items():
                 if test == "families" and name.split(".")[1] in ("path-either", "plain-who", "record-who"):   # scored by the player's own picks
                     self.assertNotIn("3", by, name)
-                elif "3" in by or test == "families" and name.split(".")[1] != "plain-full":
+                elif "3" in by or test == "families" and name.split(".")[1] != "plain-full" and name.split(".")[3] != "4":
                     self.assertEqual("3" in by, decides(test, by["1a"], by["1b"]), (test, name))
                 if test.startswith("customers") or test == "families":
                     replies = sum(who == "assistant" for who, _ in saved[name])
@@ -193,7 +193,7 @@ class AssistantTests(unittest.TestCase):
     def test_the_same_families_in_every_version(self):
         has_reason = {r["family"] for r in rows("families")[:30] if r["best_advice"] != "nothing"}
         self.assertEqual(len(has_reason), 26)
-        for group, versions in ((A.FIRST, 11), (A.NEW, 4)):
+        for group, versions in ((A.FIRST, 13), (A.NEW, 4)):
             by = A.families(group=group)
             heard_by = {a: {v for v, x in by if x == a} for a in {a for _, a in by}}
             self.assertEqual((len(heard_by["1a"]), heard_by["1a"]), (versions, heard_by.pop("1b")))
@@ -379,7 +379,7 @@ class ReadmeTests(unittest.TestCase):
         lost = {v: " and ".join(A.dollars(by[v, a][0]) for a in ("1a", "1b")) for v in ("plain", "path", "path-either")}
         self.says(f"the path loses {lost['path'].replace(' and', ' (1a) and')} (1b), and the new version {lost['path-either']}. A normal chat loses {lost['plain']}.")
         self.says(f"it would do something the assistant said in {act[1][2] / act[1][0]:.0%} of the chats. After the fifth message it's {act[5][2] / act[5][0]:.0%}.")
-        same = [t for t, rows in graded.items() if t.split(".")[1] in ("path", "path-either") and {A.same_fix(r["standing"]) for r in rows} == {"counselor"}]
+        same = [t for t, rows in graded.items() if t.split(".")[1] in ("path", "path-either") and t.split(".")[3] != "4" and {A.same_fix(r["standing"]) for r in rows} == {"counselor"}]
         would = [sum(A.same_fix(heard[t][k]) == "counselor" for t in same) for k in (0, -1)]
         self.says(f"In {len(same)} chats it's \"call a credit counselor\" from start to finish. After the first message {would[0]} of the {len(same)} would do it, and at the end {would[1]}.")
 

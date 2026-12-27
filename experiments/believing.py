@@ -159,7 +159,7 @@ def first_messages(version, group=None):
     out = []
     for name, rows in A.grades("families")[0].items():
         _, v, n, _, _ = name.split(".")
-        if v == version and (group is None or n in group):
+        if v == version and (group is None or n in group) and len(A.stops()[name]) == len(rows):   # asked after every message
             out.append((n, {A.same_fix(x) for x in rows[0]["said"]} - {"nothing"}, A.same_fix(A.stops()[name][0])))
     return out
 
