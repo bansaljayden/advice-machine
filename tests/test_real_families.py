@@ -6,6 +6,7 @@
 - Each family's record plus its own private facts gives back the same person.
 - The sums in the instructions against mistakes.py.
 - The questions the thirty families were asked against the plan.
+- README.md's table of advisers against the script.
 
 Run from the repo folder: python -m unittest discover tests     (needs numpy)
 """
@@ -27,6 +28,9 @@ from families import money  # noqa: E402
 from leaving import chance, lost  # noqa: E402
 from mistakes import yearly_cost  # noqa: E402
 from talk import KINDS, QUESTION_COST, QUESTIONS  # noqa: E402
+
+
+README = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 
 
 def try_everything(asks, loss, weight, rows, stay, asked):
@@ -62,6 +66,16 @@ class RealFamiliesTests(unittest.TestCase):
         w = R.WEIGHT[R.OTHERS] / R.WEIGHT[R.OTHERS].sum()
         followed = sum(x * R.lose(i, talks[i])[0] for x, i in zip(w, R.OTHERS))
         self.assertAlmostEqual(followed, tree.points[frozenset()][0] + w @ R.LOSS[R.OTHERS].min(1), places=6)
+
+    def test_readme_table(self):
+        out = R.everyone()[0]
+        for row, name in (("The best single tip for everyone", "The best single tip for everyone"),
+                          ("Part 2's adviser, built from ten people", "The ten-person adviser"),
+                          ("Built from families", "Built from families, chat only"),
+                          ("Built from families, and it can see the card record", "Built from families, with the card record")):
+            asked = sum(R.WEIGHT[i] * (len(talk) - 1) for i, talk in out[name].items())
+            words = f"| {row} | ${R.average(out[name]):,.0f} | {asked:.1f} |".replace(" 0.0 |", " 0 |")
+            self.assertTrue(words in README, words)
 
     def test_nobody_is_advised_by_an_adviser_that_saw_them(self):
         self.assertEqual(len(R.OTHERS) + len(R.DRAWN), len(R.ROWS))

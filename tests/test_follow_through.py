@@ -3,6 +3,7 @@
 - Both loss tables against mistakes.py, family by family.
 - A backup that always, or never, gets done.
 - The path at the published rates against made-up people, one at a time.
+- README.md's table against the script.
 - If nobody would use their emergency money, the plan is the one from real_families.py.
 - Saying what to do either way against doing what fits each kind of family.
 
@@ -12,6 +13,7 @@ Run from the repo folder: python -m unittest discover tests     (needs numpy)
 import os
 import sys
 import unittest
+from functools import cache
 
 import numpy as np
 
@@ -26,6 +28,13 @@ from mistakes import ADVICE, EFFORT, yearly_cost  # noqa: E402
 from talk import KINDS, QUESTION_COST, WITH_ALSO  # noqa: E402
 
 SOME = range(0, len(R.ROWS), 25)
+README = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+
+
+@cache
+def as_it_is():
+    """The path as it is, scored at the published rates."""
+    return F.advised(F.followed(F.PUBLISHED), R.LOSS)
 
 
 def cost(person, advice):
@@ -56,8 +65,7 @@ class FollowThroughTests(unittest.TestCase):
                     self.assertTrue(np.allclose(always[:, k], R.LOSS[:, F.COLUMN[b]] + EFFORT), name)
 
     def test_against_made_up_people(self):
-        loss = F.followed(F.PUBLISHED)
-        exact, talks = F.advised(loss, R.LOSS)
+        exact, talks = as_it_is()
         rng, n = np.random.default_rng(8), 60_000
         kinds, total = list(KINDS), 0.0
         for i, hurried, luck in zip(rng.choice(len(R.ROWS), n, p=R.WEIGHT), rng.random(n), rng.random(n)):
@@ -69,6 +77,19 @@ class FollowThroughTests(unittest.TestCase):
             name = R.NAMES[advice]
             total += asked * QUESTION_COST + R.LOSS[i][F.COLUMN[name if luck < F.PUBLISHED.get(name, 1) else "separate"]]
         self.assertAlmostEqual(total / n, exact, delta=exact * .04)
+
+    def test_readme_table(self):
+        rows, talks = {}, as_it_is()[1]
+        for loss in (R.LOSS, F.followed(F.PUBLISHED)):
+            tip = {}
+            for g in range(R.GROUPS):
+                tip.update(R.one_tip(np.flatnonzero(R.GROUP != g), np.flatnonzero(R.GROUP == g), loss))
+            none, floor = R.ends(loss)
+            for name, x in (("No adviser", none), ("The best single tip for everyone", R.average(tip, loss)),
+                            ("The question path", R.average(talks, loss)), ("An adviser that knows everything", floor)):
+                rows.setdefault(name, []).append(f"${x:,.0f}".replace("$-", "-$"))
+        for name, cells in rows.items():
+            self.assertTrue(f"| {name} | {' | '.join(cells)} |" in README, (name, cells))
 
 
 class WouldYouTests(unittest.TestCase):
