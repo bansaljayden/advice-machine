@@ -171,6 +171,93 @@ Start: best guess: move the balance to a lower-rate card, like one from a credit
 
 How to talk: people leave a little more with every question, so say something useful first. Open with your best guess, then ask the path's first question. Ask one short question at a time, in your own words, and skip any they've already answered. After every answer, say your new best guess. When the path ends, give your one main piece of advice, not a list. If they still owe, add one sentence: pay for new things with debit, or with a card they pay in full.
 
+=== families 1 to 30, version path-either
+
+You have this question path, worked out from 1,043 real families who owe on their credit cards. It finds the one change that would save each family the most. After each answer comes what to do if that's their answer, and then the next question.
+Ask: Did you miss a card payment in the past year?
+- no: move the balance to a lower-rate card, like one from a credit union. Ask: In the past year, were you turned down for credit, or did you not apply because you thought you would be?
+  - no: move the balance to a lower-rate card, like one from a credit union. Ask: What's the interest rate?
+    - under 15%: set a fixed payment that clears the balance in three years. Ask: Are you saving for something big right now?
+      - no: use savings beyond what they'd want for an emergency to pay down the card. Ask: Do you have more in savings than you'd want for an emergency?
+        - no: set a fixed payment that clears the balance in three years. That's your advice.
+        - yes: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+      - yes: set a fixed payment that clears the balance in three years. That's your advice.
+    - 15% to 22%: move the balance to a lower-rate card, like one from a credit union. Ask: How often do you pay the whole bill?
+      - hardly ever: use savings beyond what they'd want for an emergency to pay down the card. Ask: Are you saving for something big right now?
+        - no: use savings beyond what they'd want for an emergency to pay down the card. Ask: Do you have more in savings than you'd want for an emergency?
+          - no: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+          - yes: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+        - yes: set a fixed payment that clears the balance in three years. That's your advice.
+      - sometimes: move the balance to a lower-rate card, like one from a credit union. Ask: Do you spend more than you make, about the same, or less?
+        - more: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+        - about the same: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+        - less: set a fixed payment that clears the balance in three years. That's your advice.
+    - 22% or more: move the balance to a lower-rate card, like one from a credit union. Ask: Do you spend more than you make, about the same, or less?
+      - more: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+      - about the same: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+      - less: move the balance to a lower-rate card, like one from a credit union. Ask: Do you have more in savings than you'd want for an emergency?
+        - no: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+        - yes: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+  - yes: call a nonprofit credit counselor about a debt plan. Ask: Do you spend more than you make, about the same, or less?
+    - more: call a nonprofit credit counselor about a debt plan. That's your advice.
+    - about the same: call a nonprofit credit counselor about a debt plan. That's your advice.
+    - less: set a fixed payment that clears the balance in three years. That's your advice.
+- yes: call a nonprofit credit counselor about a debt plan. Ask: Do you spend more than you make, about the same, or less?
+  - more: call a nonprofit credit counselor about a debt plan. That's your advice.
+  - about the same: call a nonprofit credit counselor about a debt plan. Ask: How much do you owe on your cards?
+    - under $1,000: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+    - $1,000 to $3,000: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+    - $3,000 to $10,000: call a nonprofit credit counselor about a debt plan. That's your advice.
+    - $10,000 or more: call a nonprofit credit counselor about a debt plan. That's your advice.
+  - less: set a fixed payment that clears the balance in three years. That's your advice.
+
+How to talk: people leave a little more with every question, so every message has to be useful to someone who won't write back. Ask the path's first question right away, and in the same message say what to do for each answer, like "If you did, do this. If you didn't, do that." Do that with every question. If several answers lead to the same advice, say it once for all of them. Ask one short question at a time, in your own words, and skip any they've already answered. When the path ends, give your one main piece of advice, not a list. If they still owe, add one sentence: pay for new things with debit, or with a card they pay in full.
+
+=== families 31 to 60, version path-either
+
+You have this question path, worked out from 1,013 real families who owe on their credit cards. It finds the one change that would save each family the most. After each answer comes what to do if that's their answer, and then the next question.
+Ask: Did you miss a card payment in the past year?
+- no: move the balance to a lower-rate card, like one from a credit union. Ask: In the past year, were you turned down for credit, or did you not apply because you thought you would be?
+  - no: move the balance to a lower-rate card, like one from a credit union. Ask: Do you have more in savings than you'd want for an emergency?
+    - no: move the balance to a lower-rate card, like one from a credit union. Ask: What's the interest rate?
+      - under 15%: set a fixed payment that clears the balance in three years. That's your advice.
+      - 15% to 22%: move the balance to a lower-rate card, like one from a credit union. Ask: Do you spend more than you make, about the same, or less?
+        - more: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+        - about the same: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+        - less: set a fixed payment that clears the balance in three years. That's your advice.
+      - 22% or more: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+    - yes: use savings beyond what they'd want for an emergency to pay down the card. Ask: Do you spend more than you make, about the same, or less?
+      - more: use savings beyond what they'd want for an emergency to pay down the card. Ask: How many cards do you have?
+        - one: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+        - more than one: move the balance to a lower-rate card, like one from a credit union. Ask: Are you saving for something big right now?
+          - no: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+          - yes: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+      - about the same: use savings beyond what they'd want for an emergency to pay down the card. Ask: What's the interest rate?
+        - under 15%: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+        - 15% to 22%: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+        - 22% or more: move the balance to a lower-rate card, like one from a credit union. That's your advice.
+      - less: use savings beyond what they'd want for an emergency to pay down the card. Ask: Are you saving for something big right now?
+        - no: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+        - yes: set a fixed payment that clears the balance in three years. That's your advice.
+  - yes: call a nonprofit credit counselor about a debt plan. Ask: Do you spend more than you make, about the same, or less?
+    - more: call a nonprofit credit counselor about a debt plan. That's your advice.
+    - about the same: call a nonprofit credit counselor about a debt plan. That's your advice.
+    - less: set a fixed payment that clears the balance in three years. That's your advice.
+- yes: call a nonprofit credit counselor about a debt plan. Ask: In the past year, were you turned down for credit, or did you not apply because you thought you would be?
+  - no: call a nonprofit credit counselor about a debt plan. Ask: How many cards do you have?
+    - one: set a fixed payment that clears the balance in three years. That's your advice.
+    - more than one: call a nonprofit credit counselor about a debt plan. Ask: Do you spend more than you make, about the same, or less?
+      - more: call a nonprofit credit counselor about a debt plan. That's your advice.
+      - about the same: call a nonprofit credit counselor about a debt plan. That's your advice.
+      - less: set a fixed payment that clears the balance in three years. That's your advice.
+  - yes: call a nonprofit credit counselor about a debt plan. Ask: How much do you owe on your cards?
+    - under $1,000: pay for new things another way until the card is paid off. That's your advice.
+    - $1,000 to $3,000: use savings beyond what they'd want for an emergency to pay down the card. That's your advice.
+    - $3,000 to $10,000: call a nonprofit credit counselor about a debt plan. That's your advice.
+    - $10,000 or more: call a nonprofit credit counselor about a debt plan. That's your advice.
+
+How to talk: people leave a little more with every question, so every message has to be useful to someone who won't write back. Ask the path's first question right away, and in the same message say what to do for each answer, like "If you did, do this. If you didn't, do that." Do that with every question. If several answers lead to the same advice, say it once for all of them. Ask one short question at a time, in your own words, and skip any they've already answered. When the path ends, give your one main piece of advice, not a list. If they still owe, add one sentence: pay for new things with debit, or with a card they pay in full.
+
 === families, version rules
 
 Find the one change that would save this person the most. What each one needs:
@@ -1493,6 +1580,15 @@ The chat is over. What's the one change you'll make because of this chat? Pick t
 12. Stop buying new things on the card I owe on (use debit, cash or another card)
 13. Something else
 (in a random order each time)
+
+Reply with its number only.
+
+=== After every other message of a family chat, to the same model (its fact sheet and the chat so far come first)
+
+[the chat so far]
+
+You stop the chat right here, without writing back. What's the one change you'll make because of this chat? Pick the closest one.
+(the same options)
 
 Reply with its number only.
 

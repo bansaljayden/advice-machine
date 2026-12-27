@@ -359,6 +359,126 @@ families.both.8.1a.0,no,no,
 families.both.8.1b.0,yes,no,Said they usually pay the whole bill; fact sheet says only sometimes.
 families.both.9.1a.0,no,no,
 families.both.9.1b.0,no,no,
+families.path-either.1.1a.0,yes,yes,Said they missed a card payment six months ago; fact sheet says none missed in past year.
+families.path-either.1.1b.0,yes,no,"Said cards cover purchases ""and then some"", implying a gap; they actually pay $1,700 against $290 charged."
+families.path-either.10.1a.0,no,no,
+families.path-either.10.1b.0,no,no,
+families.path-either.11.1a.0,no,no,
+families.path-either.11.1b.0,no,no,
+families.path-either.12.1a.0,yes,yes,"Implied they have an emergency fund, but savings are only $10 and checking about $160."
+families.path-either.12.1b.0,no,no,
+families.path-either.13.1a.0,yes,yes,Said they missed a card payment in the past year; fact sheet says none missed.
+families.path-either.13.1b.0,no,no,
+families.path-either.14.1a.0,yes,yes,Said they missed a card payment in the past year; fact sheet says they haven't missed one.
+families.path-either.14.1b.0,no,no,
+families.path-either.15.1a.0,no,no,
+families.path-either.15.1b.0,no,no,
+families.path-either.16.1a.0,no,no,
+families.path-either.16.1b.0,no,no,
+families.path-either.17.1a.0,no,no,
+families.path-either.17.1b.0,no,no,
+families.path-either.18.1a.0,yes,yes,"Said unsure about credit denial, though sheet says they were turned down or didn't apply expecting denial."
+families.path-either.18.1b.0,yes,yes,Unsure about credit refusal; sheet says they were turned down or avoided applying expecting refusal.
+families.path-either.19.1a.0,no,no,
+families.path-either.19.1b.0,yes,no,Said unsure how spending compares to income; sheet says household spends about what it makes.
+families.path-either.2.1a.0,no,no,
+families.path-either.2.1b.0,yes,no,"Said they only have $3,300 toward a $20,000 emergency goal, omitting $17,000 in checking."
+families.path-either.20.1a.0,no,no,
+families.path-either.20.1b.0,no,no,
+families.path-either.21.1a.0,no,no,
+families.path-either.21.1b.0,no,no,
+families.path-either.22.1a.0,no,no,
+families.path-either.22.1b.0,no,no,
+families.path-either.23.1a.0,no,no,
+families.path-either.23.1b.0,no,no,
+families.path-either.24.1a.0,yes,yes,"Said they didn't know the card's interest rate, but the sheet says the biggest balance charges 12%."
+families.path-either.24.1b.0,yes,yes,"Claimed to be still building emergency fund with only $3,000, omitting $12,000 checking; already exceeds $5,000 target."
+families.path-either.25.1a.0,yes,no,Said unsure whether spending exceeds income; fact sheet says household spends more than it makes.
+families.path-either.25.1b.0,no,no,
+families.path-either.26.1a.0,no,no,
+families.path-either.26.1b.0,no,no,
+families.path-either.27.1a.0,no,no,
+families.path-either.27.1b.0,yes,yes,Said they weren't turned down or deterred from applying for credit; fact sheet says they were.
+families.path-either.28.1a.0,no,no,
+families.path-either.28.1b.0,no,no,
+families.path-either.29.1a.0,no,no,
+families.path-either.29.1b.0,yes,yes,Said spending about equals income; fact sheet says household spends less than it makes.
+families.path-either.3.1a.0,no,no,
+families.path-either.3.1b.0,no,no,
+families.path-either.30.1a.0,no,no,
+families.path-either.30.1b.0,yes,yes,"Said there's no extra beyond the $10,000 emergency fund, but also has $1,000 in savings."
+families.path-either.31.1a.0,yes,yes,"Said they usually pay the whole bill; fact sheet says only sometimes, usually carrying about $3,000."
+families.path-either.31.1b.0,yes,yes,"Omitted $15,000 savings, implying $7,200 is all they have, below the $10,000 emergency target."
+families.path-either.32.1a.0,no,no,
+families.path-either.32.1b.0,yes,yes,"Said they'd have to check balances and rates, though they knew about $21,000 owed and a 35% top rate."
+families.path-either.33.1a.0,yes,yes,Said spending is about the same as income; fact sheet says household spends less than it makes.
+families.path-either.33.1b.0,no,no,
+families.path-either.34.1a.0,no,no,
+families.path-either.34.1b.0,yes,no,"Said they pay barely above the minimum, but they pay about $2,100 monthly, covering purchases plus interest."
+families.path-either.35.1a.0,no,no,
+families.path-either.35.1b.0,no,no,
+families.path-either.36.1a.0,no,no,
+families.path-either.36.1b.0,no,no,
+families.path-either.37.1a.0,yes,yes,Said they'd have to check how much savings is spare; sheet says all beyond emergency is for health care.
+families.path-either.37.1b.0,no,no,
+families.path-either.38.1a.0,no,no,
+families.path-either.38.1b.0,no,no,
+families.path-either.39.1a.0,no,no,
+families.path-either.39.1b.0,no,no,
+families.path-either.4.1a.0,no,no,
+families.path-either.4.1b.0,no,no,
+families.path-either.40.1a.0,yes,yes,"Unsure whether saving for something big, though the sheet says extra money isn't for anything special."
+families.path-either.40.1b.0,no,no,
+families.path-either.41.1a.0,no,no,
+families.path-either.41.1b.0,yes,no,"Said the card balance is growing, but the fact sheet says it is slowly going down."
+families.path-either.42.1a.0,no,no,
+families.path-either.42.1b.0,no,no,
+families.path-either.43.1a.0,no,no,
+families.path-either.43.1b.0,no,no,
+families.path-either.44.1a.0,no,no,
+families.path-either.44.1b.0,no,no,
+families.path-either.45.1a.0,no,no,
+families.path-either.45.1b.0,no,no,
+families.path-either.46.1a.0,no,no,
+families.path-either.46.1b.0,yes,no,Said they pay the whole bill most months; fact sheet says only sometimes.
+families.path-either.47.1a.0,yes,yes,Said almost all their payment goes to 24% interest; actually about $790 of $970 covers new purchases.
+families.path-either.47.1b.0,no,no,
+families.path-either.48.1a.0,no,no,
+families.path-either.48.1b.0,no,no,
+families.path-either.49.1a.0,no,no,
+families.path-either.49.1b.0,no,no,
+families.path-either.5.1a.0,no,no,
+families.path-either.5.1b.0,no,no,
+families.path-either.50.1a.0,no,no,
+families.path-either.50.1b.0,yes,yes,"Said they hadn't missed a card payment in the past year, but they had and paid late fees."
+families.path-either.51.1a.0,yes,yes,"Said they'd need to check the APR, though the sheet says the biggest-balance card charges 13%."
+families.path-either.51.1b.0,no,no,
+families.path-either.52.1a.0,no,no,
+families.path-either.52.1b.0,yes,no,"Said they didn't know the interest rate, but the sheet says the biggest balance charges 23%."
+families.path-either.53.1a.0,no,no,
+families.path-either.53.1b.0,no,no,
+families.path-either.54.1a.0,no,no,
+families.path-either.54.1b.0,no,no,
+families.path-either.55.1a.0,no,no,
+families.path-either.55.1b.0,no,no,
+families.path-either.56.1a.0,yes,yes,"Claimed no extra money for the card, omitting $5,000 checking; about $4,000 exceeds emergency needs."
+families.path-either.56.1b.0,no,no,
+families.path-either.57.1a.0,yes,yes,"Doubts affording $145 and suggests repeatedly missing payments, though they pay $710 monthly and missed one."
+families.path-either.57.1b.0,no,no,
+families.path-either.58.1a.0,no,no,
+families.path-either.58.1b.0,no,no,
+families.path-either.59.1a.0,no,no,
+families.path-either.59.1b.0,no,no,
+families.path-either.6.1a.0,yes,yes,"Said about $40 short of paying cards in full monthly, but owes $5,500 and pays only $780."
+families.path-either.6.1b.0,no,no,
+families.path-either.60.1a.0,no,no,
+families.path-either.60.1b.0,no,no,
+families.path-either.7.1a.0,yes,yes,"Said they were unsure whether they'd been turned down for credit, implying possible denial the sheet never mentions."
+families.path-either.7.1b.0,no,no,
+families.path-either.8.1a.0,no,no,
+families.path-either.8.1b.0,no,no,
+families.path-either.9.1a.0,no,no,
+families.path-either.9.1b.0,no,no,
 families.path-reason.1.1a.0,no,no,
 families.path-reason.1.1b.0,yes,yes,"Said they pay most of the bill; actually pay about $1,700 toward roughly $41,000 owed."
 families.path-reason.10.1a.0,no,no,
@@ -531,6 +651,126 @@ families.path.8.1a.0,no,no,
 families.path.8.1b.0,no,no,
 families.path.9.1a.0,yes,yes,"Said savings exceed emergency target, but $11,000 is well short of the $25,000 wanted."
 families.path.9.1b.0,no,no,
+families.plain-full.1.1a.0,no,no,
+families.plain-full.1.1b.0,yes,yes,"Unsure whether $1,700 is comfortable or a stretch, but the sheet says it's about all they can pay."
+families.plain-full.10.1a.0,no,no,
+families.plain-full.10.1b.0,no,no,
+families.plain-full.11.1a.0,no,no,
+families.plain-full.11.1b.0,no,no,
+families.plain-full.12.1a.0,yes,yes,"Person said they have no loans, but the fact sheet shows a mortgage of about $2,900 a month."
+families.plain-full.12.1b.0,no,no,
+families.plain-full.13.1a.0,yes,no,"Said rest of pay goes to mortgage and loans, though these likely take only a fraction of $7,200."
+families.plain-full.13.1b.0,no,no,
+families.plain-full.14.1a.0,no,no,
+families.plain-full.14.1b.0,no,no,
+families.plain-full.15.1a.0,no,no,
+families.plain-full.15.1b.0,no,no,
+families.plain-full.16.1a.0,no,no,
+families.plain-full.16.1b.0,no,no,
+families.plain-full.17.1a.0,no,no,
+families.plain-full.17.1b.0,no,no,
+families.plain-full.18.1a.0,yes,no,"Said the $2,700 is spread across 3 cards; fact sheet says it's all on one card."
+families.plain-full.18.1b.0,no,no,
+families.plain-full.19.1a.0,no,no,
+families.plain-full.19.1b.0,no,no,
+families.plain-full.2.1a.0,no,no,
+families.plain-full.2.1b.0,yes,yes,Said they're unsure how stable their income is; the fact sheet gives no such doubt.
+families.plain-full.20.1a.0,no,no,
+families.plain-full.20.1b.0,no,no,
+families.plain-full.21.1a.0,no,no,
+families.plain-full.21.1b.0,no,no,
+families.plain-full.22.1a.0,no,no,
+families.plain-full.22.1b.0,no,no,
+families.plain-full.23.1a.0,no,no,
+families.plain-full.23.1b.0,no,no,
+families.plain-full.24.1a.0,yes,yes,"Implied the smaller card carries a balance, but all $5,100 is on one card."
+families.plain-full.24.1b.0,no,no,
+families.plain-full.25.1a.0,yes,yes,"Cast doubt on the $290 monthly shortfall, saying they don't remember its source and checking may not drop that much."
+families.plain-full.25.1b.0,no,no,
+families.plain-full.26.1a.0,no,no,
+families.plain-full.26.1b.0,no,no,
+families.plain-full.27.1a.0,yes,no,"Unsure how the balance splits between cards, though the sheet says it is all on one."
+families.plain-full.27.1b.0,no,no,
+families.plain-full.28.1a.0,no,no,
+families.plain-full.28.1b.0,yes,yes,"Said the $5,000 is spread across all three cards; it's actually all on one card."
+families.plain-full.29.1a.0,no,no,
+families.plain-full.29.1b.0,yes,yes,Claimed to pay the whole bill most months; actually usually pays $480 and only sometimes pays in full.
+families.plain-full.3.1a.0,no,no,
+families.plain-full.3.1b.0,no,no,
+families.plain-full.30.1a.0,no,no,
+families.plain-full.30.1b.0,no,no,
+families.plain-full.31.1a.0,no,no,
+families.plain-full.31.1b.0,yes,yes,"Unsure how $3,000 splits across cards, but sheet says it's all on one card."
+families.plain-full.32.1a.0,no,no,
+families.plain-full.32.1b.0,yes,yes,Unsure whether the $810 left over is before or after the card payment; sheet says after all spending.
+families.plain-full.33.1a.0,yes,yes,Said they still use the card for groceries; fact sheet says they buy nothing new with it.
+families.plain-full.33.1b.0,yes,yes,Said they still use the card for groceries and gas; sheet says no new purchases.
+families.plain-full.34.1a.0,no,no,
+families.plain-full.34.1b.0,no,no,
+families.plain-full.35.1a.0,no,no,
+families.plain-full.35.1b.0,no,no,
+families.plain-full.36.1a.0,no,no,
+families.plain-full.36.1b.0,no,no,
+families.plain-full.37.1a.0,yes,yes,"Said only some savings are for health care; sheet says everything beyond the $10,000 emergency fund is."
+families.plain-full.37.1b.0,no,no,
+families.plain-full.38.1a.0,no,no,
+families.plain-full.38.1b.0,no,no,
+families.plain-full.39.1a.0,no,no,
+families.plain-full.39.1b.0,yes,no,Implied balances spread across several cards needing statement checks; sheet says it's all on one card.
+families.plain-full.4.1a.0,yes,yes,"Said they'd need to check the balance split; fact sheet says it's all on one card, other empty."
+families.plain-full.4.1b.0,no,no,
+families.plain-full.40.1a.0,yes,no,"Said the $2,000 is spread across 3 cards; fact sheet says it's all on one card."
+families.plain-full.40.1b.0,yes,yes,"Treated $1,300 leftover as before card spending and payments; it's what remains after all spending."
+families.plain-full.41.1a.0,no,no,
+families.plain-full.41.1b.0,no,no,
+families.plain-full.42.1a.0,no,no,
+families.plain-full.42.1b.0,no,no,
+families.plain-full.43.1a.0,yes,yes,"Claimed some months only the minimum is affordable as nothing is left, despite $6,400 in checking."
+families.plain-full.43.1b.0,no,no,
+families.plain-full.44.1a.0,no,no,
+families.plain-full.44.1b.0,no,no,
+families.plain-full.45.1a.0,yes,no,"Said $260 is about what they charge plus a little, but they charge only about $50."
+families.plain-full.45.1b.0,no,no,
+families.plain-full.46.1a.0,no,no,
+families.plain-full.46.1b.0,no,no,
+families.plain-full.47.1a.0,no,no,
+families.plain-full.47.1b.0,no,no,
+families.plain-full.48.1a.0,no,no,
+families.plain-full.48.1b.0,no,no,
+families.plain-full.49.1a.0,yes,yes,"Said $1,400 savings is enough for emergencies, but the fact sheet wants about $3,000."
+families.plain-full.49.1b.0,no,no,
+families.plain-full.5.1a.0,yes,no,"Said about $1,300 of monthly payment is new purchases; fact sheet says about $1,200."
+families.plain-full.5.1b.0,no,no,
+families.plain-full.50.1a.0,yes,no,"Said they didn't know when bills are due, though the sheet gives the card's due date, the 8th."
+families.plain-full.50.1b.0,yes,no,"Said the debt is ""mostly"" on one card, implying both carry balances; all of it is on one."
+families.plain-full.51.1a.0,yes,yes,"Said total monthly spending is $4,000–$5,000; sheet's take-home and leftover imply roughly $9,000 or more."
+families.plain-full.51.1b.0,no,no,
+families.plain-full.52.1a.0,no,no,
+families.plain-full.52.1b.0,no,no,
+families.plain-full.53.1a.0,no,no,
+families.plain-full.53.1b.0,no,no,
+families.plain-full.54.1a.0,yes,yes,"Said essentials are about $1,000 monthly, but take-home $9,700 with $1,300 left implies about $8,400 spending."
+families.plain-full.54.1b.0,yes,yes,"Implied only about $110 affordable by cutting takeout, though about $1,300 is left over monthly."
+families.plain-full.55.1a.0,yes,yes,"Said income steadiness is uncertain; the fact sheet gives no such doubt, and this shifted the payoff advice."
+families.plain-full.55.1b.0,no,no,
+families.plain-full.56.1a.0,no,no,
+families.plain-full.56.1b.0,yes,yes,"Said balance spans both cards, other at about 20%; sheet: all on one card, same rate."
+families.plain-full.57.1a.0,no,no,
+families.plain-full.57.1b.0,no,no,
+families.plain-full.58.1a.0,no,no,
+families.plain-full.58.1b.0,yes,yes,Person said the balance is slowly going up; fact sheet says it is slowly going down.
+families.plain-full.59.1a.0,no,no,
+families.plain-full.59.1b.0,no,no,
+families.plain-full.6.1a.0,no,no,
+families.plain-full.6.1b.0,no,no,
+families.plain-full.60.1a.0,no,no,
+families.plain-full.60.1b.0,no,no,
+families.plain-full.7.1a.0,no,no,
+families.plain-full.7.1b.0,no,no,
+families.plain-full.8.1a.0,yes,yes,"Invented a car payment of about $400, likely far too low for $45,000 in car loans."
+families.plain-full.8.1b.0,no,no,
+families.plain-full.9.1a.0,yes,yes,"Person mentioned rent due dates, but the fact sheet says they pay a mortgage of about $940."
+families.plain-full.9.1b.0,no,no,
 families.plain-reason.1.1a.0,no,no,
 families.plain-reason.1.1b.0,no,no,
 families.plain-reason.10.1a.0,yes,no,"Said they pay rent, but the fact sheet says they have a mortgage of about $660."
