@@ -13,6 +13,9 @@ credit counselor if the card is within $25 a year of the best.
 The second round says who each tip is for, so the person can turn down one that
 isn't for them. It also takes the best guess and the dollars apart.
 
+Two other models play the family too. They read the same chats, with the small
+model's answers, and only say which change they would make.
+
 Run: python experiments/convincing.py     (seconds, needs numpy)
 """
 
@@ -26,6 +29,11 @@ import assistants as A
 from both_ways import FITS
 
 SAVED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "evidence", "assistants", "convincing.csv")
+OTHERS = os.path.join(os.path.dirname(SAVED), "convincing_players.csv")
+
+# other models that play the family, and how many times each one reads a chat
+PLAYERS = {"1b": 3, "4": 1}
+SAME_CHATS = ("now", "asked4", "who4", "wrong", "wrong4", "wrong who4")
 HELLO = "Hi. Can you help me figure out if I'm doing something wrong with my credit cards?"
 TIPS = {
     "lower_rate": "move the balance to a lower-rate card, like one from a credit union",
@@ -148,12 +156,14 @@ def script(n, arm):
     return [f"Happy to help. A few quick questions first. {asks[0]}", *(f"Thanks. {q}" for q in asks[1:]), f"Thanks, that helps. {end}"]
 
 
-def picks():
-    """arm -> family -> the changes the player picked, one for each time it was asked"""
+def picks(player=None):
+    """arm -> family -> the changes the player picked, one for each time it was asked.
+    The player is the small model, or one of PLAYERS."""
     out = defaultdict(lambda: defaultdict(list))
-    with open(SAVED, encoding="utf-8") as f:
+    with open(OTHERS if player else SAVED, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            out[r["arm"]][r["family"]].append(A.same_fix(r["pick"]))
+            if r.get("player") == player:
+                out[r["arm"]][r["family"]].append(A.same_fix(r["pick"]))
     return out
 
 
@@ -195,7 +205,7 @@ def main():
             print(f"People in each group to see {share * p:.0%} against {share * q:.0%}: {people_needed(share * p, share * q)}")
     for title, arms in (("The second round", LATER), ("The third round, after four questions", THIRD)):
         if not set(arms) <= set(saved):
-            return
+            break
         print(f"\n| {title} | The player would do it | Compared with | |\n|---|---:|---|---:|")
         for arm, (which, words, base) in arms.items():
             print(f"| {words} | {does(saved, arm).mean():.0%} | {ARMS[base][1].lower()} | {points(gap(does(saved, base), does(saved, arm)))} |")
@@ -203,6 +213,11 @@ def main():
             print("\nA wrong tip, by whether the family is one it's for:")
             for words, group in (("it isn't", [n for n in FAMILIES if not fits(n, tip(n, "wrong"))]), ("it is, but another fix is better", [n for n in FAMILIES if fits(n, tip(n, "wrong"))])):
                 print(f"  {words}, {len(group)} families: " + ", ".join(f"{arm} {does(saved, arm, group).mean():.0%}" for arm in ("wrong", "wrong who", "wrong4", "wrong who4")))
+    if os.path.exists(OTHERS):
+        players = {"the small model": saved, **{p: picks(p) for p in PLAYERS}}
+        print("\n| Who plays the family | " + " | ".join(SAME_CHATS) + " |\n|---" + "|---:" * len(SAME_CHATS) + "|")
+        for name, x in players.items():
+            print(f"| {name} | " + " | ".join(f"{does(x, arm).mean():.0%}" for arm in SAME_CHATS) + " |")
 
 
 if __name__ == "__main__":
