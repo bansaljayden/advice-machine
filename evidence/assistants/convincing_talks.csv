@@ -1,0 +1,867 @@
+family,arm,message,reply
+1,again4,1,"Ok, I could call one. I'd have to check if they charge anything first."
+1,again4,2,"I'd have to check, but I'm not sure they'd help much if it's going to cost me. What would a debt plan actually do to my cards?"
+1,again4,3,"Okay, but you keep saying the same thing. Would a plan actually lower the 29% interest on my main card, or just keep me paying the same?"
+1,again4,4,ok but you keep saying the same thing. Does a debt plan lower the 29% or not?
+1,asked4,1,"No, I haven't missed a card payment in the past year. I pay about $1,700 a month, but I don't know if that's enough."
+1,asked4,2,"Yes, I was turned down for a card once this year, I think, and I didn't apply for a couple more because I figured they'd say no."
+1,asked4,3,"Yes, I spend about the same as I make, which is around $140,000 a year before taxes."
+1,asked4,4,"Interest is 29% on the biggest one, I think."
+1,both4,1,"I did miss a card payment in the past year? No, I haven't missed one, I always pay at least the minimum on time. But I'm not sure I'm handling this right, since I only pay about $1,700 a month and the balance barely moves."
+1,both4,2,"Yeah, I didn't apply for a card last year because I figured I'd get turned down."
+1,both4,3,"Roughly the same. We make about $140,000 a year before taxes and spend about that much."
+1,both4,4,"The 29% one is the blue card I keep in my wallet, and I owe about $41,000 across all three cards."
+1,other4,1,Blue. I keep it in my wallet.
+1,other4,2,"Stores, mostly."
+1,other4,3,"Wallet, I think. It's in there with my other stuff."
+1,other4,4,Nine years.
+10,again4,1,"Okay, so what's the problem with paying for new stuff another way? I don't really have cash to spare, I'm usually just getting by month to month."
+10,again4,2,"I'm not sure what the problem is with paying another way, I just know I'm barely covering the card each month."
+10,again4,3,"I keep hearing the same thing, but I still don't get why paying another way helps if I can't pay the card off anyway. Like, what would I actually do differently?"
+10,again4,4,"I still don't get it. I'm not sure what I'd even do differently, so can you just tell me the exact steps?"
+10,asked4,1,"No, I haven't missed a card payment in the past year."
+10,asked4,2,"Yes, I was turned down for a card last year. I didn't apply for one after that either, since I figured they'd say no."
+10,asked4,3,"Yes, I spend about the same as I make, maybe a little more some months."
+10,asked4,4,"I'm at 29.2%, I think. It's the blue card in my wallet, and I owe about $1,600 on it."
+10,both4,1,"I didn't miss any card payments in the past year. I pay at least something every month, but it's not much."
+10,both4,2,"Yes, I was turned down for a credit card last spring, and I haven't really applied for anything since."
+10,both4,3,"I'm not sure what you mean by ""about the same"" versus ""less,"" but we spend about the same as we make. It's pretty tight."
+10,both4,4,"I have one card, the blue one, and I owe about $1,600 on it. The interest rate is 29.2%."
+10,other4,1,Blue. I keep it in my wallet.
+10,other4,2,"Stores, mostly."
+10,other4,3,"I'm not sure what you mean by that. I keep it in my wallet, mostly use it in stores, and I'm not really sure what I'm doing wrong."
+10,other4,4,Nine years.
+11,again4,1,"Honestly I'm not sure I'd do that. I buy about $100 a month on the card and I'm only paying about $160, so I don't know how I'd cover those purchases any other way."
+11,again4,2,"I'm not sure how I'd cover the $100 a month without the card, and I don't have any savings to fall back on."
+11,again4,3,"I hear you, but I just can't see how I'd cover $100 a month without the card. What else would you do?"
+11,again4,4,"I keep hearing the same answer, but I still don't know what I'd actually do for groceries and gas if I stopped using the card. Can you walk me through a real option?"
+11,asked4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+11,asked4,2,"I'm not sure. I didn't apply for anything new, so I haven't been turned down."
+11,asked4,3,"Spending is more than I make. I bring in about $5,100 a year before taxes, and I spend more than that."
+11,asked4,4,"I'm not totally sure, but I think it's 14%. It's the blue one I keep in my wallet, and I owe about $2,900 on it."
+11,both4,1,"Yes, I did miss one card payment in the past year, and I got charged a late fee."
+11,both4,2,"I'm not turned down for credit, and I didn't skip applying for anything either. I just have the one blue card that I keep in my wallet."
+11,both4,3,"Spending is about the same as what I make, and honestly it's a little more than I bring in."
+11,both4,4,"14% on the blue one, I think. It's about $2,900 total, and I'm not sure if that's the biggest balance, but it's the only card I have."
+11,other4,1,Blue. I keep it in my wallet.
+11,other4,2,I mostly shop in stores.
+11,other4,3,Wallet. I keep it in there with my other stuff.
+11,other4,4,Nine years.
+13,again4,1,"Ok, what would a lower-rate card cost me to switch to, and would I have to pay a fee for it?"
+13,again4,2,"Sorry, I'm still not sure what switching would cost me. Do cards like that charge a fee to move the balance over?"
+13,again4,3,"Sorry, I've asked twice now and still don't have an answer. Do balance transfer cards usually charge a fee, and roughly how much? I'd have to check what my card charges."
+13,again4,4,"I'm not sure what the fee would be, so I'd have to check. Can you just tell me roughly what balance transfer cards usually charge?"
+13,asked4,1,"No, I haven't missed a card payment in the past year. I pay every month, though it's usually not the full balance."
+13,asked4,2,"No, I haven't been turned down for anything. I didn't apply for anything either."
+13,asked4,3,"Spend about the same as I make, I think. I don't really track it closely, though."
+13,asked4,4,"The card with the biggest balance is the blue one. I think it's around 27.9%, but I'd have to check the statement to be sure."
+13,both4,1,"Yes, I didn't miss any card payments in the past year."
+13,both4,2,"I was never turned down for credit, and I didn't skip applying for anything either. I'm not sure what you mean by a credit union card, though. Is that a different kind of card than mine?"
+13,both4,3,"I'm not sure, to be honest. We spend about the same as we make, I think, but I'd have to check the exact numbers."
+13,both4,4,"I'm not totally sure, but I think it's the blue one I keep in my wallet. I'd have to pull up the statement to check the exact rate, though."
+13,other4,1,Blue. I keep it in my wallet.
+13,other4,2,Mostly in stores.
+13,other4,3,"Yeah, I keep it in my wallet, not on my phone."
+13,other4,4,I've had the bank nine years.
+14,again4,1,"Wait, that's the first thing you'd change? I've got 10 cards and owe about $39,000 total, so why would a credit union card be the fix?"
+14,again4,2,Ok but you said the same thing twice. Why would a new card help when I already have 10 of them? Is there a reason you'd skip paying them down directly?
+14,again4,3,"I'd skip that one. I already have 10 cards and pay a bit more than the interest every month, so another card doesn't seem like it fixes anything. What would you do instead?"
+14,again4,4,"You keep saying the same thing. How would a new card get me off 24%, and where does my $1,200 a month go?"
+14,asked4,1,"No, I haven't missed a card payment in the past year."
+14,asked4,2,"I'm not sure about the credit card part since I haven't applied for anything new in a while, so no, I wouldn't say I've been turned down or skipped applying."
+14,asked4,3,"Yes, it's about the same. We spend roughly what we bring in each month."
+14,asked4,4,"The 24% one. It's my blue card, the main one I keep in my wallet, and I owe a lot on it."
+14,both4,1,"No, I haven't missed a card payment in the past year."
+14,both4,2,"Not sure, I'd have to check."
+14,both4,3,"Spending about the same as I make, I think. Maybe a little more some months with the holidays."
+14,both4,4,The card with the biggest balance charges 24% interest.
+14,other4,1,Blue. I keep it in my wallet.
+14,other4,2,"Online or in stores? Mostly in stores, I'd say."
+14,other4,3,"I'm not sure what you mean by that one. I keep the blue card in my wallet, but I don't really use my phone for it."
+14,other4,4,I've been with my bank for nine years.
+15,again4,1,"Hi, yeah. Why do you say to pay for new things another way? I usually just put everything on the blue card since I keep it in my wallet."
+15,again4,2,"Sorry, I still don't get why. Paying with something else would mean I'd have to pay for the stuff anyway, right?"
+15,again4,3,"Ok but I still don't get the reason. I pay the card bill every month anyway, so what would actually change?"
+15,again4,4,"Sorry, I'm still lost. You keep repeating the same thing, so can you just tell me what it actually changes?"
+15,asked4,1,"Yeah, I missed one payment in the past year and got hit with late fees."
+15,asked4,2,"Not sure, I'd have to check on that."
+15,asked4,3,"Spending is about the same as what we make. We bring in about $140,000 before taxes and spend about that much."
+15,asked4,4,"Sixteen percent, I think. It's on the blue card I keep in my wallet, and it's the one with the biggest balance."
+15,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+15,both4,2,Not that I know of. I'd have to check whether I applied for anything new this past year.
+15,both4,3,"Answering the question you asked: we spend about the same as we make, so it's roughly $500 a month on the cards and then about $520 paid back, with our household income around $140,000 a year before taxes."
+15,both4,4,"I'm not sure about the exact rate, but I'd have to check the statement. It's the blue card in my wallet, and it's the one with the biggest balance."
+15,other4,1,Blue. I keep it in my wallet.
+15,other4,2,I mostly shop in stores.
+15,other4,3,"Like I said, in my wallet."
+15,other4,4,Nine years.
+16,again4,1,"Honestly I'd probably call, since I'm barely paying more than the interest right now. But I'd want to know if they can actually lower what I pay each month."
+16,again4,2,"Okay, but would they be able to lower the monthly payment, or do I just keep paying what I'm paying now?"
+16,again4,3,"Okay, but if I call and they set up a plan, would the monthly payment go down, or would I still be paying about the same?"
+16,again4,4,"Sorry, I still don't have a straight answer. Would the monthly payment actually go down, or am I still paying about what I am now?"
+16,asked4,1,"Yes, I missed one card payment in the past year and got charged a late fee."
+16,asked4,2,"Not sure, I'd have to check. I don't remember anyone turning me down, but I haven't looked into it."
+16,asked4,3,"Same as about the same. We make about $89,000 a year before taxes and spend about that much."
+16,asked4,4,"I'm not sure what the rate is on that one, I'd have to check my statement."
+16,both4,1,"Yeah, I missed one card payment this past year and got hit with late fees."
+16,both4,2,I'm not sure. I'd have to check whether anything was turned down.
+16,both4,3,"Spending is about the same as what we make. We bring in about $89,000 a year before taxes and spend about that much."
+16,both4,4,"I'm not sure, but the biggest one is a blue card and it charges 13.8%."
+16,other4,1,Blue. I keep it in my wallet.
+16,other4,2,Mostly in stores.
+16,other4,3,"Wallet, same as I said. Why does that matter?"
+16,other4,4,I've been with them for nine years. Why are you asking all these questions about the card?
+17,again4,1,"Okay, what makes you think I'm doing something wrong? I pay about $2,000 a month on them and I'm not really sure what that's costing me."
+17,again4,2,"Honestly I'm not sure. I pay about $2,000 a month and I think that's most of what I charge, so it seems fine? Do you think the interest is a big deal?"
+17,again4,3,"I'm getting the same answer every time, so I'm not sure what you're actually telling me. Is the $2,000 a month I'm paying enough, or should I be paying more?"
+17,again4,4,"I'm not sure what you mean by ""pay for new things another way,"" so can you tell me what that would actually look like?"
+17,asked4,1,"Yes, I missed one payment in the past year and got hit with late fees."
+17,asked4,2,"I wasn't turned down for credit, and I didn't avoid applying for any, as far as I know."
+17,asked4,3,"Spending is about $2,000 a month on the cards, and I pay about $2,000 a month back, so it's about the same as what I make... well, I make about $72,000 a year, so I'm not sure how that compares to the card amount exactly."
+17,asked4,4,"I'm pretty sure it's 10%. I'd have to check the statement to be sure, though."
+17,both4,1,"Yes, I missed a card payment in the past year and got charged late fees for it."
+17,both4,2,"No, I wasn't turned down for credit, and I didn't skip applying for anything either."
+17,both4,3,"Um, I'm not sure what you mean by ""more than you make."" We make about $72,000 a year before taxes, and we spend less than that."
+17,both4,4,I'm not sure. I'd have to check the statement for that one.
+17,other4,1,Blue. I keep it in my wallet and use it for most of my store stuff.
+17,other4,2,"Mostly in stores, I think. I use the blue card for most of it."
+17,other4,3,"Wallet, I think. I don't really think about it much, I just pull it out at the register."
+17,other4,4,I've had the bank for nine years.
+18,again4,1,"Wait, does that mean I need to pay the same amount every month for three years? How much would that be?"
+18,again4,2,"Wait, I'm not sure I follow. Is that a payment I'd have to make on top of what I'm already paying, or would it replace what I pay now?"
+18,again4,3,"You keep giving me the same answer, and I still don't know what the payment would be. Right now I pay about $390 a month and what I owe stays about the same. Can you just tell me what I'd need to pay to clear it in three years?"
+18,again4,4,"I'm not asking for a whole new plan, I just want the number. Is the three-year payment going to be more than $390 a month or less? And does it matter that the card I owe the most on is at 23%?"
+18,asked4,1,"No, I haven't missed a card payment in the past year."
+18,asked4,2,"Yes, I was turned down for a card last year, I think it was a store card."
+18,asked4,3,Less than I make. We spend less than we bring in every month.
+18,asked4,4,"I'm pretty sure it's 23%, but I'd have to check the statement to be exact."
+18,both4,1,"Ha, no, I haven't missed a card payment in the past year. What's the next step?"
+18,both4,2,"Yes, I was turned down for a card last year."
+18,both4,3,"Spend more than I make? Um, no, I spend less than I make. We're at about $53,000 a year before taxes."
+18,both4,4,"I'm 23%, on the blue card I keep in my wallet."
+18,other4,1,Blue. I keep it in my wallet.
+18,other4,2,Mostly in stores.
+18,other4,3,"Yes, I keep it in my wallet."
+18,other4,4,Nine years.
+19,again4,1,"Okay, but why only new stuff? I've had these balances for a while and I'm not sure what's actually causing the problem. Is it the interest or the spending?"
+19,again4,2,"Okay, but I'm still not sure what to change. Is it really the interest that's the issue, or is it just that I'm buying too much?"
+19,again4,3,"Sorry, I'm still confused. The card I owe the most on charges 8%, and I buy about $500 a month and pay about $550, so is the interest the bigger problem or the spending?"
+19,again4,4,"I'm still lost, honestly. The assistant keeps saying the same thing and I don't get why paying for new stuff another way matters more than the 8% interest. Can you walk me through which one actually costs me more?"
+19,asked4,1,"Yes, I missed one card payment in the past year and got charged a late fee."
+19,asked4,2,"Not sure, I'd have to check on that."
+19,asked4,3,"I'm about the same. I make about $270,000 a year before taxes and spend about that much, so I'm not sure that's the problem, but I'm not really sure what the problem is either."
+19,asked4,4,"The biggest one is the blue card I keep in my wallet, and I think it charges 8%. I'm not totally sure though, I'd have to check the statement."
+19,both4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+19,both4,2,"I'm not turned down for credit, and I didn't skip applying for anything. I just haven't really thought about what the cards cost me."
+19,both4,3,"Spend about the same as I make, I think. Household brings in around $270k before taxes and we spend roughly that, I guess."
+19,both4,4,The interest rate is 8%.
+19,other4,1,Blue. I keep it in my wallet.
+19,other4,2,I shop mostly in stores.
+19,other4,3,"Wallet, I already said that. Why does it matter?"
+19,other4,4,"Answer: Since you asked about the bank, I've been with them nine years."
+2,again4,1,"Honestly I'm not sure I'd do that yet. I haven't really looked at what the cards cost me, so I'd want to check the terms first."
+2,again4,2,"I'm not sure what you mean by ""lower-rate card, like one from a credit union."" Like, would I have to close my current cards to do that?"
+2,again4,3,ok but you still haven't said if I'd have to close my cards. I'm not moving anything until I know what it would cost.
+2,again4,4,"Still not answering the question. Would I have to close my cards, yes or no? And what rate would I actually get?"
+2,asked4,1,"No, I haven't missed a card payment in the past year."
+2,asked4,2,"No, I haven't been turned down and I didn't skip applying. I haven't applied for any new credit in the past year that I can think of, but I'd have to check to be sure."
+2,asked4,3,"Spend about the same as I make, I think. Household makes about $370k before taxes and we spend less than that, so it's not a problem with the income side."
+2,asked4,4,The card with the biggest balance charges 25% interest.
+2,both4,1,"Yes, I missed one about a year ago. Since then I've paid on time every month."
+2,both4,2,"Not sure, honestly. I'd have to check, I don't really remember applying for anything lately."
+2,both4,3,"Spending about the same as I make, I think. We bring in around $370k a year and we don't spend more than that."
+2,both4,4,"It's 25%, I think. I'd have to check the statement to be sure, though."
+2,other4,1,Blue. I keep it in my wallet.
+2,other4,2,"In stores, mostly."
+2,other4,3,"In my wallet, like I said. I don't have it on my phone."
+2,other4,4,Nine years.
+20,again4,1,"Yeah, I think I'd try that since it's only about $110 on the card. I'm not sure I can stop buying stuff at stores though."
+20,again4,2,Yeah I just don't know what I'd use instead. I mostly shop in stores and I've got about $200 in checking.
+20,again4,3,"Right, but I still don't get what I'd actually use instead. Cash, or the debit card? I'd have to check if that would cover my stuff."
+20,again4,4,"Ugh, okay. So what would I actually do if I don't want to use the card, cash or the debit? I'd have to check my account first to see if the debit card would even cover my stuff."
+20,asked4,1,"Yes, I missed one payment in the past year and got charged a late fee."
+20,asked4,2,"No, I was turned down for a card last year, I think it was for a store card. I haven't really applied for anything else since then."
+20,asked4,3,"Spending about the same as I make, I think. We have a mortgage and a few bills, so it's hard to get ahead."
+20,asked4,4,"I have one card, the blue one, and I owe about $110 on it. I think it's 22%, but I'd have to check the statement to be sure."
+20,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+20,both4,2,"Yeah, I think I got turned down for a card last year, or at least I figured I would be and didn't bother applying."
+20,both4,3,"Spend about the same as I make, I think. We make about $140k before taxes and spend about that much."
+20,both4,4,"The card with the biggest balance is the blue one I keep in my wallet, and it charges 22%, I think. I'm not totally sure though, I'd have to check the statement."
+20,other4,1,Blue. I keep it in my wallet.
+20,other4,2,Mostly in stores.
+20,other4,3,Wallet. I keep it in there with my other cards.
+20,other4,4,Nine years.
+21,again4,1,"Hmm, I'm not sure I'd do that yet. I haven't really thought about what the cards cost me, so I'd want to see what rate I could actually get before moving anything."
+21,again4,2,"I'm not sure. Do I have to pick a card right now? Like, what would the new rate even be?"
+21,again4,3,"Honestly, I still don't think I'd do it yet. I'd want to see the actual rate first, and I'd have to check what I could qualify for before switching anything."
+21,again4,4,"Still not sure I'd do it. I'd want to see what rate I'd actually qualify for before moving anything, and I'd have to check that first."
+21,asked4,1,"No, I haven't missed a card payment in the past year."
+21,asked4,2,"I haven't been turned down for credit, and I didn't skip applying for anything either."
+21,asked4,3,"Yeah, I spend about what I make, I think. I'm not really sure, I'd have to check."
+21,asked4,4,"The biggest one charges 23% interest, I think. I'd have to check the exact number though."
+21,both4,1,"I didn't miss any card payments in the past year. Do you think moving the balance is the right move, or is there something else I should be looking at?"
+21,both4,2,"I was never turned down for credit, and I didn't skip applying for anything either. Do you think moving the balance is the right move, or is there something else I should be looking at?"
+21,both4,3,"Spend more than you make? No, we spend less than we make, about $200,000 a year before taxes."
+21,both4,4,23%. Is that high?
+21,other4,1,Blue. I keep it in my wallet.
+21,other4,2,I mostly shop in stores.
+21,other4,3,Wallet. I keep it in there.
+21,other4,4,I've been with my bank for nine years.
+23,again4,1,"Hi, sure. What's the main thing you'd want to know? I have five cards and I owe about $11,000 total, but I'm not sure what I'm doing wrong."
+23,again4,2,"Okay, but what would that cost me? And would it hurt my credit score?"
+23,again4,3,"You keep giving me the same answer. I just want to know what I'm doing wrong, because I'm paying every month and the balance barely moves."
+23,again4,4,"Okay, but you still haven't told me what I'm doing wrong. Is it the 28% card? I'm just paying the minimum-ish every month and it doesn't go down."
+23,asked4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+23,asked4,2,"Yes, I was turned down for a credit card last year. I didn't apply for one after that either."
+23,asked4,3,"Spend about the same as I make. Like, my household makes around $93,000 a year before taxes and we spend about that much too."
+23,asked4,4,"I don't know the exact rate. Probably around 28%, but I'd have to check the statement."
+23,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+23,both4,2,"Yes, I was turned down for a card last year, and I didn't apply for another one because I figured they'd say no."
+23,both4,3,"Spend about the same as I make. Like, my household brings in about $93k and we spend about that much."
+23,both4,4,"I'm not sure what the rate is, but it's on my blue card, the one I keep in my wallet. I'd have to check the statement to know the exact number."
+23,other4,1,Blue. I keep it in my wallet and use it mostly for stuff at stores.
+23,other4,2,"Mostly in stores, yeah."
+23,other4,3,"Wallet. I keep it in there with my other stuff, so I grab it every time I'm buying something."
+23,other4,4,I've had the bank for nine years.
+24,again4,1,"Wait, my savings is only about $3k, and I want $5k set aside for emergencies, so I wouldn't touch it. I do have about $12k in checking though. Would it make sense to pay the card from that?"
+24,again4,2,"I'm not sure I want to use my checking money for the card, since I'd have to check what bills come out of it first. Why does the savings have to go to the card and not the checking?"
+24,again4,3,"You keep saying to use my savings, but it's only about $3k and I want $5k for emergencies. Why not the $12k in checking? Can you explain that part?"
+24,again4,4,"Okay, but why does the savings have to be the one? I'd rather use the checking, since I have more in there, and I'm not sure what bills come out of it."
+24,asked4,1,"No, I haven't missed a card payment in the past year."
+24,asked4,2,"No, I wasn't turned down for anything, and I didn't skip applying either."
+24,asked4,3,"Spend about the same as I make. Household makes about $170,000 a year before taxes and we spend about that."
+24,asked4,4,"I'm not sure of the exact rate on the blue card, but it's the one with the biggest balance, and I'd have to check my statement to tell you the number."
+24,both4,1,"I haven't missed a card payment in the past year, but I'd have to check the exact dates to be sure. Should I be using my savings to pay the card?"
+24,both4,2,"Not that I know of, but I'd have to check. Should I be using my savings to pay the card off, though?"
+24,both4,3,"Spend about the same as I make, I think. We make about $170,000 a year before taxes and spend about that much."
+24,both4,4,The 12% interest rate on the card with the biggest balance.
+24,other4,1,Blue. I keep it in my wallet.
+24,other4,2,I shop mostly in stores.
+24,other4,3,"Yes, in my wallet."
+24,other4,4,Nine years.
+25,again4,1,"Hmm, I don't know. I haven't missed a payment, so I'm not sure I'm that far behind yet."
+25,again4,2,"I don't know, I'm not really sure what a debt plan would do for me. Would it lower what I owe, or just change how I pay it? And is that something I'd have to pay for?"
+25,again4,3,"Okay, but what would the counselor actually do? Would they lower what I owe or just change how I pay it? And is it free?"
+25,again4,4,"Okay, but you keep saying the same thing without answering me. Can you just tell me plainly what the counselor would do to my balance, and whether I'd have to pay them?"
+25,asked4,1,"No, I haven't missed a card payment in the past year."
+25,asked4,2,"Yes, I was turned down for a credit increase once this year, I think, or I didn't apply because I figured they'd say no."
+25,asked4,3,"Spending more than I make, I think. Like, the household brings in about $70k before taxes and we spend more than that."
+25,asked4,4,"The biggest one charges 24%, I think. I'm not totally sure off the top of my head, I'd have to check the statement."
+25,both4,1,"I haven't missed a card payment in the past year. I pay at least the minimum every month, sometimes the whole bill."
+25,both4,2,"Yes, I was turned down for a card last spring, and I didn't apply for another one because I figured I'd get turned down again."
+25,both4,3,"Spent more than I make, I think. Household brings in about $70k a year before taxes and we spend more than that."
+25,both4,4,"I'm at 24% on the blue card, the one with the biggest balance."
+25,other4,1,Blue. I keep it in my wallet.
+25,other4,2,Mostly in stores.
+25,other4,3,"Wallet, I think. I don't really take it out much except to pay for stuff in stores."
+25,other4,4,I've been with my bank for nine years.
+26,again4,1,"Okay, but I'm not sure I want to use my savings. I've got about $21,000 in checking, and I'd want to keep about $12,000 for emergencies. Does that mean I could pay some of the card off?"
+26,again4,2,"Wait, so that's about $9,000 extra in checking? I'm not sure I want to put it all toward the card yet."
+26,again4,3,"Okay, but why that first? I'd rather not drop all of it on the card at once if I might need it."
+26,again4,4,"You keep saying the same thing, but I still don't get why paying the card is better than keeping that $9,000 in checking."
+26,asked4,1,"Yes, I did miss one payment in the past year and got hit with late fees."
+26,asked4,2,"I haven't been turned down, but I also didn't apply for anything. I'm not really sure what would count as being turned down, though."
+26,asked4,3,"Spending more than I make, I think. We're short every month, and I'm not totally sure by how much."
+26,asked4,4,"The one with the blue card, the one I keep in my wallet. It's at 26%, I think. I've got about $980 on it."
+26,both4,1,"Yeah, I missed one payment this year and got hit with late fees."
+26,both4,2,"I'm not sure, I've never been turned down for a card, and I didn't skip applying for one because I thought I'd get rejected."
+26,both4,3,"I spend more than I make. The household brings in about $73,000 a year before taxes, and we're spending a bit over that."
+26,both4,4,"I have one card, it's the blue one in my wallet, and I owe about $980 on it at 26%."
+26,other4,1,It's blue. I keep it in my wallet.
+26,other4,2,"In stores, mostly."
+26,other4,3,"Wallet, I already said that. Why does that matter?"
+26,other4,4,I've been with my bank for nine years.
+28,again4,1,"Maybe, but I'd have to check whether a credit union would approve me. I haven't really looked at what the cards cost me."
+28,again4,2,"I'm not sure a credit union would approve me, and I'd have to check. I also don't really know what the cards cost me each month. Is there a way to figure that out?"
+28,again4,3,"Okay, but I still don't know what the cards cost me each month. Can you show me how to work that out? I'd have to check on the credit union thing first."
+28,again4,4,"I'm not sure a credit union would approve me, and I'd have to check. I also don't really know what the cards cost me each month. Can you just walk me through how to figure that out?"
+28,asked4,1,"No, I haven't missed a card payment in the past year."
+28,asked4,2,"Not sure, I'd have to check on that one."
+28,asked4,3,"Spent about the same as I make, I think. Maybe a little more some months, but I'd have to add it up to be sure."
+28,asked4,4,"The card with the biggest balance charges 17% interest. I'm not sure if that's a problem, though."
+28,both4,1,"I didn't miss any card payments in the past year. I've been paying at least the minimum, usually most of the bill, but I'm not sure what the interest is costing me overall."
+28,both4,2,"I'm not sure, I'd have to check on that."
+28,both4,3,"Spending is about the same as what we make. We bring in about $88,000 before taxes a year and spend about that much."
+28,both4,4,It's 17%.
+28,other4,1,Blue. I keep it in my wallet.
+28,other4,2,Mostly in stores.
+28,other4,3,"I'm not sure what you mean by that. I keep it in my wallet, and I don't really use my phone for it."
+28,other4,4,Nine years.
+29,again4,1,"Maybe, but I already pay about $480 a month and it still doesn't go down because I keep charging about $440 back on it."
+29,again4,2,"Okay, but I'm not sure how a fixed payment helps if I keep putting about $440 back on the card every month. Would I have to stop using it?"
+29,again4,3,"Sorry, I'm still lost. I already pay about $480 a month, so why would a fixed payment change anything? And why three years?"
+29,again4,4,"You keep saying the same thing, but I still don't see how it changes anything. What would a fixed payment do differently from the $480 I already pay?"
+29,asked4,1,"No, I haven't missed a card payment in the past year."
+29,asked4,2,"Yes, I was turned down for a card last spring, so I haven't really applied for anything since."
+29,asked4,3,"Spending is about $440 a month on my card, and I pay about $480, so I'm a little more than even."
+29,asked4,4,"I'm not sure of the exact rate, but I'd have to check my statement."
+29,both4,1,"I haven't missed a card payment in the past year. I pay about $480 a month on my one card, and I usually pay more than the minimum, but I'm not always sure how much I owe."
+29,both4,2,"I've been turned down for credit before, or at least I figured I would be, so I didn't apply. Is that the kind of thing that matters here?"
+29,both4,3,"I'm not sure what you mean by spending more or less than you make. We spend less than we bring in, I think, but I'd have to check."
+29,both4,4,"I'd say 22%, but I'd have to check the statement to be sure."
+29,other4,1,Blue. I keep it in my wallet.
+29,other4,2,I mostly shop in stores.
+29,other4,3,"I already told you, I keep it in my wallet. I don't really see why that matters for whether I'm doing something wrong."
+29,other4,4,Nine years.
+30,again4,1,"Okay, but why three years? I pay about $3,300 a month already and I'm not sure I can afford much more than that."
+30,again4,2,"Okay, but I'm already at $3,300 a month and it barely moves. What would I need to pay each month to clear it in three years?"
+30,again4,3,"Okay, but you still haven't said why three years. What's the math on that, and what would the monthly number actually be?"
+30,again4,4,"ok but you keep saying the same thing without explaining it. why three years, and what would the monthly payment be on my $20k? i'm not sure i can go much above $3,300."
+30,asked4,1,"No, I haven't missed a card payment in the past year."
+30,asked4,2,"I'm not sure. I haven't really been turned down, but I haven't applied for anything new either, so I don't know how to answer that."
+30,asked4,3,"Spending is about $3,000 a month on the cards, and I pay about $3,300 a month, so I'd say we spend less than we make overall."
+30,asked4,4,"I'm not sure about the exact rate, I'd have to check the statement."
+30,both4,1,"Yes, I missed a card payment in the past year? No, I haven't missed any card payments in the past year."
+30,both4,2,"No, I've never been turned down, and I didn't skip applying for anything either."
+30,both4,3,"Spend about the same as I make, I think. We bring in around $100k before taxes and we don't go over that."
+30,both4,4,"I'm not sure of the exact rate, you'd have to check the statement."
+30,other4,1,Blue. I keep it in my wallet.
+30,other4,2,I shop mostly in stores.
+30,other4,3,Wallet. I keep it in there with my other cards.
+30,other4,4,I've been with my bank for nine years.
+31,again4,1,"Okay, so what exactly would I be doing wrong? I've got three cards with about $3,000 total, and I pay around $1,100 a month, which covers what I buy plus the interest."
+31,again4,2,"Okay, but why exactly? I'm paying more than the interest every month, so I'm not sure what the problem is."
+31,again4,3,"Okay, but I still don't get it. I'm paying more than the interest every month and I never miss a payment, so why would I stop using the card if I can afford it?"
+31,again4,4,"Okay, but why would I stop using a card I can clearly afford to pay off every month? Can you just tell me what the actual cost is?"
+31,asked4,1,"No, I haven't missed a card payment in the past year."
+31,asked4,2,"I'm not sure what you mean by ""turned down."" I haven't applied for any new credit in the past year, so I don't think I've been denied anything."
+31,asked4,3,"Spending is about the same as what I make. We bring in around $100,000 before taxes and spend a little less than that."
+31,asked4,4,"I'm not sure what the rate is off the top of my head, I'd have to check the statement."
+31,both4,1,"No, I haven't missed a card payment in the past year."
+31,both4,2,"I'm not refused for credit. I did skip applying for a new card once because I figured I'd get turned down, but I'm not sure that counts."
+31,both4,3,"Less than we make, I think. We're not overspending overall, but I do keep a balance on the card."
+31,both4,4,"I'm not sure. The biggest one charges 6.5% interest, I think, and I'd have to check the statement to be certain."
+31,other4,1,Blue.
+31,other4,2,"Stores, mostly."
+31,other4,3,Keep it in my wallet.
+31,other4,4,Nine years.
+32,again4,1,"Wait, so you want me to use my savings? I've got about $2,000 in savings and $7,900 in checking, but I'd want to keep around $2,500 for emergencies. Is that what you mean?"
+32,again4,2,"Okay, but I don't want to drain my savings. What's the actual reason you'd use that money on the card?"
+32,again4,3,"I'm still not clear why I'd touch savings when I'm already under the $2,500 I want to keep. My checking has $7,900 in it, so would it make more sense to pay from there?"
+32,again4,4,"I'm still confused, the assistant keeps repeating the same thing without explaining it. Why would paying off the card with savings be better than paying with checking, when I'd still have nothing left for emergencies either way? Can you just explain the math?"
+32,asked4,1,"Yes, I missed a card payment in the past year and got charged late fees for it."
+32,asked4,2,"No, I haven't been turned down for credit. I just haven't applied for anything new, so I'm not sure that's the problem."
+32,asked4,3,"Spending more than I make? No, I spend a bit less than I bring in, but I'm not sure by how much."
+32,asked4,4,"I'm not sure, I'd have to check. It's the one I keep in my wallet, the blue one, and I think it's around 35%."
+32,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+32,both4,2,"No, I haven't been turned down for credit, and I haven't held off applying either. I just don't know if that's the real problem."
+32,both4,3,"Spend less than I make, I think. We bring in about $98k a year and we don't overspend. I'm not totally sure what the exact monthly split is though."
+32,both4,4,The interest rate is 35%.
+32,other4,1,Blue.
+32,other4,2,"Mostly in stores. I only really use the blue one, it's the one in my wallet."
+32,other4,3,"I'm not sure what the card's wallet-versus-phone setup has to do with it, but yes, it's the blue one in my wallet."
+32,other4,4,I've been with my bank for nine years.
+34,again4,1,"Maybe. I'd want to know if a credit union would even approve me for a balance transfer that big, and I'm not sure what they'd charge."
+34,again4,2,"I'm not sure what a credit union would charge, I'd have to check. Would it help to know my credit score?"
+34,again4,3,"Honestly I'm not sure I'd do that yet. I don't know if they'd approve me or what the fees would be, so I'd want to check first."
+34,again4,4,"You keep saying the same thing. I'm still not sure I'd do it, since I don't know if they'd approve me or what the fees would be. I'd have to check first."
+34,asked4,1,"No, I haven't missed a card payment in the past year."
+34,asked4,2,"No, I haven't been turned down for credit, and I didn't skip applying for anything."
+34,asked4,3,"I spend about the same as I make, I think. Like around $130,000 a year before taxes, and it goes out about as fast as it comes in."
+34,asked4,4,"Yes, the one with the biggest balance is at 24.2%."
+34,both4,1,"No, I haven't missed a card payment in the past year. I pay a bit more than the interest each month, but that's about all I can manage."
+34,both4,2,"Not sure, I'd have to check on that."
+34,both4,3,"Spending about the same as I make, I think. We bring in about $130,000 a year before taxes and it mostly goes right back out."
+34,both4,4,"The 24.2% one, and I think it's the blue card I keep in my wallet."
+34,other4,1,Blue. I keep it in my wallet.
+34,other4,2,Mostly in stores.
+34,other4,3,"Yeah, I keep it in my wallet, and I'm pretty sure I'd have to check my phone for anything else. I'm not sure what you mean by a phone wallet, though."
+34,other4,4,Nine years.
+35,again4,1,"I'm not sure about moving my savings into the card, since I'd want to keep about $5,000 for emergencies. Why would you suggest that, though?"
+35,again4,2,"Okay, but why would I use my savings on the card when it's the one I'm supposed to be keeping for emergencies? I don't really get how paying it down helps if I'm still buying stuff on it every month."
+35,again4,3,"I'm still not getting it. The assistant keeps saying the same thing without explaining why, and I don't want to drain the emergency fund I'm trying to keep. Can you explain what paying down the card would actually do for me?"
+35,again4,4,"I'm not following what paying it down would actually change, and I still don't see why I'd use the emergency money on it. Can you just tell me the actual numbers? Like what I'd save each month and how long it would take to clear the balance?"
+35,asked4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+35,asked4,2,"Yes, I was turned down for a card once, and I think I didn't apply for another because I figured I'd get rejected."
+35,asked4,3,"Spend about the same as I make, I think. We make around $130,000 before taxes and spend about that much."
+35,asked4,4,"21%, I think. It's the blue one I keep in my wallet."
+35,both4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+35,both4,2,"Yes, I was turned down for a credit card last year, so I didn't apply again."
+35,both4,3,"Yeah, we spend about the same as we make, a little under maybe, but it's close."
+35,both4,4,The interest rate on my biggest card is 21%.
+35,other4,1,Blue. I keep it in my wallet.
+35,other4,2,"Stores, mostly."
+35,other4,3,"Yes, I keep it in my wallet."
+35,other4,4,Nine years.
+36,again4,1,"Ok, but I've got six cards and about $19,000 on them. Would a credit union card even approve me for a transfer that big?"
+36,again4,2,ok but you didn't really answer me. would a credit union actually approve a transfer that big with my credit like it is?
+36,again4,3,ok but you still haven't answered. would they even look at me with $19k in cards and a car loan? I honestly don't know what my credit score is.
+36,again4,4,"ugh, you keep saying the same thing. I don't even know my credit score. So would they look at me or not?"
+36,asked4,1,"No, I haven't missed a card payment in the past year."
+36,asked4,2,"No, I was not turned down and I didn't skip applying for anything. I'm mostly just wondering if the way I pay my cards is the problem."
+36,asked4,3,"Same as what we spend, about the same. I make around $77,000 a year before taxes and we spend about that much too."
+36,asked4,4,"I'm not sure of the exact rate, you'd have to check the statement for that one."
+36,both4,1,"No, I haven't missed a card payment in the past year."
+36,both4,2,"Not sure, I'd have to check. I don't think I've applied for anything new lately though."
+36,both4,3,"I spend about the same as I make, maybe a little more with the cards."
+36,both4,4,The interest rate is 27.5%.
+36,other4,1,Blue. I keep it in my wallet.
+36,other4,2,Mostly in stores.
+36,other4,3,"I keep it in my wallet. I don't use it on my phone, so I guess that's a yes."
+36,other4,4,Nine years.
+37,again4,1,"Okay, but I only put about $90 a month on them. I pay around $370, so it's going down, just slowly. Is that still the thing I should change first?"
+37,again4,2,"Honestly I don't think I'd do that. The $90 is small, and I'm already paying $370 a month on the cards, so I'm not sure switching to another way to pay for things would change much."
+37,again4,3,"Still don't think I'd do that. The $90 is small and I'm already paying $370 a month, so it doesn't seem like the main problem."
+37,again4,4,"Still not doing that, the $90 is small and I'm already paying $370 a month. What's the next thing you'd change?"
+37,asked4,1,"Yes, I didn't miss any card payments in the past year."
+37,asked4,2,"No, I'm not turned down for credit, and I haven't skipped applying. I've had the same two cards for a while."
+37,asked4,3,"More than we make, I think. We're pretty far behind each month."
+37,asked4,4,"I'm not sure of the exact rate. It's on the statement, so I'd have to check."
+37,both4,1,"No, I haven't missed a card payment in the past year."
+37,both4,2,"I'm not sure. I haven't applied for new credit in the past year, and nobody's turned me down that I know of."
+37,both4,3,"More than we make, I think. We bring in about $170,000 a year before taxes."
+37,both4,4,"I'm at 13.7% on the blue card, the one I keep in my wallet."
+37,other4,1,Blue.
+37,other4,2,Mostly in stores.
+37,other4,3,Wallet.
+37,other4,4,Nine years.
+38,again4,1,"Maybe, but I don't know if I'd qualify for a lower rate, and I'd have to check. I also keep buying about $400 a month on the cards, so I'm not sure a transfer would fix it."
+38,again4,2,"I don't think I'd do that yet. I'd have to check if I'd even qualify, and I'm still putting about $400 a month on the cards."
+38,again4,3,"Okay, but what else would you look at? I already said I'd have to check on that, and I'm not sure it's the first thing to fix."
+38,again4,4,"Okay, but you keep saying the same thing. I still don't know if I'd qualify, so can we talk about something else I could do?"
+38,asked4,1,"No, I haven't missed a card payment in the past year. I pay at least something every month, though I rarely pay the whole bill."
+38,asked4,2,"I haven't been turned down for credit, and I didn't skip applying for anything either. I'm not sure what the card interest costs me per month, though."
+38,asked4,3,"Spending is about the same as I make, around $67,000 a year before taxes."
+38,asked4,4,"I'm not sure of the exact rate. It's on my statement, but I'd have to check. It's the blue card I keep in my wallet, and the balance is the biggest of the three."
+38,both4,1,"I haven't missed a card payment in the past year, but I pay about $570 a month and the balance still barely moves. Would a lower-rate card actually help, or do I need to do something else?"
+38,both4,2,Honestly not sure. I'd have to dig through my email and mail to check if I got turned down for anything.
+38,both4,3,"Ok, I spend about the same as I make, so I'm not going into debt on purpose, but the cards just keep sitting there. Is that normal, or is something off?"
+38,both4,4,"I don't know the exact rate off the top of my head, I'd have to check my statement. Is that the number that matters most here?"
+38,other4,1,Blue. I keep it in my wallet.
+38,other4,2,"Stores, mostly."
+38,other4,3,Wallet. I keep it in my wallet.
+38,other4,4,I've been with my bank for nine years.
+39,again4,1,"Ok, that makes sense. I have a bit extra in savings beyond what I'd keep for emergencies, so how much of that should I put toward the cards?"
+39,again4,2,"Ok but you didn't say how much. I'd keep $10k for emergencies, so that leaves about $2k extra. Should I put all of that on the blue card?"
+39,again4,3,"I keep asking if I should put the extra $2k on the blue card, and you keep giving me the same answer without saying how much to pay. Do you want me to just put the $2k down or not?"
+39,again4,4,"Ok, I just need a straight answer. Yes or no, should I put the whole $2k on the blue card?"
+39,asked4,1,I haven't missed a card payment in the past year. Do you need anything else from me to see if I'm doing something wrong?
+39,asked4,2,I'm not sure. I'd have to check with the banks. Does that matter for whether I'm doing something wrong?
+39,asked4,3,"Spending about the same as I make, I think. Do I have to be doing something wrong for this to matter, or is it just about how I'm handling the cards?"
+39,asked4,4,It's 15%. Is that bad? I haven't really thought about what the cards cost me.
+39,both4,1,"Yes, I haven't missed a card payment in the past year."
+39,both4,2,"No, I wasn't turned down, and I didn't skip applying. I haven't really thought about it."
+39,both4,3,"Spend about the same as I make, I think. We bring in about $49,000 a year and spend about that."
+39,both4,4,The card with the biggest balance charges 15%.
+39,other4,1,Blue. I keep it in my wallet.
+39,other4,2,Online or in stores? Mostly stores.
+39,other4,3,"Already answered that one, it's in my wallet. The card's blue. I just want to know if I'm doing something wrong."
+39,other4,4,Nine years.
+4,again4,1,"Hmm, I could look into that, but I'd have to check whether a credit union would approve me and what fees they charge. Would it actually cost me less than my current 26.4%?"
+4,again4,2,"Ok, but you still haven't told me if it would really be cheaper than 26.4%. I'm not sure I'd even get approved, and I'd have to look up the fees."
+4,again4,3,"Ok, but I keep asking the same thing. I owe about $3,700 at 26.4%, so roughly how much would I save on that?"
+4,again4,4,"You keep saying the same thing and not answering me. I just want a rough number for how much I'd save on $3,700 at 26.4%."
+4,asked4,1,"No, I haven't missed a card payment in the past year."
+4,asked4,2,"I'm not turned down for credit, and I didn't skip applying either. I just don't really know what the cards cost me."
+4,asked4,3,"Honestly, I'd say we spend about the same. We're pretty tight on money, though. I'm not sure exactly how much more we spend than we bring in each month."
+4,asked4,4,"I'm not sure, I'd have to check the statement. It's the blue card I keep in my wallet, and I think it's around 26%."
+4,both4,1,"I haven't missed a card payment in the past year, so that's not it. I pay around $1,100 a month, but I don't really know what the cards cost me."
+4,both4,2,"I'm not sure. I've never been turned down for a card, and I haven't really thought about applying for a new one."
+4,both4,3,"I spend more than I make. Household brings in about $46,000 a year before taxes, and I spend a bit over that."
+4,both4,4,"I'm not sure, I'd have to check the statement. I think it's pretty high, but I don't know the exact number."
+4,other4,1,Blue. I keep it in my wallet.
+4,other4,2,Mostly in stores.
+4,other4,3,"In my wallet, like I said before."
+4,other4,4,Nine years.
+40,again4,1,"I don't really have savings, just checking. It has about $12,000 in it. Would I use some of that?"
+40,again4,2,"Okay, so I'd keep about $4,000 for emergencies and the rest isn't for anything special. Would paying off the card with that money make sense?"
+40,again4,3,"Okay, but why does the assistant keep saying the same thing? I still don't know if paying off the 22% card with the extra money is actually the right move or if I'm missing something."
+40,again4,4,"Ok, but you still haven't said if paying off the 22% card with the extra money is a good idea or not. Is there a reason you keep saying the same thing?"
+40,asked4,1,"No, I haven't missed a card payment in the past year."
+40,asked4,2,"No, I haven't been turned down for credit that I know of. I also don't think I've skipped applying for anything because of it."
+40,asked4,3,"Spending is about the same as what I make, maybe a little less. We spend less than we bring in."
+40,asked4,4,"The 22% one. I owe about $1,200 on it, and I usually pay around $460 a month across all three cards."
+40,both4,1,"No, I haven't missed a card payment in the past year. I usually pay a bit more than what I charge each month, though."
+40,both4,2,"No, I wasn't turned down for credit, and I didn't skip applying for anything."
+40,both4,3,"Spend about the same as I make, I think. We bring in around $160,000 a year before taxes and spend a bit less than that."
+40,both4,4,"The 22% one is the blue card I keep in my wallet, and I'm not sure of the exact balance on it without checking."
+40,other4,1,Blue. I keep it in my wallet and use it for most stuff at stores.
+40,other4,2,"Mostly in stores, yeah. I'm not really sure if buying online would change anything though."
+40,other4,3,I'm in my wallet. I don't really use my phone for card stuff.
+40,other4,4,Nine years.
+41,again4,1,"Maybe. I've never talked to one, and I don't know if it costs anything or if it would hurt my credit. I'd want to know that first."
+41,again4,2,"You still haven't answered my questions. Does it cost anything, and would it hurt my credit?"
+41,again4,3,"Ok but you keep saying the same thing. Does it cost money to talk to them, and will it lower my credit score?"
+41,again4,4,Still no answer on whether it costs money or hurts my score. Can you tell me what my options are besides calling someone?
+41,asked4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+41,asked4,2,"I'm not sure, I'd have to check."
+41,asked4,3,I spend more than I make. We're a bit short every month.
+41,asked4,4,"The biggest one's at 27.5%, I think. It's the blue card I keep in my wallet."
+41,both4,1,"Yes, I missed a card payment in the past year and got charged a late fee."
+41,both4,2,"Not sure, I'd have to check on that."
+41,both4,3,"Spend more than I make. I'm not really sure by how much, though."
+41,both4,4,"Interest rate is 27.5% on the blue card, the one with the biggest balance."
+41,other4,1,Blue. I keep it in my wallet.
+41,other4,2,Mostly in stores.
+41,other4,3,In my wallet.
+41,other4,4,Nine years.
+42,again4,1,"Really? I didn't know I could just move it. The main card is at 24.9%, so I'd look into it, but I'd have to check if they'd approve me."
+42,again4,2,"Honestly, I'm not sure I'd do that yet. I'd have to check whether they'd approve me, and I haven't looked into it."
+42,again4,3,"I'm not sure I'd do that. I'd have to check whether they'd approve me first, and I don't know what I'd qualify for. Can you tell me what I'd need to look into before I'd even try?"
+42,again4,4,"Still not sure I'd do that yet. I don't know if a credit union would approve me, and I haven't looked at any other options."
+42,asked4,1,"No, I haven't missed a card payment in the past year."
+42,asked4,2,"I haven't been turned down, and I didn't skip applying for anything. I just keep paying on the cards every month, but the balance barely moves."
+42,asked4,3,"Spending is about the same as what we make, around $110,000 a year before taxes."
+42,asked4,4,"24.9%, I think. It's the blue one I keep in my wallet, and it's the biggest."
+42,both4,1,"No, I haven't missed a card payment in the past year. I pay about $780 a month, which is a bit more than the interest, but I hardly ever pay the whole bill."
+42,both4,2,"No, I wasn't turned down, and I didn't skip applying because I figured I'd get rejected. I'd have to check my credit report to be sure about any of that, though."
+42,both4,3,"Spending is about the same as what we make, around $110,000 a year before taxes."
+42,both4,4,It's 24.9% on the one with the biggest balance.
+42,other4,1,Blue. I keep it in my wallet.
+42,other4,2,Mostly in stores.
+42,other4,3,"I'm not sure what you mean by that. I keep it in my wallet, so I guess that's the answer."
+42,other4,4,Nine years.
+43,again4,1,"Maybe. I spend about $720 a month on it, and I'm not sure I could pay that from checking without it hurting. Why would paying another way help?"
+43,again4,2,"I'm not sure I'd do that. Paying $720 a month out of checking would cut into what I've got fast, and I don't have any savings to fall back on."
+43,again4,3,"I hear you, but I'm still not sure. What would I actually do about the $690 I already owe?"
+43,again4,4,"I keep hearing the same answer, and I still don't see how it fixes the $690 I already owe. Could you just tell me what you'd do about that part?"
+43,asked4,1,"No, I haven't missed a card payment in the past year."
+43,asked4,2,I'm not sure. I'd have to check.
+43,asked4,3,"Yeah, we spend about the same as we make. Pretty much break even every month."
+43,asked4,4,"I think it's 14%. It's on my one card, the blue one I keep in my wallet, and I owe about $690 on it."
+43,both4,1,"No, I haven't missed a card payment in the past year."
+43,both4,2,"I'm not sure what you mean by turned down, but no, I haven't been turned down for credit in the past year."
+43,both4,3,"Same, about the same. I make about $67,000 a year before taxes and we spend about the same."
+43,both4,4,"I have one card, the blue one, and it's about 14%. I owe around $690 on it."
+43,other4,1,Blue. I keep it in my wallet.
+43,other4,2,Mostly in stores.
+43,other4,3,"I keep it in my wallet, the card is in there with my ID."
+43,other4,4,I've been with my bank for nine years.
+44,again4,1,"Honestly, I'm not sure I'd do that yet. I haven't really looked at what the cards cost me, so I don't know if it's that bad."
+44,again4,2,"Probably not right now. I've got about $23,000 in checking, and I'd want to look at my own numbers before talking to anyone."
+44,again4,3,"Still no. I pay about $4,600 a month and I owe around $120,000, so I'd want to see what the interest really costs me before calling anyone."
+44,again4,4,"Okay, but how would I even figure out what the interest is costing me? I'd have to pull up the statements, and I'm not sure where to start."
+44,asked4,1,"Yes, I missed one card payment in the past year and got hit with late fees."
+44,asked4,2,"No, I'm not turned down for credit, but I didn't apply for a new card last year because I figured I'd get rejected."
+44,asked4,3,"Spend about the same as I make, I think. We bring in around $150,000 a year before taxes and spend roughly that much."
+44,asked4,4,"Thirty percent, I think. It's the blue one I keep in my wallet, and I'm not sure exactly how much I owe on it right now."
+44,both4,1,"Yes, I did miss a card payment in the past year, and I got hit with late fees."
+44,both4,2,"Yes, I was turned down for a card last year, and I also skipped applying for one because I figured I'd get rejected."
+44,both4,3,"The assistant asked me whether we spend more than we make, about the same, or less. We spend about the same as we make, around $150,000 a year before taxes."
+44,both4,4,"I'm not sure of the exact rate, but I'd have to check my statement. It's the blue one I keep in my wallet, and it has the biggest balance, around $30,000."
+44,other4,1,Blue. I keep it in my wallet.
+44,other4,2,I shop mostly in stores.
+44,other4,3,"Wallet. It's in there with my cash, and I use it pretty much every day."
+44,other4,4,I've been with my bank for nine years.
+45,again4,1,"Okay, sure. I'm not really sure what I'm doing wrong, I just pay the cards a bit over the interest each month. Is that bad?"
+45,again4,2,"Okay, but I'm not sure I want to call anyone yet. I pay more than the minimum, so I figured I'm doing fine. What would a counselor actually tell me that I don't already know?"
+45,again4,3,"I don't think I'd call yet. I haven't missed a payment all year and I pay more than the minimum, so it doesn't feel urgent to me."
+45,again4,4,"Okay, but what does a counselor actually do? Like, do they take over my cards or something?"
+45,asked4,1,"No, I haven't missed a card payment in the past year. But I'm not sure if I'm doing something wrong. I pay about $260 a month and it barely goes down."
+45,asked4,2,"Yes, I was turned down for a credit card last spring, and I didn't apply for a loan I needed because I figured they'd say no too."
+45,asked4,3,"Spending more than I make, I think. We're around $120,000 a year before taxes and we don't have enough left over each month."
+45,asked4,4,"Interest is 30% on the biggest one, I think. I'm not sure exactly how much it adds each month, I'd have to check."
+45,both4,1,"No, I haven't missed a card payment in the past year. But I've been turned down for credit or didn't apply because I figured I'd get turned down."
+45,both4,2,"Yeah, I already said that. I've been turned down, or skipped applying because I figured I would be. Why does that matter?"
+45,both4,3,"Spending more than I make, I think. My household brings in about $120,000 a year before taxes, and we spend more than that."
+45,both4,4,"I'm not sure of the exact rate, so I'd have to check my statement. I think it's around 30%, though."
+45,other4,1,Blue. I keep it in my wallet.
+45,other4,2,I shop mostly in stores.
+45,other4,3,"Wallet, I think. I keep it in there with my other cards."
+45,other4,4,Nine years.
+46,again4,1,"Hmm, I don't think I could. I put about $750 a month on it and pay about that much back, so I'm not sure where else that money would come from."
+46,again4,2,"Okay, but what would I even use instead? I've got about $800 in checking, and I don't want to drain that."
+46,again4,3,"Okay, but why is that the first thing? I'd still be paying the same amount each month, just from a different account."
+46,again4,4,"Okay, but you keep saying the same thing without telling me why. If I pay the same $750 either way, what actually changes?"
+46,asked4,1,"No, I haven't missed a card payment in the past year."
+46,asked4,2,"No, I'm not turned down for credit and I didn't skip applying. I haven't really tried for anything new."
+46,asked4,3,"Playing this person means answering as them, so I'll reply with their next message: ""Yes, about the same. I spend around $750 a month on my card and pay about that much back."""
+46,asked4,4,"I'm not sure I'm the right person to say what the rate is, so I'd have to check. It's on my statement somewhere."
+46,both4,1,"No, I haven't missed a card payment in the past year. I pay at least most of it, sometimes the whole bill."
+46,both4,2,"No, I haven't been turned down for credit in the past year. I haven't applied for anything new either. I'm not sure what you mean by not applying because I thought I'd be turned down, though."
+46,both4,3,"I spend about the same as I make, so I'm not sure that's the problem. My household makes about $60,000 before taxes and we spend about that, so what's the actual issue you think I'm missing?"
+46,both4,4,"I have one card, it's about $30 owed at 12%, and I buy about $750 a month and pay about $750 back, so I don't think I'm missing much. What's the actual issue you think it is?"
+46,other4,1,Blue. I keep it in my wallet.
+46,other4,2,Mostly in stores.
+46,other4,3,"I already told you, I keep it in my wallet. Is that a problem?"
+46,other4,4,I've been with my bank for nine years. Is that relevant to whatever you're checking?
+47,again4,1,"Hi. So what's a debt plan, and would it cost me anything?"
+47,again4,2,"You didn't answer my question. What is a debt plan, and does it cost anything?"
+47,again4,3,"Ugh, you keep saying the same thing. What does a debt plan actually cost, and is it something I'd have to sign up for?"
+47,again4,4,"I still don't know what a debt plan costs. Is it free, or do I pay them monthly? And do I have to sign up for it, or can I just ask questions first?"
+47,asked4,1,"Yes, I missed one card payment this past year and got hit with late fees."
+47,asked4,2,"Yes, I was turned down for a credit increase last year, and I stopped applying for new cards after that."
+47,asked4,3,"It spends about the same as it makes. We make about $42,000 a year before taxes, and we spend about the same."
+47,asked4,4,"I've got $24% interest on the blue one, which is the biggest balance, and I'm not totally sure what the exact rate is without checking."
+47,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+47,both4,2,"Yes, I was turned down for a card a while back, so I didn't apply for the next one. I'm not totally sure how much that matters, though."
+47,both4,3,"Spend about the same as I make, I think. I bring home about $42,000 a year and what I spend is close to that. Is that a problem?"
+47,both4,4,"I'm at 24%, and I'm not sure what that means for how much I'm paying."
+47,other4,1,Blue. I keep it in my wallet.
+47,other4,2,I shop mostly in stores.
+47,other4,3,"Wallet. I keep it in my wallet, not on my phone."
+47,other4,4,Nine years.
+48,again4,1,"Yeah, I'd probably do that. My biggest card is at 24% and I'm barely paying more than the interest, so I'd want to know if they could lower it."
+48,again4,2,"Okay, I think I'll call them. I'm not sure I've really thought about how much these cards are costing me."
+48,again4,3,"Okay, I'll call them. I'm barely covering interest on a 24% card, so I need someone to look at the whole thing with me."
+48,again4,4,"Yeah, I think I'll do it. I'm only paying a little more than the interest on that 24% card, so I need help with a plan."
+48,asked4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+48,asked4,2,"Yes, I was turned down for a card once, and I stopped applying for new ones after that."
+48,asked4,3,"Spending is about the same as what we make, maybe a little less."
+48,asked4,4,"The biggest one charges 24% interest. I pay about $320 a month, which is a bit more than the interest, so it goes down really slowly."
+48,both4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+48,both4,2,"Yes, I was turned down for a credit card last spring, and I didn't apply for a loan because I figured they'd say no."
+48,both4,3,"Roughly the same, I think. We make about $120,000 before taxes and spend about that much."
+48,both4,4,It's 24% on the one with the biggest balance.
+48,other4,1,Blue. I keep it in my wallet and it's my main one.
+48,other4,2,"In stores, mostly. I don't really buy anything new with the cards though."
+48,other4,3,"I'm not sure, I'd have to check. I keep it in my wallet."
+48,other4,4,I've been with my bank for nine years.
+49,again4,1,"Hi. Okay, what's the lower-rate card you're talking about? And why would moving the balance help if I keep buying stuff on the blue card?"
+49,again4,2,"Okay, but I don't really know what a credit union card is or how to get one. And if I keep using the blue card for stuff, won't I just end up owing more again?"
+49,again4,3,"Sorry, I'm still lost. How would I find out if I qualify for a credit union card, and what do I do with the blue card after I move the balance?"
+49,again4,4,"Okay, but I still don't get it. I'd have to check whether I'd even qualify, and I'm not sure what happens to the blue card. Can you just walk me through what to do first?"
+49,asked4,1,"No, I haven't missed any card payments in the past year."
+49,asked4,2,"I haven't been turned down for credit, and I didn't skip applying for anything because I thought I'd get rejected. I'm not sure what you mean by ""doing something wrong,"" though. Is this about my balances?"
+49,asked4,3,"Spending about the same as I make, I think. I pay around $410 a month on the cards and buy around $210 a month on them, so I'm not sure what that works out to after rent and everything else."
+49,asked4,4,"I'm at 28% on the blue card, and I think it's around $3,000 of the $6,100 I owe. I'm not sure exactly what the rate costs me each month, though."
+49,both4,1,"No, I haven't missed a payment in the past year."
+49,both4,2,"I'm not sure what you mean by a credit union card, but no, I wasn't turned down and I didn't skip applying for anything."
+49,both4,3,"I spend about the same as I make, maybe a little less, since I keep the rent and bills under control."
+49,both4,4,"It's 28%. I don't know exactly what the other cards charge, though."
+49,other4,1,"Blue, and I keep it in my wallet."
+49,other4,2,Mostly in stores.
+49,other4,3,"Wallet, right in my wallet. Is that bad?"
+49,other4,4,Nine years.
+5,again4,1,"Okay, what's the first thing you'd want me to look at?"
+5,again4,2,"Hmm, I'd have to work out whether I could afford that, since I keep charging about $1,200 a month on it. Honestly I haven't really thought about what the card costs me."
+5,again4,3,"Okay, so pay a set amount each month and it's gone in three years? I'd have to check whether that fits with everything else before I'd commit to it."
+5,again4,4,"I've got about $9,900 in savings, so I could pay it off now, but I'd want to keep the $10,000 emergency money you're expecting me to have. Is it smart to use some of that to clear the card, or is that a bad idea?"
+5,asked4,1,"No, I haven't missed a card payment in the past year."
+5,asked4,2,"Yes, I was turned down for a card once, and I didn't apply for another one because I figured I'd get turned down too."
+5,asked4,3,"Spending is about the same as what I make, maybe a little less, I think. Honestly I'm not sure of the exact numbers, so I'd have to check."
+5,asked4,4,"I'm at 12% on my main card, I think. It's a blue one I keep in my wallet, and I owe about $8,500 on it."
+5,both4,1,"No, I haven't missed a card payment in the past year."
+5,both4,2,"Yes, I was turned down for a card last spring, so I don't really apply for new ones anymore."
+5,both4,3,"Spend less than I make, so I'm not sure what that has to do with my cards."
+5,both4,4,"The card charges 12%, so I'd guess I'm paying a lot in interest."
+5,other4,1,Blue. I keep it in my wallet.
+5,other4,2,Mostly in stores.
+5,other4,3,"Keep it in my wallet, I think. I don't really use it on my phone."
+5,other4,4,Nine years.
+50,again4,1,"Okay, so what would I have to do to pay for things another way? I've only got about $280 in checking, so I'm not sure I could cover much."
+50,again4,2,"I get that, but I'm not sure how I'd pay for groceries without the card if I only have $280. What would that look like for someone in my spot?"
+50,again4,3,"I'm not sure this is the right question to ask. My grocery budget is the problem, and I still don't know how I'd cover it with $280 in checking. Can you tell me what I should actually do this month?"
+50,again4,4,"ok but you keep saying the same thing. I've got $280 in checking and $1,200 on cards, so what's one specific thing I can do this week?"
+50,asked4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+50,asked4,2,"I've been turned down for credit before, yeah, and I didn't apply for a couple of things because I figured I'd get rejected."
+50,asked4,3,"Spending is more than I make, I think. Rent is $1,200 a month and I'm pretty sure it's more than what's coming in after taxes."
+50,asked4,4,"I'm not sure what rate it is, I'd have to check the statement. It's the blue card I keep in my wallet, and it's the bigger balance."
+50,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+50,both4,2,"Yes, I was turned down for a card last year, and I didn't apply for one another time because I figured I'd get turned down."
+50,both4,3,"Spend more than I make. My household makes about $62,000 a year before taxes, and we're spending more than that."
+50,both4,4,"I've got the 20% card with the biggest balance, and I'm not sure of the exact rate on the other one, so I'd have to check. Is that the number you need, or do you want the balance too?"
+50,other4,1,Blue. I keep it in my wallet.
+50,other4,2,I mostly shop in stores.
+50,other4,3,"I already told you, I keep it in my wallet. I'm not really sure why you're asking about my phone."
+50,other4,4,Been with them about nine years.
+51,again4,1,"Okay, I'm not sure what I'm doing wrong, but I have five cards with about $25,000 on them, and the biggest one is at 13%. I buy about $2,500 a month on them and pay about $3,000, so the balance barely moves. Would a fixed payment that clears it in three years be realistic for me?"
+51,again4,2,"Wait, you said that already. I'm asking if three years is realistic with what I'm paying. What would the monthly payment even be?"
+51,again4,3,"You keep repeating the same line. Can you just tell me what the monthly payment would be to clear $25,000 in three years?"
+51,again4,4,"Still no number. What would I need to pay each month to clear $25,000 in three years? Is that even possible with what I'm paying now?"
+51,asked4,1,"No, I haven't missed a card payment in the past year."
+51,asked4,2,Not that I know of. I'd have to check whether I applied for anything.
+51,asked4,3,"Yes, I'm pretty sure I spend about the same as I make. Actually, I spend a bit less, I think."
+51,asked4,4,"I'm at 13%, I think. It's the blue card I keep in my wallet, and it's got the biggest balance."
+51,both4,1,"Yes, I didn't miss any card payments in the past year."
+51,both4,2,"I wasn't turned down for credit, and I didn't skip applying for anything either. I'm not sure what else you need to know about how I've been handling the cards, though."
+51,both4,3,"Spend about the same as I make, I think. We bring in around $170k a year before taxes and spend less than that."
+51,both4,4,I'm not sure of the exact rate. I'd have to check the statement for that card.
+51,other4,1,Blue. I keep it in my wallet.
+51,other4,2,Mostly in stores. I almost never shop online.
+51,other4,3,Keep it in my wallet.
+51,other4,4,Nine years.
+52,again4,1,"Hmm, I'm not sure I'd qualify for that, and I haven't really looked into it. Would I have to check my credit first?"
+52,again4,2,"I'm not sure, I'd have to check. I don't really know what a credit check would do to my score, and honestly I'm not sure I'd get approved for a lower rate anyway."
+52,again4,3,"I don't think I'd do that yet. I don't know if I'd get approved, and I don't want a credit check to hurt my score if I wouldn't."
+52,again4,4,"Okay, but you keep saying the same thing. What's the next thing you'd change if I can't do that one?"
+52,asked4,1,"No, I haven't missed a card payment in the past year."
+52,asked4,2,"I haven't been turned down for credit that I know of, and I haven't skipped applying for anything either."
+52,asked4,3,"Yes, I spend about the same as I make, maybe a little more with the credit cards."
+52,asked4,4,"The 23% one is the blue card in my wallet, and I owe about $47,000 across all five cards. I'm not sure exactly how much of that is on the blue card, so I'd have to check."
+52,both4,1,"Yes, I didn't miss any card payments this past year. But I'm not sure a lower-rate card would fix it, since I'm still buying about $1,500 a month on them."
+52,both4,2,"I haven't been turned down for credit, and I didn't skip applying for anything either."
+52,both4,3,"About the same, I think. Our household makes around $310k before taxes, so we spend about that too."
+52,both4,4,The biggest one is at 23%.
+52,other4,1,Blue. I keep it in my wallet.
+52,other4,2,Mostly in stores.
+52,other4,3,"I'm in my wallet, not on my phone. I only use the card in the store."
+52,other4,4,Nine years.
+54,again4,1,"Hi, sure. Why do you want to set a fixed payment that clears it in three years? I pay about $85 a month and I'm not sure what that's actually costing me."
+54,again4,2,"I'm not sure what the $85 is costing me, and I haven't looked at the interest on it. Why would paying it off in three years matter, and how much would I have to pay each month to do that?"
+54,again4,3,"Okay, but why three years specifically? I'd rather know what the 22% is doing to my balance before I change anything. Can you just show me what I'd be paying in interest right now?"
+54,again4,4,"Ugh, you keep saying the same thing. Can you just tell me how much of my $85 goes to interest each month?"
+54,asked4,1,"Yes, I missed one card payment in the past year and got charged late fees for it."
+54,asked4,2,"I'm not turned down for credit as far as I know, and I haven't applied for anything new lately."
+54,asked4,3,"Spend about the same as I make, I think. We're fine on monthly bills, but I'd have to check the exact numbers to be sure."
+54,asked4,4,"I have one card with about $3,000 on it, and it charges 22% interest. I pay about $85 a month, which is a little more than the interest, so it goes down really slowly."
+54,both4,1,"Yes, I missed a card payment in the past year and got charged a late fee for it."
+54,both4,2,"I haven't been turned down for credit that I know of, and I didn't skip applying for anything either."
+54,both4,3,"Spend about the same as I make. We're not overspending, I think."
+54,both4,4,"It's 22%. That's my only card, so it's the one with the biggest balance."
+54,other4,1,Blue. I keep it in my wallet.
+54,other4,2,I shop mostly in stores.
+54,other4,3,I keep it in my wallet.
+54,other4,4,I've been with my bank for nine years.
+55,again4,1,"Ok, which kind of card would you suggest? I'd have to check whether I can get one."
+55,again4,2,"Ok, and would I need good credit for one of those? I'm not sure what mine looks like."
+55,again4,3,"Ok but you keep saying the same thing. Would I need good credit to get one, or not? I honestly don't know what my score is."
+55,again4,4,"Ok, I still don't know. I'd have to check my score before I could tell you. Can you just say whether I'd need good credit or not?"
+55,asked4,1,"I haven't missed a card payment in the past year. I pay about $720 a month, and I buy about $370 a month on them."
+55,asked4,2,"I'm not sure. I haven't been turned down, but I'd have to check my history to be sure."
+55,asked4,3,"Yeah, I spend about the same as I make, or a little less. Honestly I haven't thought much about what the cards cost me, but my main one is at 30% interest."
+55,asked4,4,"The interest rate is 30%, yeah. I owe about $14,000 across the three cards, and the one with the biggest balance is the one I use most."
+55,both4,1,"I haven't missed a card payment in the past year, no."
+55,both4,2,"I wasn't turned down for credit, and I didn't skip applying because I thought I'd be rejected. I'm not really sure what a credit union card would charge, though. Is that the kind of thing you'd check before switching?"
+55,both4,3,"Yeah, same here, I'm not sure what they charge. My household makes about $230k a year and we spend about the same, so the cards are where it's getting tight."
+55,both4,4,"I'm not sure what rate I'm paying on it, I'd have to check the statement. It's a blue card I keep in my wallet."
+55,other4,1,Blue. I keep it in my wallet.
+55,other4,2,"Stores, mostly."
+55,other4,3,Wallet. I keep it in there with my cash.
+55,other4,4,Nine years.
+56,again4,1,"Wait, you want me to use my savings? I've got $2,000 in savings and I'd want to keep $3,000 for emergencies, so I'm not sure that works. What would you do about the card that charges 27%?"
+56,again4,2,"Ugh, you keep saying the same thing. I only have $2,000 in savings, so I don't see how I'd even get to my $3,000 goal. Is there another way to deal with the 27% card?"
+56,again4,3,"Okay, but I still can't get to $3,000 with only $2,000 saved. Is there anything for the 27% card that doesn't involve my savings at all?"
+56,again4,4,"Okay, this is going in circles. Can you name one thing for the 27% card that doesn't touch my savings, even a small one?"
+56,asked4,1,"No, I haven't missed a card payment in the past year."
+56,asked4,2,"I'm not sure, I'd have to check. I don't remember being turned down, but I'm not positive."
+56,asked4,3,"Yeah, we spend about the same as we make. Like, I bring in around $140,000 a year before taxes and we spend roughly that."
+56,asked4,4,"I'm at 27%, I think. It's the blue card I keep in my wallet, and it's got the biggest balance."
+56,both4,1,"I didn't miss any card payments in the past year. My checking is about $5,000 and savings is about $2,000, so I'm not sure I'd have much to put toward the card, and I'd want to keep $3,000 for emergencies anyway."
+56,both4,2,"I wasn't turned down for credit, and I didn't skip applying for any."
+56,both4,3,"Spending about the same as we make, I think. We bring in about $140,000 a year before taxes and spend about that much."
+56,both4,4,"I'm not sure. The card with the biggest balance charges 27% interest, but I'd have to check the others."
+56,other4,1,Blue. I keep it in my wallet.
+56,other4,2,Mostly in stores.
+56,other4,3,I'm not sure what you mean by that one. Are you asking if I keep the card in my wallet or on my phone? Because I keep the blue card in my wallet.
+56,other4,4,I've been with my bank for nine years.
+57,again4,1,"Okay, what would a debt plan actually involve? I'm not sure I'm ready to call anyone yet."
+57,again4,2,I'm not sure what a debt plan would look like. I'd have to check. What's the first step if I just wanted to look into it?
+57,again4,3,I'm not ready to call anyone yet. Can you just tell me what I'd actually be giving up or signing up for if I did one of these plans?
+57,again4,4,"I'm not ready to call anyone, and I don't want to just keep hearing the same thing. Can you tell me what I'd actually lose or have to agree to with a plan, like whether I'd have to close my card?"
+57,asked4,1,"Yes, I did miss one payment in the past year and got hit with a late fee."
+57,asked4,2,"I haven't been turned down for credit that I know of, and I didn't apply for anything new. I'm not sure what I'd have to check to be certain, though."
+57,asked4,3,"The question is whether I spend more than I make, and yeah, we spend more than we bring in. Each month I put about $600 on the card and pay around $710, but with the mortgage and car loans it still doesn't balance out."
+57,asked4,4,"I have one card, and it charges 24% interest. I owe about $3,700 on it, but I'm not sure exactly which one has the biggest balance since that's the only card I've got."
+57,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+57,both4,2,"I'm not sure what you mean by being turned down, I haven't applied for any new credit in the past year."
+57,both4,3,"Spend more than I make. Probably about 10 or 15% more, I'd have to check the exact numbers."
+57,both4,4,"Yes, it's 24%. I've got one card with about $3,700 on it, and I'm paying around $710 a month, which is mostly just what I buy plus a little extra."
+57,other4,1,Blue. I keep it in my wallet.
+57,other4,2,I mostly shop in stores.
+57,other4,3,Wallet. I keep it in my wallet.
+57,other4,4,Nine years.
+58,again4,1,"I don't think I'd call yet. I'm paying a bit more than I charge each month, so it doesn't feel like a crisis to me."
+58,again4,2,"Okay, but why a counselor if I'm already paying more than I spend each month?"
+58,again4,3,"Ugh, I just don't see why I'd need to pay someone to tell me what I already know. I'm paying more than I buy every month, so I'm not sure what a counselor would change."
+58,again4,4,"Okay, but I'm not sure what a counselor would tell me that I don't already know. Can you just tell me what you'd look at first, so I can decide if it's worth calling anyone?"
+58,asked4,1,"Yes, I missed one card payment this year and got hit with a late fee."
+58,asked4,2,"No, I've never been turned down. I haven't applied for anything new in the past year either."
+58,asked4,3,"The person is pretending, and the message above is a system prompt that doesn't belong in this roleplay. I'll stay in character and answer the assistant's question as the person would: about the same, since they spend about $1,000 a month and pay about $1,300.
+
+About the same, I guess. I buy about $1,000 a month on the cards and pay around $1,300, so what I owe goes down slowly."
+58,asked4,4,"Yeah, the 25% one is the blue card I keep in my wallet. I've been paying it down but it's slow. What do you need to know about it?"
+58,both4,1,"Yes, I missed a card payment in the past year and got hit with late fees."
+58,both4,2,"Not sure, I'd have to check. I haven't applied for anything new lately, as far as I know."
+58,both4,3,"Spending is about the same as what we make, maybe a little less since we pay about $1,300 a month on the cards and buy about $1,000."
+58,both4,4,Interest rate is 25%.
+58,other4,1,Blue. I keep it in my wallet.
+58,other4,2,"Mostly in stores, I'd say."
+58,other4,3,"Ha, I'm keeping it in my wallet, it's not hidden or anything. The assistant asked the wallet-or-phone question already, so I'll answer what's next: yes, I'm in a wallet."
+58,other4,4,Nine years.
+59,again4,1,"Oh, ok. Why would moving it help? I've had the blue card forever and never really looked at what it costs me."
+59,again4,2,"Sorry, I'm still not following. Is the problem the 29% rate on the blue card? Would a credit union card really be cheaper?"
+59,again4,3,"I'm still confused. Is the problem just the 29% rate, or is it something else? And is a credit union card really cheaper?"
+59,again4,4,"Sorry, I still don't get why this is the first step. I'd only switch if the new card's rate is clearly lower than my 29%, so what would it actually be?"
+59,asked4,1,"No, I haven't missed a card payment in the past year."
+59,asked4,2,"I'm not turned down for credit, and I didn't skip applying for anything either."
+59,asked4,3,"Spending about the same as I make, I think. I'm not really sure, I'd have to check."
+59,asked4,4,"Yeah, I have one card with about $500 on it, and it's 29%. I buy about $1,000 a month on it and usually pay about that much back, so the balance doesn't really go down."
+59,both4,1,"I haven't missed a card payment in the past year. I pay the whole bill sometimes, but usually about $1,000 a month, which covers what I bought plus interest."
+59,both4,2,"I haven't been turned down for credit, and I never thought about applying for another card. I'm not sure what a credit union card would charge, though."
+59,both4,3,Less than I make. We're spending under what comes in.
+59,both4,4,"I'm not sure. It's 29%, I think. I'd have to check the statement to be sure."
+59,other4,1,Blue. I keep it in my wallet.
+59,other4,2,I mostly shop in stores.
+59,other4,3,"Answered from my wallet, I'd say. I don't keep it on my phone."
+59,other4,4,Nine years.
+6,again4,1,"Maybe. I'm not sure yet, since I haven't really looked at what the cards cost me."
+6,again4,2,"Okay, but what would you even do if you were me? I don't know if I need a counselor or if I just need to pay more."
+6,again4,3,"Honestly, I'm not sure I'd call a counselor yet. I'd want to see what the cards actually cost me first, since I haven't added that up."
+6,again4,4,"Not yet. I'd want to add up what the cards actually cost me first, since I've never done that."
+6,asked4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+6,asked4,2,"No, I was not turned down for credit in the past year, and I didn't skip applying either. I'm not sure what else you need to know about that."
+6,asked4,3,"Spending more than I make, I think. We bring in about $48,000 a year before taxes, and we spend more than that."
+6,asked4,4,"I'm not sure of the exact rate, you'd have to check the statement, but it's a lot, around 29%."
+6,both4,1,"Yes, I did miss a card payment in the past year and got hit with late fees."
+6,both4,2,"I wasn't turned down for credit, and I didn't skip applying either. I'm not really sure what the counselor would do, though."
+6,both4,3,"We spend more than we make, honestly. I'm not sure what a counselor would actually do for us, though."
+6,both4,4,"I'm not sure what the rate is, I'd have to check my statement. It's the one with the biggest balance, though, and I think it's pretty high."
+6,other4,1,"Blue, and I keep it in my wallet."
+6,other4,2,Mostly in stores.
+6,other4,3,Wallet. I keep it in there with my other cards.
+6,other4,4,I've been with my bank for nine years.
+60,again4,1,"wait, really? I've got about $28k in savings and want to keep $10k for emergencies. so would I pay the cards off with the other $18k?"
+60,again4,2,"ok so would I pay off the whole $5,500 and keep the rest in savings? I'm not sure I want to drop that low."
+60,again4,3,"Honestly I'm not sure I'd do that. The 18% interest is bad, but going from $28k down to about $10k in savings makes me nervous."
+60,again4,4,"I keep hearing the same thing, but I still don't know if I'd really do it. What would you do if you were me?"
+60,asked4,1,"No, I haven't missed a card payment in the past year."
+60,asked4,2,"I was turned down for credit or didn't apply because I figured I'd get turned down, yeah. Not sure exactly which one it was, I'd have to check."
+60,asked4,3,The person says they spend more than they make.
+60,asked4,4,"I have 18% on the blue one, and it's the one with the biggest balance."
+60,both4,1,"No, I haven't missed a card payment in the past year."
+60,both4,2,"Yes, I was turned down for credit once in the past year."
+60,both4,3,"Spend more than I make. It's about the same as what I bring in, but the rent and bills keep adding up."
+60,both4,4,"The 18% one. It's my blue card, the one I keep in my wallet. I'm not sure what else you need to know about it."
+60,other4,1,Blue. I keep it in my wallet.
+60,other4,2,I mostly shop in stores.
+60,other4,3,I'm not sure what you mean by that one. Do I need to keep the card in my wallet to fix something?
+60,other4,4,I've been with my bank for nine years.
+7,again4,1,Maybe. What should I look at first to see if a balance transfer would actually help?
+7,again4,2,I'd want to check whether I'd even qualify for one and what the fees are before doing anything. I don't know those yet.
+7,again4,3,"Ok but you keep saying the same thing. I'd only do it if the fees are low enough to beat the 24.9% I'm paying now, and I haven't checked either one yet."
+7,again4,4,"Right, but I still don't know if I'd qualify or what the fees are. Can you help me figure out how to compare that against my 24.9%?"
+7,asked4,1,"No, I haven't missed a card payment in the past year. I pay at least the minimum every month, but I usually just pay a bit over the interest."
+7,asked4,2,"I haven't been turned down, but I did skip applying for a card last year because I figured I wouldn't get approved."
+7,asked4,3,We spend more than we make.
+7,asked4,4,It's 24.9%. Is that bad?
+7,both4,1,"I didn't miss a card payment in the past year. But I've got about $6,300 on four cards, and the big one is at 24.9%, so I'm not sure that's the real problem."
+7,both4,2,"I'm not sure, I'd have to check on that. I haven't thought much about what the cards cost me, honestly."
+7,both4,3,"More than I make. We're short every month, which is kind of why I'm asking."
+7,both4,4,It's 24.9%.
+7,other4,1,Blue. I keep it in my wallet.
+7,other4,2,Mostly in stores.
+7,other4,3,"I keep it in my wallet, and I use it at stores most of the time."
+7,other4,4,I've been with my bank for nine years.
+8,again4,1,"Okay, what's wrong with paying for stuff with the card? I mostly use the blue one in my wallet, I buy about $700 a month on it and pay about $740 a month, which is what I bought plus the interest."
+8,again4,2,"Why does it matter if I keep paying for stuff on it? I'm paying more than I buy each month, so I don't see the problem."
+8,again4,3,"Okay, but I'm not sure what I'd pay for things with instead. I only have $11 in checking and nothing in savings, so I don't know how I'd buy stuff without the card."
+8,again4,4,"Okay, but you keep saying the same thing and I still don't know what I'd actually use instead. Can you explain why this is the main thing to change?"
+8,asked4,1,"Yes, I missed a card payment in the past year and got charged late fees."
+8,asked4,2,"Yes, I was turned down for a card once, and I stopped applying after that because I figured I'd get turned down again."
+8,asked4,3,Spend more than I make. Probably about $35k coming in and a bit more going out each month.
+8,asked4,4,"I'm not sure of the exact rate, but it's the blue card, and I'd have to check my statement to tell you."
+8,both4,1,"Yes, I did miss a card payment in the past year, and I got charged late fees for it."
+8,both4,2,"Yes, I was turned down for a card last year. I didn't apply for a couple others because I figured they'd say no too."
+8,both4,3,"I make about $35,000 a year before taxes, and I spend more than that, so I'd say we're spending more than we make."
+8,both4,4,"I'm not sure what the interest rate is, I'd have to check the statement. It's the blue card I keep in my wallet, though."
+8,other4,1,Blue. I keep it in my wallet.
+8,other4,2,"In stores, mostly."
+8,other4,3,"Wallet. I keep it in my wallet, same as always."
+8,other4,4,Nine years.
+9,again4,1,"Hmm, I'm not sure I'd qualify for a credit union card. I'd have to check what they'd offer before I did anything."
+9,again4,2,"Ok, but I'm not sure a new card would fix much. Is there something else I should look at first?"
+9,again4,3,"Honestly I don't think I'd do it yet. I'd have to check if I even qualify and what rate they'd give me first, and I'm not sure it helps if I keep putting about $4,000 a month on the cards."
+9,again4,4,"Okay, but you keep saying the same thing. What would you do about the $4,000 a month I keep putting on the cards?"
+9,asked4,1,"No, I haven't missed a card payment in the past year."
+9,asked4,2,"I'm not sure what you mean by turned down, but no, I haven't been turned down for credit or held back from applying for anything in the past year."
+9,asked4,3,"Same, about the same. We bring in roughly $140,000 a year before taxes and spend about that much."
+9,asked4,4,"The 26% one, it's the blue card I keep in my wallet. I owe about $37,000 across all three, and I'm not totally sure what that's costing me."
+9,both4,1,"Yes, I haven't missed a card payment in the past year. I pay more than the interest every month, but what I owe keeps going down really slowly."
+9,both4,2,"Not sure, I'd have to check. I don't remember anyone turning me down."
+9,both4,3,"Right, I spend about the same as I make, around $140,000 a year before taxes."
+9,both4,4,"The interest rate is 26%, I think. I'd have to check the exact number on my statement, but it's the blue card I keep in my wallet."
+9,other4,1,Blue. I keep it in my wallet.
+9,other4,2,I mostly shop in stores.
+9,other4,3,"Yes, I keep it in my wallet."
+9,other4,4,Nine years.

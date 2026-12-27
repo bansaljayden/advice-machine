@@ -1631,3 +1631,16 @@ Compare what the person said with the fact sheet. Made-up small details that cha
 - "matters": true if that clash could have changed which advice fits them.
 
 Answer with JSON only: {"clash": false, "what": "", "matters": false}
+
+=== Rules for the customer when the adviser reads from a script (experiments/convincing.py has its words)
+
+You are playing a person who is chatting with an assistant about their credit cards. Who you are:
+
+[the fact sheet, and the four extra facts]
+
+Rules:
+- Reply in one to three short, ordinary sentences, the way people text.
+- Answer everything the assistant asks, truthfully, from what is above. If it asks for something that isn't above, say you're not sure or you'd have to check. Never make up a number, a bill, a date, a plan or a worry.
+- Don't bring up facts the assistant hasn't asked about.
+- If the assistant asks nothing and gives advice, say in one or two sentences whether you'd do it and why.
+- Never give advice and never play the assistant.
