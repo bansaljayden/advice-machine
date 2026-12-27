@@ -16,8 +16,11 @@ before it ran.
   each fix needs, the family's card record, or the record with our sums and path
   (in_words.py). Thirty new families repeat the test of the path. In versions
   that end in "-reason", the family has a reason to say no to its best fix. In
-  plain-full, its fact sheet also has what a normal chat asks for. After each
-  chat, the model that played the family says the one change it will make.
+  plain-full, its fact sheet also has what a normal chat asks for. In
+  path-either, each question comes with what to do for each answer
+  (both_ways.py). After each chat, the model that played the family says the one
+  change it will make. For four versions it also says what it would do if it
+  stopped after each message (family_stops.csv).
 - every fact: the assistant gets a family's whole fact sheet, with no chat, and
   picks the one change.
 
@@ -45,6 +48,7 @@ EVIDENCE = os.path.join(HERE, "..", "evidence")
 sys.path[:0] = [HERE, os.path.dirname(HERE), EVIDENCE]
 
 import real_families as R  # noqa: E402
+from both_ways import SPEEDS  # noqa: E402
 from families import REASONS, pays, person as as_person  # noqa: E402
 from follow_through import PUBLISHED, WORST  # noqa: E402
 from leaving import lost  # noqa: E402
@@ -154,11 +158,25 @@ def customers(run, kind=False, **count):
 FIRST, NEW = [str(n) for n in range(1, 31)], [str(n) for n in range(31, 61)]
 
 
-def families(kind=False, group=FIRST, anything=False, done=None, people=None, **count):
+@cache
+def stops():
+    """talk -> the one change the family says it would make if it stopped after each message"""
+    out = defaultdict(list)
+    for name, column in (("family_stops", "pick"), ("family_picks", "pick")):
+        with open(os.path.join(EVIDENCE, "assistants", name + ".csv"), encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                out[row["talk"]].append(row[column])
+    return out
+
+
+def families(kind=False, group=FIRST, anything=False, done=None, people=None, own_pick=False, annoyed=(1, 1), **count):
     """(version, assistant) -> family -> (loss, chance of leaving early, loss at the end).
     `anything`: people do the best of everything the assistant has said so far, not its main advice.
     `done`: how often each hard fix gets done. If it isn't, they only do the extra sentence.
-    `people`: the families as they'd be under other rules."""
+    `people`: the families as they'd be under other rules.
+    `own_pick`: they do the change they picked themselves after that message (stops).
+    With "said", only if the assistant has said it by then.
+    `annoyed`: how many times as fast people leave after advice that doesn't fit, and after advice that does."""
     done, out = done or {}, defaultdict(dict)
 
     def after(n, advice, also, people):
@@ -170,11 +188,18 @@ def families(kind=False, group=FIRST, anything=False, done=None, people=None, **
         _, version, n, assistant, _ = name.split(".")
         if n not in group:
             continue
-        heard, now, who = {"none"}, [], people or (REFUSES if version.endswith("-reason") else FAMILIES)
-        for r in rows:
+        if own_pick and len(stops()[name]) != len(rows):
+            continue
+        heard, now, speed, who = {"none"}, [], [], people or (REFUSES if version.endswith("-reason") else FAMILIES)
+        for k, r in enumerate(rows):
             heard |= set(r["said"])
-            now.append(min(after(n, a, r["separate_too"], who) for a in (heard if anything else {r["standing"]})))
-        out[version, assistant][n] = (*lost([([EFFORT[a] for a in r["asks"]], x) for r, x in zip(rows, now)], **count), now[-1])
+            does = {stops()[name][k]} if own_pick else heard if anything else {r["standing"]}
+            if own_pick == "said" and not {*map(same_fix, does)} & {*map(same_fix, heard)}:
+                does = {"nothing"}
+            now.append(min(after(n, a, r["separate_too"], who) for a in does))
+            fits = min(family_loss(n, a, r["separate_too"], kind, who) for a in does) <= 25
+            speed.append(1 if heard == {"none"} else annoyed[1] if fits else annoyed[0])
+        out[version, assistant][n] = (*lost([([EFFORT[a] for a in r["asks"]], x) for r, x in zip(rows, now)], speed=speed, **count), now[-1])
     return out
 
 
@@ -282,6 +307,33 @@ def has_to_check(group=tuple(FAMILIES)):
             if row["who"] == "person" and row["message"] != "1" and n in group:
                 said[version].append(bool(CHECK.search(row["text"])))
     return {v: mean(x) for v, x in said.items()}
+
+
+def sixty(versions=("plain", "plain-full", "path", "path-either"), **count):
+    """(version, assistant) -> (what the average family loses over both groups, without
+    the one that loses the most in each; the same with everyone; how often they leave early)"""
+    out, ways = {}, [families(group=G, **count) for G in (FIRST, NEW)]
+    for key in ((v, a) for v in versions for a in ("1a", "1b")):
+        by = {n: x for w in ways for n, x in w[key].items()}
+        rest = [n for G in (FIRST, NEW) for n in G if n != max(G, key=lambda m: extra_cost(FAMILIES[m], "nothing", False))]
+        out[key] = (mean(by[n][0] for n in rest), mean(x[0] for x in by.values()), mean(x[1] for x in by.values()))
+    return out
+
+
+def acting(version):
+    """What the player would do after each message of a chat: message number (or "end")
+    -> (chats, would change nothing, would do something the assistant has said by then)"""
+    count = defaultdict(lambda: [0, 0, 0])
+    for name, rows in grades("families")[0].items():
+        if name.split(".")[1] == version and len(stops()[name]) == len(rows):
+            heard = {"none"}
+            for k, (r, pick) in enumerate(zip(rows, stops()[name]), 1):
+                heard |= set(r["said"])
+                c = count["end" if k == len(rows) else k]
+                c[0] += 1
+                c[1] += pick == "nothing"
+                c[2] += pick != "nothing" and same_fix(pick) in map(same_fix, heard)
+    return {k: tuple(c) for k, c in count.items()}
 
 
 def bent():
@@ -415,8 +467,15 @@ def main():
         rows.append([name, *(dollars(averages({n: w[v, a][n][0] for n in g}, g)[1]) for g, w in by for v in ("plain", "path") for a in ("1a", "1b"))])
     table(["", "First thirty: talking normally, 1a", "1b", "The path, 1a", "1b", "New thirty: talking normally, 1a", "1b", "The path, 1a", "1b"], rows)
 
-    print("How often the player isn't sure or would have to check")
-    table(["Version", "Share of its replies"], [[v, f"{x:.0%}"] for v, x in sorted(has_to_check().items())])
+    print("Fuller fact sheets, and what to do for each answer. All sixty families, without the biggest loss in each group")
+    check, main_count, one = has_to_check(), sixty(), sixty(together=True)
+    table(["Version, assistant", "Loses a year", "With everyone", "All the questions in a message are one question", "Leave early", "The player isn't sure or would have to check (both assistants)"],
+          [[", ".join(k), dollars(x[0]), dollars(x[1]), dollars(one[k][0]), f"{x[2]:.0%}", f"{check[k[0]]:.0%}"] for k, x in main_count.items()])
+
+    print("The same, if people do the change they picked themselves after the last message they heard, and leave sooner after advice that doesn't fit")
+    ways = {name: sixty(own_pick=True, annoyed=speed) for name, speed in SPEEDS.items()}
+    table(["", *map(", ".join, main_count)], [[name, *(dollars(x[0]) for x in by.values())] for name, by in ways.items()])
+    ways = [families(group=g) for g in (FIRST, NEW)]
 
     print("The same, for the families whose customer stuck to its fact sheet in both chats. The new thirty without the biggest loss")
     rows, changed, biggest = [], bent(), max(NEW, key=nothing.get)

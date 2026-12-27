@@ -62,7 +62,9 @@ class AssistantTests(unittest.TestCase):
             saved = talks("reasons" if test.startswith("reasons") else test)
             self.assertEqual(set(saved), set(A.LABELS[test]))
             for name, by in A.LABELS[test].items():
-                if "3" in by or test == "families":
+                if test == "families" and name.split(".")[1] == "path-either":   # scored by the player's own picks
+                    self.assertNotIn("3", by, name)
+                elif "3" in by or test == "families" and name.split(".")[1] != "plain-full":
                     self.assertEqual("3" in by, decides(test, by["1a"], by["1b"]), (test, name))
                 if test.startswith("customers") or test == "families":
                     replies = sum(who == "assistant" for who, _ in saved[name])
@@ -191,7 +193,7 @@ class AssistantTests(unittest.TestCase):
     def test_the_same_families_in_every_version(self):
         has_reason = {r["family"] for r in rows("families")[:30] if r["best_advice"] != "nothing"}
         self.assertEqual(len(has_reason), 26)
-        for group, versions in ((A.FIRST, 9), (A.NEW, 2)):
+        for group, versions in ((A.FIRST, 11), (A.NEW, 4)):
             by = A.families(group=group)
             heard_by = {a: {v for v, x in by if x == a} for a in {a for _, a in by}}
             self.assertEqual((len(heard_by["1a"]), heard_by["1a"]), (versions, heard_by.pop("1b")))
@@ -209,6 +211,45 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(Counter((r["version"], r["run"], r["family"], r["assistant"]) for r in facts),
                          Counter((v, run, n, a) for v, run in (("facts", "1"), ("facts", "2"), ("needs", "1")) for n in A.FAMILIES for a in ("1a", "1b")))
         self.assertLessEqual({r["first"] for r in facts}, {*ADVICE, "clear", "hardship"})
+
+    def test_stops(self):
+        graded, heard = A.grades("families")[0], A.stops()
+        for version in ("plain", "plain-full", "path", "path-either"):
+            for n in A.FAMILIES:
+                for a in ("1a", "1b"):
+                    name = f"families.{version}.{n}.{a}.0"
+                    self.assertEqual(len(heard[name]), len(graded[name]), name)
+        self.assertLessEqual({r["pick"] for r in rows("family_stops")}, {*ADVICE, "clear", "hardship", "other"})
+
+    def test_leaving_sooner_after_bad_advice(self):
+        rng = random.Random(6)
+        graded, heard = A.grades("families")[0], A.stops()
+        by = A.families(own_pick=True, annoyed=(3, .8))
+        for name in rng.sample([f"families.{v}.{n}.{a}.0" for v in ("plain", "path", "path-either") for n in A.FIRST for a in ("1a", "1b")], 8):
+            _, version, n, a, _ = name.split(".")
+            exact, left, _ = by[version, a][n]
+            now = [A.extra_cost(A.FAMILIES[n], pick, r["separate_too"]) for pick, r in zip(heard[name], graded[name])]
+            total = gone = 0
+            people = 60_000
+            for _ in range(people):
+                kind = rng.choices(list(A.ADVISER.kinds), list(A.ADVISER.kinds.values()))[0]
+                first, advised = True, False
+                for k, r in enumerate(graded[name][:-1]):
+                    advised = advised or set(r["said"]) != {"none"}
+                    speed = 1 if not advised else .8 if A.family_loss(n, heard[name][k], r["separate_too"]) <= 25 else 3
+                    leaves = False
+                    for effort in (A.EFFORT[x] for x in r["asks"]):
+                        if rng.random() < chance(kind, first, effort) * speed:
+                            leaves = True
+                            break
+                        first, total = False, total + QUESTION_COST * effort
+                    if leaves:
+                        total, gone = total + now[k], gone + 1
+                        break
+                else:
+                    total += now[-1]
+            self.assertAlmostEqual(total / people, exact, delta=max(5, abs(exact) * .03), msg=name)
+            self.assertAlmostEqual(gone / people, left, delta=.01, msg=name)
 
     def test_doing_or_asking(self):
         nothing = {n: A.extra_cost(A.FAMILIES[n], "nothing", False) for n in A.FAMILIES}
@@ -332,6 +373,20 @@ class ReadmeTests(unittest.TestCase):
                   f"The path with ordinary follow-through saves {x[2]} and {y[2]}, about the same. The path with its advice done saves {x[3]} and {y[3]}.")
         by = [*self.lose("record", anything=True), *self.lose("path", done=A.PUBLISHED)[:2]]
         self.says("The first thirty then lose {} and {}, against {} and {} with the path and ordinary follow-through.".format(*by))
+
+    def test_both_ways(self):
+        by, act, heard, graded = A.sixty(own_pick=True), A.acting("path"), A.stops(), A.grades("families")[0]
+        lost = {v: " and ".join(A.dollars(by[v, a][0]) for a in ("1a", "1b")) for v in ("plain", "path", "path-either")}
+        self.says(f"the path loses {lost['path'].replace(' and', ' (1a) and')} (1b), and the new version {lost['path-either']}. A normal chat loses {lost['plain']}.")
+        self.says(f"it would do something the assistant said in {act[1][2] / act[1][0]:.0%} of the chats. After the fifth message it's {act[5][2] / act[5][0]:.0%}.")
+        same = [t for t, rows in graded.items() if t.split(".")[1] in ("path", "path-either") and {A.same_fix(r["standing"]) for r in rows} == {"counselor"}]
+        would = [sum(A.same_fix(heard[t][k]) == "counselor" for t in same) for k in (0, -1)]
+        self.says(f"In {len(same)} chats it's \"call a credit counselor\" from start to finish. After the first message {would[0]} of the {len(same)} would do it, and at the end {would[1]}.")
+
+    def test_fuller_sheets(self):
+        by = A.sixty()
+        less = sorted(1 - by["plain-full", a][0] / by["plain", a][0] for a in ("1a", "1b"))
+        self.says(f"They lose {less[0]:.0%} to {less[1]:.0%} less than before")
 
     def test_lead_shrinks(self):
         lead = [[int(x.strip("$").replace(",", "")) - int(y.strip("$").replace(",", "")) for x, y in zip(self.lose("plain", **how), self.lose("path", **how))]
