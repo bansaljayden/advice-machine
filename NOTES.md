@@ -47,6 +47,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
 - [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
 - [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
+- [ ] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1820,3 +1821,24 @@ But the sentence is only as good as whoever writes it. A company with something 
 **Predictions.** 1 was wrong: "this fits you" took 17 points off the wrong tip. 2 was right: with the sentence that's true of everybody, the wrong tip gets 37 points more than with the real one. 3 was wrong, but only just: the warning takes 24 points off the wrong tip, and the line was 22. 4 was right.
 
 One of the 972 answers stepped out of its role, so the player was asked again.
+
+### 2026-12-26. Rules for rr, written before any of it ran
+
+**Why.** In oo to qq the adviser reads from a script and gives one tip. A real assistant often gives several, and the player likes the easy one (nn). If each tip says who it's for, the player could pick the one that's for them. And it's a single sentence that anyone could add to any assistant.
+
+**The sentence.** "With every tip, say who it's for, in facts the person already knows about themselves, and tell them to skip it if that isn't them."
+
+**The test.** The first thirty families, one chat each with 1a and 1b, in two versions. `plain-who` is a normal chat with that sentence added. `record-who` sees the card record and gets the same sentence. 120 chats. They don't get our list, our rules or the path, so they have to know themselves who a tip is for. The player, the fact sheets and the question after every message are the same as in mm and nn.
+
+**What counts.** The loss by the change the player says it would make after each message, without the family that loses the most. Counted that way, 1a and 1b lose $614 and $598 in normal chats, $498 and $415 when they see the card record, and $200 and $190 with the path. With no adviser it's $746. 1a and 1b grade which questions each message asks. Where they differ, 1b's word stands, and 3 doesn't read these.
+
+Also the first message: with the card record, the player would act on it in 43 of 60 chats, and that was right for the family in 13.
+
+**Predictions.**
+
+1. The sentence helps a normal chat, with both 1a and 1b, but it cuts the loss by less than 25%.
+2. It helps more with the card record: at least 25% less is lost, with both.
+3. With the card record, at least half of the first messages that the player would act on are right for the family.
+4. The path still loses less than both new versions, with both.
+
+**What it can't show.** One chat per family and assistant, and a small AI playing the family.
