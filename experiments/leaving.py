@@ -61,17 +61,17 @@ def chance(kind, first, effort):
     return 1 - (1 - LEAVE[kind] * effort) * (1 - (OPENING[kind] if first else 0))
 
 
-def lost(messages, together=False, leave=True):
+def lost(messages, together=False, leave=True, speed=None):
     """The expected loss of one talk, and the chance the person leaves before it
     ends. messages: the effort of each question asked, and the loss if they
     follow the advice so far. `together` counts the questions in one message as
-    one, the hardest."""
+    one, the hardest. `speed`: how many times as fast they leave after each message."""
     total = gone = 0.0
     for kind, weight in OURS.kinds.items():
         stay, first = 1.0, True
-        for efforts, now in messages[:-1]:
+        for n, (efforts, now) in enumerate(messages[:-1]):
             for effort in [max(efforts)] if efforts and together else efforts:
-                go = chance(kind, first, effort) if leave else 0
+                go = min(1, chance(kind, first, effort) * (speed[n] if speed else 1)) if leave else 0
                 first = False
                 total += weight * stay * (go * now + (1 - go) * QUESTION_COST * effort)
                 stay *= 1 - go

@@ -1,6 +1,7 @@
 """The adviser from real_families.py, written out as instructions for an AI assistant.
 
 - path(): the question path for someone it knows nothing about.
+- either_way(): the same questions, but each one comes with what to do for each answer.
 - rules(): only what each fix needs, with no path.
 - record(n): what family n's card record shows.
 - sums(n): what each fix would save family n a year, and the question path for that record.
@@ -36,6 +37,11 @@ TALK = ("How to talk: people leave a little more with every question, so say som
         "they've already answered. After every answer, say your new best guess. When the path ends, give your one main "
         "piece of advice, not a list. If they still owe, add one sentence: pay for new things with debit, or with a card "
         "they pay in full.")
+TALK_BOTH = ("How to talk: people leave a little more with every question, so every message has to be useful to someone who won't "
+             "write back. Ask the path's first question right away, and in the same message say what to do for each answer, like \"If you "
+             "did, do this. If you didn't, do that.\" Do that with every question. If several answers lead to the same advice, say it once "
+             "for all of them. Ask one short question at a time, in your own words, and skip any they've already answered. "
+             + TALK[TALK.index("When the path ends"):])
 NEEDS = (("savings", "they have that much, and it isn't meant for something big"),
          ("three_year", "they spend less than they make, and it takes at most another tenth of their income"),
          ("lower_rate", "in the past year they haven't missed a card payment, been turned down for credit, or held off applying because they thought they would be"),
@@ -57,6 +63,28 @@ def steps(tree, asks, point=frozenset(), depth=0):
         lines = steps(tree, asks, after, depth + 1) if after in tree.points else [f"{say}. That's your advice."]
         out += [f"{'  ' * depth}- {answer}: {lines[0]}", *lines[1:]]
     return out
+
+
+def both_steps(tree, asks, point=frozenset(), depth=0):
+    """The same tree, with the advice for each answer next to that answer."""
+    _, advice, q = tree.points[point]
+    if q is None:
+        return ["That's your advice."]
+    question, answers = asks[q]
+    out = [f"Ask: {question}"]
+    for a, answer in enumerate(answers):
+        after = point | {(q, a)}
+        known = after in tree.points
+        lines = both_steps(tree, asks, after, depth + 1) if known else ["That's your advice."]
+        out += [f"{'  ' * depth}- {answer}: {SAY[R.NAMES[tree.points[after][1] if known else advice]]}. {lines[0]}", *lines[1:]]
+    return out
+
+
+def either_way(train=R.OTHERS):
+    lines = both_steps(R.chat(train, [])[1], [(q, answers) for q, (_, _, answers) in R.ASK.items()])
+    return (f"You have this question path, worked out from {len(train):,} real families who owe on their credit cards. It finds the "
+            "one change that would save each family the most. After each answer comes what to do if that's their answer, and then the "
+            "next question.\n" + "\n".join(lines) + "\n\n" + TALK_BOTH)
 
 
 def path(train=R.OTHERS):
