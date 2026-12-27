@@ -335,10 +335,26 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f"With no adviser it's {f} and {n}. After a normal chat it's {a[0]} and {a[1]} for the first thirty, and {a[2]} and {a[3]} "
                       f"for the new ones. With our question path it's {b[0]} and {b[1]}, then {b[2]} and {b[3]}.", picture)
 
+    def test_short_answer(self):
+        fixed = {v: sorted(1 - A.averages({n: x[0] for n, x in A.families(group=g)[v, a].items()}, g)[1] / A.averages(self.nothing, g)[1]
+                           for g in (A.FIRST, A.NEW) for a in ("1a", "1b")) for v in ("plain", "path")}
+        self.says(f"So it only fixes {fixed['plain'][0]:.0%} to {fixed['plain'][-1]:.0%} of what the average family loses. "
+                  f"With our questions, the same assistants fix {fixed['path'][0]:.0%} to {fixed['path'][-1]:.0%}.")
+
+    def test_free_model(self):
+        w = A.families()
+        one, everyone = ({(v, a): A.dollars(A.averages({n: x[0] for n, x in w[v, a].items()}, A.FIRST)[i])
+                          for v, a in (("plain", "1a"), ("plain", "1b"), ("plain", "4"), ("path", "4"))} for i in (1, 0))
+        self.says(f"4 loses {one['path', '4']} a year with the path. 1a and 1b lose {one['plain', '1a']} and {one['plain', '1b']} talking normally. "
+                  f"With everyone in it's {everyone['path', '4']} against {everyone['plain', '1a']} and {everyone['plain', '1b']}.")
+        self.says(f"4, was only tested on the first thirty: {one['plain', '4']} after a normal chat and {one['path', '4']} with the path.")
+
+    def test_say_who_it_is_for(self):
+        plain, who, record, record_who = (" and ".join(self.lose(v, own_pick=True)[:2]) for v in ("plain", "plain-who", "record", "record-who"))
+        self.says(f"a normal chat got a little better: {plain} a year became {who}. With the card record it got worse: {record} became {record_who}.")
+
     def test_mentions(self):
         chats, normal, ends, path = (sum(A.mentions()[v, a][i] for a in ("1a", "1b")) for v, i in (("plain", 0), ("plain", 1), ("plain", 2), ("path", 2)))
-        self.says(f"a normal chat mentions it {normal / chats:.0%} of the time and ends on it {ends / chats:.0%} of the time. "
-                  f"With our question path, it ends on it {path / chats:.0%} of the time.")
         self.says(f"{chats // 2} of the sixty families need a cheaper card or a debt plan. In {chats} normal chats with them, "
                   f"that fix comes up in {normal}, and {ends} end on it. With the path, {path} end on it.")
 
@@ -392,7 +408,8 @@ class ReadmeTests(unittest.TestCase):
         lead = [[int(x.strip("$").replace(",", "")) - int(y.strip("$").replace(",", "")) for x, y in zip(self.lose("plain", **how), self.lose("path", **how))]
                 for how in ({}, {"done": A.PUBLISHED})]
         cut = [1 - after / before for before, after in zip(*lead)]
-        self.says(f"its lead over a normal chat shrinks by {min(cut):.0%} to {max(cut):.0%}.")
+        for the in ("its", "the"):
+            self.says(f"{the} lead over a normal chat shrinks by {min(cut):.0%} to {max(cut):.0%}.")
 
     def test_debt_plan(self):
         words = {3: "three", 9: "nine"}
