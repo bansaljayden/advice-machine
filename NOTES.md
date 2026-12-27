@@ -40,6 +40,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] hh. Is it the asking or the picking? Give the assistants every fact at once and see what they pick. The rules for both are in the log.
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
+- [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1187,3 +1188,15 @@ So the models' idea doesn't pay, and the reason is who's left. For a fifth of th
 **Two things changed after the first run.** It scored a dropped debt plan as if it came without the extra sentence about new purchases. The written path does give that sentence with a debt plan, and gg had scored it that way, so it was put back. The first run's numbers were $568 without a backup and $520 with one. It also planned the adviser again for each "10 more in 100", which gave $1 for a debt plan, $12 for a lower rate and $3 for the three-year amount, so prediction 3 looked wrong. Now the adviser stays the same. Planned again with the right scoring, it's $17, $15 and under $1, so the answers are the same either way.
 
 Scored without the easy sentence, the path as it is loses $674 instead of $579. So when a debt plan falls through, that one sentence is worth $95 a year for each family.
+
+### 2026-12-26. Rules for kk, written before any of it ran
+
+So far only 1a and 1b have talked to the families, and both come from the same company. So nobody knows yet if the path helps other models. The open model (4) is free and runs on one PC. It's weaker than the paid ones: on the ten customers it loses $169 a year talking normally, and $83 with our list and how to talk. (Those are first grades, before the ties are settled.)
+
+**The test.** The first thirty families again. The open model talks to each of them once with the path from aa, and once the way it normally would. The player, the grades and the dollars are the same as in y and aa. 60 chats. The ones with the path run first.
+
+**Predictions.**
+
+1. With the path, the open model loses less than both paid models lose talking normally ($733 for 1a and $871 for 1b).
+2. With the path, it loses less than half of what it loses talking normally.
+3. It gets less out of the path than they do. It loses at least $50 a year more than 1a ($172) and 1b ($176) lose with it.
