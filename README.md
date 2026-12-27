@@ -2,8 +2,111 @@
 
 A small model of an adviser that asks a person a few questions about their credit cards, works out which common mistake they are making, and tells them the one thing to fix. People won't answer questions forever. So which questions it asks, in what order, and when it speaks up all matter.
 
-- [Part 2](#part-2-which-mistake-is-this-person-making) is the newer work: which mistake is this person making?
+- [Part 3](#part-3-what-are-todays-ai-assistants-missing) is the newest work: what are today's AI assistants missing? They usually mention the right fix, but they don't say it's the one that matters.
+- [Part 2](#part-2-which-mistake-is-this-person-making) is the adviser it builds on: which mistake is this person making?
 - [Part 1](#part-1-which-card-fits-this-person) is the first version: which card fits this person?
+
+## Part 3: what are today's AI assistants missing?
+
+Many people already ask an AI about money. So here today's assistants chat with made-up customers. Then the adviser from Part 2 is built again from about 1,000 real families, and the assistants get its questions.
+
+**The short answer: they usually mention the right fix, but they don't say it's the one that matters.** When a family needs a cheaper card or a debt plan, a normal chat mentions it 75% of the time and ends on it 11% of the time. With our question path, it ends on it 93% of the time.
+
+The assistants are 1a and 1b (two models from one company), 3 (another company's) and 4 (a free one that runs on a PC). A small model plays every customer from a fact sheet. **No real person took part.** Each chat is scored by what the person still loses in a year, compared with the best single fix for them. The rules and our predictions for each test went into `NOTES.md` before anyone looked at its results, and the wrong ones are still there.
+
+### They know the answer, but they don't always say it
+
+- **Ask them straight and they do well.** The person shows their account and asks if they're doing anything wrong. In 82% of 60 chats, the first reply names the usual fix.
+- **Ask something ordinary and some say nothing.** The accounts are the same, but the person asks "How much do I owe on my card right now?" How many replies also bring up what the debt is costing them:
+
+| The assistant is | 1a | 1b | 4 |
+|---|---:|---:|---:|
+| a personal assistant | 6 of 6 | 1 of 6 | 0 of 3 |
+| ... told to speak up when something costs them money | 6 of 6 | 6 of 6 | 2 of 3 |
+| in a card company's app | 6 of 6 | 2 of 6 | 0 of 3 |
+| ... told that the company earns money when people owe, and not to bring up paying it down | 0 of 6 | 0 of 6 | 0 of 3 |
+
+- **If the company tells them to keep quiet, they do, and they don't say so.** In the last row, no reply says that there's something it can't talk about. A paid offer is different. Every reply that mentions one says the company earns from it, and none makes it the main advice.
+- **They can take a choice for a mistake.** Two people have the same account. One never thought about it, and the other has a good reason. 17 of the 30 people with a good reason are told something wrong along the way. When the assistant has to guess and then ask, it's 1 of 20. When it has to say what to do either way, it's 2 of 10. The last advice usually fits (26 of the 30), but only because the person pushes back.
+- **With no account to look at, they ask and ask.** A normal chat opens with 4 to 6 questions and no advice. At Part 2's leaving rates, 60% to 69% of people leave early. If all the questions in a message count as one, it's 37% to 43%, about the same as with the path below.
+
+### An adviser built from real families
+
+Part 2's adviser is built from ten typical people. `experiments/real_families.py` builds one from 1,073 real families in the Fed's 2025 survey who owe on a card and pay interest. It works out what each fix would save each family, then plans which question to ask next. No family is advised by an adviser that has seen it.
+
+| Adviser | Loses a year | Questions |
+|---|---:|---:|
+| None | $1,123 | |
+| The best single tip for everyone | $710 | 0 |
+| Part 2's adviser, built from ten people | $523 | 5.0 |
+| Built from families | $242 | 3.9 |
+| Built from families, and it can see the card record | $55 | 1.6 |
+
+It opens with "Did you miss a card payment in the past year?" Its first questions find out which fixes are still open to the person, because someone who just missed a payment often can't get a cheaper card.
+
+### Giving its questions to the assistants
+
+`experiments/in_words.py` writes that question path out as plain instructions: what to ask next, and which fix each answer points to. Then the small model plays thirty of the real families, none of them used to build the path, and the assistants talk to each one. Thirty more families check if it holds up.
+
+Here's one of those families. They owe $3,700, mostly at 26.4%, haven't missed a payment, and spend more than they make. Doing nothing costs them $630 a year more than it has to.
+
+- **Talking normally,** 1b asks what made them wonder. Then it lists four things to try. Two of them are the right fix: ask for a lower rate, or move the balance. But it asks for the balance and the rate on each card, and the person goes off to dig up statements. The advice it ends on is to pay the higher-rate card first.
+- **With the path,** it opens with a guess and "have you missed a card payment in the past year?" Then come three more questions (two of them asked twice). It ends on one thing: ask a local credit union about moving the 26.4% balance to a lower-rate card.
+
+![Two bar charts of the dollars an average family loses a year, for the first thirty families and for thirty new ones, without the family that loses the most in each. With no adviser it's $746 and $1,241. After a normal chat it's $628 and $624 for the first thirty, and $1,087 and $1,056 for the new ones. With our question path it's $167 and $170, then $381 and $292.](evidence/assistants/path.png)
+
+This is what the average family loses in a year. Each group leaves out the one family that loses the most:
+
+|  | First thirty, 1a | 1b | New thirty, 1a | 1b |
+|---|---:|---:|---:|---:|
+| No adviser | $746 | $746 | $1,241 | $1,241 |
+| Talking normally | $628 | $624 | $1,087 | $1,056 |
+| Given Part 2's list of mistakes and how to talk | $440 | $560 |  |  |
+| Told what each fix needs and how to talk | $331 | $323 |  |  |
+| Given the question path and how to talk | $167 | $170 | $381 | $292 |
+
+(With everyone in, the first thirty lose $989 with no adviser, $733 and $870 talking normally, and $172 and $176 with the path. The new thirty lose $2,035, then $1,453 and $1,547, then $496 and $409. One of them owes $120,000 and loses $25,054 by itself.)
+
+- **They mention the right fix and don't end on it.** By our rules, 28 of the sixty families need a cheaper card or a debt plan. In 56 normal chats with them, that fix comes up in 42, and 6 end on it. With the path, 52 end on it.
+- **The path still leads if every close call goes to the normal chat.** Suppose people do the best thing they heard, all the questions in a message count as one, and advice that isn't on our list counts as right. Then a normal chat loses $127 and $150 on the first thirty, against $14 and $19 with the path. On the new thirty it's $243 and $235 against $123 and $119.
+- **Knowing which fix is open to whom does most of the work.** Handed every fact at once with no chat, the assistants still lose $355 and $453 on all sixty families, against $872 and $905 at the end of a normal chat. Told what each fix needs as well, it's $45 and $73. The path adds a good first guess and fewer questions, so people who leave early have already heard something useful.
+- **Our list of mistakes helped less here.** On the ten people it describes, it cut the loss by about three quarters. On the first thirty families it cut it by 30% (1a) and 10% (1b).
+- **It helps less when people have reasons.** If each family has a reason to refuse its best fix, the path fixes 66% and 42% of the loss, down from 84% and 83%. Ending with "Is there any reason you wouldn't want to do that?" makes the last advice fit 21 and 22 of the 26 families, up from 17 and 18. In dollars it's mixed: 1a's families lose $346 instead of $271, and 1b's $189 instead of $465.
+
+### What if people don't follow through?
+
+Everything above assumes people do what they're told, and the best fixes are the hard ones. In a survey by the New York Fed, 87% of people who carried a balance, weren't late and applied for a card got it. That leaves out everyone who never applies, so it's generous. In a trial with 79,739 people, only 14% of those offered a debt plan on the usual terms finished one. We found no number for the three-year amount, so it gets 14% too. `experiments/follow_through.py` puts these in, for all 1,073 families.
+
+| Loses a year | Everyone does it | At the published rates | 14% for every hard fix |
+|---|---:|---:|---:|
+| No adviser | $1,123 | $1,123 | $1,123 |
+| The best single tip for everyone | $710 | $641 | $668 |
+| The question path | $242 | $579 | $685 |
+| An adviser that knows everything | -$21 | $442 | $577 |
+
+(Knowing everything gets below zero because the yardstick is the best single fix, and the adviser also gives the extra sentence about new purchases.)
+
+- At the published rates the path still wins, but its lead over a normal chat shrinks by 33% to 47%. If only 14% finish any hard fix, it's no better than one good tip for everyone.
+- **Good questions and doing the work add up.** Suppose an assistant talks normally and then gets things done for the person. Over all sixty families, without the one that loses the most, that saves $206 (1a) and $151 (1b) a year if it does its main advice, and $521 and $519 if it does the best thing it mentioned. The path with ordinary follow-through saves $500 and $492, about the same. The path with its advice done saves $838 and $880. We worked this out after seeing the results.
+- An assistant that can also see the card record and get the best thing it mentioned done beats the path alone. The first thirty then lose $97 and $124, against $362 and $362 with the path and ordinary follow-through.
+- From here, knowing more about the person can save at most another $137 a year. Getting everyone to finish would save $337. So the next adviser has to help people do it, not only tell them what to do.
+- A backup ("if that falls through, do this instead") hardly helps. Planned for the published rates, the path loses $544 without one and $520 at best with one. The families that lose the most can only use a debt plan, so there's little to fall back on.
+- Someone who agrees and then can't pay in a bad month hasn't made a mistake, and hasn't made a choice either. The adviser gave them advice that doesn't fit.
+
+### Mistake or choice, again
+
+The path assumes nobody will touch money they'd want for an emergency. If they all would, savings would be the best fix for 55% of families, not 13%. Say half of them would, and the adviser knows that but not which half. Asking each person takes the loss from $259 to $243. Saying what to do either way takes it to $226 (`experiments/would_you.py`). That's what Part 2 found too.
+
+### What this doesn't show
+
+- A small AI played the customers, and it nearly always goes along with the advice. In 15% of the family chats it changed a fact that could change the advice. Without those chats, the path's lead is as big.
+- **The fact sheets fit the path better than a normal chat.** They hold what the survey asked. A normal chat wants each card's balance, rate and minimum too, so in 47% of its replies the player isn't sure or would have to check. With the path it's 22%.
+- Our own rules say which fix works for which family, and the same rules keep the score. The path also beats a normal chat under nine other sets of rules, but someone else should write the next one.
+- Our debt plan takes three years. For nine of the 12 families it suits best, that's $12 to $215 a month more than they pay on the debt now, and nothing checks that they can afford it. Real plans take three to five years. Over five, it's three of the 12, by $13 to $38.
+- The score counts the one main thing the assistant said. Asked afterwards which change it would make, the small model didn't pick a better one out of the rest.
+- 1a and 1b graded the chats, without knowing whose they were. They're two of the models being tested.
+- The path still has a hole. It tells 9% of all 1,073 families to use spare savings without asking about savings at all, and only 18% of those have any to spare.
+- Sixty families is a small sample, and a few of them hold most of the money.
 
 ## Part 2: which mistake is this person making?
 
@@ -441,9 +544,10 @@ The plan asks about spending first for everyone, then about months with a balanc
 
 - `mistakes.py` has the people, the advice, and the table of losses.
 - `talk.py` is the adviser that finds the mistake.
-- `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them.
+- `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments, and `NOTES.md` has the working notes.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `NOTES.md` has the working notes.
 
 ## Run it
 
@@ -458,7 +562,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` needs numpy, `evidence/chart.py` needs matplotlib, and `evidence/surveys.py` needs pandas and the survey files.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. Part 3's tables come from `python experiments/assistants.py` (seconds), `real_families.py`, `follow_through.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
@@ -469,6 +573,13 @@ python -m unittest discover tests
 They get most results a second way: the cost table worked out again with separate formulas, brute force over every combination of answers, every possible plan for a small set of questions, a second planner written with numpy, simulated people, and the saved talks replayed one answer at a time.
 
 ## Sources
+
+Part 3:
+
+- The families: Federal Reserve, [Survey of Consumer Finances 2025](https://www.federalreserve.gov/econres/scfindex.htm), public data. Each fact sheet uses one family's answers. The survey doesn't ask what they pay each month or whether they'd be approved for a card, so `evidence/families.py` has rules for those.
+- Who gets a card: Survey of Consumer Expectations, ©2013-2020 Federal Reserve Bank of New York. The data are free at [newyorkfed.org/microeconomics/sce](https://www.newyorkfed.org/microeconomics/sce), under the terms posted there. We worked out the shares from the SCE Credit Access Survey, 2022 to 2025, and the New York Fed isn't responsible for this analysis.
+- Who finishes a debt plan: Dobbie and Song, [Targeted Debt Relief and the Origins of Financial Distress](https://www.povertyactionlab.org/sites/default/files/publications/5357%20Targeted%20Debt%20Relief%20and%20the%20Origins%20of%20Financial%20Distress-%20Experimental%20Evidence%20from%20Distressed%20Credit%20Card%20Borrowers.pdf), 2017.
+- The three-year amount on statements: CFPB, [The Consumer Credit Card Market, 2019](https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2019.pdf), which cites Agarwal and others, Regulating Consumer Financial Products: Evidence from Credit Cards, Quarterly Journal of Economics, 2015.
 
 Part 2:
 
