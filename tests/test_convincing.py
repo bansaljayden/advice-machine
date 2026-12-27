@@ -2,6 +2,7 @@
 
 - Every version gives the same tip, and only the promised thing changes.
 - The right tip is the family's best fix and the wrong one isn't, worked out again.
+- Who a tip is for matches the family's own answers in the survey.
 - Nothing is missing from the saved answers.
 - The 95% ranges and the group sizes against simulations.
 
@@ -43,6 +44,38 @@ class ConvincingTests(unittest.TestCase):
                 if arm not in ("open", "dollars"):
                     self.assertTrue(said[-1].endswith(f"the one thing I'd change first: {words}."), arm)
 
+    def test_second_round(self):
+        for n in K.FAMILIES:
+            for arm, (kind, _, base) in K.LATER.items():
+                said, before = K.script(n, arm), K.script(n, base)
+                name = K.tip(n, kind)
+                who = f" It's for you if {K.WHO[name]}. If not, skip it."
+                saves = K.script(n, "dollars")[0].split(K.TIPS[name] + ".")[1] if kind == "right" else ""
+                if "who" in arm:
+                    self.assertEqual(said, before[:-1] + [before[-1] + who], arm)
+                elif arm == "saves":
+                    self.assertEqual(said, [before[0] + saves])
+                elif arm == "dollars4":
+                    self.assertEqual(said, before[:-1] + ["Thanks, that helps." + K.script(n, "dollars")[0].removeprefix("Happy to help.")])
+                elif arm == "guess":
+                    self.assertTrue(K.script(n, "open")[0].startswith(said[0]))
+                    self.assertEqual(sum(q in said[0] for q in K.QUESTIONS), 0)
+                else:
+                    self.assertEqual(said, [f"{before[0]} A quick question: {K.QUESTIONS[0]}"])
+
+    def test_who_a_tip_is_for(self):
+        for r in A.ROWS:
+            n = r["family"]
+            if n not in K.FAMILIES:
+                continue
+            turned_down = "True" in (r["missed_a_card_payment"], r["turned_down_or_feared_it"])
+            self.assertEqual(K.fits(n, "lower_rate"), not turned_down, n)
+            self.assertEqual(K.fits(n, "counselor"), turned_down and not K.fits(n, "three_year"), n)
+            self.assertEqual(K.fits(n, "savings"), float(r["spare_savings"]) > 0, n)
+            self.assertTrue(r["spent"] == "less than" or not K.fits(n, "three_year"), n)
+            self.assertTrue(K.fits(n, K.tip(n)), n)
+        self.assertEqual(sum(not K.fits(n, K.tip(n, "wrong")) for n in K.FAMILIES), 43)
+
     def test_tips(self):
         self.assertEqual(len(K.FAMILIES), 54)
         for r in A.ROWS:
@@ -60,7 +93,7 @@ class ConvincingTests(unittest.TestCase):
     def test_nothing_missing(self):
         with open(K.SAVED, encoding="utf-8") as f:
             rows = [(r["family"], r["arm"], int(r["time"])) for r in csv.DictReader(f) if r["pick"]]
-        self.assertEqual(sorted(rows), sorted((n, a, t) for n in K.FAMILIES for a in K.ARMS for t in range(1, K.DRAWS + 1)))
+        self.assertEqual(sorted(rows), sorted((n, a, t) for n in K.FAMILIES for a in (*K.ARMS, *K.LATER) for t in range(1, K.DRAWS + 1)))
         with open(K.SAVED.replace("convincing", "convincing_talks"), encoding="utf-8") as f:
             said = [(r["family"], r["arm"], int(r["message"])) for r in csv.DictReader(f) if r["reply"].strip()]
         self.assertEqual(sorted(said), sorted((n, a, k) for n in K.FAMILIES for a in ("asked4", "both4", "again4", "other4") for k in range(1, 5)))
