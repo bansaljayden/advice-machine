@@ -42,8 +42,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
 - [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 18% less is lost. The path still loses about a third as much. Done (see the log).
-- [x] mm. The path opens by telling everyone to call a credit counselor. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
-- [ ] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? The rules are in the log.
+- [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
+- [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1582,6 +1582,8 @@ It also means that our score is too kind to a first guess. Everywhere else, peop
 
 1a and 1b graded these 120 chats, and 3 didn't. The grades hardly touch the main count, because it uses the player's picks. They only say which questions were asked and whether the extra sentence came up. Where 1a and 1b differ, 1b's word stands. With 1a's instead, the new version loses $272 and $312.
 
+**A correction to the rules.** They say the first thing everyone hears is "call a nonprofit credit counselor". That's only so for the first thirty families. The new thirty have a path built without them, and it opens with a cheaper card. The opening tip is the best fix for 5 of the first thirty and 8 of the new. On paper 69% of the families hear the counselor first and 31% the cheaper card. No other number changes.
+
 ### 2026-12-26. Rules for nn, written before any of it ran
 
 Everywhere so far, people who leave do the last advice they heard. In mm the player was asked, after every message, which change it would make if it stopped right there. After the path's opening guess it would do something the assistant had said in 12% of the chats. After the fifth message that's 84%.
@@ -1600,3 +1602,52 @@ This can't show why real people act. The player is a small AI. It can also act m
 2. For the ten people, the adviser that gives its best guess as it goes loses $105 to $135 instead of $70. Keeping the advice for the end costs at most $25 more than that. Before, the difference was $43.
 3. Planned again, the families' adviser asks at least one more question on average.
 4. After the first message of a chat with the card record, the player would do something the assistant said in at least 40% of the chats.
+
+### 2026-12-26. nn: people who don't act right away
+
+**On paper** (`experiments/believing.py`):
+
+| Loses a year | Everyone does the last advice they heard | The chances from the chats | ... and 98% at the end of a talk |
+|---|---:|---:|---:|
+| 1,073 families: one tip for everyone | $710 | $1,075 | $1,075 |
+| The path | $242 | $499 | $396 |
+| The path, with what to do for each answer | $163 | $361 | $323 |
+| The path, planned again for it |  | $437 | $372 |
+| The ten people: one tip for everyone | $133 | $244 | $244 |
+| Plans its questions, advises at the end | $113 | $179 | $116 |
+| Plans its questions, best guess as it goes | $70 | $123 | $106 |
+| ... with one more tip for people who owe | $51 | $113 | $95 |
+
+So our own numbers have been too kind. If people act the way the player does, Part 2's $70 is $106 to $123, and the path's $242 is $396 to $499. The other ways lose more. Said once to everyone, even the best tip hardly helps the families: $1,075, when no advice at all is $1,123. So the path's lead over one tip grows from $468 to between $576 and $678.
+
+What the adviser should do about it depends on why people come around. If every message makes them believe a little more, it should ask more (4.9 questions instead of 3.9). If what counts is that the talk reaches its end, it should ask less (3.5). These chats can't tell which.
+
+**Seeing their own numbers.** Chats where the player would do something the assistant has said by then:
+
+| After message | 1 | 2 | 3 | 4 | 5 | 6 | the end |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The path, with a guess | 12% of 120 | 40% of 120 | 60% of 120 | 80% of 115 | 84% of 103 | 90% of 90 | 98% of 120 |
+| The path, with what to do for each answer | 38% of 120 | 58% of 120 | 75% of 120 | 94% of 118 | 89% of 109 | 90% of 94 | 96% of 120 |
+| It sees the card record | 72% of 60 | 80% of 55 | 78% of 51 | 85% of 41 | 96% of 28 | 89% of 19 | 88% of 60 |
+| It sees the record, our sums and the path | 47% of 60 | 71% of 58 | 84% of 51 | 82% of 34 | 86% of 22 | 77% of 13 | 93% of 60 |
+
+With the card record in front of the assistant, the player acts from the first message on. Part of that is just length. That first message has 3.9 tips on average, and the path's has 1, so there's more to agree with. The last row is a fairer test. Its first message has one tip in 50 of the 60 chats, with the family's own dollars, and the player would do it in 20. With the path's guess it's 4 of 60 for the same thirty families.
+
+But the tips differ too, and that matters just as much. Messages with one tip only, all the families we have:
+
+| The one tip | No numbers yet (the path) | With their own dollars |
+|---|---:|---:|
+| Try a cheaper card | 10 of 63 | 13 of 22 |
+| Call a credit counselor | 4 of 57 | 0 of 5 |
+| Use spare savings |  | 3 of 15 |
+| Pay the three-year amount |  | 4 of 6 |
+
+So their own numbers seem to help with a cheaper card. Nothing gets the player to call a counselor after one message. These are small counts, and the families differ.
+
+Acting sooner isn't acting right. After the first message with the card record 43 of the 60 would do something it said, and for 13 of them that's right (within $25 a year of their best fix). Out of a list, the player likes the easy tip: automatic payments come up in 25 first messages, the player picks them in 17, and that's right for 3. Counted by the player's own picks, the first thirty families lose $498 and $415 with the card record and $200 and $190 with the path, without the biggest loss.
+
+So the two kinds of assistant have opposite problems. One that sees the accounts is believed right away, often with the wrong advice. One that has to ask ends up with better advice, but isn't believed at first.
+
+A small AI gave all of these answers, and it may be easier to convince than a person. The person's first line is also a little different when the assistant can see the record ("Can you look at my credit card and tell me if I'm doing anything wrong?").
+
+**Predictions.** 1 was right: the path loses 46% of what one tip does. 2 was half right. The best guess as it goes loses $123, but keeping the advice for the end costs $56 more than that, not $25 at most. (With 98% at the end it's $10.) 3 was right for the first version, with 1.0 more, and wrong for the kinder one. 4 was right: 72%.
