@@ -4,6 +4,7 @@
 - The right tip is the family's best fix and the wrong one isn't, worked out again.
 - Who a tip is for matches the family's own answers in the survey.
 - Nothing is missing from the saved answers.
+- README.md's table against the answers.
 - The 95% ranges and the group sizes against simulations.
 
 Run from the repo folder: python -m unittest discover tests     (needs numpy)
@@ -115,6 +116,22 @@ class ConvincingTests(unittest.TestCase):
             half = 1.96 * np.std(b - a, ddof=1) / len(a) ** .5
             self.assertAlmostEqual(d, sum(b) / len(b) - sum(a) / len(a), places=9)
             self.assertLess(max(abs(low - (d - half)), abs(high - (d + half))), 0.02)
+
+    def test_readme(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read()
+        saved = K.picks()
+        share = {arm: f"{K.does(saved, arm).mean():.0%}" for arm in saved}
+        for row, arm in (("gives the tip at once", "now"), ("asks two questions first", "asked2"), ("asks four questions first", "asked4"),
+                         ("... and says who the tip is for", "who4"), ('... and says "based on what you told me, this fits you"', "fits4"),
+                         ("... and says who it's for, but it's true of everyone here", "empty4"), ('... and says "check that it fits you first"', "check4")):
+            wrong = {"now": "wrong", "asked2": "wrong2", "asked4": "wrong4"}.get(arm, f"wrong {arm}")
+            self.assertIn(f"| {row} | {share[arm]} | {share[wrong]} |", words)
+        self.assertIn(f"three more like it get {share['other4']}.", words)
+        told = [n for n in K.FAMILIES if K.tip(n, "wrong") == "lower_rate" and "True" in (K.ROW[n]["missed_a_card_payment"], K.ROW[n]["turned_down_or_feared_it"])]
+        before, after = (K.does(saved, arm, told).mean() for arm in ("wrong4", "wrong who4"))
+        self.assertIn(f"{len(told)} of the families had just told the adviser", words)
+        self.assertIn(f"In {before:.0%} of their answers they'd still get the lower-rate card. When the adviser says who the card is for, it's {after:.0%}.", words)
 
     def test_people_needed(self):
         rng = np.random.default_rng(5)
