@@ -41,8 +41,9 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [ ] kk. Can a free open model with our question path do better than two paid ones without it? The rules are in the log.
-- [ ] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? The rules are in the log.
-- [ ] mm. The path opens by telling everyone to call a credit counselor. Does it do better if it says what to do either way? The rules are in the log.
+- [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 18% less is lost. The path still loses about a third as much. Done (see the log).
+- [x] mm. The path opens by telling everyone to call a credit counselor. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
+- [ ] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1514,3 +1515,88 @@ Between the tests, the assistants were asked about the work itself. Each one ans
 - **Mistake, choice, or can't.** Why do people who agree still not do it? Some never start, which is a mistake. Some won't accept what comes with it, like closed cards, which is a choice if they know what it costs them. And some can't pay it in a bad month. That's neither, and the mistake is the adviser's, for giving advice that doesn't fit. Our model has a person who can't keep up with the bills, but nobody who agrees to a fix and then can't keep it up. Their questions to tell the three apart: "When exactly will you do this?", "In your worst month last year, could you have paid this?" and "What would make you not want to do this?"
 - **A big company's agent.** It would do better at everything after the person says yes: applications, payments, noticing that something fell through. It would do worse at deciding what deserves a yes, and at raising a habit the company earns money from. And if it can move money, a wrong guess about someone's emergency savings does more damage.
 - **What only real people can settle.** Whether they start within about a month, and where they stop.
+
+### 2026-12-26. ll: a fuller fact sheet
+
+|  | Loses a year, 1a | 1b | With everyone, 1a | 1b | A message's questions count as one, 1a | 1b | Leave early, 1a | 1b |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Talking normally | $857 | $840 | $1,093 | $1,208 | $803 | $778 | 68% | 61% |
+| ... with the fuller sheet | $745 | $686 | $979 | $842 | $621 | $594 | 69% | 59% |
+| With the path, old sheet | $274 | $231 | $334 | $293 | $274 | $231 | 39% | 38% |
+
+These are all sixty families, without the biggest loss in each group. With no adviser they lose $993.
+
+A fuller sheet does help a normal chat. The right fix comes up in 48 of 56 chats and is the last advice in 16, up from 42 and 6. With the path it's 56 and 52. So the thin sheets explain 19% (1a) and 25% (1b) of the path's lead, and the rest is still there. With 95% ranges, the path loses $471 ($261 to $703) and $455 ($282 to $659) less than a normal chat with the fuller sheet.
+
+If people do the best thing they heard, and every close call goes to the normal chat ("All three at once"), it's $166 and $203 with the fuller sheet, against $68 and $69 with the path.
+
+**Predictions.** 1 was wrong. The player still isn't sure or would have to check in 40% of its replies, down from 47%. A normal chat doesn't stop at balances and rates. Once it has them, it asks what's on the statements, where the money goes each month and what the other loans cost. 2 was right: 1a loses 13% less than with the old sheet and 1b 18% less. 3 was right: the path loses 37% and 34% of what a normal chat loses with the fuller sheet.
+
+The player changed a fact that could change the advice in 24 of the 120 chats (5 with the old sheet). Without the families where that happened, a normal chat with the fuller sheet loses $750 and $661, and the path $276 and $198.
+
+**Still open.** 1a and 1b differ on what decides the result in 46 of these 120 chats, and 3 settles those once its usage limit resets. Until then 1b's word stands. With 1a's instead, a normal chat with the fuller sheet loses $730 and $685.
+
+### 2026-12-26. mm: saying what to do for each answer
+
+**On paper it helps.** All 1,073 families, by how much faster people leave after advice that doesn't fit:
+
+| Loses a year | Only questions | 1.5 times (0.8 times if it fits) | 2 times | 3 times | 4 times |
+|---|---:|---:|---:|---:|---:|
+| A best guess with every question, the path as it is | $242 | $309 | $363 | $465 | $555 |
+| No advice until the first answer | $305 | $329 | $346 | $379 | $405 |
+| What to do for each answer | $163 | $196 | $218 | $260 | $291 |
+| ... with the questions planned for it | $168 | $205 | $234 | $285 | $319 |
+
+The first advice fits 32% of the families with one guess and 49% with the half for their own answer. If 20% of those who leave mix up the halves, it's $199. Everyone would have to leave 3.1 times as fast before saying both is no better than a guess. If people finish hard fixes at the published rates, it's $551 against $579, so it helps much less then. Planning the questions again doesn't help, so they stay as they are. `experiments/both_ways.py` has all of this.
+
+**The saved chats, counted again.** The sixty families, 1a / 1b, without the biggest loss in each group, by the graders' main advice:
+
+| Loses a year | Only questions | 1.5 times (0.8 times if it fits) | 2 times | 3 times | 4 times |
+|---|---:|---:|---:|---:|---:|
+| Talking normally | $857 / $840 | $866 / $843 | $869 / $845 | $876 / $848 | $882 / $850 |
+| ... with ll's fuller sheets | $745 / $686 | $766 / $708 | $781 / $725 | $804 / $754 | $820 / $776 |
+| The path, with a guess | $274 / $231 | $332 / $289 | $372 / $336 | $448 / $423 | $500 / $483 |
+
+**In new chats it made no clear difference.** This is the main count from the rules, where people do the change they picked themselves after the last message they heard:
+
+| Loses a year | Only questions | 1.5 times (0.8 times if it fits) | 2 times | 3 times | 4 times |
+|---|---:|---:|---:|---:|---:|
+| Talking normally | $757 / $805 | $770 / $813 | $775 / $814 | $787 / $820 | $795 / $824 |
+| ... with ll's fuller sheets | $629 / $628 | $648 / $646 | $659 / $651 | $678 / $670 | $691 / $684 |
+| The path, with a guess | $306 / $301 | $390 / $389 | $452 / $458 | $558 / $575 | $630 / $644 |
+| The path, with what to do for each answer | $271 / $312 | $333 / $381 | $374 / $432 | $454 / $525 | $498 / $568 |
+
+Compared with the path, 1a's families lose $36 less (95% range: $64 more to $136 less), and 1b's $11 more (95% range: $125 more to $91 less). By the graders' main advice it's $274 and $183, against $274 and $231 with the path. If bad advice makes people leave faster, the new version is ahead for both.
+
+**Why.** After the path's opening guess, the player would change nothing in 61% of the chats, and do something it said in 12%. With what to do for each answer it's 32% and 38%. Nearly nobody mixes up the halves: 42 picked the one for their own answer and 4 the other one. But one message isn't enough to get most of them to act. After the fifth message it's 84% and 89%.
+
+That isn't only because the advice gets better. In 40 chats, "call a nonprofit credit counselor" is the main advice from the first message to the last. After the first message the player would do it in 14 of the 40, and at the end in 37. So questions may do two jobs: they find the right fix, and they make it believable. It could also be the repeating, or that later messages explain more. And a small AI said all this, so it's a lead to test on people. nn looks further.
+
+It also means that our score is too kind to a first guess. Everywhere else, people who leave do the last main advice they heard. By the players' own picks the path loses $306 and $301 instead of $274 and $231. A normal chat loses $757 and $805, so the path's lead holds.
+
+- In normal chats the player often picks a change before the assistant has said any. If only things the assistant has said count, a normal chat loses $844 and $864, the path $333 and $324, and the new version $294 and $329.
+- At the end of a chat the new version does a bit worse than the path ($172 and $212 against $139 and $117). A few families with a lot to lose decide that. In one of family 14's new chats the player says it missed a payment, which its sheet says it didn't. In the other it isn't sure if it was ever turned down. Both end on a credit counselor instead of a cheaper card.
+- Two of the 2,534 answers weren't a pick, so the player was asked again.
+
+**Predictions.** 1 was right, 2 was right and 3 was right: at 2 times, the path loses 43% and 40% of what a normal chat loses. 4 was wrong: only 1a's families lose at least $25 less, and the range includes zero. 5 was wrong: 35% pick the half that fits them, not 80%.
+
+1a and 1b graded these 120 chats, and 3 didn't. The grades hardly touch the main count, because it uses the player's picks. They only say which questions were asked and whether the extra sentence came up. Where 1a and 1b differ, 1b's word stands. With 1a's instead, the new version loses $272 and $312.
+
+### 2026-12-26. Rules for nn, written before any of it ran
+
+Everywhere so far, people who leave do the last advice they heard. In mm the player was asked, after every message, which change it would make if it stopped right there. After the path's opening guess it would do something the assistant had said in 12% of the chats. After the fifth message that's 84%.
+
+**1. On paper.** Someone who stops after message number k does the advice so far with the chance from the path's chats, and otherwise does nothing. The chances are `acting("path")` in `experiments/assistants.py`: 12%, 40%, 60%, 80%, 84%, then 90%. The last message of a talk counts like any other, and one tip for everyone counts as a first message. A kinder version uses 98% for the last message of a talk with at least one question, which is what the chats have at the end. For "what to do for each answer", the chances are `acting("path-either")`: 38%, 58%, 75%, 94%, 89%, then 90%, and 96% at the end.
+
+Both advisers get counted again, the one for the ten people and the one for the 1,073 families. Then the families' questions are planned again for it.
+
+**2. Chats that see the card record.** In two of the saved versions (record and sums) the assistant sees the family's card statements from the start. After every message the player gets the same question as in mm. That's 120 chats and 492 messages. If their own numbers are what makes people act, they should act from the first message on. The path starts without any numbers and has to ask.
+
+This can't show why real people act. The player is a small AI. It can also act more later because it heard the advice again, or because later messages explain more.
+
+**Predictions.**
+
+1. The path for families loses $400 to $520 a year instead of $242, and still less than half of what one tip for everyone loses. In the kinder version it's $330 to $420.
+2. For the ten people, the adviser that gives its best guess as it goes loses $105 to $135 instead of $70. Keeping the advice for the end costs at most $25 more than that. Before, the difference was $43.
+3. Planned again, the families' adviser asks at least one more question on average.
+4. After the first message of a chat with the card record, the player would do something the assistant said in at least 40% of the chats.
