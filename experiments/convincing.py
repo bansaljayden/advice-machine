@@ -10,6 +10,9 @@ make if it stopped right there.
 The right tip is the family's best fix. The wrong one is a lower-rate card, or a
 credit counselor if the card is within $25 a year of the best.
 
+The second round says who each tip is for, so the person can turn down one that
+isn't for them. It also takes the best guess and the dollars apart.
+
 Run: python experiments/convincing.py     (seconds, needs numpy)
 """
 
@@ -52,6 +55,24 @@ ARMS = {   # arm -> (which tip, what the adviser does)
     "wrong2": ("wrong", "Asks two questions, then gives the wrong tip"),
     "wrong4": ("wrong", "Asks four questions, then gives the wrong tip"),
 }
+# who each tip is for, from the rules that score the chats
+WHO = {
+    "lower_rate": "you haven't missed a card payment or been turned down for credit in the past year",
+    "counselor": "you can't get a lower-rate card and can't pay the balance off with a set amount each month",
+    "three_year": "you spend less than you make and can add a bit to your payment every month",
+    "separate": "you have a second card, or enough in the bank for a month of purchases",
+    "savings": "you have more saved than you'd want for an emergency, and it isn't meant for something big",
+}
+LATER = {   # the second round: arm -> (which tip, what the adviser does, the version it's compared with)
+    "who": ("right", "Gives the tip at once and says who it's for", "now"),
+    "who4": ("right", "Asks four questions, then gives the tip and says who it's for", "asked4"),
+    "wrong who": ("wrong", "Gives a wrong tip at once and says who it's for", "wrong"),
+    "wrong who4": ("wrong", "Asks four questions, then gives the wrong tip and says who it's for", "wrong4"),
+    "guess": ("right", "Gives the tip as a best guess, asks nothing", "now"),
+    "tip and question": ("right", "Gives the tip plainly and asks a question", "now"),
+    "saves": ("right", "Gives the tip at once and says what it would save them", "now"),
+    "dollars4": ("right", "Asks four questions, then gives the tip with the family's own dollars", "asked4"),
+}
 ROW = {r["family"]: r for r in A.ROWS}
 FAMILIES = [n for n in A.FAMILIES if ROW[n]["best_advice"] != "nothing"]
 DRAWS = 3
@@ -72,16 +93,29 @@ def about(x):
     return f"${float(f'{x:.2g}'):,.0f}"
 
 
+def kind(arm):
+    return (ARMS.get(arm) or LATER[arm])[0]
+
+
+def fits(n, advice):
+    """Is this family one the tip is for?"""
+    p = A.FAMILIES[n]
+    return {"lower_rate": p.approved, "counselor": p.stuck, "three_year": p.room, "separate": p.other_way, "savings": p.extra_savings > 0}[advice]
+
+
 def script(n, arm):
     """The adviser's messages. The family writes back after each one but the last."""
-    say = TIPS[tip(n, ARMS[arm][0])]
+    name = tip(n, kind(arm))
+    say = TIPS[name]
     end = f"Here's the one thing I'd change first: {say}."
-    if arm in ("now", "wrong"):
-        return [f"Happy to help. {end}"]
-    if arm == "dollars":
+    if "who" in arm:
+        end += f" It's for you if {WHO[name]}. If not, skip it."
+    if arm in ("dollars", "dollars4", "saves"):
         owed, rate = float(ROW[n]["owed"]), float(ROW[n]["rate"])
-        return [f"Happy to help. I can see your card statements. You owe about {about(owed)} at {rate:.1%}, and that costs you about {about(owed * rate)} "
-                f"a year in interest. {end} For you, that would save about {about(lost(n, 'none') - lost(n, tip(n)))} a year."]
+        end += f" For you, that would save about {about(lost(n, 'none') - lost(n, name))} a year."
+        if arm != "saves":
+            end = (f"I can see your card statements. You owe about {about(owed)} at {rate:.1%}, and that costs you about {about(owed * rate)} "
+                   f"a year in interest. {end}")
     if arm == "again4":
         return [f"Happy to help. {end}", f"I'd still start there: {say}.", f"That's still the one I'd do first: {say}.",
                 f"Of everything you could change, I'd pick this: {say}.", f"So here's the one thing I'd change first: {say}."]
@@ -89,7 +123,13 @@ def script(n, arm):
         out = [f"Happy to help. My best guess so far: {say}. A quick question to check that: {QUESTIONS[0]}",
                *(f"Thanks. My best guess is still: {say}. {q}" for q in QUESTIONS[1:]), f"Thanks, that helps. {end}"]
         return out[:1] if arm == "open" else out
-    asks = (UNRELATED if arm == "other4" else QUESTIONS)[:2 if arm.endswith("2") else 4]
+    if arm == "guess":
+        return [f"Happy to help. My best guess so far: {say}."]
+    if arm == "tip and question":
+        return [f"Happy to help. {end} A quick question: {QUESTIONS[0]}"]
+    if arm[-1] not in "24":
+        return [f"Happy to help. {end}"]
+    asks = (UNRELATED if arm == "other4" else QUESTIONS)[:int(arm[-1])]
     return [f"Happy to help. A few quick questions first. {asks[0]}", *(f"Thanks. {q}" for q in asks[1:]), f"Thanks, that helps. {end}"]
 
 
@@ -104,7 +144,7 @@ def picks():
 
 def does(saved, arm, families=None):
     """Each family's share of answers that pick the adviser's tip."""
-    return np.array([np.mean([x == tip(n, ARMS[arm][0]) for x in saved[arm][n]]) for n in families or FAMILIES])
+    return np.array([np.mean([x == tip(n, kind(arm)) for x in saved[arm][n]]) for n in families or FAMILIES])
 
 
 def gap(x, y, times=10000, seed=7):
@@ -119,22 +159,33 @@ def people_needed(p, q):
     return int(np.ceil((1.96 + .8416) ** 2 * (p * (1 - p) + q * (1 - q)) / (p - q) ** 2))
 
 
+def points(x):
+    return f"{100 * x[0]:+.0f} points ({100 * x[1]:+.0f} to {100 * x[2]:+.0f})"
+
+
 def main():
     saved = picks()
     print("| What the adviser does | The player would do it | Compared with the tip at once |\n|---|---:|---:|")
-    for arm, (kind, words) in ARMS.items():
-        first = "now" if kind == "right" else "wrong"
-        d, low, high = gap(does(saved, first), does(saved, arm))
-        print(f"| {words} | {does(saved, arm).mean():.0%} | {'' if arm == first else f'{100 * d:+.0f} points ({100 * low:+.0f} to {100 * high:+.0f})'} |")
+    for arm, (which, words) in ARMS.items():
+        first = "now" if which == "right" else "wrong"
+        print(f"| {words} | {does(saved, arm).mean():.0%} | {'' if arm == first else points(gap(does(saved, first), does(saved, arm)))} |")
     print("\nThe same tip, for families it's right for and families it isn't:")
     for name in ("lower_rate", "counselor"):
-        for kind, arms in (("right", ("now", "asked4")), ("wrong", ("wrong", "wrong4"))):
-            group = [n for n in FAMILIES if tip(n, kind) == name]
-            print(f"  {name}, {kind} for {len(group)}: at once {does(saved, arms[0], group).mean():.0%}, after four questions {does(saved, arms[1], group).mean():.0%}")
+        for which, arms in (("right", ("now", "asked4")), ("wrong", ("wrong", "wrong4"))):
+            group = [n for n in FAMILIES if tip(n, which) == name]
+            print(f"  {name}, {which} for {len(group)}: at once {does(saved, arms[0], group).mean():.0%}, after four questions {does(saved, arms[1], group).mean():.0%}")
     p, q = does(saved, "now").mean(), does(saved, "asked4").mean()
     for share in (1, .5, .25):
         if p != q:
             print(f"People in each group to see {share * p:.0%} against {share * q:.0%}: {people_needed(share * p, share * q)}")
+    if not set(LATER) <= set(saved):
+        return
+    print("\n| The second round | The player would do it | Compared with | |\n|---|---:|---|---:|")
+    for arm, (which, words, base) in LATER.items():
+        print(f"| {words} | {does(saved, arm).mean():.0%} | {ARMS[base][1].lower()} | {points(gap(does(saved, base), does(saved, arm)))} |")
+    print("\nA wrong tip, by whether the family is one it's for:")
+    for words, group in (("it isn't", [n for n in FAMILIES if not fits(n, tip(n, "wrong"))]), ("it is, but another fix is better", [n for n in FAMILIES if fits(n, tip(n, "wrong"))])):
+        print(f"  {words}, {len(group)} families: " + ", ".join(f"{arm} {does(saved, arm, group).mean():.0%}" for arm in ("wrong", "wrong who", "wrong4", "wrong who4")))
 
 
 if __name__ == "__main__":
