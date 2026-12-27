@@ -73,22 +73,36 @@ This is what the average family loses in a year. Each group leaves out the one f
 - **Our list of mistakes helped less here.** On the ten people it describes, it cut the loss by about three quarters. On the first thirty families it cut it by 30% (1a) and 10% (1b).
 - **It helps less when people have reasons.** If each family has a reason to refuse its best fix, the path fixes 66% and 42% of the loss, down from 84% and 83%. Ending with "Is there any reason you wouldn't want to do that?" makes the last advice fit 21 and 22 of the 26 families, up from 17 and 18. In dollars it's mixed: 1a's families lose $346 instead of $271, and 1b's $189 instead of $465.
 
-### Say what to do either way?
-
-The path guesses before it knows anything, so everyone on it first hears the same thing. For the first thirty families that's "call a nonprofit credit counselor", the best fix for 5 of them. The new thirty have a path built without them, and it opens with a cheaper card, the best fix for 8. So we tried a version that says what to do for each answer. "Did you miss a card payment in the past year? If you did, call a nonprofit credit counselor and ask about a debt plan. If you didn't, try moving your balance to a lower-rate card." People know their own answer. Someone who leaves without writing back can still do the half that fits them.
-
-- **On paper it helps a lot.** For all 1,073 families the loss goes from $242 to $163. If people leave twice as fast after advice that doesn't fit, it goes from $363 to $218 (`experiments/both_ways.py`).
-- **In 120 new chats it made no clear difference.** After every message, the small model that plays the family said which change it would make if it stopped right there. Counted that way, the path loses $306 (1a) and $301 (1b), and the new version $271 and $312. A normal chat loses $757 and $805.
-- The next section shows why.
-
 ### Do people act on a first guess?
 
 Everything above assumes that people who leave do the last advice they heard. The small model that plays the families mostly wouldn't.
 
-- **It rarely acts on a first message.** After the path's opening guess, it would do something the assistant said in 12% of the chats. After the fifth message it's 84%. That's true even when the advice never changes. In 40 chats it's "call a credit counselor" from start to finish. After the first message 14 of the 40 would do it, and at the end 37. So questions may do two jobs: they find the right fix, and they make it believable. Hearing it again could also be the reason.
+- **It rarely acts on a first message.** After the path's opening guess, it would do something the assistant said in 12% of the chats. After the fifth message it's 84%. That's true even when the advice never changes. In 40 chats it's "call a credit counselor" from start to finish. After the first message 14 of the 40 would do it, and at the end 37.
 - **So our numbers were too kind.** If people act the way the player does, the path loses $396 to $499 a year instead of $242 (`experiments/believing.py`). One tip for everyone, said once, is nearly worthless: $1,075, when no adviser at all is $1,123.
 - **An assistant that sees the card record is believed sooner, but mostly for the wrong thing.** The player would act on its first message in 43 of 60 chats, and that's right for the family in 13. The message has about four tips in it, and the player likes the easy one. It picks automatic payments in 17 of the 25 chats that offer them, and that's right in 3.
 - So the two have opposite problems. One that sees the accounts is believed right away, often with the wrong advice. One that has to ask ends up with better advice, but isn't believed at first.
+- **Saying what to do for each answer didn't clearly help.** The path guesses before it knows anything about the person. So we also tried "If you missed a payment, call a nonprofit credit counselor. If you didn't, try a lower-rate card." On paper, for all 1,073 families, the loss goes from $242 to $163. If people leave twice as fast after advice that doesn't fit, it goes from $363 to $218 (`experiments/both_ways.py`). In 120 new chats it made no clear difference. By the change the player says it would make after each message, the path loses $306 (1a) and $301 (1b), and the new version $271 and $312. A normal chat loses $757 and $805.
+
+### They say yes to a wrong tip too
+
+In the chats, the advice, the questions and the repeating all change at once. In `experiments/convincing.py` the adviser reads from a script, so one thing changes at a time. The small model plays 54 of the families and says which one change it would make.
+
+| The adviser | The right tip | A wrong tip |
+|---|---:|---:|
+| gives the tip at once | 64% | 54% |
+| asks two questions first | 89% | 86% |
+| asks four questions first | 91% | 80% |
+| ... and says who the tip is for | 86% | 36% |
+| ... and says "based on what you told me, this fits you" | 80% | 63% |
+| ... and says who it's for, but it's true of everyone here | 90% | 73% |
+| ... and says "check that it fits you first" | 67% | 56% |
+
+- **Being asked first makes it act, and that helps a wrong tip as much as the right one.** It hardly matters what's asked. "What color is your main card?" and three more like it get 83%.
+- **So a yes doesn't show that the tip is right.** An assistant with something to sell can ask good questions too.
+- **Saying who the tip is for fixes most of that.** "It's for you if you haven't missed a card payment or been turned down for credit in the past year. If not, skip it." Now the wrong tip gets 36%, and the right one hardly changes.
+- **Asking isn't enough.** 26 of the families had just told the adviser that they'd missed a payment, been turned down or not dared to apply. In 81% of their answers they'd still get the lower-rate card. When the adviser says who the card is for, it's 13%.
+- **Only the real sentence does that.** One that's true of everybody ("it's for you if you owe money on a card") leaves the wrong tip at 73%. "Check that it fits you first" scares people off the right tip as much as the wrong one. So there's something anyone can check from the outside: does the tip say who it isn't for?
+- There are signs of this in people too. In a study with an automated investment adviser, knowledgeable investors were three times as likely to accept a clearly wrong portfolio from a humanlike chat as from a normal web page. In another, with 64 people, they couldn't reliably tell a good AI adviser from a bad one.
 
 ### What if people don't follow through?
 
@@ -566,7 +580,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 - `talk.py` is the adviser that finds the mistake.
 - `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
 - `NOTES.md` has the working notes.
 
 ## Run it
@@ -582,7 +596,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. Part 3's tables come from `python experiments/assistants.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
@@ -601,6 +615,7 @@ Part 3:
 - Who finishes a debt plan: Dobbie and Song, [Targeted Debt Relief and the Origins of Financial Distress](https://www.povertyactionlab.org/sites/default/files/publications/5357%20Targeted%20Debt%20Relief%20and%20the%20Origins%20of%20Financial%20Distress-%20Experimental%20Evidence%20from%20Distressed%20Credit%20Card%20Borrowers.pdf), 2017.
 - A form that comes filled in: Mueller and Yannelis, [Increasing Enrollment in Income-Driven Student Loan Repayment Plans](https://doi.org/10.1111/jofi.13088), Journal of Finance, 2022.
 - Automatic payments on new cards: Adams and others, [The semblance of success in nudging consumers to pay down credit card debt](https://www.fca.org.uk/publication/occasional-papers/occasional-paper-45.pdf), Financial Conduct Authority, 2018.
+- Wrong advice from a chat: Hildebrand and Bergner, [AI-Driven Sales Automation: Using Chatbots to Boost Sales](https://www.nim.org/fileadmin/PUBLIC/12_NIM_MIR_Issues/MIR_KI_und_die_AEra_des_automatisierten_Marketings/MIR_KI_und_die_AEra_des_automatisierten_Marketings_EN/hildebrand_bergner_ai_vol_11_no_2_eng.pdf), NIM Marketing Intelligence Review, 2019. The 64 people: [Are Generative AI Agents Effective Personalized Financial Advisors?](https://arxiv.org/abs/2504.05862), 2025.
 - The three-year amount on statements: CFPB, [The Consumer Credit Card Market, 2019](https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2019.pdf), which cites Agarwal and others, Regulating Consumer Financial Products: Evidence from Credit Cards, Quarterly Journal of Economics, 2015.
 
 Part 2:
