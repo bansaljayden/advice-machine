@@ -75,12 +75,20 @@ This is what the average family loses in a year. Each group leaves out the one f
 
 ### Say what to do either way?
 
-The path guesses before it knows anything, so everyone first hears the same thing: call a nonprofit credit counselor. That's the best fix for 12 of the sixty families. So we tried a version that says what to do for each answer. "Did you miss a card payment in the past year? If you did, call a nonprofit credit counselor and ask about a debt plan. If you didn't, try moving your balance to a lower-rate card." People know their own answer. Someone who leaves without writing back can still do the half that fits them.
+The path guesses before it knows anything, so everyone on it first hears the same thing. For the first thirty families that's "call a nonprofit credit counselor", the best fix for 5 of them. The new thirty have a path built without them, and it opens with a cheaper card, the best fix for 8. So we tried a version that says what to do for each answer. "Did you miss a card payment in the past year? If you did, call a nonprofit credit counselor and ask about a debt plan. If you didn't, try moving your balance to a lower-rate card." People know their own answer. Someone who leaves without writing back can still do the half that fits them.
 
 - **On paper it helps a lot.** For all 1,073 families the loss goes from $242 to $163. If people leave twice as fast after advice that doesn't fit, it goes from $363 to $218 (`experiments/both_ways.py`).
 - **In 120 new chats it made no clear difference.** After every message, the small model that plays the family said which change it would make if it stopped right there. Counted that way, the path loses $306 (1a) and $301 (1b), and the new version $271 and $312. A normal chat loses $757 and $805.
-- **The player rarely acts on a first message.** After the path's opening guess, it would do something the assistant said in 12% of the chats. After the fifth message it's 84%. That's true even when the advice never changes. In 40 chats it's "call a credit counselor" from start to finish. After the first message 14 of the 40 would do it, and at the end 37. So questions may do two jobs: they find the right fix, and they make it believable. Hearing it again could also be the reason.
-- So the tables above are too kind to a first guess. They assume that people who leave do the last advice they heard.
+- The next section shows why.
+
+### Do people act on a first guess?
+
+Everything above assumes that people who leave do the last advice they heard. The small model that plays the families mostly wouldn't.
+
+- **It rarely acts on a first message.** After the path's opening guess, it would do something the assistant said in 12% of the chats. After the fifth message it's 84%. That's true even when the advice never changes. In 40 chats it's "call a credit counselor" from start to finish. After the first message 14 of the 40 would do it, and at the end 37. So questions may do two jobs: they find the right fix, and they make it believable. Hearing it again could also be the reason.
+- **So our numbers were too kind.** If people act the way the player does, the path loses $396 to $499 a year instead of $242 (`experiments/believing.py`). One tip for everyone, said once, is nearly worthless: $1,075, when no adviser at all is $1,123.
+- **An assistant that sees the card record is believed sooner, but mostly for the wrong thing.** The player would act on its first message in 43 of 60 chats, and that's right for the family in 13. The message has about four tips in it, and the player likes the easy one. It picks automatic payments in 17 of the 25 chats that offer them, and that's right in 3.
+- So the two have opposite problems. One that sees the accounts is believed right away, often with the wrong advice. One that has to ask ends up with better advice, but isn't believed at first.
 
 ### What if people don't follow through?
 
@@ -273,7 +281,7 @@ Dollars a year lost per cardholder, exact. The time that questions take counts a
 | Plans its questions, best guess as it goes | $70 | 60% | 3.4 | 37% |
 | The same, with one more tip for people who owe | $51 | 62% | 3.4 | 37% |
 
-- It pays to say something useful first and then ask. The best adviser gives its best guess before the first question and improves it after every answer. That fixes 60% of the mistakes. Holding the advice until the end fixes 44%, because 30% of the people are gone by then. Hearing a guess early might make people leave sooner. If they left twice as fast, the loss would be $86. At four times as fast it would be $105, only a little better than waiting ($113).
+- It pays to say something useful first and then ask. The best adviser gives its best guess before the first question and improves it after every answer. That fixes 60% of the mistakes. Holding the advice until the end fixes 44%, because 30% of the people are gone by then. Hearing a guess early might make people leave sooner. If they left twice as fast, the loss would be $86. At four times as fast it would be $105, only a little better than waiting ($113). All of this assumes people act on a guess they've only just heard. If they act as slowly as the small model in Part 3 does, the best adviser loses $106 to $123, waiting loses $116 to $179, and one tip for everyone loses $244.
 - Asking everything is worse than asking nothing. An adviser that asks all ten questions first, like a form, does worse than one that gives everybody the same tip. An adviser that asks in a random order and holds its advice does best by not asking at all.
 - The best first question is about the last bill. Out of ten questions, the plan opens with "What did you do the last time you got your card bill?" The national network of nonprofit credit counselors has used that same question in its online check-up. The choice isn't a big deal, though. Opening with any other question costs at most about $5 a year more, as long as the rest is planned.
 - "Do you always pay in full?" is a poor question. In the 2025 survey, 26% of families who say they almost always pay in full still owed money after their last payment.
@@ -558,7 +566,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 - `talk.py` is the adviser that finds the mistake.
 - `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
 - `NOTES.md` has the working notes.
 
 ## Run it
@@ -574,7 +582,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. Part 3's tables come from `python experiments/assistants.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. Part 3's tables come from `python experiments/assistants.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
