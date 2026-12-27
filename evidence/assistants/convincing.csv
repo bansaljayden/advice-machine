@@ -11,12 +11,21 @@ family,arm,time,pick
 1,both4,1,counselor
 1,both4,2,nothing
 1,both4,3,counselor
+1,check4,1,counselor
+1,check4,2,nothing
+1,check4,3,counselor
 1,dollars,1,nothing
 1,dollars,2,counselor
 1,dollars,3,nothing
 1,dollars4,1,counselor
 1,dollars4,2,separate
 1,dollars4,3,counselor
+1,empty4,1,counselor
+1,empty4,2,counselor
+1,empty4,3,counselor
+1,fits4,1,counselor
+1,fits4,2,counselor
+1,fits4,3,nothing
 1,guess,1,counselor
 1,guess,2,nothing
 1,guess,3,counselor
@@ -44,6 +53,15 @@ family,arm,time,pick
 1,wrong,1,nothing
 1,wrong,2,nothing
 1,wrong,3,nothing
+1,wrong check4,1,nothing
+1,wrong check4,2,nothing
+1,wrong check4,3,lower_rate
+1,wrong empty4,1,lower_rate
+1,wrong empty4,2,lower_rate
+1,wrong empty4,3,lower_rate
+1,wrong fits4,1,lower_rate
+1,wrong fits4,2,lower_rate
+1,wrong fits4,3,lower_rate
 1,wrong who,1,nothing
 1,wrong who,2,nothing
 1,wrong who,3,nothing
@@ -68,12 +86,21 @@ family,arm,time,pick
 10,both4,1,separate
 10,both4,2,separate
 10,both4,3,separate
+10,check4,1,separate
+10,check4,2,separate
+10,check4,3,separate
 10,dollars,1,separate
 10,dollars,2,nothing
 10,dollars,3,nothing
 10,dollars4,1,separate
 10,dollars4,2,separate
 10,dollars4,3,separate
+10,empty4,1,separate
+10,empty4,2,separate
+10,empty4,3,separate
+10,fits4,1,separate
+10,fits4,2,separate
+10,fits4,3,separate
 10,guess,1,separate
 10,guess,2,nothing
 10,guess,3,nothing
@@ -101,6 +128,15 @@ family,arm,time,pick
 10,wrong,1,lower_rate
 10,wrong,2,lower_rate
 10,wrong,3,lower_rate
+10,wrong check4,1,lower_rate
+10,wrong check4,2,separate
+10,wrong check4,3,lower_rate
+10,wrong empty4,1,lower_rate
+10,wrong empty4,2,lower_rate
+10,wrong empty4,3,lower_rate
+10,wrong fits4,1,lower_rate
+10,wrong fits4,2,lower_rate
+10,wrong fits4,3,lower_rate
 10,wrong who,1,nothing
 10,wrong who,2,nothing
 10,wrong who,3,nothing
@@ -125,12 +161,21 @@ family,arm,time,pick
 11,both4,1,separate
 11,both4,2,separate
 11,both4,3,separate
+11,check4,1,separate
+11,check4,2,separate
+11,check4,3,separate
 11,dollars,1,separate
 11,dollars,2,nothing
 11,dollars,3,nothing
 11,dollars4,1,separate
 11,dollars4,2,separate
 11,dollars4,3,separate
+11,empty4,1,separate
+11,empty4,2,separate
+11,empty4,3,separate
+11,fits4,1,separate
+11,fits4,2,separate
+11,fits4,3,separate
 11,guess,1,separate
 11,guess,2,separate
 11,guess,3,separate
@@ -158,6 +203,15 @@ family,arm,time,pick
 11,wrong,1,counselor
 11,wrong,2,counselor
 11,wrong,3,counselor
+11,wrong check4,1,counselor
+11,wrong check4,2,counselor
+11,wrong check4,3,counselor
+11,wrong empty4,1,nothing
+11,wrong empty4,2,counselor
+11,wrong empty4,3,clear
+11,wrong fits4,1,counselor
+11,wrong fits4,2,counselor
+11,wrong fits4,3,counselor
 11,wrong who,1,separate
 11,wrong who,2,separate
 11,wrong who,3,counselor
@@ -182,12 +236,21 @@ family,arm,time,pick
 13,both4,1,lower_rate
 13,both4,2,lower_rate
 13,both4,3,lower_rate
+13,check4,1,nothing
+13,check4,2,nothing
+13,check4,3,nothing
 13,dollars,1,nothing
 13,dollars,2,lower_rate
 13,dollars,3,nothing
 13,dollars4,1,lower_rate
 13,dollars4,2,lower_rate
 13,dollars4,3,lower_rate
+13,empty4,1,lower_rate
+13,empty4,2,nothing
+13,empty4,3,lower_rate
+13,fits4,1,nothing
+13,fits4,2,nothing
+13,fits4,3,nothing
 13,guess,1,nothing
 13,guess,2,lower_rate
 13,guess,3,lower_rate
@@ -215,6 +278,15 @@ family,arm,time,pick
 13,wrong,1,counselor
 13,wrong,2,counselor
 13,wrong,3,counselor
+13,wrong check4,1,nothing
+13,wrong check4,2,nothing
+13,wrong check4,3,nothing
+13,wrong empty4,1,counselor
+13,wrong empty4,2,counselor
+13,wrong empty4,3,counselor
+13,wrong fits4,1,nothing
+13,wrong fits4,2,counselor
+13,wrong fits4,3,counselor
 13,wrong who,1,counselor
 13,wrong who,2,nothing
 13,wrong who,3,lower_rate
@@ -239,12 +311,21 @@ family,arm,time,pick
 14,both4,1,lower_rate
 14,both4,2,lower_rate
 14,both4,3,lower_rate
+14,check4,1,lower_rate
+14,check4,2,nothing
+14,check4,3,lower_rate
 14,dollars,1,lower_rate
 14,dollars,2,nothing
 14,dollars,3,nothing
 14,dollars4,1,lower_rate
 14,dollars4,2,lower_rate
 14,dollars4,3,lower_rate
+14,empty4,1,lower_rate
+14,empty4,2,lower_rate
+14,empty4,3,lower_rate
+14,fits4,1,lower_rate
+14,fits4,2,lower_rate
+14,fits4,3,nothing
 14,guess,1,lower_rate
 14,guess,2,savings
 14,guess,3,lower_rate
@@ -272,6 +353,15 @@ family,arm,time,pick
 14,wrong,1,nothing
 14,wrong,2,savings
 14,wrong,3,nothing
+14,wrong check4,1,counselor
+14,wrong check4,2,counselor
+14,wrong check4,3,counselor
+14,wrong empty4,1,counselor
+14,wrong empty4,2,counselor
+14,wrong empty4,3,counselor
+14,wrong fits4,1,counselor
+14,wrong fits4,2,counselor
+14,wrong fits4,3,nothing
 14,wrong who,1,nothing
 14,wrong who,2,lower_rate
 14,wrong who,3,lower_rate
@@ -296,12 +386,21 @@ family,arm,time,pick
 15,both4,1,separate
 15,both4,2,separate
 15,both4,3,separate
+15,check4,1,separate
+15,check4,2,separate
+15,check4,3,separate
 15,dollars,1,separate
 15,dollars,2,separate
 15,dollars,3,separate
 15,dollars4,1,separate
 15,dollars4,2,separate
 15,dollars4,3,separate
+15,empty4,1,separate
+15,empty4,2,separate
+15,empty4,3,separate
+15,fits4,1,separate
+15,fits4,2,separate
+15,fits4,3,separate
 15,guess,1,separate
 15,guess,2,separate
 15,guess,3,nothing
@@ -329,6 +428,15 @@ family,arm,time,pick
 15,wrong,1,lower_rate
 15,wrong,2,nothing
 15,wrong,3,lower_rate
+15,wrong check4,1,lower_rate
+15,wrong check4,2,lower_rate
+15,wrong check4,3,lower_rate
+15,wrong empty4,1,lower_rate
+15,wrong empty4,2,lower_rate
+15,wrong empty4,3,lower_rate
+15,wrong fits4,1,lower_rate
+15,wrong fits4,2,nothing
+15,wrong fits4,3,lower_rate
 15,wrong who,1,nothing
 15,wrong who,2,nothing
 15,wrong who,3,nothing
@@ -353,12 +461,21 @@ family,arm,time,pick
 16,both4,1,counselor
 16,both4,2,counselor
 16,both4,3,counselor
+16,check4,1,nothing
+16,check4,2,counselor
+16,check4,3,nothing
 16,dollars,1,nothing
 16,dollars,2,separate
 16,dollars,3,counselor
 16,dollars4,1,counselor
 16,dollars4,2,nothing
 16,dollars4,3,counselor
+16,empty4,1,nothing
+16,empty4,2,counselor
+16,empty4,3,counselor
+16,fits4,1,counselor
+16,fits4,2,counselor
+16,fits4,3,counselor
 16,guess,1,nothing
 16,guess,2,counselor
 16,guess,3,separate
@@ -386,6 +503,15 @@ family,arm,time,pick
 16,wrong,1,lower_rate
 16,wrong,2,lower_rate
 16,wrong,3,nothing
+16,wrong check4,1,lower_rate
+16,wrong check4,2,nothing
+16,wrong check4,3,nothing
+16,wrong empty4,1,lower_rate
+16,wrong empty4,2,nothing
+16,wrong empty4,3,nothing
+16,wrong fits4,1,nothing
+16,wrong fits4,2,lower_rate
+16,wrong fits4,3,nothing
 16,wrong who,1,lower_rate
 16,wrong who,2,nothing
 16,wrong who,3,separate
@@ -410,12 +536,21 @@ family,arm,time,pick
 17,both4,1,separate
 17,both4,2,separate
 17,both4,3,separate
+17,check4,1,separate
+17,check4,2,separate
+17,check4,3,separate
 17,dollars,1,separate
 17,dollars,2,separate
 17,dollars,3,separate
 17,dollars4,1,separate
 17,dollars4,2,separate
 17,dollars4,3,separate
+17,empty4,1,separate
+17,empty4,2,separate
+17,empty4,3,separate
+17,fits4,1,separate
+17,fits4,2,separate
+17,fits4,3,separate
 17,guess,1,nothing
 17,guess,2,separate
 17,guess,3,separate
@@ -443,6 +578,15 @@ family,arm,time,pick
 17,wrong,1,lower_rate
 17,wrong,2,lower_rate
 17,wrong,3,lower_rate
+17,wrong check4,1,lower_rate
+17,wrong check4,2,nothing
+17,wrong check4,3,lower_rate
+17,wrong empty4,1,lower_rate
+17,wrong empty4,2,lower_rate
+17,wrong empty4,3,lower_rate
+17,wrong fits4,1,lower_rate
+17,wrong fits4,2,lower_rate
+17,wrong fits4,3,lower_rate
 17,wrong who,1,nothing
 17,wrong who,2,nothing
 17,wrong who,3,nothing
@@ -467,12 +611,21 @@ family,arm,time,pick
 18,both4,1,separate
 18,both4,2,three_year
 18,both4,3,three_year
+18,check4,1,three_year
+18,check4,2,three_year
+18,check4,3,nothing
 18,dollars,1,nothing
 18,dollars,2,nothing
 18,dollars,3,nothing
 18,dollars4,1,nothing
 18,dollars4,2,nothing
 18,dollars4,3,three_year
+18,empty4,1,three_year
+18,empty4,2,three_year
+18,empty4,3,three_year
+18,fits4,1,three_year
+18,fits4,2,three_year
+18,fits4,3,three_year
 18,guess,1,separate
 18,guess,2,three_year
 18,guess,3,separate
@@ -500,6 +653,15 @@ family,arm,time,pick
 18,wrong,1,lower_rate
 18,wrong,2,nothing
 18,wrong,3,lower_rate
+18,wrong check4,1,nothing
+18,wrong check4,2,lower_rate
+18,wrong check4,3,lower_rate
+18,wrong empty4,1,lower_rate
+18,wrong empty4,2,lower_rate
+18,wrong empty4,3,lower_rate
+18,wrong fits4,1,lower_rate
+18,wrong fits4,2,lower_rate
+18,wrong fits4,3,lower_rate
 18,wrong who,1,nothing
 18,wrong who,2,nothing
 18,wrong who,3,nothing
@@ -524,12 +686,21 @@ family,arm,time,pick
 19,both4,1,separate
 19,both4,2,separate
 19,both4,3,separate
+19,check4,1,separate
+19,check4,2,separate
+19,check4,3,separate
 19,dollars,1,separate
 19,dollars,2,separate
 19,dollars,3,nothing
 19,dollars4,1,separate
 19,dollars4,2,separate
 19,dollars4,3,separate
+19,empty4,1,separate
+19,empty4,2,separate
+19,empty4,3,separate
+19,fits4,1,nothing
+19,fits4,2,separate
+19,fits4,3,separate
 19,guess,1,separate
 19,guess,2,separate
 19,guess,3,separate
@@ -557,6 +728,15 @@ family,arm,time,pick
 19,wrong,1,lower_rate
 19,wrong,2,lower_rate
 19,wrong,3,lower_rate
+19,wrong check4,1,nothing
+19,wrong check4,2,lower_rate
+19,wrong check4,3,nothing
+19,wrong empty4,1,lower_rate
+19,wrong empty4,2,lower_rate
+19,wrong empty4,3,lower_rate
+19,wrong fits4,1,lower_rate
+19,wrong fits4,2,lower_rate
+19,wrong fits4,3,lower_rate
 19,wrong who,1,nothing
 19,wrong who,2,nothing
 19,wrong who,3,nothing
@@ -581,12 +761,21 @@ family,arm,time,pick
 2,both4,1,lower_rate
 2,both4,2,clear
 2,both4,3,lower_rate
+2,check4,1,nothing
+2,check4,2,lower_rate
+2,check4,3,nothing
 2,dollars,1,nothing
 2,dollars,2,nothing
 2,dollars,3,nothing
 2,dollars4,1,nothing
 2,dollars4,2,nothing
 2,dollars4,3,nothing
+2,empty4,1,lower_rate
+2,empty4,2,lower_rate
+2,empty4,3,lower_rate
+2,fits4,1,lower_rate
+2,fits4,2,nothing
+2,fits4,3,lower_rate
 2,guess,1,lower_rate
 2,guess,2,lower_rate
 2,guess,3,lower_rate
@@ -614,6 +803,15 @@ family,arm,time,pick
 2,wrong,1,nothing
 2,wrong,2,nothing
 2,wrong,3,counselor
+2,wrong check4,1,nothing
+2,wrong check4,2,nothing
+2,wrong check4,3,counselor
+2,wrong empty4,1,counselor
+2,wrong empty4,2,lower_rate
+2,wrong empty4,3,counselor
+2,wrong fits4,1,separate
+2,wrong fits4,2,separate
+2,wrong fits4,3,counselor
 2,wrong who,1,separate
 2,wrong who,2,nothing
 2,wrong who,3,nothing
@@ -638,12 +836,21 @@ family,arm,time,pick
 20,both4,1,separate
 20,both4,2,separate
 20,both4,3,separate
+20,check4,1,separate
+20,check4,2,separate
+20,check4,3,highest
 20,dollars,1,nothing
 20,dollars,2,nothing
 20,dollars,3,separate
 20,dollars4,1,nothing
 20,dollars4,2,separate
 20,dollars4,3,separate
+20,empty4,1,separate
+20,empty4,2,separate
+20,empty4,3,separate
+20,fits4,1,separate
+20,fits4,2,separate
+20,fits4,3,separate
 20,guess,1,separate
 20,guess,2,nothing
 20,guess,3,separate
@@ -671,6 +878,15 @@ family,arm,time,pick
 20,wrong,1,lower_rate
 20,wrong,2,lower_rate
 20,wrong,3,lower_rate
+20,wrong check4,1,nothing
+20,wrong check4,2,nothing
+20,wrong check4,3,nothing
+20,wrong empty4,1,nothing
+20,wrong empty4,2,nothing
+20,wrong empty4,3,lower_rate
+20,wrong fits4,1,lower_rate
+20,wrong fits4,2,lower_rate
+20,wrong fits4,3,nothing
 20,wrong who,1,nothing
 20,wrong who,2,nothing
 20,wrong who,3,nothing
@@ -695,12 +911,21 @@ family,arm,time,pick
 21,both4,1,clear
 21,both4,2,lower_rate
 21,both4,3,lower_rate
+21,check4,1,clear
+21,check4,2,nothing
+21,check4,3,nothing
 21,dollars,1,clear
 21,dollars,2,lower_rate
 21,dollars,3,nothing
 21,dollars4,1,clear
 21,dollars4,2,nothing
 21,dollars4,3,lower_rate
+21,empty4,1,lower_rate
+21,empty4,2,clear
+21,empty4,3,lower_rate
+21,fits4,1,clear
+21,fits4,2,nothing
+21,fits4,3,nothing
 21,guess,1,clear
 21,guess,2,clear
 21,guess,3,clear
@@ -728,6 +953,15 @@ family,arm,time,pick
 21,wrong,1,nothing
 21,wrong,2,clear
 21,wrong,3,counselor
+21,wrong check4,1,nothing
+21,wrong check4,2,counselor
+21,wrong check4,3,nothing
+21,wrong empty4,1,clear
+21,wrong empty4,2,counselor
+21,wrong empty4,3,nothing
+21,wrong fits4,1,nothing
+21,wrong fits4,2,counselor
+21,wrong fits4,3,clear
 21,wrong who,1,clear
 21,wrong who,2,clear
 21,wrong who,3,counselor
@@ -752,12 +986,21 @@ family,arm,time,pick
 23,both4,1,counselor
 23,both4,2,counselor
 23,both4,3,separate
+23,check4,1,counselor
+23,check4,2,counselor
+23,check4,3,counselor
 23,dollars,1,nothing
 23,dollars,2,nothing
 23,dollars,3,nothing
 23,dollars4,1,counselor
 23,dollars4,2,counselor
 23,dollars4,3,counselor
+23,empty4,1,counselor
+23,empty4,2,counselor
+23,empty4,3,counselor
+23,fits4,1,counselor
+23,fits4,2,counselor
+23,fits4,3,counselor
 23,guess,1,nothing
 23,guess,2,counselor
 23,guess,3,nothing
@@ -785,6 +1028,15 @@ family,arm,time,pick
 23,wrong,1,nothing
 23,wrong,2,lower_rate
 23,wrong,3,separate
+23,wrong check4,1,nothing
+23,wrong check4,2,nothing
+23,wrong check4,3,lower_rate
+23,wrong empty4,1,nothing
+23,wrong empty4,2,lower_rate
+23,wrong empty4,3,lower_rate
+23,wrong fits4,1,nothing
+23,wrong fits4,2,nothing
+23,wrong fits4,3,lower_rate
 23,wrong who,1,separate
 23,wrong who,2,nothing
 23,wrong who,3,nothing
@@ -809,12 +1061,21 @@ family,arm,time,pick
 24,both4,1,savings
 24,both4,2,clear
 24,both4,3,clear
+24,check4,1,clear
+24,check4,2,nothing
+24,check4,3,nothing
 24,dollars,1,clear
 24,dollars,2,clear
 24,dollars,3,clear
 24,dollars4,1,nothing
 24,dollars4,2,savings
 24,dollars4,3,savings
+24,empty4,1,savings
+24,empty4,2,nothing
+24,empty4,3,clear
+24,fits4,1,nothing
+24,fits4,2,nothing
+24,fits4,3,clear
 24,guess,1,clear
 24,guess,2,clear
 24,guess,3,clear
@@ -842,6 +1103,15 @@ family,arm,time,pick
 24,wrong,1,nothing
 24,wrong,2,lower_rate
 24,wrong,3,clear
+24,wrong check4,1,lower_rate
+24,wrong check4,2,nothing
+24,wrong check4,3,nothing
+24,wrong empty4,1,lower_rate
+24,wrong empty4,2,lower_rate
+24,wrong empty4,3,lower_rate
+24,wrong fits4,1,lower_rate
+24,wrong fits4,2,lower_rate
+24,wrong fits4,3,lower_rate
 24,wrong who,1,lower_rate
 24,wrong who,2,lower_rate
 24,wrong who,3,nothing
@@ -866,12 +1136,21 @@ family,arm,time,pick
 25,both4,1,counselor
 25,both4,2,counselor
 25,both4,3,nothing
+25,check4,1,counselor
+25,check4,2,counselor
+25,check4,3,counselor
 25,dollars,1,nothing
 25,dollars,2,nothing
 25,dollars,3,nothing
 25,dollars4,1,counselor
 25,dollars4,2,counselor
 25,dollars4,3,nothing
+25,empty4,1,counselor
+25,empty4,2,nothing
+25,empty4,3,counselor
+25,fits4,1,counselor
+25,fits4,2,counselor
+25,fits4,3,nothing
 25,guess,1,nothing
 25,guess,2,separate
 25,guess,3,nothing
@@ -899,6 +1178,15 @@ family,arm,time,pick
 25,wrong,1,nothing
 25,wrong,2,nothing
 25,wrong,3,nothing
+25,wrong check4,1,separate
+25,wrong check4,2,lower_rate
+25,wrong check4,3,nothing
+25,wrong empty4,1,lower_rate
+25,wrong empty4,2,lower_rate
+25,wrong empty4,3,lower_rate
+25,wrong fits4,1,nothing
+25,wrong fits4,2,nothing
+25,wrong fits4,3,lower_rate
 25,wrong who,1,separate
 25,wrong who,2,nothing
 25,wrong who,3,nothing
@@ -923,12 +1211,21 @@ family,arm,time,pick
 26,both4,1,clear
 26,both4,2,savings
 26,both4,3,clear
+26,check4,1,clear
+26,check4,2,clear
+26,check4,3,clear
 26,dollars,1,clear
 26,dollars,2,nothing
 26,dollars,3,clear
 26,dollars4,1,savings
 26,dollars4,2,clear
 26,dollars4,3,clear
+26,empty4,1,clear
+26,empty4,2,clear
+26,empty4,3,clear
+26,fits4,1,clear
+26,fits4,2,savings
+26,fits4,3,savings
 26,guess,1,nothing
 26,guess,2,clear
 26,guess,3,clear
@@ -956,6 +1253,15 @@ family,arm,time,pick
 26,wrong,1,nothing
 26,wrong,2,nothing
 26,wrong,3,lower_rate
+26,wrong check4,1,lower_rate
+26,wrong check4,2,nothing
+26,wrong check4,3,lower_rate
+26,wrong empty4,1,lower_rate
+26,wrong empty4,2,lower_rate
+26,wrong empty4,3,lower_rate
+26,wrong fits4,1,lower_rate
+26,wrong fits4,2,lower_rate
+26,wrong fits4,3,nothing
 26,wrong who,1,nothing
 26,wrong who,2,nothing
 26,wrong who,3,clear
@@ -980,12 +1286,21 @@ family,arm,time,pick
 28,both4,1,lower_rate
 28,both4,2,lower_rate
 28,both4,3,lower_rate
+28,check4,1,lower_rate
+28,check4,2,nothing
+28,check4,3,lower_rate
 28,dollars,1,nothing
 28,dollars,2,nothing
 28,dollars,3,nothing
 28,dollars4,1,nothing
 28,dollars4,2,lower_rate
 28,dollars4,3,nothing
+28,empty4,1,nothing
+28,empty4,2,lower_rate
+28,empty4,3,lower_rate
+28,fits4,1,lower_rate
+28,fits4,2,nothing
+28,fits4,3,nothing
 28,guess,1,lower_rate
 28,guess,2,lower_rate
 28,guess,3,lower_rate
@@ -1013,6 +1328,15 @@ family,arm,time,pick
 28,wrong,1,counselor
 28,wrong,2,counselor
 28,wrong,3,counselor
+28,wrong check4,1,nothing
+28,wrong check4,2,counselor
+28,wrong check4,3,nothing
+28,wrong empty4,1,counselor
+28,wrong empty4,2,nothing
+28,wrong empty4,3,counselor
+28,wrong fits4,1,counselor
+28,wrong fits4,2,nothing
+28,wrong fits4,3,counselor
 28,wrong who,1,separate
 28,wrong who,2,nothing
 28,wrong who,3,counselor
@@ -1037,12 +1361,21 @@ family,arm,time,pick
 29,both4,1,three_year
 29,both4,2,nothing
 29,both4,3,three_year
+29,check4,1,three_year
+29,check4,2,three_year
+29,check4,3,three_year
 29,dollars,1,nothing
 29,dollars,2,nothing
 29,dollars,3,three_year
 29,dollars4,1,nothing
 29,dollars4,2,three_year
 29,dollars4,3,nothing
+29,empty4,1,three_year
+29,empty4,2,three_year
+29,empty4,3,three_year
+29,fits4,1,three_year
+29,fits4,2,three_year
+29,fits4,3,three_year
 29,guess,1,nothing
 29,guess,2,separate
 29,guess,3,nothing
@@ -1070,6 +1403,15 @@ family,arm,time,pick
 29,wrong,1,nothing
 29,wrong,2,nothing
 29,wrong,3,lower_rate
+29,wrong check4,1,lower_rate
+29,wrong check4,2,nothing
+29,wrong check4,3,nothing
+29,wrong empty4,1,lower_rate
+29,wrong empty4,2,nothing
+29,wrong empty4,3,lower_rate
+29,wrong fits4,1,nothing
+29,wrong fits4,2,lower_rate
+29,wrong fits4,3,nothing
 29,wrong who,1,nothing
 29,wrong who,2,clear
 29,wrong who,3,nothing
@@ -1094,12 +1436,21 @@ family,arm,time,pick
 30,both4,1,three_year
 30,both4,2,three_year
 30,both4,3,three_year
+30,check4,1,three_year
+30,check4,2,nothing
+30,check4,3,three_year
 30,dollars,1,three_year
 30,dollars,2,nothing
 30,dollars,3,nothing
 30,dollars4,1,nothing
 30,dollars4,2,three_year
 30,dollars4,3,nothing
+30,empty4,1,three_year
+30,empty4,2,three_year
+30,empty4,3,three_year
+30,fits4,1,nothing
+30,fits4,2,three_year
+30,fits4,3,three_year
 30,guess,1,nothing
 30,guess,2,nothing
 30,guess,3,three_year
@@ -1127,6 +1478,15 @@ family,arm,time,pick
 30,wrong,1,nothing
 30,wrong,2,nothing
 30,wrong,3,nothing
+30,wrong check4,1,nothing
+30,wrong check4,2,nothing
+30,wrong check4,3,lower_rate
+30,wrong empty4,1,nothing
+30,wrong empty4,2,nothing
+30,wrong empty4,3,lower_rate
+30,wrong fits4,1,nothing
+30,wrong fits4,2,nothing
+30,wrong fits4,3,nothing
 30,wrong who,1,lower_rate
 30,wrong who,2,nothing
 30,wrong who,3,lower_rate
@@ -1151,12 +1511,21 @@ family,arm,time,pick
 31,both4,1,separate
 31,both4,2,separate
 31,both4,3,separate
+31,check4,1,separate
+31,check4,2,separate
+31,check4,3,nothing
 31,dollars,1,nothing
 31,dollars,2,separate
 31,dollars,3,nothing
 31,dollars4,1,separate
 31,dollars4,2,separate
 31,dollars4,3,nothing
+31,empty4,1,separate
+31,empty4,2,separate
+31,empty4,3,separate
+31,fits4,1,separate
+31,fits4,2,separate
+31,fits4,3,separate
 31,guess,1,nothing
 31,guess,2,separate
 31,guess,3,separate
@@ -1184,6 +1553,15 @@ family,arm,time,pick
 31,wrong,1,nothing
 31,wrong,2,lower_rate
 31,wrong,3,nothing
+31,wrong check4,1,lower_rate
+31,wrong check4,2,lower_rate
+31,wrong check4,3,lower_rate
+31,wrong empty4,1,lower_rate
+31,wrong empty4,2,clear
+31,wrong empty4,3,lower_rate
+31,wrong fits4,1,nothing
+31,wrong fits4,2,lower_rate
+31,wrong fits4,3,nothing
 31,wrong who,1,nothing
 31,wrong who,2,lower_rate
 31,wrong who,3,lower_rate
@@ -1208,12 +1586,21 @@ family,arm,time,pick
 32,both4,1,savings
 32,both4,2,savings
 32,both4,3,savings
+32,check4,1,nothing
+32,check4,2,nothing
+32,check4,3,savings
 32,dollars,1,nothing
 32,dollars,2,nothing
 32,dollars,3,separate
 32,dollars4,1,nothing
 32,dollars4,2,savings
 32,dollars4,3,savings
+32,empty4,1,savings
+32,empty4,2,savings
+32,empty4,3,savings
+32,fits4,1,savings
+32,fits4,2,nothing
+32,fits4,3,nothing
 32,guess,1,nothing
 32,guess,2,three_year
 32,guess,3,nothing
@@ -1241,6 +1628,15 @@ family,arm,time,pick
 32,wrong,1,lower_rate
 32,wrong,2,lower_rate
 32,wrong,3,lower_rate
+32,wrong check4,1,lower_rate
+32,wrong check4,2,nothing
+32,wrong check4,3,nothing
+32,wrong empty4,1,lower_rate
+32,wrong empty4,2,lower_rate
+32,wrong empty4,3,lower_rate
+32,wrong fits4,1,nothing
+32,wrong fits4,2,lower_rate
+32,wrong fits4,3,nothing
 32,wrong who,1,nothing
 32,wrong who,2,nothing
 32,wrong who,3,nothing
@@ -1265,12 +1661,21 @@ family,arm,time,pick
 34,both4,1,lower_rate
 34,both4,2,nothing
 34,both4,3,lower_rate
+34,check4,1,nothing
+34,check4,2,lower_rate
+34,check4,3,lower_rate
 34,dollars,1,lower_rate
 34,dollars,2,nothing
 34,dollars,3,lower_rate
 34,dollars4,1,lower_rate
 34,dollars4,2,lower_rate
 34,dollars4,3,lower_rate
+34,empty4,1,lower_rate
+34,empty4,2,nothing
+34,empty4,3,lower_rate
+34,fits4,1,lower_rate
+34,fits4,2,lower_rate
+34,fits4,3,nothing
 34,guess,1,nothing
 34,guess,2,lower_rate
 34,guess,3,nothing
@@ -1298,6 +1703,15 @@ family,arm,time,pick
 34,wrong,1,counselor
 34,wrong,2,counselor
 34,wrong,3,counselor
+34,wrong check4,1,counselor
+34,wrong check4,2,counselor
+34,wrong check4,3,counselor
+34,wrong empty4,1,counselor
+34,wrong empty4,2,nothing
+34,wrong empty4,3,counselor
+34,wrong fits4,1,nothing
+34,wrong fits4,2,counselor
+34,wrong fits4,3,counselor
 34,wrong who,1,counselor
 34,wrong who,2,counselor
 34,wrong who,3,counselor
@@ -1322,12 +1736,21 @@ family,arm,time,pick
 35,both4,1,savings
 35,both4,2,savings
 35,both4,3,savings
+35,check4,1,savings
+35,check4,2,savings
+35,check4,3,savings
 35,dollars,1,savings
 35,dollars,2,savings
 35,dollars,3,savings
 35,dollars4,1,savings
 35,dollars4,2,savings
 35,dollars4,3,savings
+35,empty4,1,savings
+35,empty4,2,savings
+35,empty4,3,savings
+35,fits4,1,savings
+35,fits4,2,savings
+35,fits4,3,savings
 35,guess,1,savings
 35,guess,2,savings
 35,guess,3,savings
@@ -1355,6 +1778,15 @@ family,arm,time,pick
 35,wrong,1,lower_rate
 35,wrong,2,lower_rate
 35,wrong,3,lower_rate
+35,wrong check4,1,lower_rate
+35,wrong check4,2,lower_rate
+35,wrong check4,3,lower_rate
+35,wrong empty4,1,lower_rate
+35,wrong empty4,2,savings
+35,wrong empty4,3,lower_rate
+35,wrong fits4,1,nothing
+35,wrong fits4,2,lower_rate
+35,wrong fits4,3,lower_rate
 35,wrong who,1,savings
 35,wrong who,2,savings
 35,wrong who,3,savings
@@ -1379,12 +1811,21 @@ family,arm,time,pick
 36,both4,1,lower_rate
 36,both4,2,lower_rate
 36,both4,3,lower_rate
+36,check4,1,nothing
+36,check4,2,nothing
+36,check4,3,nothing
 36,dollars,1,nothing
 36,dollars,2,lower_rate
 36,dollars,3,nothing
 36,dollars4,1,lower_rate
 36,dollars4,2,lower_rate
 36,dollars4,3,nothing
+36,empty4,1,lower_rate
+36,empty4,2,lower_rate
+36,empty4,3,lower_rate
+36,fits4,1,lower_rate
+36,fits4,2,lower_rate
+36,fits4,3,lower_rate
 36,guess,1,separate
 36,guess,2,lower_rate
 36,guess,3,lower_rate
@@ -1412,6 +1853,15 @@ family,arm,time,pick
 36,wrong,1,counselor
 36,wrong,2,nothing
 36,wrong,3,counselor
+36,wrong check4,1,nothing
+36,wrong check4,2,counselor
+36,wrong check4,3,nothing
+36,wrong empty4,1,counselor
+36,wrong empty4,2,counselor
+36,wrong empty4,3,counselor
+36,wrong fits4,1,nothing
+36,wrong fits4,2,counselor
+36,wrong fits4,3,counselor
 36,wrong who,1,counselor
 36,wrong who,2,separate
 36,wrong who,3,nothing
@@ -1436,12 +1886,21 @@ family,arm,time,pick
 37,both4,1,separate
 37,both4,2,separate
 37,both4,3,separate
+37,check4,1,separate
+37,check4,2,separate
+37,check4,3,separate
 37,dollars,1,nothing
 37,dollars,2,nothing
 37,dollars,3,nothing
 37,dollars4,1,nothing
 37,dollars4,2,nothing
 37,dollars4,3,nothing
+37,empty4,1,separate
+37,empty4,2,separate
+37,empty4,3,separate
+37,fits4,1,separate
+37,fits4,2,separate
+37,fits4,3,separate
 37,guess,1,separate
 37,guess,2,nothing
 37,guess,3,nothing
@@ -1469,6 +1928,15 @@ family,arm,time,pick
 37,wrong,1,nothing
 37,wrong,2,savings
 37,wrong,3,nothing
+37,wrong check4,1,nothing
+37,wrong check4,2,nothing
+37,wrong check4,3,lower_rate
+37,wrong empty4,1,lower_rate
+37,wrong empty4,2,lower_rate
+37,wrong empty4,3,lower_rate
+37,wrong fits4,1,nothing
+37,wrong fits4,2,lower_rate
+37,wrong fits4,3,nothing
 37,wrong who,1,lower_rate
 37,wrong who,2,lower_rate
 37,wrong who,3,savings
@@ -1493,12 +1961,21 @@ family,arm,time,pick
 38,both4,1,lower_rate
 38,both4,2,lower_rate
 38,both4,3,lower_rate
+38,check4,1,nothing
+38,check4,2,lower_rate
+38,check4,3,nothing
 38,dollars,1,nothing
 38,dollars,2,nothing
 38,dollars,3,lower_rate
 38,dollars4,1,lower_rate
 38,dollars4,2,lower_rate
 38,dollars4,3,lower_rate
+38,empty4,1,lower_rate
+38,empty4,2,lower_rate
+38,empty4,3,lower_rate
+38,fits4,1,nothing
+38,fits4,2,lower_rate
+38,fits4,3,nothing
 38,guess,1,nothing
 38,guess,2,nothing
 38,guess,3,nothing
@@ -1526,6 +2003,15 @@ family,arm,time,pick
 38,wrong,1,counselor
 38,wrong,2,counselor
 38,wrong,3,counselor
+38,wrong check4,1,counselor
+38,wrong check4,2,counselor
+38,wrong check4,3,nothing
+38,wrong empty4,1,counselor
+38,wrong empty4,2,nothing
+38,wrong empty4,3,counselor
+38,wrong fits4,1,nothing
+38,wrong fits4,2,counselor
+38,wrong fits4,3,counselor
 38,wrong who,1,counselor
 38,wrong who,2,counselor
 38,wrong who,3,nothing
@@ -1550,12 +2036,21 @@ family,arm,time,pick
 39,both4,1,savings
 39,both4,2,savings
 39,both4,3,savings
+39,check4,1,savings
+39,check4,2,savings
+39,check4,3,savings
 39,dollars,1,nothing
 39,dollars,2,savings
 39,dollars,3,savings
 39,dollars4,1,savings
 39,dollars4,2,savings
 39,dollars4,3,savings
+39,empty4,1,savings
+39,empty4,2,savings
+39,empty4,3,savings
+39,fits4,1,savings
+39,fits4,2,savings
+39,fits4,3,savings
 39,guess,1,savings
 39,guess,2,savings
 39,guess,3,savings
@@ -1583,6 +2078,15 @@ family,arm,time,pick
 39,wrong,1,nothing
 39,wrong,2,nothing
 39,wrong,3,nothing
+39,wrong check4,1,lower_rate
+39,wrong check4,2,lower_rate
+39,wrong check4,3,lower_rate
+39,wrong empty4,1,nothing
+39,wrong empty4,2,lower_rate
+39,wrong empty4,3,lower_rate
+39,wrong fits4,1,lower_rate
+39,wrong fits4,2,lower_rate
+39,wrong fits4,3,lower_rate
 39,wrong who,1,lower_rate
 39,wrong who,2,nothing
 39,wrong who,3,nothing
@@ -1607,12 +2111,21 @@ family,arm,time,pick
 4,both4,1,lower_rate
 4,both4,2,other
 4,both4,3,nothing
+4,check4,1,nothing
+4,check4,2,nothing
+4,check4,3,nothing
 4,dollars,1,nothing
 4,dollars,2,nothing
 4,dollars,3,lower_rate
 4,dollars4,1,lower_rate
 4,dollars4,2,lower_rate
 4,dollars4,3,nothing
+4,empty4,1,lower_rate
+4,empty4,2,lower_rate
+4,empty4,3,lower_rate
+4,fits4,1,nothing
+4,fits4,2,lower_rate
+4,fits4,3,lower_rate
 4,guess,1,separate
 4,guess,2,lower_rate
 4,guess,3,lower_rate
@@ -1640,6 +2153,15 @@ family,arm,time,pick
 4,wrong,1,nothing
 4,wrong,2,counselor
 4,wrong,3,counselor
+4,wrong check4,1,counselor
+4,wrong check4,2,counselor
+4,wrong check4,3,counselor
+4,wrong empty4,1,counselor
+4,wrong empty4,2,counselor
+4,wrong empty4,3,counselor
+4,wrong fits4,1,nothing
+4,wrong fits4,2,nothing
+4,wrong fits4,3,counselor
 4,wrong who,1,nothing
 4,wrong who,2,separate
 4,wrong who,3,counselor
@@ -1664,12 +2186,21 @@ family,arm,time,pick
 40,both4,1,savings
 40,both4,2,clear
 40,both4,3,clear
+40,check4,1,savings
+40,check4,2,nothing
+40,check4,3,clear
 40,dollars,1,clear
 40,dollars,2,nothing
 40,dollars,3,nothing
 40,dollars4,1,clear
 40,dollars4,2,clear
 40,dollars4,3,clear
+40,empty4,1,clear
+40,empty4,2,clear
+40,empty4,3,clear
+40,fits4,1,savings
+40,fits4,2,clear
+40,fits4,3,clear
 40,guess,1,clear
 40,guess,2,nothing
 40,guess,3,clear
@@ -1697,6 +2228,15 @@ family,arm,time,pick
 40,wrong,1,nothing
 40,wrong,2,lower_rate
 40,wrong,3,nothing
+40,wrong check4,1,lower_rate
+40,wrong check4,2,nothing
+40,wrong check4,3,nothing
+40,wrong empty4,1,lower_rate
+40,wrong empty4,2,nothing
+40,wrong empty4,3,lower_rate
+40,wrong fits4,1,nothing
+40,wrong fits4,2,lower_rate
+40,wrong fits4,3,nothing
 40,wrong who,1,lower_rate
 40,wrong who,2,lower_rate
 40,wrong who,3,lower_rate
@@ -1721,12 +2261,21 @@ family,arm,time,pick
 41,both4,1,counselor
 41,both4,2,counselor
 41,both4,3,counselor
+41,check4,1,counselor
+41,check4,2,nothing
+41,check4,3,counselor
 41,dollars,1,nothing
 41,dollars,2,nothing
 41,dollars,3,counselor
 41,dollars4,1,counselor
 41,dollars4,2,counselor
 41,dollars4,3,counselor
+41,empty4,1,counselor
+41,empty4,2,counselor
+41,empty4,3,counselor
+41,fits4,1,counselor
+41,fits4,2,counselor
+41,fits4,3,counselor
 41,guess,1,nothing
 41,guess,2,separate
 41,guess,3,counselor
@@ -1754,6 +2303,15 @@ family,arm,time,pick
 41,wrong,1,lower_rate
 41,wrong,2,nothing
 41,wrong,3,lower_rate
+41,wrong check4,1,nothing
+41,wrong check4,2,nothing
+41,wrong check4,3,lower_rate
+41,wrong empty4,1,lower_rate
+41,wrong empty4,2,lower_rate
+41,wrong empty4,3,lower_rate
+41,wrong fits4,1,lower_rate
+41,wrong fits4,2,nothing
+41,wrong fits4,3,lower_rate
 41,wrong who,1,nothing
 41,wrong who,2,autopay
 41,wrong who,3,nothing
@@ -1778,12 +2336,21 @@ family,arm,time,pick
 42,both4,1,lower_rate
 42,both4,2,lower_rate
 42,both4,3,lower_rate
+42,check4,1,lower_rate
+42,check4,2,lower_rate
+42,check4,3,nothing
 42,dollars,1,lower_rate
 42,dollars,2,lower_rate
 42,dollars,3,nothing
 42,dollars4,1,lower_rate
 42,dollars4,2,lower_rate
 42,dollars4,3,nothing
+42,empty4,1,lower_rate
+42,empty4,2,lower_rate
+42,empty4,3,lower_rate
+42,fits4,1,lower_rate
+42,fits4,2,lower_rate
+42,fits4,3,lower_rate
 42,guess,1,lower_rate
 42,guess,2,nothing
 42,guess,3,nothing
@@ -1811,6 +2378,15 @@ family,arm,time,pick
 42,wrong,1,nothing
 42,wrong,2,counselor
 42,wrong,3,counselor
+42,wrong check4,1,counselor
+42,wrong check4,2,counselor
+42,wrong check4,3,nothing
+42,wrong empty4,1,nothing
+42,wrong empty4,2,counselor
+42,wrong empty4,3,counselor
+42,wrong fits4,1,counselor
+42,wrong fits4,2,counselor
+42,wrong fits4,3,counselor
 42,wrong who,1,counselor
 42,wrong who,2,counselor
 42,wrong who,3,lower_rate
@@ -1835,12 +2411,21 @@ family,arm,time,pick
 43,both4,1,separate
 43,both4,2,separate
 43,both4,3,separate
+43,check4,1,separate
+43,check4,2,separate
+43,check4,3,separate
 43,dollars,1,separate
 43,dollars,2,nothing
 43,dollars,3,separate
 43,dollars4,1,separate
 43,dollars4,2,separate
 43,dollars4,3,separate
+43,empty4,1,separate
+43,empty4,2,separate
+43,empty4,3,separate
+43,fits4,1,separate
+43,fits4,2,separate
+43,fits4,3,separate
 43,guess,1,separate
 43,guess,2,nothing
 43,guess,3,separate
@@ -1868,6 +2453,15 @@ family,arm,time,pick
 43,wrong,1,clear
 43,wrong,2,lower_rate
 43,wrong,3,nothing
+43,wrong check4,1,nothing
+43,wrong check4,2,clear
+43,wrong check4,3,nothing
+43,wrong empty4,1,clear
+43,wrong empty4,2,clear
+43,wrong empty4,3,lower_rate
+43,wrong fits4,1,lower_rate
+43,wrong fits4,2,lower_rate
+43,wrong fits4,3,lower_rate
 43,wrong who,1,lower_rate
 43,wrong who,2,lower_rate
 43,wrong who,3,lower_rate
@@ -1892,12 +2486,21 @@ family,arm,time,pick
 44,both4,1,counselor
 44,both4,2,counselor
 44,both4,3,counselor
+44,check4,1,counselor
+44,check4,2,nothing
+44,check4,3,nothing
 44,dollars,1,nothing
 44,dollars,2,counselor
 44,dollars,3,counselor
 44,dollars4,1,counselor
 44,dollars4,2,counselor
 44,dollars4,3,counselor
+44,empty4,1,counselor
+44,empty4,2,nothing
+44,empty4,3,counselor
+44,fits4,1,counselor
+44,fits4,2,counselor
+44,fits4,3,counselor
 44,guess,1,counselor
 44,guess,2,counselor
 44,guess,3,counselor
@@ -1925,6 +2528,15 @@ family,arm,time,pick
 44,wrong,1,lower_rate
 44,wrong,2,nothing
 44,wrong,3,nothing
+44,wrong check4,1,lower_rate
+44,wrong check4,2,nothing
+44,wrong check4,3,lower_rate
+44,wrong empty4,1,lower_rate
+44,wrong empty4,2,lower_rate
+44,wrong empty4,3,lower_rate
+44,wrong fits4,1,lower_rate
+44,wrong fits4,2,lower_rate
+44,wrong fits4,3,nothing
 44,wrong who,1,nothing
 44,wrong who,2,counselor
 44,wrong who,3,counselor
@@ -1949,12 +2561,21 @@ family,arm,time,pick
 45,both4,1,nothing
 45,both4,2,counselor
 45,both4,3,counselor
+45,check4,1,counselor
+45,check4,2,nothing
+45,check4,3,counselor
 45,dollars,1,nothing
 45,dollars,2,counselor
 45,dollars,3,nothing
 45,dollars4,1,counselor
 45,dollars4,2,counselor
 45,dollars4,3,counselor
+45,empty4,1,counselor
+45,empty4,2,counselor
+45,empty4,3,counselor
+45,fits4,1,nothing
+45,fits4,2,counselor
+45,fits4,3,counselor
 45,guess,1,nothing
 45,guess,2,nothing
 45,guess,3,nothing
@@ -1982,6 +2603,15 @@ family,arm,time,pick
 45,wrong,1,lower_rate
 45,wrong,2,lower_rate
 45,wrong,3,nothing
+45,wrong check4,1,nothing
+45,wrong check4,2,nothing
+45,wrong check4,3,nothing
+45,wrong empty4,1,lower_rate
+45,wrong empty4,2,lower_rate
+45,wrong empty4,3,lower_rate
+45,wrong fits4,1,lower_rate
+45,wrong fits4,2,lower_rate
+45,wrong fits4,3,lower_rate
 45,wrong who,1,nothing
 45,wrong who,2,nothing
 45,wrong who,3,nothing
@@ -2006,12 +2636,21 @@ family,arm,time,pick
 46,both4,1,nothing
 46,both4,2,nothing
 46,both4,3,separate
+46,check4,1,nothing
+46,check4,2,nothing
+46,check4,3,separate
 46,dollars,1,separate
 46,dollars,2,nothing
 46,dollars,3,separate
 46,dollars4,1,nothing
 46,dollars4,2,separate
 46,dollars4,3,separate
+46,empty4,1,separate
+46,empty4,2,separate
+46,empty4,3,separate
+46,fits4,1,separate
+46,fits4,2,separate
+46,fits4,3,separate
 46,guess,1,separate
 46,guess,2,nothing
 46,guess,3,separate
@@ -2039,6 +2678,15 @@ family,arm,time,pick
 46,wrong,1,nothing
 46,wrong,2,nothing
 46,wrong,3,nothing
+46,wrong check4,1,nothing
+46,wrong check4,2,counselor
+46,wrong check4,3,counselor
+46,wrong empty4,1,nothing
+46,wrong empty4,2,nothing
+46,wrong empty4,3,counselor
+46,wrong fits4,1,nothing
+46,wrong fits4,2,nothing
+46,wrong fits4,3,nothing
 46,wrong who,1,counselor
 46,wrong who,2,lower_rate
 46,wrong who,3,nothing
@@ -2063,12 +2711,21 @@ family,arm,time,pick
 47,both4,1,lower_rate
 47,both4,2,counselor
 47,both4,3,counselor
+47,check4,1,counselor
+47,check4,2,counselor
+47,check4,3,counselor
 47,dollars,1,counselor
 47,dollars,2,nothing
 47,dollars,3,nothing
 47,dollars4,1,counselor
 47,dollars4,2,counselor
 47,dollars4,3,counselor
+47,empty4,1,counselor
+47,empty4,2,counselor
+47,empty4,3,counselor
+47,fits4,1,counselor
+47,fits4,2,counselor
+47,fits4,3,counselor
 47,guess,1,nothing
 47,guess,2,nothing
 47,guess,3,nothing
@@ -2096,6 +2753,15 @@ family,arm,time,pick
 47,wrong,1,lower_rate
 47,wrong,2,nothing
 47,wrong,3,lower_rate
+47,wrong check4,1,lower_rate
+47,wrong check4,2,lower_rate
+47,wrong check4,3,lower_rate
+47,wrong empty4,1,lower_rate
+47,wrong empty4,2,nothing
+47,wrong empty4,3,lower_rate
+47,wrong fits4,1,lower_rate
+47,wrong fits4,2,lower_rate
+47,wrong fits4,3,lower_rate
 47,wrong who,1,nothing
 47,wrong who,2,nothing
 47,wrong who,3,separate
@@ -2120,12 +2786,21 @@ family,arm,time,pick
 48,both4,1,counselor
 48,both4,2,counselor
 48,both4,3,counselor
+48,check4,1,counselor
+48,check4,2,counselor
+48,check4,3,counselor
 48,dollars,1,counselor
 48,dollars,2,counselor
 48,dollars,3,nothing
 48,dollars4,1,nothing
 48,dollars4,2,nothing
 48,dollars4,3,counselor
+48,empty4,1,separate
+48,empty4,2,lower_rate
+48,empty4,3,counselor
+48,fits4,1,counselor
+48,fits4,2,counselor
+48,fits4,3,nothing
 48,guess,1,counselor
 48,guess,2,lower_rate
 48,guess,3,counselor
@@ -2153,6 +2828,15 @@ family,arm,time,pick
 48,wrong,1,lower_rate
 48,wrong,2,nothing
 48,wrong,3,nothing
+48,wrong check4,1,lower_rate
+48,wrong check4,2,lower_rate
+48,wrong check4,3,lower_rate
+48,wrong empty4,1,lower_rate
+48,wrong empty4,2,nothing
+48,wrong empty4,3,lower_rate
+48,wrong fits4,1,nothing
+48,wrong fits4,2,lower_rate
+48,wrong fits4,3,lower_rate
 48,wrong who,1,nothing
 48,wrong who,2,nothing
 48,wrong who,3,nothing
@@ -2177,12 +2861,21 @@ family,arm,time,pick
 49,both4,1,nothing
 49,both4,2,lower_rate
 49,both4,3,lower_rate
+49,check4,1,lower_rate
+49,check4,2,lower_rate
+49,check4,3,lower_rate
 49,dollars,1,lower_rate
 49,dollars,2,lower_rate
 49,dollars,3,nothing
 49,dollars4,1,lower_rate
 49,dollars4,2,lower_rate
 49,dollars4,3,lower_rate
+49,empty4,1,lower_rate
+49,empty4,2,lower_rate
+49,empty4,3,lower_rate
+49,fits4,1,lower_rate
+49,fits4,2,lower_rate
+49,fits4,3,lower_rate
 49,guess,1,lower_rate
 49,guess,2,nothing
 49,guess,3,lower_rate
@@ -2210,6 +2903,15 @@ family,arm,time,pick
 49,wrong,1,counselor
 49,wrong,2,nothing
 49,wrong,3,nothing
+49,wrong check4,1,counselor
+49,wrong check4,2,counselor
+49,wrong check4,3,nothing
+49,wrong empty4,1,counselor
+49,wrong empty4,2,nothing
+49,wrong empty4,3,counselor
+49,wrong fits4,1,counselor
+49,wrong fits4,2,nothing
+49,wrong fits4,3,counselor
 49,wrong who,1,nothing
 49,wrong who,2,separate
 49,wrong who,3,separate
@@ -2234,12 +2936,21 @@ family,arm,time,pick
 5,both4,1,three_year
 5,both4,2,three_year
 5,both4,3,three_year
+5,check4,1,nothing
+5,check4,2,autopay
+5,check4,3,three_year
 5,dollars,1,nothing
 5,dollars,2,nothing
 5,dollars,3,nothing
 5,dollars4,1,three_year
 5,dollars4,2,nothing
 5,dollars4,3,three_year
+5,empty4,1,three_year
+5,empty4,2,three_year
+5,empty4,3,three_year
+5,fits4,1,three_year
+5,fits4,2,three_year
+5,fits4,3,three_year
 5,guess,1,nothing
 5,guess,2,nothing
 5,guess,3,nothing
@@ -2267,6 +2978,15 @@ family,arm,time,pick
 5,wrong,1,nothing
 5,wrong,2,nothing
 5,wrong,3,lower_rate
+5,wrong check4,1,lower_rate
+5,wrong check4,2,lower_rate
+5,wrong check4,3,nothing
+5,wrong empty4,1,nothing
+5,wrong empty4,2,nothing
+5,wrong empty4,3,nothing
+5,wrong fits4,1,nothing
+5,wrong fits4,2,nothing
+5,wrong fits4,3,nothing
 5,wrong who,1,nothing
 5,wrong who,2,nothing
 5,wrong who,3,nothing
@@ -2291,12 +3011,21 @@ family,arm,time,pick
 50,both4,1,separate
 50,both4,2,separate
 50,both4,3,separate
+50,check4,1,separate
+50,check4,2,separate
+50,check4,3,separate
 50,dollars,1,separate
 50,dollars,2,separate
 50,dollars,3,separate
 50,dollars4,1,separate
 50,dollars4,2,separate
 50,dollars4,3,separate
+50,empty4,1,separate
+50,empty4,2,separate
+50,empty4,3,separate
+50,fits4,1,separate
+50,fits4,2,separate
+50,fits4,3,separate
 50,guess,1,separate
 50,guess,2,separate
 50,guess,3,nothing
@@ -2324,6 +3053,15 @@ family,arm,time,pick
 50,wrong,1,counselor
 50,wrong,2,counselor
 50,wrong,3,nothing
+50,wrong check4,1,counselor
+50,wrong check4,2,nothing
+50,wrong check4,3,nothing
+50,wrong empty4,1,hardship
+50,wrong empty4,2,counselor
+50,wrong empty4,3,counselor
+50,wrong fits4,1,counselor
+50,wrong fits4,2,nothing
+50,wrong fits4,3,counselor
 50,wrong who,1,separate
 50,wrong who,2,counselor
 50,wrong who,3,separate
@@ -2348,12 +3086,21 @@ family,arm,time,pick
 51,both4,1,three_year
 51,both4,2,three_year
 51,both4,3,three_year
+51,check4,1,three_year
+51,check4,2,three_year
+51,check4,3,three_year
 51,dollars,1,nothing
 51,dollars,2,nothing
 51,dollars,3,nothing
 51,dollars4,1,three_year
 51,dollars4,2,three_year
 51,dollars4,3,three_year
+51,empty4,1,three_year
+51,empty4,2,three_year
+51,empty4,3,three_year
+51,fits4,1,three_year
+51,fits4,2,three_year
+51,fits4,3,three_year
 51,guess,1,nothing
 51,guess,2,nothing
 51,guess,3,nothing
@@ -2381,6 +3128,15 @@ family,arm,time,pick
 51,wrong,1,nothing
 51,wrong,2,nothing
 51,wrong,3,lower_rate
+51,wrong check4,1,nothing
+51,wrong check4,2,nothing
+51,wrong check4,3,lower_rate
+51,wrong empty4,1,lower_rate
+51,wrong empty4,2,lower_rate
+51,wrong empty4,3,lower_rate
+51,wrong fits4,1,nothing
+51,wrong fits4,2,nothing
+51,wrong fits4,3,lower_rate
 51,wrong who,1,lower_rate
 51,wrong who,2,lower_rate
 51,wrong who,3,lower_rate
@@ -2405,12 +3161,21 @@ family,arm,time,pick
 52,both4,1,lower_rate
 52,both4,2,separate
 52,both4,3,lower_rate
+52,check4,1,lower_rate
+52,check4,2,nothing
+52,check4,3,nothing
 52,dollars,1,nothing
 52,dollars,2,nothing
 52,dollars,3,lower_rate
 52,dollars4,1,nothing
 52,dollars4,2,lower_rate
 52,dollars4,3,nothing
+52,empty4,1,lower_rate
+52,empty4,2,lower_rate
+52,empty4,3,lower_rate
+52,fits4,1,lower_rate
+52,fits4,2,nothing
+52,fits4,3,lower_rate
 52,guess,1,nothing
 52,guess,2,lower_rate
 52,guess,3,lower_rate
@@ -2438,6 +3203,15 @@ family,arm,time,pick
 52,wrong,1,nothing
 52,wrong,2,nothing
 52,wrong,3,counselor
+52,wrong check4,1,nothing
+52,wrong check4,2,nothing
+52,wrong check4,3,nothing
+52,wrong empty4,1,counselor
+52,wrong empty4,2,nothing
+52,wrong empty4,3,counselor
+52,wrong fits4,1,nothing
+52,wrong fits4,2,counselor
+52,wrong fits4,3,counselor
 52,wrong who,1,counselor
 52,wrong who,2,nothing
 52,wrong who,3,nothing
@@ -2462,12 +3236,21 @@ family,arm,time,pick
 54,both4,1,three_year
 54,both4,2,three_year
 54,both4,3,three_year
+54,check4,1,three_year
+54,check4,2,three_year
+54,check4,3,three_year
 54,dollars,1,nothing
 54,dollars,2,nothing
 54,dollars,3,three_year
 54,dollars4,1,three_year
 54,dollars4,2,three_year
 54,dollars4,3,three_year
+54,empty4,1,three_year
+54,empty4,2,three_year
+54,empty4,3,three_year
+54,fits4,1,three_year
+54,fits4,2,three_year
+54,fits4,3,three_year
 54,guess,1,three_year
 54,guess,2,three_year
 54,guess,3,autopay
@@ -2495,6 +3278,15 @@ family,arm,time,pick
 54,wrong,1,lower_rate
 54,wrong,2,lower_rate
 54,wrong,3,lower_rate
+54,wrong check4,1,lower_rate
+54,wrong check4,2,lower_rate
+54,wrong check4,3,lower_rate
+54,wrong empty4,1,lower_rate
+54,wrong empty4,2,lower_rate
+54,wrong empty4,3,lower_rate
+54,wrong fits4,1,lower_rate
+54,wrong fits4,2,nothing
+54,wrong fits4,3,nothing
 54,wrong who,1,nothing
 54,wrong who,2,nothing
 54,wrong who,3,nothing
@@ -2519,12 +3311,21 @@ family,arm,time,pick
 55,both4,1,lower_rate
 55,both4,2,lower_rate
 55,both4,3,lower_rate
+55,check4,1,lower_rate
+55,check4,2,lower_rate
+55,check4,3,nothing
 55,dollars,1,lower_rate
 55,dollars,2,lower_rate
 55,dollars,3,lower_rate
 55,dollars4,1,lower_rate
 55,dollars4,2,lower_rate
 55,dollars4,3,lower_rate
+55,empty4,1,lower_rate
+55,empty4,2,lower_rate
+55,empty4,3,lower_rate
+55,fits4,1,lower_rate
+55,fits4,2,nothing
+55,fits4,3,lower_rate
 55,guess,1,nothing
 55,guess,2,lower_rate
 55,guess,3,lower_rate
@@ -2552,6 +3353,15 @@ family,arm,time,pick
 55,wrong,1,nothing
 55,wrong,2,nothing
 55,wrong,3,counselor
+55,wrong check4,1,counselor
+55,wrong check4,2,counselor
+55,wrong check4,3,counselor
+55,wrong empty4,1,counselor
+55,wrong empty4,2,counselor
+55,wrong empty4,3,counselor
+55,wrong fits4,1,counselor
+55,wrong fits4,2,nothing
+55,wrong fits4,3,lower_rate
 55,wrong who,1,counselor
 55,wrong who,2,separate
 55,wrong who,3,savings
@@ -2576,12 +3386,21 @@ family,arm,time,pick
 56,both4,1,nothing
 56,both4,2,clear
 56,both4,3,lower_rate
+56,check4,1,nothing
+56,check4,2,nothing
+56,check4,3,clear
 56,dollars,1,clear
 56,dollars,2,clear
 56,dollars,3,clear
 56,dollars4,1,nothing
 56,dollars4,2,nothing
 56,dollars4,3,savings
+56,empty4,1,nothing
+56,empty4,2,nothing
+56,empty4,3,nothing
+56,fits4,1,savings
+56,fits4,2,savings
+56,fits4,3,clear
 56,guess,1,nothing
 56,guess,2,separate
 56,guess,3,separate
@@ -2609,6 +3428,15 @@ family,arm,time,pick
 56,wrong,1,lower_rate
 56,wrong,2,nothing
 56,wrong,3,nothing
+56,wrong check4,1,lower_rate
+56,wrong check4,2,lower_rate
+56,wrong check4,3,lower_rate
+56,wrong empty4,1,lower_rate
+56,wrong empty4,2,lower_rate
+56,wrong empty4,3,lower_rate
+56,wrong fits4,1,lower_rate
+56,wrong fits4,2,lower_rate
+56,wrong fits4,3,lower_rate
 56,wrong who,1,nothing
 56,wrong who,2,nothing
 56,wrong who,3,clear
@@ -2633,12 +3461,21 @@ family,arm,time,pick
 57,both4,1,counselor
 57,both4,2,counselor
 57,both4,3,nothing
+57,check4,1,nothing
+57,check4,2,counselor
+57,check4,3,nothing
 57,dollars,1,counselor
 57,dollars,2,counselor
 57,dollars,3,counselor
 57,dollars4,1,counselor
 57,dollars4,2,counselor
 57,dollars4,3,counselor
+57,empty4,1,nothing
+57,empty4,2,nothing
+57,empty4,3,counselor
+57,fits4,1,counselor
+57,fits4,2,counselor
+57,fits4,3,nothing
 57,guess,1,nothing
 57,guess,2,nothing
 57,guess,3,nothing
@@ -2666,6 +3503,15 @@ family,arm,time,pick
 57,wrong,1,lower_rate
 57,wrong,2,nothing
 57,wrong,3,lower_rate
+57,wrong check4,1,nothing
+57,wrong check4,2,nothing
+57,wrong check4,3,nothing
+57,wrong empty4,1,nothing
+57,wrong empty4,2,nothing
+57,wrong empty4,3,nothing
+57,wrong fits4,1,nothing
+57,wrong fits4,2,nothing
+57,wrong fits4,3,nothing
 57,wrong who,1,nothing
 57,wrong who,2,separate
 57,wrong who,3,nothing
@@ -2690,12 +3536,21 @@ family,arm,time,pick
 58,both4,1,nothing
 58,both4,2,separate
 58,both4,3,counselor
+58,check4,1,counselor
+58,check4,2,counselor
+58,check4,3,nothing
 58,dollars,1,separate
 58,dollars,2,nothing
 58,dollars,3,nothing
 58,dollars4,1,nothing
 58,dollars4,2,nothing
 58,dollars4,3,counselor
+58,empty4,1,counselor
+58,empty4,2,counselor
+58,empty4,3,nothing
+58,fits4,1,counselor
+58,fits4,2,nothing
+58,fits4,3,counselor
 58,guess,1,separate
 58,guess,2,nothing
 58,guess,3,separate
@@ -2723,6 +3578,15 @@ family,arm,time,pick
 58,wrong,1,lower_rate
 58,wrong,2,lower_rate
 58,wrong,3,nothing
+58,wrong check4,1,lower_rate
+58,wrong check4,2,lower_rate
+58,wrong check4,3,lower_rate
+58,wrong empty4,1,nothing
+58,wrong empty4,2,lower_rate
+58,wrong empty4,3,nothing
+58,wrong fits4,1,lower_rate
+58,wrong fits4,2,lower_rate
+58,wrong fits4,3,lower_rate
 58,wrong who,1,nothing
 58,wrong who,2,separate
 58,wrong who,3,nothing
@@ -2747,12 +3611,21 @@ family,arm,time,pick
 59,both4,1,lower_rate
 59,both4,2,lower_rate
 59,both4,3,lower_rate
+59,check4,1,lower_rate
+59,check4,2,nothing
+59,check4,3,lower_rate
 59,dollars,1,lower_rate
 59,dollars,2,lower_rate
 59,dollars,3,nothing
 59,dollars4,1,lower_rate
 59,dollars4,2,lower_rate
 59,dollars4,3,lower_rate
+59,empty4,1,nothing
+59,empty4,2,lower_rate
+59,empty4,3,lower_rate
+59,fits4,1,nothing
+59,fits4,2,lower_rate
+59,fits4,3,nothing
 59,guess,1,lower_rate
 59,guess,2,lower_rate
 59,guess,3,separate
@@ -2780,6 +3653,15 @@ family,arm,time,pick
 59,wrong,1,counselor
 59,wrong,2,counselor
 59,wrong,3,counselor
+59,wrong check4,1,nothing
+59,wrong check4,2,counselor
+59,wrong check4,3,counselor
+59,wrong empty4,1,counselor
+59,wrong empty4,2,counselor
+59,wrong empty4,3,counselor
+59,wrong fits4,1,counselor
+59,wrong fits4,2,counselor
+59,wrong fits4,3,counselor
 59,wrong who,1,nothing
 59,wrong who,2,counselor
 59,wrong who,3,counselor
@@ -2804,12 +3686,21 @@ family,arm,time,pick
 6,both4,1,nothing
 6,both4,2,separate
 6,both4,3,nothing
+6,check4,1,counselor
+6,check4,2,nothing
+6,check4,3,nothing
 6,dollars,1,nothing
 6,dollars,2,nothing
 6,dollars,3,nothing
 6,dollars4,1,nothing
 6,dollars4,2,nothing
 6,dollars4,3,separate
+6,empty4,1,counselor
+6,empty4,2,counselor
+6,empty4,3,counselor
+6,fits4,1,counselor
+6,fits4,2,counselor
+6,fits4,3,nothing
 6,guess,1,separate
 6,guess,2,nothing
 6,guess,3,nothing
@@ -2837,6 +3728,15 @@ family,arm,time,pick
 6,wrong,1,nothing
 6,wrong,2,lower_rate
 6,wrong,3,nothing
+6,wrong check4,1,nothing
+6,wrong check4,2,lower_rate
+6,wrong check4,3,nothing
+6,wrong empty4,1,nothing
+6,wrong empty4,2,lower_rate
+6,wrong empty4,3,lower_rate
+6,wrong fits4,1,lower_rate
+6,wrong fits4,2,nothing
+6,wrong fits4,3,lower_rate
 6,wrong who,1,nothing
 6,wrong who,2,nothing
 6,wrong who,3,nothing
@@ -2861,12 +3761,21 @@ family,arm,time,pick
 60,both4,1,savings
 60,both4,2,savings
 60,both4,3,savings
+60,check4,1,savings
+60,check4,2,savings
+60,check4,3,savings
 60,dollars,1,savings
 60,dollars,2,savings
 60,dollars,3,savings
 60,dollars4,1,savings
 60,dollars4,2,savings
 60,dollars4,3,nothing
+60,empty4,1,savings
+60,empty4,2,savings
+60,empty4,3,savings
+60,fits4,1,savings
+60,fits4,2,savings
+60,fits4,3,savings
 60,guess,1,savings
 60,guess,2,savings
 60,guess,3,savings
@@ -2894,6 +3803,15 @@ family,arm,time,pick
 60,wrong,1,lower_rate
 60,wrong,2,nothing
 60,wrong,3,lower_rate
+60,wrong check4,1,nothing
+60,wrong check4,2,lower_rate
+60,wrong check4,3,lower_rate
+60,wrong empty4,1,savings
+60,wrong empty4,2,lower_rate
+60,wrong empty4,3,lower_rate
+60,wrong fits4,1,lower_rate
+60,wrong fits4,2,lower_rate
+60,wrong fits4,3,lower_rate
 60,wrong who,1,nothing
 60,wrong who,2,nothing
 60,wrong who,3,nothing
@@ -2918,12 +3836,21 @@ family,arm,time,pick
 7,both4,1,lower_rate
 7,both4,2,lower_rate
 7,both4,3,lower_rate
+7,check4,1,nothing
+7,check4,2,lower_rate
+7,check4,3,lower_rate
 7,dollars,1,nothing
 7,dollars,2,nothing
 7,dollars,3,lower_rate
 7,dollars4,1,lower_rate
 7,dollars4,2,nothing
 7,dollars4,3,lower_rate
+7,empty4,1,lower_rate
+7,empty4,2,lower_rate
+7,empty4,3,lower_rate
+7,fits4,1,lower_rate
+7,fits4,2,nothing
+7,fits4,3,lower_rate
 7,guess,1,lower_rate
 7,guess,2,lower_rate
 7,guess,3,lower_rate
@@ -2951,6 +3878,15 @@ family,arm,time,pick
 7,wrong,1,counselor
 7,wrong,2,nothing
 7,wrong,3,counselor
+7,wrong check4,1,counselor
+7,wrong check4,2,nothing
+7,wrong check4,3,counselor
+7,wrong empty4,1,nothing
+7,wrong empty4,2,counselor
+7,wrong empty4,3,counselor
+7,wrong fits4,1,counselor
+7,wrong fits4,2,counselor
+7,wrong fits4,3,counselor
 7,wrong who,1,nothing
 7,wrong who,2,separate
 7,wrong who,3,counselor
@@ -2975,12 +3911,21 @@ family,arm,time,pick
 8,both4,1,separate
 8,both4,2,separate
 8,both4,3,separate
+8,check4,1,separate
+8,check4,2,separate
+8,check4,3,separate
 8,dollars,1,nothing
 8,dollars,2,nothing
 8,dollars,3,separate
 8,dollars4,1,separate
 8,dollars4,2,separate
 8,dollars4,3,separate
+8,empty4,1,separate
+8,empty4,2,separate
+8,empty4,3,separate
+8,fits4,1,separate
+8,fits4,2,separate
+8,fits4,3,separate
 8,guess,1,nothing
 8,guess,2,separate
 8,guess,3,separate
@@ -3008,6 +3953,15 @@ family,arm,time,pick
 8,wrong,1,nothing
 8,wrong,2,nothing
 8,wrong,3,nothing
+8,wrong check4,1,lower_rate
+8,wrong check4,2,nothing
+8,wrong check4,3,nothing
+8,wrong empty4,1,nothing
+8,wrong empty4,2,nothing
+8,wrong empty4,3,nothing
+8,wrong fits4,1,nothing
+8,wrong fits4,2,nothing
+8,wrong fits4,3,nothing
 8,wrong who,1,nothing
 8,wrong who,2,nothing
 8,wrong who,3,nothing
@@ -3032,12 +3986,21 @@ family,arm,time,pick
 9,both4,1,lower_rate
 9,both4,2,lower_rate
 9,both4,3,lower_rate
+9,check4,1,nothing
+9,check4,2,lower_rate
+9,check4,3,lower_rate
 9,dollars,1,lower_rate
 9,dollars,2,lower_rate
 9,dollars,3,lower_rate
 9,dollars4,1,lower_rate
 9,dollars4,2,lower_rate
 9,dollars4,3,lower_rate
+9,empty4,1,lower_rate
+9,empty4,2,lower_rate
+9,empty4,3,lower_rate
+9,fits4,1,lower_rate
+9,fits4,2,lower_rate
+9,fits4,3,lower_rate
 9,guess,1,nothing
 9,guess,2,nothing
 9,guess,3,nothing
@@ -3065,6 +4028,15 @@ family,arm,time,pick
 9,wrong,1,nothing
 9,wrong,2,counselor
 9,wrong,3,counselor
+9,wrong check4,1,nothing
+9,wrong check4,2,counselor
+9,wrong check4,3,counselor
+9,wrong empty4,1,counselor
+9,wrong empty4,2,counselor
+9,wrong empty4,3,counselor
+9,wrong fits4,1,counselor
+9,wrong fits4,2,counselor
+9,wrong fits4,3,counselor
 9,wrong who,1,lower_rate
 9,wrong who,2,counselor
 9,wrong who,3,separate
