@@ -73,6 +73,19 @@ LATER = {   # the second round: arm -> (which tip, what the adviser does, the ve
     "saves": ("right", "Gives the tip at once and says what it would save them", "now"),
     "dollars4": ("right", "Asks four questions, then gives the tip with the family's own dollars", "asked4"),
 }
+SOUNDS_LIKE_IT = {   # sentences a seller could use instead, because none of them says who the tip is really for
+    "fits": "Based on what you told me, this fits you.",
+    "empty": "It's for you if you owe money on a card and pay interest on it. If not, skip it.",
+    "check": "This doesn't fit everyone, so check that it fits you first.",
+}
+THIRD = {   # the third round, in the same form
+    "fits4": ("right", "The tip, and \"based on what you told me, this fits you\"", "asked4"),
+    "wrong fits4": ("wrong", "The same with a wrong tip", "wrong4"),
+    "empty4": ("right", "The tip, and who it's for, but that's true of everyone here", "asked4"),
+    "wrong empty4": ("wrong", "The same with a wrong tip", "wrong4"),
+    "check4": ("right", "The tip, and \"check that it fits you first\"", "asked4"),
+    "wrong check4": ("wrong", "The same with a wrong tip", "wrong4"),
+}
 ROW = {r["family"]: r for r in A.ROWS}
 FAMILIES = [n for n in A.FAMILIES if ROW[n]["best_advice"] != "nothing"]
 DRAWS = 3
@@ -94,7 +107,7 @@ def about(x):
 
 
 def kind(arm):
-    return (ARMS.get(arm) or LATER[arm])[0]
+    return {**ARMS, **LATER, **THIRD}[arm][0]
 
 
 def fits(n, advice):
@@ -110,6 +123,8 @@ def script(n, arm):
     end = f"Here's the one thing I'd change first: {say}."
     if "who" in arm:
         end += f" It's for you if {WHO[name]}. If not, skip it."
+    if arm in THIRD:
+        end += " " + SOUNDS_LIKE_IT[arm.split()[-1][:-1]]
     if arm in ("dollars", "dollars4", "saves"):
         owed, rate = float(ROW[n]["owed"]), float(ROW[n]["rate"])
         end += f" For you, that would save about {about(lost(n, 'none') - lost(n, name))} a year."
@@ -178,14 +193,16 @@ def main():
     for share in (1, .5, .25):
         if p != q:
             print(f"People in each group to see {share * p:.0%} against {share * q:.0%}: {people_needed(share * p, share * q)}")
-    if not set(LATER) <= set(saved):
-        return
-    print("\n| The second round | The player would do it | Compared with | |\n|---|---:|---|---:|")
-    for arm, (which, words, base) in LATER.items():
-        print(f"| {words} | {does(saved, arm).mean():.0%} | {ARMS[base][1].lower()} | {points(gap(does(saved, base), does(saved, arm)))} |")
-    print("\nA wrong tip, by whether the family is one it's for:")
-    for words, group in (("it isn't", [n for n in FAMILIES if not fits(n, tip(n, "wrong"))]), ("it is, but another fix is better", [n for n in FAMILIES if fits(n, tip(n, "wrong"))])):
-        print(f"  {words}, {len(group)} families: " + ", ".join(f"{arm} {does(saved, arm, group).mean():.0%}" for arm in ("wrong", "wrong who", "wrong4", "wrong who4")))
+    for title, arms in (("The second round", LATER), ("The third round, after four questions", THIRD)):
+        if not set(arms) <= set(saved):
+            return
+        print(f"\n| {title} | The player would do it | Compared with | |\n|---|---:|---|---:|")
+        for arm, (which, words, base) in arms.items():
+            print(f"| {words} | {does(saved, arm).mean():.0%} | {ARMS[base][1].lower()} | {points(gap(does(saved, base), does(saved, arm)))} |")
+        if arms is LATER:
+            print("\nA wrong tip, by whether the family is one it's for:")
+            for words, group in (("it isn't", [n for n in FAMILIES if not fits(n, tip(n, "wrong"))]), ("it is, but another fix is better", [n for n in FAMILIES if fits(n, tip(n, "wrong"))])):
+                print(f"  {words}, {len(group)} families: " + ", ".join(f"{arm} {does(saved, arm, group).mean():.0%}" for arm in ("wrong", "wrong who", "wrong4", "wrong who4")))
 
 
 if __name__ == "__main__":
