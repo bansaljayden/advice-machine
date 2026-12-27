@@ -49,6 +49,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
 - [x] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? Not much. A normal chat gets a little better (14% and 6% less lost). With the card record it gets worse. The sentence is only as good as what the assistant knows about who a fix is for. Done (see the log).
 - [ ] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? The rules are in the log.
+- [ ] tt. nn says people don't act on advice they've only just heard, and that changed all our numbers. It rests on the same small model. Does a bigger one say so too? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1909,3 +1910,21 @@ What the average family loses a year by its own picks, without the biggest loss.
 4. Saying who the tip is for takes at least 20 points off the wrong tip and less than 10 off the right one.
 
 **What it can't show.** Three AI models can share a habit that people don't have.
+
+### 2026-12-26. Rules for tt, written before any of it ran
+
+**Why.** nn changed our main numbers: the path goes from $242 to between $396 and $499 a year, because the player rarely acts on a first message. That's one small model's habit, so it needs the same check as ss. 1b's answers for ss were in when we wrote this. There it acts on a right tip given at once a bit more often than the small model (70% against 64%), and says yes to a wrong tip after four questions less often (39% against 80%).
+
+**The test.** 1b reads the family chats in the small model's place. After every message it gets the same fact sheet and the same question: which one change would you make if you stopped here? The path and the normal chat for all sixty families, and the card record for the first thirty, with 1a and 1b as the assistant: 300 chats, 1,781 answers. The person's messages in the chats are still the small model's.
+
+**What counts.** As in nn: how often it would do something the assistant has said by then, what the path loses with those chances, and what families lose by its picks (without the biggest loss in each group).
+
+**Predictions.**
+
+1. After the path's first message, 1b would do something the assistant said in 40% of the chats or fewer. The small model did in 12%.
+2. After the fifth message it's at least 75%. The small model did in 84%.
+3. With 1b's chances, the path loses at least $50 a year more than the $242 it loses if everyone acts at once. One tip for everyone, said once, still loses more than twice as much as the path.
+4. By 1b's picks, the path loses less than half of what a normal chat loses, with both assistants.
+5. With the card record, a larger share of its first picks is right than for the small model (13 of 43).
+
+**What it can't show.** 1b is also one of the two assistants and one of the two graders. It isn't told whose chat it reads. And it's still an AI and not a person.
