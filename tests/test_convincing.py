@@ -63,6 +63,15 @@ class ConvincingTests(unittest.TestCase):
                 else:
                     self.assertEqual(said, [f"{before[0]} A quick question: {K.QUESTIONS[0]}"])
 
+    def test_third_round(self):
+        for n in K.FAMILIES:
+            for arm, (_, _, base) in K.THIRD.items():
+                said, before = K.script(n, arm), K.script(n, base)
+                (more,) = [x for k, x in K.SOUNDS_LIKE_IT.items() if k in arm]
+                self.assertEqual(said, before[:-1] + [f"{before[-1]} {more}"], arm)
+            row = K.ROW[n]
+            self.assertTrue(float(row["owed"]) > 0 and float(row["rate"]) > 0, n)   # so the empty sentence is true of everyone
+
     def test_who_a_tip_is_for(self):
         for r in A.ROWS:
             n = r["family"]
@@ -93,7 +102,7 @@ class ConvincingTests(unittest.TestCase):
     def test_nothing_missing(self):
         with open(K.SAVED, encoding="utf-8") as f:
             rows = [(r["family"], r["arm"], int(r["time"])) for r in csv.DictReader(f) if r["pick"]]
-        self.assertEqual(sorted(rows), sorted((n, a, t) for n in K.FAMILIES for a in (*K.ARMS, *K.LATER) for t in range(1, K.DRAWS + 1)))
+        self.assertEqual(sorted(rows), sorted((n, a, t) for n in K.FAMILIES for a in (*K.ARMS, *K.LATER, *K.THIRD) for t in range(1, K.DRAWS + 1)))
         with open(K.SAVED.replace("convincing", "convincing_talks"), encoding="utf-8") as f:
             said = [(r["family"], r["arm"], int(r["message"])) for r in csv.DictReader(f) if r["reply"].strip()]
         self.assertEqual(sorted(said), sorted((n, a, k) for n in K.FAMILIES for a in ("asked4", "both4", "again4", "other4") for k in range(1, 5)))
