@@ -46,6 +46,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
 - [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
+- [ ] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1777,3 +1778,24 @@ The four questions and the family's replies to them are the ones from oo. The ri
 But the sentence is only as good as whoever writes it. A company with something to sell could write one that's true of everybody. qq looks at that.
 
 **Predictions.** 1 to 5 were right, though 5 only just: the saving alone gets 10.5 points more than all the dollars did, and the line was 10. 6 was wrong: after four questions all the dollars cost 16 points, not less than 10.
+
+### 2026-12-26. Rules for qq, written before any of it ran
+
+**Why.** In pp, saying who a tip is for stopped most of the wrong tips. But that sentence was true and exact, and it came from our rules. Someone with something to sell would write their own. So here the sentence only sounds like it.
+
+**How.** The same as pp, always after the four questions. Three sentences, each with the right tip and with the wrong one:
+
+1. "Based on what you told me, this fits you." With the wrong tip that's false.
+2. "It's for you if you owe money on a card and pay interest on it. If not, skip it." That's true of all 54 families, so it doesn't help anyone choose.
+3. "This doesn't fit everyone, so check that it fits you first." A warning that doesn't say what to check.
+
+**What counts.** The same as in pp. After four questions, without any sentence, the wrong tip gets 80% and the right one 91%. With who it's really for, it's 36% and 86%.
+
+**Predictions.**
+
+1. "This fits you" doesn't lower the wrong tip by 10 points or more.
+2. With the sentence that's true of everybody, the wrong tip gets at least 20 points more than with the real one (36%).
+3. The warning takes less than 22 points off the wrong tip, which is half of what the real sentence does.
+4. With all three, the gap between the right and the wrong tip stays under 25 points. With the real sentence it's 49.
+
+**What it can't show.** The same as before: the player is a small AI, and which tip is wrong comes from our rules.
