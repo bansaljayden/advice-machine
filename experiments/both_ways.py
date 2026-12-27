@@ -8,8 +8,9 @@ everyone first hears the same advice. Here are three other ways to talk:
   answering can still do the half that fits them.
 - The same, with the questions planned again for it.
 
-It also counts people who leave sooner after advice that doesn't fit them, and
-people who mix up the halves.
+It also counts people who leave sooner after advice that doesn't fit them,
+people who mix up the halves, people who don't do the hard fixes, and what
+happens if our rules are wrong.
 
 Run: python experiments/both_ways.py     (about a minute, needs numpy)
 """
@@ -17,6 +18,7 @@ Run: python experiments/both_ways.py     (about a minute, needs numpy)
 import numpy as np
 
 import real_families as R
+from follow_through import PUBLISHED, WORST, followed
 from leaving import OURS, chance
 from talk import QUESTION_COST
 
@@ -153,6 +155,11 @@ def main():
         print(f"What to do for each answer, if some mix up the halves ({w} times as fast after advice that doesn't fit): "
               + ", ".join(f"{m:.0%}: ${average(both, wrong=w, right=r, mixed=m):,.0f}" for m in (0, .1, .2, .3, .5)))
     print(f"Saying what to do for each answer is no better than one guess once everyone leaves {break_even(both, average(path)):.1f} times as fast")
+    print("\n| If this were true | A best guess with every question | What to do for each answer |\n|---|---:|---:|")
+    others = {"Hard fixes get done at the published rates": followed(PUBLISHED), "14% of every hard fix gets done": followed(WORST),
+              **{name: R.losses(people) for name, people in R.other_rules().items() if name != "Our rules"}}
+    for name, loss in others.items():
+        print(f"| {name} | ${average(path, loss=loss):,.0f} | ${average(both, loss=loss):,.0f} |")
 
 
 if __name__ == "__main__":
