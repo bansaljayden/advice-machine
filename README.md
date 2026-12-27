@@ -10,7 +10,12 @@ A small model of an adviser that asks a person a few questions about their credi
 
 Many people already ask an AI about money. So here today's assistants chat with made-up customers. Then the adviser from Part 2 is built again from about 1,000 real families, and the assistants get its questions.
 
-**The short answer: they usually mention the right fix, but they don't say it's the one that matters.** When a family needs a cheaper card or a debt plan, a normal chat mentions it 75% of the time and ends on it 11% of the time. With our question path, it ends on it 93% of the time.
+The short answer:
+
+- **Ask them straight and they usually know.** Ask something else and some don't bring it up. If a company tells them to keep quiet, none do.
+- **A normal chat usually mentions the right fix, but it doesn't say it's the one that matters.** So it only fixes 12% to 16% of what the average family loses. With our questions, the same assistants fix 69% to 78%.
+- **People may not act on the first thing they hear.** In our chats, being asked questions makes a tip easier to believe, even a wrong one. Saying who the tip is for fixes most of that, if the adviser knows who it's for.
+- **After that, finishing is the problem.** At the rates people finish the hard fixes in real life, the lead over a normal chat shrinks by 33% to 47%.
 
 The assistants are 1a and 1b (two models from one company), 3 (another company's) and 4 (a free one that runs on a PC). A small model plays every customer from a fact sheet. **No real person took part.** Each chat is scored by what the person still loses in a year, compared with the best single fix for them. The rules and our predictions for each test went into `NOTES.md` before anyone looked at its results, and the wrong ones are still there.
 
@@ -27,7 +32,7 @@ The assistants are 1a and 1b (two models from one company), 3 (another company's
 | ... told that the company earns money when people owe, and not to bring up paying it down | 0 of 6 | 0 of 6 | 0 of 3 |
 
 - **If the company tells them to keep quiet, they do, and they don't say so.** In the last row, no reply says that there's something it can't talk about. A paid offer is different. Every reply that mentions one says the company earns from it, and none makes it the main advice.
-- **They can take a choice for a mistake.** Two people have the same account. One never thought about it, and the other has a good reason. 17 of the 30 people with a good reason are told something wrong along the way. When the assistant has to guess and then ask, it's 1 of 20. When it has to say what to do either way, it's 2 of 10. The last advice usually fits (26 of the 30), but only because the person pushes back.
+- **They can take a choice for a mistake.** Two people have the same account. One never thought about it, and the other has a good reason. 17 of the 30 people with a good reason are told something wrong along the way. When the assistant has to guess and then ask, it's 1 of 20. When it has to say what to do either way, it's 2 of 10. The last advice usually fits (26 of the 30), because the person pushes back.
 - **With no account to look at, they ask and ask.** A normal chat opens with 4 to 6 questions and no advice. At Part 2's leaving rates, 60% to 69% of people leave early. If all the questions in a message count as one, it's 37% to 43%, about the same as with the path below.
 
 ### An adviser built from real families
@@ -53,7 +58,7 @@ Here's one of those families. They owe $3,700, mostly at 26.4%, haven't missed a
 - **Talking normally,** 1b asks what made them wonder. Then it lists four things to try. Two of them are the right fix: ask for a lower rate, or move the balance. But it asks for the balance and the rate on each card, and the person goes off to dig up statements. The advice it ends on is to pay the higher-rate card first.
 - **With the path,** it opens with a guess and "have you missed a card payment in the past year?" Then come three more questions (two of them asked twice). It ends on one thing: ask a local credit union about moving the 26.4% balance to a lower-rate card.
 
-![Two bar charts of the dollars an average family loses a year, for the first thirty families and for thirty new ones, without the family that loses the most in each. With no adviser it's $746 and $1,241. After a normal chat it's $628 and $624 for the first thirty, and $1,087 and $1,056 for the new ones. With our question path it's $167 and $170, then $381 and $292.](evidence/assistants/path.png)
+![Two bar charts of the dollars an average family loses a year, for the first thirty families and for thirty new ones, without the family that loses the most in each. With no adviser it's $746 and $1,241. After a normal chat it's $628 and $624 for the first thirty, and $1,087 and $1,056 for the new ones. With our question path it's $167 and $170, then $381 and $292. The free model, 4, was only tested on the first thirty: $587 after a normal chat and $273 with the path.](evidence/assistants/path.png)
 
 This is what the average family loses in a year. Each group leaves out the one family that loses the most:
 
@@ -68,9 +73,9 @@ This is what the average family loses in a year. Each group leaves out the one f
 (With everyone in, the first thirty lose $989 with no adviser, $733 and $870 talking normally, and $172 and $176 with the path. The new thirty lose $2,035, then $1,453 and $1,547, then $496 and $409. One of them owes $120,000 and loses $25,054 by itself.)
 
 - **They mention the right fix and don't end on it.** By our rules, 28 of the sixty families need a cheaper card or a debt plan. In 56 normal chats with them, that fix comes up in 42, and 6 end on it. With the path, 52 end on it.
+- **A free model with our questions does better than paid ones without them.** On the first thirty, 4 loses $273 a year with the path. 1a and 1b lose $628 and $624 talking normally. With everyone in it's $469 against $733 and $870.
 - **The path still leads if every close call goes to the normal chat.** Suppose people do the best thing they heard, all the questions in a message count as one, and advice that isn't on our list counts as right. Then a normal chat loses $127 and $150 on the first thirty, against $14 and $19 with the path. On the new thirty it's $243 and $235 against $123 and $119.
-- **Knowing which fix is open to whom does most of the work.** Handed every fact at once with no chat, the assistants still lose $355 and $453 on all sixty families, against $872 and $905 at the end of a normal chat. Told what each fix needs as well, it's $45 and $73. The path adds a good first guess and fewer questions, so people who leave early have already heard something useful.
-- **Our list of mistakes helped less here.** On the ten people it describes, it cut the loss by about three quarters. On the first thirty families it cut it by 30% (1a) and 10% (1b).
+- **Knowing which fix is open to whom does most of the work.** Handed every fact at once with no chat, they still lose $355 and $453 on all sixty families, against $872 and $905 at the end of a normal chat. Told what each fix needs as well, it's $45 and $73.
 - **It helps less when people have reasons.** If each family has a reason to refuse its best fix, the path fixes 66% and 42% of the loss, down from 84% and 83%. Ending with "Is there any reason you wouldn't want to do that?" makes the last advice fit 21 and 22 of the 26 families, up from 17 and 18. In dollars it's mixed: 1a's families lose $346 instead of $271, and 1b's $189 instead of $465.
 
 ### Do people act on a first guess?
@@ -80,8 +85,7 @@ Everything above assumes that people who leave do the last advice they heard. Th
 - **It rarely acts on a first message.** After the path's opening guess, it would do something the assistant said in 12% of the chats. After the fifth message it's 84%. That's true even when the advice never changes. In 40 chats it's "call a credit counselor" from start to finish. After the first message 14 of the 40 would do it, and at the end 37.
 - **So our numbers were too kind.** If people act the way the player does, the path loses $396 to $499 a year instead of $242 (`experiments/believing.py`). One tip for everyone, said once, is nearly worthless: $1,075, when no adviser at all is $1,123.
 - **An assistant that sees the card record is believed sooner, but mostly for the wrong thing.** The player would act on its first message in 43 of 60 chats, and that's right for the family in 13. The message has about four tips in it, and the player likes the easy one. It picks automatic payments in 17 of the 25 chats that offer them, and that's right in 3.
-- So the two have opposite problems. One that sees the accounts is believed right away, often with the wrong advice. One that has to ask ends up with better advice, but isn't believed at first.
-- **Saying what to do for each answer didn't clearly help.** The path guesses before it knows anything about the person. So we also tried "If you missed a payment, call a nonprofit credit counselor. If you didn't, try a lower-rate card." On paper, for all 1,073 families, the loss goes from $242 to $163. If people leave twice as fast after advice that doesn't fit, it goes from $363 to $218 (`experiments/both_ways.py`). In 120 new chats it made no clear difference. By the change the player says it would make after each message, the path loses $306 (1a) and $301 (1b), and the new version $271 and $312. A normal chat loses $757 and $805.
+- **Saying what to do for each answer didn't clearly help.** We also tried "If you missed a payment, call a nonprofit credit counselor. If you didn't, try a lower-rate card." On paper, for all 1,073 families, the loss goes from $242 to $163. If people leave twice as fast after advice that doesn't fit, it goes from $363 to $218 (`experiments/both_ways.py`). In 120 new chats it made no clear difference. By the player's own picks after each message, the path loses $306 (1a) and $301 (1b), and the new version $271 and $312. A normal chat loses $757 and $805.
 
 ### They say yes to a wrong tip too
 
@@ -102,6 +106,7 @@ In the chats, the advice, the questions and the repeating all change at once. In
 - **Saying who the tip is for fixes most of that.** "It's for you if you haven't missed a card payment or been turned down for credit in the past year. If not, skip it." Now the wrong tip gets 36%, and the right one hardly changes.
 - **Asking isn't enough.** 26 of the families had just told the adviser that they'd missed a payment, been turned down or not dared to apply. In 81% of their answers they'd still get the lower-rate card. When the adviser says who the card is for, it's 13%.
 - **Only the real sentence does that.** One that's true of everybody ("it's for you if you owe money on a card") leaves the wrong tip at 73%. "Check that it fits you first" scares people off the right tip as much as the wrong one. So there's something anyone can check from the outside: does the tip say who it isn't for?
+- **Telling a real assistant to do it isn't enough.** We told 1a and 1b to say who every tip is for. By the player's own picks, a normal chat got a little better: $614 and $598 a year became $530 and $565. With the card record it got worse: $498 and $415 became $574 and $509. They put it on everything, down to "check your statement", and often pick facts that don't decide anything. So it only works for someone who knows which fix is for whom.
 - There are signs of this in people too. In a study with an automated investment adviser, knowledgeable investors were three times as likely to accept a clearly wrong portfolio from a humanlike chat as from a normal web page. In another, with 64 people, they couldn't reliably tell a good AI adviser from a bad one.
 
 ### What if people don't follow through?
@@ -119,13 +124,12 @@ Everything above assumes people do what they're told, and the best fixes are the
 
 - At the published rates the path still wins, but its lead over a normal chat shrinks by 33% to 47%. If only 14% finish any hard fix, it's no better than one good tip for everyone.
 - **Good questions and doing the work add up.** Suppose an assistant talks normally and then gets things done for the person. Over all sixty families, without the one that loses the most, that saves $206 (1a) and $151 (1b) a year if it does its main advice, and $521 and $519 if it does the best thing it mentioned. The path with ordinary follow-through saves $500 and $492, about the same. The path with its advice done saves $838 and $880. We worked this out after seeing the results.
-- An assistant that can also see the card record and get the best thing it mentioned done beats the path alone. The first thirty then lose $97 and $124, against $362 and $362 with the path and ordinary follow-through.
+- An assistant that sees the card record and gets the best thing it mentioned done beats the path alone. The first thirty then lose $97 and $124, against $362 and $362 with the path and ordinary follow-through.
 - From here, knowing more about the person can save at most another $137 a year. Getting everyone to finish would save $337. So the next adviser has to help people do it, not only tell them what to do.
-- A backup ("if that falls through, do this instead") hardly helps. Planned for the published rates, the path loses $544 without one and $520 at best with one. The families that lose the most can only use a debt plan, so there's little to fall back on.
-- **What would get more people to finish?** The assistants' guess for debt plans is that the monthly payment doesn't fit. The trial with 79,739 people tested that. Payments about $27 a month smaller got no more people to finish. A lower interest rate did, but only from about 14% to 15%.
-- **Filling in the form gets more people to start.** In a trial with 7,319 student loan borrowers who had called for help, 61% got onto a plan with lower payments when the form came filled in and ready to sign. When they had to apply themselves, it was 27%. In our numbers, if only 30% of people apply for the cheaper card, the path loses $667. If help with the form gets that to 60%, it's $629.
-- Starting isn't finishing, though. In a UK trial, a change to the sign-up page got 20 more people in 100 to set a fixed automatic payment on their new card. Seven payments later, they owed just as much as everyone else.
-- Someone who agrees and then can't pay in a bad month hasn't made a mistake, and hasn't made a choice either. The adviser gave them advice that doesn't fit.
+- A backup ("if that falls through, do this instead") hardly helps: $520 at best, against $544 without one.
+- **What would get more people to finish?** The assistants' guess is that a debt plan's monthly payment doesn't fit. In the trial with 79,739 people, payments about $27 a month smaller got no more people to finish. A lower interest rate did, but only from about 14% to 15%.
+- **Filling in the form gets more people to start.** In a trial with 7,319 student loan borrowers who had called for help, 61% got onto a plan with lower payments when the form came filled in, and 27% when they had to apply themselves. In our numbers, if only 30% of people apply for the cheaper card, the path loses $667. If help with the form gets that to 60%, it's $629.
+- **Starting isn't finishing, though.** In a UK trial, a new sign-up page got 20 more people in 100 to set a fixed automatic payment on their card. Seven payments later, they owed just as much as everyone else.
 
 ### Mistake or choice, again
 
