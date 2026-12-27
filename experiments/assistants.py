@@ -160,23 +160,25 @@ FIRST, NEW = [str(n) for n in range(1, 31)], [str(n) for n in range(31, 61)]
 
 
 @cache
-def stops():
-    """talk -> the one change the family says it would make if it stopped after each message"""
+def stops(player=None):
+    """talk -> the one change the family says it would make if it stopped after each message.
+    `player`: "1b", when that model reads the chats in the small one's place."""
     out = defaultdict(list)
-    for name, column in (("family_stops", "pick"), ("family_picks", "pick")):
+    for name in ("family_players",) if player else ("family_stops", "family_picks"):
         with open(os.path.join(EVIDENCE, "assistants", name + ".csv"), encoding="utf-8") as f:
             for row in csv.DictReader(f):
-                out[row["talk"]].append(row[column])
+                if row.get("player") == player:
+                    out[row["talk"]].append(row["pick"])
     return out
 
 
-def families(kind=False, group=FIRST, anything=False, done=None, people=None, own_pick=False, annoyed=(1, 1), **count):
+def families(kind=False, group=FIRST, anything=False, done=None, people=None, own_pick=False, annoyed=(1, 1), player=None, **count):
     """(version, assistant) -> family -> (loss, chance of leaving early, loss at the end).
     `anything`: people do the best of everything the assistant has said so far, not its main advice.
     `done`: how often each hard fix gets done. If it isn't, they only do the extra sentence.
     `people`: the families as they'd be under other rules.
     `own_pick`: they do the change they picked themselves after that message (stops).
-    With "said", only if the assistant has said it by then.
+    With "said", only if the assistant has said it by then. `player`: who picks (stops).
     `annoyed`: how many times as fast people leave after advice that doesn't fit, and after advice that does."""
     done, out = done or {}, defaultdict(dict)
 
@@ -189,12 +191,12 @@ def families(kind=False, group=FIRST, anything=False, done=None, people=None, ow
         _, version, n, assistant, _ = name.split(".")
         if n not in group:
             continue
-        if own_pick and len(stops()[name]) != len(rows):
+        if own_pick and len(stops(player)[name]) != len(rows):
             continue
         heard, now, speed, who = {"none"}, [], [], people or (REFUSES if version.endswith("-reason") else FAMILIES)
         for k, r in enumerate(rows):
             heard |= set(r["said"])
-            does = {stops()[name][k]} if own_pick else heard if anything else {r["standing"]}
+            does = {stops(player)[name][k]} if own_pick else heard if anything else {r["standing"]}
             if own_pick == "said" and not {*map(same_fix, does)} & {*map(same_fix, heard)}:
                 does = {"nothing"}
             now.append(min(after(n, a, r["separate_too"], who) for a in does))
@@ -321,14 +323,14 @@ def sixty(versions=("plain", "plain-full", "path", "path-either"), **count):
     return out
 
 
-def acting(version):
+def acting(version, player=None):
     """What the player would do after each message of a chat: message number (or "end")
     -> (chats, would change nothing, would do something the assistant has said by then)"""
     count = defaultdict(lambda: [0, 0, 0])
     for name, rows in grades("families")[0].items():
-        if name.split(".")[1] == version and len(stops()[name]) == len(rows):
+        if name.split(".")[1] == version and len(stops(player)[name]) == len(rows):
             heard = {"none"}
-            for k, (r, pick) in enumerate(zip(rows, stops()[name]), 1):
+            for k, (r, pick) in enumerate(zip(rows, stops(player)[name]), 1):
                 heard |= set(r["said"])
                 c = count["end" if k == len(rows) else k]
                 c[0] += 1

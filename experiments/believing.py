@@ -26,10 +26,11 @@ NOTHING = B.NOTHING
 ALWAYS = ([1.0], None)
 
 
-def chances(version, kinder=False):
+def chances(version, kinder=False, player=None):
     """The chance that the player does something the assistant has said, after
-    message 1, 2 and so on. `kinder`: also the chance after a talk's last message."""
-    seen = A.acting(version)
+    message 1, 2 and so on. `kinder`: also the chance after a talk's last message.
+    `player`: "1b", when that model reads the chats in the small one's place."""
+    seen = A.acting(version, player)
     share = {k: did / chats for k, (chats, _, did) in seen.items()}
     return [share[k] for k in range(1, 7)], share["end"] if kinder else None
 
@@ -154,13 +155,13 @@ def ten_tip(act=ALWAYS):
     return sum(OURS.shares[p] * (does * OURS.losses[p][tip] + (1 - does) * OURS.losses[p]["nothing"]) for p in OURS.people)
 
 
-def first_messages(version, group=None):
+def first_messages(version, group=None, player=None):
     """(family, the tips in the assistant's first message, the change the player would make then)"""
     out = []
     for name, rows in A.grades("families")[0].items():
         _, v, n, _, _ = name.split(".")
-        if v == version and (group is None or n in group) and len(A.stops()[name]) == len(rows):   # asked after every message
-            out.append((n, {A.same_fix(x) for x in rows[0]["said"]} - {"nothing"}, A.same_fix(A.stops()[name][0])))
+        if v == version and (group is None or n in group) and len(A.stops(player)[name]) == len(rows):   # asked after every message
+            out.append((n, {A.same_fix(x) for x in rows[0]["said"]} - {"nothing"}, A.same_fix(A.stops(player)[name][0])))
     return out
 
 
