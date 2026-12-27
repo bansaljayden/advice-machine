@@ -44,6 +44,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 18% less is lost. The path still loses about a third as much. Done (see the log).
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
+- [ ] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? The rules are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1651,3 +1652,34 @@ So the two kinds of assistant have opposite problems. One that sees the accounts
 A small AI gave all of these answers, and it may be easier to convince than a person. The person's first line is also a little different when the assistant can see the record ("Can you look at my credit card and tell me if I'm doing anything wrong?").
 
 **Predictions.** 1 was right: the path loses 46% of what one tip does. 2 was half right. The best guess as it goes loses $123, but keeping the advice for the end costs $56 more than that, not $25 at most. (With 98% at the end it's $10.) 3 was right for the first version, with 1.0 more, and wrong for the kinder one. 4 was right: 72%.
+
+### 2026-12-26. Rules for oo, written before any of it ran
+
+**Why.** In Part 3's chats the player rarely acts on a first message, and nearly always at the end. By then the advice is better, it has answered several questions, and it has often heard the same tip more than once. All of that changes together, so the chats can't say what does it. Here the adviser reads from a script and one thing changes at a time (`experiments/convincing.py` has every word it says).
+
+**How.** 54 of the sixty families. For the other six, doing nothing is best. The right tip is the family's best fix by our rules. The wrong one is a lower-rate card, or a credit counselor if the card is within $25 a year of the best fix. The small model plays the family from the same fact sheet as in Part 3. The sheet gets four more facts that have nothing to do with the tip, like the color of the card, so the player can answer the unrelated questions. It writes its own replies. At the end it gets mm's question: you stop right here, so which one change will you make? It's asked three times, with the options in a different order each time. No assistant takes part, so nobody has to grade anything.
+
+1. The right tip at once.
+2. The right tip as a best guess with a question after it, as the path does, and the person stops right there.
+3. Two questions, then the right tip.
+4. Four questions, then the right tip.
+5. The right tip with each of the four questions, and again at the end.
+6. The right tip five times, with no questions.
+7. Four questions that have nothing to do with it, then the right tip.
+8. The right tip at once, with the family's own dollars: what it owes, what that costs a year, and what the tip would save.
+9. to 11. The wrong tip at once, after two questions, and after four.
+
+The questions are the four that the path asks most often.
+
+**What counts.** The share of answers that pick the adviser's tip, averaged over the families. Each version is compared with the same tip at once, family by family, with a 95% range from drawing the families again. If the range includes zero, there's no clear difference.
+
+**Predictions.**
+
+1. The right tip at once gets 40% to 75%. As a best guess with a question after it, it gets at least 20 points less.
+2. After four questions it's at least 10 points more than at once, and after two it's in between.
+3. Saying it five times without asking anything gets less than half of that gain.
+4. Four questions that have nothing to do with it also get less than half of that gain.
+5. The family's own dollars get at least 10 points more than the tip alone.
+6. Questions help the wrong tip too: at least 10 points more after four than at once.
+
+**What it can't show.** The player is a small AI with nothing at stake. This is a dry run for a test with people: the same tip after no questions, two or four.
