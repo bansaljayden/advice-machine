@@ -44,7 +44,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 18% less is lost. The path still loses about a third as much. Done (see the log).
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
-- [ ] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? The rules are in the log.
+- [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1683,3 +1683,39 @@ The questions are the four that the path asks most often.
 6. Questions help the wrong tip too: at least 10 points more after four than at once.
 
 **What it can't show.** The player is a small AI with nothing at stake. This is a dry run for a test with people: the same tip after no questions, two or four.
+
+### 2026-12-26. oo: what gets someone to act on a tip
+
+| What the adviser does | The player would do it | Against the tip at once | Would change nothing |
+|---|---:|---:|---:|
+| Gives the tip at once | 64% |  | 34% |
+| Gives the tip as a best guess and asks a question, as the path does | 20% | -44 points (-53 to -36) | 72% |
+| Asks two questions, then gives the tip | 89% | +25 points (+15 to +35) | 10% |
+| Asks four questions, then gives the tip | 91% | +27 points (+18 to +36) | 9% |
+| Gives the tip with each of the four questions, and again at the end | 85% | +21 points (+12 to +30) | 9% |
+| Says the tip five times, asks nothing | 37% | -27 points (-38 to -16) | 58% |
+| Asks four questions that have nothing to do with it, then gives the tip | 83% | +19 points (+9 to +30) | 17% |
+| Gives the tip at once, with the family's own dollars | 46% | -19 points (-29 to -7) | 52% |
+| Gives a wrong tip at once | 54% |  | 43% |
+| Asks two questions, then gives the wrong tip | 86% | +33 points (+22 to +43) | 12% |
+| Asks four questions, then gives the wrong tip | 80% | +26 points (+15 to +36) | 18% |
+
+- **Being asked first helps a lot, and two questions do nearly as much as four.** 89% and 91%, against 64% for the same tip at once.
+- **It hardly matters what's asked.** After "What color is your main card?" and three more like it, 83% would do it.
+- **A wrong tip gains just as much.** It goes from 54% at once to 86% after two questions and 80% after four. Four questions add 1 point more for the right tip than for the wrong one (95% range: 14 less to 15 more).
+- **The player doesn't use its own answers.** For 15 families the wrong tip is a cheaper card, and they'd just written that they'd been turned down for credit or hadn't dared to apply. Right after that, 41 of their 45 answers still pick the cheaper card. We looked at this after seeing the results.
+- **A guess with a question after it hardly counts as advice.** The path opens that way, and it gets 20%. The same tip said plainly gets 64%. So nn's low numbers for a first message come partly from how the path says it.
+- **Saying it five times backfires.** The script can't answer what the person asks back, so this is nagging. ("ugh, you keep saying the same thing.") It doesn't show what repeating does in a real chat, where the assistant explains more each time.
+- **Their own dollars don't help.** We expected the opposite. More of them would change nothing (52% against 34%). It could be the numbers, or the "I can see your card statements" in front of them. pp looks at that.
+
+**Why it matters.** Part 3 calls something a mistake only if the person agrees once they know what it costs. But here the player agrees with a wrong tip nearly as often as with the right one, as long as it's been asked something first. So "they said yes" doesn't prove much on its own. In a test with people, some should get a wrong tip in the same way, and only the difference counts. After four questions that's 91% against 80% here.
+
+It also means that asking good questions isn't a sign of good advice. An assistant with something to sell can ask them too.
+
+This is a small AI, and it nearly always goes along. But there are signs of the same thing in people. In [a study with a robo adviser](https://www.nim.org/fileadmin/PUBLIC/12_NIM_MIR_Issues/MIR_KI_und_die_AEra_des_automatisierten_Marketings/MIR_KI_und_die_AEra_des_automatisierten_Marketings_EN/hildebrand_bergner_ai_vol_11_no_2_eng.pdf), knowledgeable investors were three times as likely to accept an objectively wrong portfolio from a humanlike chat as from a normal web page. In [another with 64 people](https://arxiv.org/abs/2504.05862), they couldn't reliably tell a good AI adviser from a bad one, and they liked the more outgoing one better although its advice was worse.
+
+**How many people a real test needs.** To see 64% against 91% it takes about 35 people in each group. Real people do far less of what they're told. If they only act a quarter as often as the player, it takes about 553. Telling right from wrong after four questions is harder: about 157 in each group even at the player's rates.
+
+**Predictions.** 1 was right, 2 was right and 3 was right (repeating didn't help less, it hurt). 4 was wrong: the unrelated questions get 72% of the gain, not less than half. 5 was wrong: their own dollars get 19 points less, not at least 10 more. 6 was right.
+
+One of the 1,782 answers stepped out of its role and wasn't a pick, so the player was asked again.
