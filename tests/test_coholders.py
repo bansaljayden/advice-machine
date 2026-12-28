@@ -19,6 +19,14 @@ class CoholderTests(unittest.TestCase):
             self.assertTrue(all(r[f"move_{w}_{a}"] for w in K.WAYS for a in ("1a", "1b")))
         self.assertLessEqual({r["use"] for r in K.ADVICE}, {"all", "part", "none", "unclear"})
 
+    def test_ties_are_settled(self):
+        """The third reader reads the ones the first two disagree on, and only those."""
+        for r in K.PEOPLE:
+            same = all(r[k + "_1a"] == r[k + "_1b"] for k in ("reason", "mistake", "free"))
+            self.assertEqual(bool(r["reason_3"]), not same, r["person"])
+        for r in K.ADVICE:
+            self.assertEqual(bool(r["use_3"]), r["use_1a"] != r["use_1b"], r["row"])
+
     def test_by_hand(self):
         """Person 87 has $14,110, owes $6,000 at 14%, earns 0.5% and needs $100."""
         r = next(r for r in K.PEOPLE if r["person"] == "87")
