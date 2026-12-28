@@ -54,7 +54,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out? 73 of 106 have money to spare by their own number, or 41 on a careful count. But most said they already knew that it costs them, so that doesn't show it's a mistake. Done (see the log).
 - [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 45% the other way round. Done (see the log).
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
-- [ ] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people?
+- [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2174,3 +2174,19 @@ For savings next to card debt, `correct.py` also asks for the least amount from 
 3. With both ways open, at least 80% could save $50 a year and still have the least they need.
 
 **What it can't show.** Whether they'd be approved. The survey doesn't ask, and that decides most of it.
+
+### 2026-12-28. yy: the question above mistake or choice
+
+**The question above it.** In the first round, each assistant said to show people their own numbers and let them decide, as in w and vv. Then each was asked for the question above that. In the second round, after reading each other's, all three picked the same one: should the adviser correct mistakes, or get people the safety they want at the lowest cost? All three chose the second. You ask what the money has to cover, and then find the cheapest way to cover it. A mistake is then paying more than you need to for the same safety, if you agree once you've seen both.
+
+**The one above that.** In the third round two of the three picked this: is the adviser judged by a yes today, or by whether people have paid less a year later and can still handle a shock? They both say a year later. The other one asked if the adviser should also carry out the fix, and says yes, in small steps that the person can stop. They ended on three different questions: who should pay the adviser so that it gains only when the customer does, whether it's there once or stays, and whether it should pick the biggest mistake or the one that's likely to get fixed.
+
+They read each other's answers, so agreeing isn't evidence. Their answers are in `evidence/ai_higher.csv`.
+
+**The test.** 60 of the 106 people could save at least $50 a year and keep every dollar, by moving the balance to a lower-rate card. The median is $272. That includes 20 of the 33 who have nothing to spare. With both ways open, 93 of 106 could save $50 a year and still have the least they need.
+
+All of it depends on being approved, and the survey can't tell us that. Some of these people owe a lot and may not be. It also assumes that the balance stays the same for three years, like the rest of the model.
+
+**Predictions.** 1 was right (57%). 2 was right (61%). 3 was right (88%).
+
+**What it changes.** The adviser doesn't have to settle whether it's a mistake before it can help. If someone wants to keep the money, `correct.py` already offers the lower rate next.

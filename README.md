@@ -473,6 +473,7 @@ In a [public survey](https://researchbox.org/4418), 107 people in the U.S. who k
 
 - **Most have more than they say they need.** 73 of 106 could put money on the card, still have the least they need, and save at least $50 a year. The median would save $182. It's 64 if they also keep what they generally like to have, and 41 if the money in checking doesn't count. 14 of the 73 say the money is for bills or for one particular thing, so it may not be spare.
 - **That doesn't show it's a mistake.** 58 of the 73 said they already knew that it costs them, and only 4 of all 106 call it a mistake. But nobody showed them their own numbers: how much they could pay and still have what they need. That's what `correct.py` asks about.
+- **It can help either way.** 60 of 106 could save $50 a year and keep every dollar, by moving the balance to a lower-rate card, if they'd be approved. With both ways open it's 93 of 106.
 - **They mostly agree that spare savings should go on the card.** 77% would tell someone with $4,000 saved who owes $2,000 to use the savings. With $2,000 saved and $4,000 owed, 45% would.
 - **The reason alone doesn't tell you how much is spare.** 1a and 1b each advised every person three times, knowing different things:
 
