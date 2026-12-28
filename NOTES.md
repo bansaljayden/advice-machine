@@ -54,6 +54,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out? 73 of 106 have money to spare by their own number, or 41 on a careful count. But most said they already knew that it costs them, so that doesn't show it's a mistake. Done (see the log).
 - [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 45% the other way round. Done (see the log).
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
+- [ ] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2159,3 +2160,17 @@ Without the step, and with nobody who has a reason, it gives exactly what `talk.
 For savings next to card debt, `correct.py` also asks for the least amount from vv and works out how much to move. That part isn't in the dollars above.
 
 **Predictions.** 1 was wrong: 5%, not 10%. 2 was right (3%). 3 was wrong: 33%. 4 was right: it saves $3 against $7.
+
+### 2026-12-28. Rules for yy, written before it ran
+
+**Why.** vv can't tell a mistake from a choice. So three assistants (1a, 1b and 3) got what we know, answered the open question, and had to find the one a level above it. Then each read all three answers, picked the strongest question and did it again. Three rounds. In the second round all three picked the same question: should the adviser correct mistakes, or get people the safety they want at the lowest cost?
+
+**The test.** Someone who wants to keep all their savings may still pay too much for it. For each of the 106 people in vv, what would they save a year if they kept every dollar and moved the card balance to a lower rate? The numbers are the ones in `mistakes.py`: a 12.2% card, a one-time fee of 3% spread over three years, and an hour of work. It counts if they'd save at least $50 a year. People who say they pay no interest now don't count.
+
+**Predictions.**
+
+1. At least half could save $50 a year without touching their savings.
+2. It's also true for at least half of the people who have nothing to spare in vv.
+3. With both ways open, at least 80% could save $50 a year and still have the least they need.
+
+**What it can't show.** Whether they'd be approved. The survey doesn't ask, and that decides most of it.
