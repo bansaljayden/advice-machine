@@ -64,7 +64,7 @@ class AssistantTests(unittest.TestCase):
             for name, by in A.LABELS[test].items():
                 if test == "families" and name.split(".")[1] in ("path-either", "plain-who", "record-who"):   # scored by the player's own picks
                     self.assertNotIn("3", by, name)
-                elif "3" in by or test == "families" and name.split(".")[1] != "plain-full" and name.split(".")[3] != "4":
+                else:
                     self.assertEqual("3" in by, decides(test, by["1a"], by["1b"]), (test, name))
                 if test.startswith("customers") or test == "families":
                     replies = sum(who == "assistant" for who, _ in saved[name])
