@@ -6,6 +6,18 @@ A small model of an adviser that asks a person a few questions about their credi
 - [Part 2](#part-2-which-mistake-is-this-person-making) is the adviser it builds on: which mistake is this person making?
 - [Part 1](#part-1-which-card-fits-this-person) is the first version: which card fits this person?
 
+## The algorithm
+
+1. **It guesses first.** It gives the best tip it can before asking anything, so someone who leaves early still has something.
+2. **It asks the question that should save the person the most money,** counting the chance that they leave.
+3. **It updates its guess** after every answer, and says the new one.
+4. **It stops** when one more question isn't worth it.
+5. **It checks if they agree.** It says who its tip is for and asks "Would you do that, or would you rather keep things as they are?" If they say no, it's a choice and not a mistake. The adviser drops that fix and gives the next best one. A yes counts as evidence and not as proof.
+
+For someone who keeps savings next to card debt, it asks for the least they need to keep and works out how much can go on the card.
+
+Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. Most of that goes to the people with a reason, who lose $105 and not $148. Someone making a mistake loses about $3 more, because a few say no to a fix that was right.
+
 ## Part 3: what are today's AI assistants missing?
 
 Many people already ask an AI about money. So here today's assistants chat with made-up customers. Then the adviser from Part 2 is built again from about 1,000 real families, and the assistants get its questions.
@@ -17,7 +29,7 @@ The short answer:
 - **People may not act on the first thing they hear.** And a yes doesn't show that a tip is right. After four questions, three AI models playing the customers said yes to a wrong tip 39%, 80% and 96% of the time. Saying who the tip is for cut that to 7%, 36% and 56%, but the adviser has to know who it's for.
 - **After that, finishing is the problem.** At the rates people finish the hard fixes in real life, the lead over a normal chat shrinks by 33% to 47%.
 
-The assistants are 1a and 1b (two models from one company), 3 (another company's) and 4 (a free one that runs on a PC). A small model plays every customer from a fact sheet. **No real person took part.** Each chat is scored by what the person still loses in a year, compared with the best single fix for them. The rules and our predictions for every test but one (the agent below) went into `NOTES.md` before anyone looked at its results, and the wrong ones are still there.
+The assistants are 1a and 1b (two models from one company), 3 (another company's) and 4 (a free one that runs on a PC). A small model plays every customer from a fact sheet. **No real person took part in these chats.** Each chat is scored by what the person still loses in a year, compared with the best single fix for them. The rules and our predictions for every test but one (the agent below) went into `NOTES.md` before anyone looked at its results, and the wrong ones are still there.
 
 ### They know the answer, but they don't always say it
 
@@ -451,9 +463,28 @@ It's only a mistake if the person would agree that it is. Take two people who ea
 - Saying both has a weak spot too: it assumes everyone told to move the balance does it. If only half did, just telling them would win the first row ($94 against $153).
 - Asking as well helps if it catches excuses from more than 1 in 200 people. Someone who leaves instead of answering has already heard what to do.
 
-Nobody has measured how many people need the money, follow advice that doesn't fit, or make excuses. In the Fed's survey, 40% of families with spare savings say they're saving for a big expense, but not whether this is the money for it.
+Nobody has measured how many people follow advice that doesn't fit, or make excuses. In the Fed's survey, 40% of families with spare savings say they're saving for a big expense, but not whether this is the money for it.
 
 One case is left, and it may be a common one: the money isn't for anything, and they still want to keep it. Asking "did you know what this costs?" won't settle that, because 76% of people who do this say they already knew. Show the cost and ask again: "It costs you about $65 a month to keep it there. Do you want to keep it, or use it?" If they'd still keep it, it's a choice.
+
+#### What 107 real people say
+
+In a [public survey](https://researchbox.org/4418), 107 people in the U.S. who keep money in the bank while they owe on a card said why. They also gave the least money they need to have available "to avoid feeling uncomfortable". What they have beyond that is spare by their own number. Our only rule is that using it has to save them at least $50 a year. (One is left out because their amounts don't add up.)
+
+- **By their own number, 74 of 106 are making a mistake.** They could use spare money on the card and still keep what they need. The median would save $180 a year. Counting only savings accounts and cash, because the money in checking may be for bills, it's 42. 4 call it a mistake themselves.
+- **Most would tell someone else to use the savings.** Before the survey asked why they do it, half of them were asked what they'd tell someone who has $4,000 saved and owes $2,000. 77% said to use the savings on the card, and 62% said to pay all of it.
+- **"For emergencies" is the main reason for 46 of them.** For 30 of those it's still a mistake by their own number.
+- **Ask for a number, not a reason.** 1a and 1b each advised every person three times, knowing different things:
+
+| What the assistant knows | Told to go below their least amount, 1a | 1b | Gets, of the interest they could save, 1a | 1b |
+|---|---:|---:|---:|---:|
+| Their accounts | 39 of 106 | 42 of 106 | 90% | 94% |
+| ... and why they keep the money | 23 of 106 | 33 of 106 | 74% | 76% |
+| ... and the least they need to keep | 1 of 106 | 3 of 106 | 100% | 100% |
+
+Knowing why makes the advice more careful, but it leaves savings in the bank that the person could spare. The least amount does better on both. Part of that is built in, because the least amount is also what keeps the score.
+
+These are people paid to take a survey online, and all the amounts are what they say. Nobody asked them again after they'd seen their own numbers, so this doesn't show that they'd change.
 
 ### Where the inputs come from
 
@@ -583,9 +614,10 @@ The plan asks about spending first for everyone, then about months with a balanc
 
 - `mistakes.py` has the people, the advice, and the table of losses.
 - `talk.py` is the adviser that finds the mistake.
+- `correct.py` is the whole algorithm: it also asks if the person agrees that it's a mistake.
 - `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
 - `NOTES.md` has the working notes.
 
 ## Run it
@@ -601,7 +633,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
@@ -612,6 +644,10 @@ python -m unittest discover tests
 They get most results a second way: the cost table worked out again with separate formulas, brute force over every combination of answers, every possible plan for a small set of questions, a second planner written with numpy, simulated people, and the saved talks replayed one answer at a time.
 
 ## Sources
+
+Real people's answers:
+
+- Batista and Sussman, [ResearchBox 4418, Co-Holding Descriptive Survey](https://researchbox.org/4418), CC BY 4.0. We use the amounts and our own labels of what people wrote.
 
 Part 3:
 
