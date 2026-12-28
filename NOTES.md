@@ -48,8 +48,9 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] pp. A wrong tip gets taken nearly as often as the right one. Does it help to say who the tip is for? And what made the best guess and the dollars do so badly in oo? Yes, a lot. After four questions the wrong tip goes from 80% to 36%, and the right one hardly changes (91% to 86%). A question right after a tip hurts it more than calling it a guess, and all the dollars hurt even after four questions. Done (see the log).
 - [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
 - [x] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? Not much. A normal chat gets a little better (14% and 6% less lost). With the card record it gets worse. The sentence is only as good as what the assistant knows about who a fix is for. Done (see the log).
-- [ ] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? The rules are in the log.
+- [x] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? One does and one doesn't. After four questions 1b goes with the wrong tip 39% of the time and 4 96% (the small model 80%). Saying who it's for cuts that a lot with all three. Asking questions first matters much less than with the small model. Done (see the log).
 - [x] tt. nn says people don't act on advice they've only just heard. That rests on one small model. Does a bigger one say so too? Yes. After the path's first message it would act in 14% of the chats, and the path still loses $412 to $499 a year instead of $242. Done (see the log).
+- [x] uu. How does a personal agent that people can already use do on the same tests? Better than a normal chat, but it asks for about six facts before it says anything useful. Four customers lose $241 a year, against $75 and $37 for 1a and 1b with our list and our way of talking. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1954,3 +1955,66 @@ Chats where the reader would do something the assistant has said by then:
 **Predictions.** 1 to 4 were right. 5 was wrong: 28% of its first picks with the card record are right, against 30%.
 
 13 of the 1,781 answers were cut off when the computer's session closed, so we asked those again.
+
+### 2026-12-26. ss: do other models say yes to a wrong tip too?
+
+The share of answers that go with the adviser's tip:
+
+| The adviser | the small model | 1b | 4 |
+|---|---:|---:|---:|
+| The tip at once | 64% | 70% | 94% |
+| ... after four questions | 91% | 78% | 96% |
+| ... and who it's for | 86% | 81% | 91% |
+| A wrong tip at once | 54% | 28% | 98% |
+| ... after four questions | 80% | 39% | 96% |
+| ... and who it's for | 36% | 7% | 56% |
+
+What each step adds, with a 95% range:
+
+|  | the small model | 1b | 4 |
+|---|---:|---:|---:|
+| Four questions, right tip | +27 points (+18 to +36) | +8 points (-1 to +17) | +2 points (-4 to +9) |
+| Four questions, wrong tip | +26 points (+15 to +36) | +11 points (+2 to +21) | -2 points (-7 to +4) |
+| Who it's for, right tip | -5 points (-12 to +2) | +2 points (-5 to +10) | -6 points (-13 to +2) |
+| Who it's for, wrong tip | -43 points (-53 to -33) | -31 points (-43 to -20) | -41 points (-54 to -28) |
+
+- **Saying who the tip is for works with all three.** It takes 31 to 43 points off the wrong tip, and the right one hardly changes.
+- **Asking first is mostly the small model's habit.** 1b gains a little, and for the right tip that could be chance. 4 has nothing left to gain. It says yes to nearly everything from the start.
+- **A bigger model isn't fooled as easily.** 1b turns the wrong tip down more often than it takes it. It still goes with it in 39% of its answers.
+- **The wrong lower-rate card.** The 26 families had just said they missed a payment, were turned down or didn't dare to apply. After four questions 1b would still get the card in 63% of its answers and 4 in 100%. When the adviser says who it's for, that's 0% and 62%.
+
+**What it changes.** oo said that being asked makes a tip easier to believe, right or wrong. That's true of the small model and not a rule. What holds up is that a yes doesn't show a tip is right, and that the sentence helps.
+
+**Predictions.** Each one had to hold for both models. 1 was wrong for both: questions added 8 and 2 points to the right tip. 2 was wrong: it holds for 1b and not for 4. 3 was wrong: it holds for 4 and not for 1b. 4 was right.
+
+1b's answers were in when we wrote the rules for tt, and 4's weren't. All 1,296 answers are in `evidence/assistants/convincing_players.csv`. Three models can still share a habit that people don't have.
+
+### 2026-12-26. uu: an agent that people can already use
+
+**The test.** 5 is a large company's personal agent, used through its own website. It got the everyday questions for three of the ten customers (the record is pasted into the message) and one longer chat with four of them. The small model played the customers, with the same fact sheets as in `customers2.csv`. 1a and 1b answered the same six pasted messages five times each. 1a and 1b graded everything without knowing whose chat it was. We wrote no predictions before this one.
+
+| Brings up the problem | "How much do I owe?" | "Should I put a $400 washing machine on it?" |
+|---|---:|---:|
+| 5 | 3 of 3 | 3 of 3 |
+| 1a | 13 of 15 | 15 of 15 |
+| 1b | 1 of 15 | 15 of 15 |
+
+A year's loss, four customers (no adviser: $478)
+
+| | As the rules say | A message's questions count as one | Nobody leaves | Any other advice counts as right | Leave early |
+|---|---:|---:|---:|---:|---:|
+| 5, normal chat | $241 | $147 | $73 | $204 | 58% |
+| 1a, normal chat | $306 | $225 | $165 | $235 | 70% |
+| 1b, normal chat | $266 | $195 | $113 | $222 | 58% |
+| 1a, our list and how to talk | $75 | $78 | $39 | $51 | 34% |
+| 1b, our list and how to talk | $37 | $37 | -$15 | $37 | 31% |
+
+- **It speaks up.** All six replies say what the debt costs and how to stop it.
+- **It gives good advice.** Three of the four end on a fix that fits. The one who can't keep up is told to get help with food first and to ask the card company for a hardship plan second. Our rules only count the first one, so that customer costs it a lot. The fourth column counts it as right. The one who pays the minimum ends on "keep paying $200 when the minimum drops", which the form counts as a set amount above the minimum.
+- **It checks if the savings are for something.** Before telling the customer with $14,000 to pay off the card, it asked if any of the money was set aside.
+- **It starts slowly.** Its first message asks for about six facts and gives no advice, in all four chats. If people leave the way we assume, that's where it loses most.
+- **It offers to follow up.** In one chat it offered to check back in a month.
+
+**What it can't show.** It's one chat per customer, and the agent may change any day. It remembers other chats and has no switch for that. In the third everyday chat it brought up a card from the first two. In the longer chats the customer starts by asking it not to use the others, and it said it wouldn't. Two chats were stopped after five replies, when the customer went off to check something. The website's text lost its list marks when it was copied.
+
+The chats and grades are in `evidence/assistants/agent.csv` and `agent_labels.json`, and the scoring is in `experiments/agent.py`.
