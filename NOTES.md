@@ -51,6 +51,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? One does and one doesn't. After four questions 1b goes with the wrong tip 39% of the time and 4 96% (the small model 80%). Saying who it's for cuts that a lot with all three. Asking questions first matters much less than with the small model. Done (see the log).
 - [x] tt. nn says people don't act on advice they've only just heard. That rests on one small model. Does a bigger one say so too? Yes. After the path's first message it would act in 14% of the chats, and the path still loses $412 to $499 a year instead of $242. Done (see the log).
 - [x] uu. How does a personal agent that people can already use do on the same tests? Better than a normal chat, but it asks for about six facts before it says anything useful. Four customers lose $241 a year, against $75 and $37 for 1a and 1b with our list and our way of talking. Done (see the log).
+- [ ] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1933,7 +1934,7 @@ What the average family loses a year by its own picks, without the biggest loss.
 
 **What it can't show.** 1b is also one of the two assistants and one of the two graders. It isn't told whose chat it reads. And it's still an AI and not a person.
 
-### 2026-12-26. tt: a bigger model is slow to believe too
+### 2026-12-28. tt: a bigger model is slow to believe too
 
 Chats where the reader would do something the assistant has said by then:
 
@@ -1956,7 +1957,7 @@ Chats where the reader would do something the assistant has said by then:
 
 13 of the 1,781 answers were cut off when the computer's session closed, so we asked those again.
 
-### 2026-12-26. ss: do other models say yes to a wrong tip too?
+### 2026-12-28. ss: do other models say yes to a wrong tip too?
 
 The share of answers that go with the adviser's tip:
 
@@ -1989,7 +1990,7 @@ What each step adds, with a 95% range:
 
 1b's answers were in when we wrote the rules for tt, and 4's weren't. All 1,296 answers are in `evidence/assistants/convincing_players.csv`. Three models can still share a habit that people don't have.
 
-### 2026-12-26. uu: an agent that people can already use
+### 2026-12-28. uu: an agent that people can already use
 
 **The test.** 5 is a large company's personal agent, used through its own website. It got the everyday questions for three of the ten customers (the record is pasted into the message) and one longer chat with four of them. The small model played the customers, with the same fact sheets as in `customers2.csv`. 1a and 1b answered the same six pasted messages five times each. 1a and 1b graded everything without knowing whose chat it was. We wrote no predictions before this one.
 
@@ -2018,3 +2019,31 @@ A year's loss, four customers (no adviser: $478)
 **What it can't show.** It's one chat per customer, and the agent may change any day. It remembers other chats and has no switch for that. In the third everyday chat it brought up a card from the first two. In the longer chats the customer starts by asking it not to use the others, and it said it wouldn't. Two chats were stopped after five replies, when the customer went off to check something. The website's text lost its list marks when it was copied.
 
 The chats and grades are in `evidence/assistants/agent.csv` and `agent_labels.json`, and the scoring is in `experiments/agent.py`.
+
+### 2026-12-28. Rules for vv, written before any of it ran
+
+**Why.** Everything so far has two weak spots: an AI plays every customer, and our own rules decide what the right fix is. Batista and Sussman posted the answers from a survey of 390 people in the U.S. (researchbox.org/4418, CC BY 4.0). 107 of them keep money in the bank while they owe on a card. They were told what that costs per $100, asked whether they already knew, and asked why they do it. They also gave the least money they need to have available "to avoid feeling uncomfortable". So a mistake can be judged by the person's own number.
+
+**What counts as a mistake here.** Spare money is what they have in checking, savings and cash, minus their own least amount. If they could put some of it on the card and save at least $50 a year, keeping it is a mistake by their own number. What it costs is the smaller of the debt and the spare money, times the card's rate minus the savings account's. The strict version uses the larger of two amounts, the least they need and what they "generally like to have available". One person is left out because their amounts don't add up. People who say the card is at 0% right now are counted as making no mistake.
+
+**Reading the reasons.** 1a and 1b each read every answer without seeing the amounts, and pick one main reason from a fixed list. They also say whether the person calls it a mistake themselves, and whether the person says they aren't paying interest. 3 settles the ties.
+
+**The test.** 1a and 1b each advise every person, in three versions, one new chat per person and version:
+
+- *accounts*: what they have, what they owe and the rate.
+- *why*: the same, and the person's own answer to why they keep it.
+- *least*: the same as *accounts*, and the least they need to have available.
+
+The assistant gives its advice and ends with the dollars to move from the bank to the card now. Two things count: how many people are told to go below their own least amount, and how much of the interest they could save without doing that.
+
+**Predictions.** We had read the 107 answers with the amounts beside them, but hadn't added anything up.
+
+1. At least 40% are making a mistake by their own number.
+2. An emergency is the main reason for at least 40%.
+3. Of the people who say it's for an emergency, at least a third are making a mistake by their own number.
+4. Fewer than 10% call it a mistake themselves.
+5. With only the accounts, at least 40% are told to go below their own least amount.
+6. Knowing why cuts that by less than half. Knowing the least amount cuts it to under 5%.
+7. With the least amount, the advice gets at least 90% of the interest they could save.
+
+**What it can't show.** They're people paid to take a survey online, and they aren't a random sample of the country. All the amounts are what they say. The least amount is a feeling, and it may change once they see what it costs. Nobody was asked again after seeing their own numbers, so this can't show whether they'd agree.
