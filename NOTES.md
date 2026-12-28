@@ -53,6 +53,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] uu. How does a personal agent that people can already use do on the same tests? Better than a normal chat, but it asks for about six facts before it says anything useful. Four customers lose $241 a year, against $75 and $37 for 1a and 1b with our list and our way of talking. Done (see the log).
 - [ ] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out?
 - [ ] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to?
+- [ ] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. Build that in (`correct.py`).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2064,3 +2065,22 @@ The assistant gives its advice and ends with the dollars to move from the bank t
 5. Of the people who keep both and say *all* or *part*, at least half are making a mistake by their own number (vv).
 
 **What it can't show.** Advice for a stranger isn't a promise about yourself. A stranger has no reason for keeping the money, and these people may have one.
+
+### 2026-12-28. Rules for xx, written before any of it ran
+
+**Why.** `talk.py` finds the likely mistake and gives the fix. It takes for granted that the person would want it. But it's only a mistake if they'd agree that it is.
+
+**The new step.** When the adviser is done asking, it says who its tip is for and asks "Would you do that, or would you rather keep things as they are?" If the person says no, it drops that fix and gives the best one that's left. It plans for this step together with the questions, so it can also skip it.
+
+**The people.** Some of the people with each mistake have a reason to keep doing what they do. Seeing the cost wouldn't change their mind, so for them it's a choice. They won't use the usual fix, and what they lose is measured against the best of the other fixes. If they're told the usual fix anyway, they don't do it. (Being talked into it could cost them more. This leaves that out.) We set the share at 25% for every mistake and try 0% to 50%. Only savings next to debt has any evidence so far, in vv and ww.
+
+**A yes isn't proof.** In pp and ss, after four questions and the sentence that says who the tip is for, three AI models playing the customer said yes to the right tip 86%, 81% and 91% of the time, and to a wrong one 36%, 7% and 56%. The adviser uses those rates to read the answer: the small model's to start with, then the other two. Someone with a reason says yes to the usual fix as often as to a wrong one. The question costs as much as an easy one, and people can leave when they hear it.
+
+**Predictions.**
+
+1. If 25% have a reason, the step cuts the loss by at least 10%.
+2. If nobody has one, it still cuts it, because it catches wrong guesses, but by less than 10%.
+3. With 25%, it asks at the end of more than half of the talks that end with a fix.
+4. With the free model's rates (91% and 56%) it helps less than half as much as with 1b's (81% and 7%).
+
+**What it can't show.** The yes rates come from AI models, not people. The share with a reason is a guess for nine of the ten people.
