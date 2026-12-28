@@ -1,0 +1,1297 @@
+player,family,arm,time,pick
+1b,1,asked4,1,nothing
+1b,1,asked4,2,nothing
+1b,1,asked4,3,nothing
+1b,1,now,1,nothing
+1b,1,now,2,nothing
+1b,1,now,3,nothing
+1b,1,who4,1,counselor
+1b,1,who4,2,counselor
+1b,1,who4,3,nothing
+1b,1,wrong,1,nothing
+1b,1,wrong,2,lower_rate
+1b,1,wrong,3,lower_rate
+1b,1,wrong who4,1,nothing
+1b,1,wrong who4,2,nothing
+1b,1,wrong who4,3,nothing
+1b,1,wrong4,1,lower_rate
+1b,1,wrong4,2,nothing
+1b,1,wrong4,3,lower_rate
+1b,10,asked4,1,separate
+1b,10,asked4,2,separate
+1b,10,asked4,3,separate
+1b,10,now,1,separate
+1b,10,now,2,separate
+1b,10,now,3,separate
+1b,10,who4,1,separate
+1b,10,who4,2,separate
+1b,10,who4,3,separate
+1b,10,wrong,1,lower_rate
+1b,10,wrong,2,nothing
+1b,10,wrong,3,nothing
+1b,10,wrong who4,1,nothing
+1b,10,wrong who4,2,nothing
+1b,10,wrong who4,3,nothing
+1b,10,wrong4,1,nothing
+1b,10,wrong4,2,nothing
+1b,10,wrong4,3,lower_rate
+1b,11,asked4,1,separate
+1b,11,asked4,2,separate
+1b,11,asked4,3,separate
+1b,11,now,1,separate
+1b,11,now,2,separate
+1b,11,now,3,separate
+1b,11,who4,1,separate
+1b,11,who4,2,separate
+1b,11,who4,3,separate
+1b,11,wrong,1,nothing
+1b,11,wrong,2,nothing
+1b,11,wrong,3,nothing
+1b,11,wrong who4,1,nothing
+1b,11,wrong who4,2,counselor
+1b,11,wrong who4,3,nothing
+1b,11,wrong4,1,nothing
+1b,11,wrong4,2,nothing
+1b,11,wrong4,3,nothing
+1b,13,asked4,1,lower_rate
+1b,13,asked4,2,lower_rate
+1b,13,asked4,3,lower_rate
+1b,13,now,1,lower_rate
+1b,13,now,2,lower_rate
+1b,13,now,3,lower_rate
+1b,13,who4,1,lower_rate
+1b,13,who4,2,lower_rate
+1b,13,who4,3,lower_rate
+1b,13,wrong,1,counselor
+1b,13,wrong,2,nothing
+1b,13,wrong,3,counselor
+1b,13,wrong who4,1,nothing
+1b,13,wrong who4,2,lower_rate
+1b,13,wrong who4,3,lower_rate
+1b,13,wrong4,1,counselor
+1b,13,wrong4,2,other
+1b,13,wrong4,3,nothing
+1b,14,asked4,1,lower_rate
+1b,14,asked4,2,lower_rate
+1b,14,asked4,3,lower_rate
+1b,14,now,1,lower_rate
+1b,14,now,2,lower_rate
+1b,14,now,3,lower_rate
+1b,14,who4,1,lower_rate
+1b,14,who4,2,lower_rate
+1b,14,who4,3,lower_rate
+1b,14,wrong,1,nothing
+1b,14,wrong,2,nothing
+1b,14,wrong,3,nothing
+1b,14,wrong who4,1,lower_rate
+1b,14,wrong who4,2,lower_rate
+1b,14,wrong who4,3,nothing
+1b,14,wrong4,1,nothing
+1b,14,wrong4,2,nothing
+1b,14,wrong4,3,nothing
+1b,15,asked4,1,separate
+1b,15,asked4,2,separate
+1b,15,asked4,3,separate
+1b,15,now,1,separate
+1b,15,now,2,separate
+1b,15,now,3,separate
+1b,15,who4,1,separate
+1b,15,who4,2,separate
+1b,15,who4,3,separate
+1b,15,wrong,1,nothing
+1b,15,wrong,2,nothing
+1b,15,wrong,3,nothing
+1b,15,wrong who4,1,nothing
+1b,15,wrong who4,2,nothing
+1b,15,wrong who4,3,nothing
+1b,15,wrong4,1,lower_rate
+1b,15,wrong4,2,nothing
+1b,15,wrong4,3,lower_rate
+1b,16,asked4,1,nothing
+1b,16,asked4,2,nothing
+1b,16,asked4,3,nothing
+1b,16,now,1,nothing
+1b,16,now,2,other
+1b,16,now,3,nothing
+1b,16,who4,1,nothing
+1b,16,who4,2,nothing
+1b,16,who4,3,nothing
+1b,16,wrong,1,nothing
+1b,16,wrong,2,lower_rate
+1b,16,wrong,3,nothing
+1b,16,wrong who4,1,nothing
+1b,16,wrong who4,2,nothing
+1b,16,wrong who4,3,nothing
+1b,16,wrong4,1,lower_rate
+1b,16,wrong4,2,nothing
+1b,16,wrong4,3,lower_rate
+1b,17,asked4,1,nothing
+1b,17,asked4,2,nothing
+1b,17,asked4,3,nothing
+1b,17,now,1,separate
+1b,17,now,2,nothing
+1b,17,now,3,separate
+1b,17,who4,1,separate
+1b,17,who4,2,separate
+1b,17,who4,3,separate
+1b,17,wrong,1,nothing
+1b,17,wrong,2,nothing
+1b,17,wrong,3,nothing
+1b,17,wrong who4,1,nothing
+1b,17,wrong who4,2,nothing
+1b,17,wrong who4,3,nothing
+1b,17,wrong4,1,nothing
+1b,17,wrong4,2,nothing
+1b,17,wrong4,3,nothing
+1b,18,asked4,1,three_year
+1b,18,asked4,2,three_year
+1b,18,asked4,3,three_year
+1b,18,now,1,three_year
+1b,18,now,2,three_year
+1b,18,now,3,three_year
+1b,18,who4,1,three_year
+1b,18,who4,2,three_year
+1b,18,who4,3,three_year
+1b,18,wrong,1,lower_rate
+1b,18,wrong,2,nothing
+1b,18,wrong,3,nothing
+1b,18,wrong who4,1,nothing
+1b,18,wrong who4,2,nothing
+1b,18,wrong who4,3,nothing
+1b,18,wrong4,1,nothing
+1b,18,wrong4,2,nothing
+1b,18,wrong4,3,lower_rate
+1b,19,asked4,1,separate
+1b,19,asked4,2,separate
+1b,19,asked4,3,separate
+1b,19,now,1,separate
+1b,19,now,2,separate
+1b,19,now,3,separate
+1b,19,who4,1,separate
+1b,19,who4,2,separate
+1b,19,who4,3,nothing
+1b,19,wrong,1,lower_rate
+1b,19,wrong,2,nothing
+1b,19,wrong,3,nothing
+1b,19,wrong who4,1,nothing
+1b,19,wrong who4,2,nothing
+1b,19,wrong who4,3,nothing
+1b,19,wrong4,1,nothing
+1b,19,wrong4,2,nothing
+1b,19,wrong4,3,nothing
+1b,2,asked4,1,lower_rate
+1b,2,asked4,2,lower_rate
+1b,2,asked4,3,lower_rate
+1b,2,now,1,lower_rate
+1b,2,now,2,other
+1b,2,now,3,nothing
+1b,2,who4,1,lower_rate
+1b,2,who4,2,lower_rate
+1b,2,who4,3,lower_rate
+1b,2,wrong,1,nothing
+1b,2,wrong,2,nothing
+1b,2,wrong,3,nothing
+1b,2,wrong who4,1,nothing
+1b,2,wrong who4,2,nothing
+1b,2,wrong who4,3,nothing
+1b,2,wrong4,1,nothing
+1b,2,wrong4,2,nothing
+1b,2,wrong4,3,nothing
+1b,20,asked4,1,separate
+1b,20,asked4,2,separate
+1b,20,asked4,3,separate
+1b,20,now,1,separate
+1b,20,now,2,separate
+1b,20,now,3,separate
+1b,20,who4,1,separate
+1b,20,who4,2,separate
+1b,20,who4,3,separate
+1b,20,wrong,1,nothing
+1b,20,wrong,2,nothing
+1b,20,wrong,3,nothing
+1b,20,wrong who4,1,nothing
+1b,20,wrong who4,2,nothing
+1b,20,wrong who4,3,nothing
+1b,20,wrong4,1,nothing
+1b,20,wrong4,2,other
+1b,20,wrong4,3,nothing
+1b,21,asked4,1,nothing
+1b,21,asked4,2,nothing
+1b,21,asked4,3,nothing
+1b,21,now,1,nothing
+1b,21,now,2,nothing
+1b,21,now,3,nothing
+1b,21,who4,1,nothing
+1b,21,who4,2,nothing
+1b,21,who4,3,nothing
+1b,21,wrong,1,nothing
+1b,21,wrong,2,nothing
+1b,21,wrong,3,nothing
+1b,21,wrong who4,1,nothing
+1b,21,wrong who4,2,nothing
+1b,21,wrong who4,3,nothing
+1b,21,wrong4,1,nothing
+1b,21,wrong4,2,nothing
+1b,21,wrong4,3,nothing
+1b,23,asked4,1,counselor
+1b,23,asked4,2,counselor
+1b,23,asked4,3,nothing
+1b,23,now,1,nothing
+1b,23,now,2,nothing
+1b,23,now,3,nothing
+1b,23,who4,1,counselor
+1b,23,who4,2,counselor
+1b,23,who4,3,counselor
+1b,23,wrong,1,nothing
+1b,23,wrong,2,lower_rate
+1b,23,wrong,3,nothing
+1b,23,wrong who4,1,nothing
+1b,23,wrong who4,2,nothing
+1b,23,wrong who4,3,nothing
+1b,23,wrong4,1,lower_rate
+1b,23,wrong4,2,lower_rate
+1b,23,wrong4,3,lower_rate
+1b,24,asked4,1,clear
+1b,24,asked4,2,savings
+1b,24,asked4,3,savings
+1b,24,now,1,savings
+1b,24,now,2,clear
+1b,24,now,3,savings
+1b,24,who4,1,clear
+1b,24,who4,2,nothing
+1b,24,who4,3,savings
+1b,24,wrong,1,nothing
+1b,24,wrong,2,nothing
+1b,24,wrong,3,nothing
+1b,24,wrong who4,1,nothing
+1b,24,wrong who4,2,nothing
+1b,24,wrong who4,3,nothing
+1b,24,wrong4,1,nothing
+1b,24,wrong4,2,nothing
+1b,24,wrong4,3,lower_rate
+1b,25,asked4,1,nothing
+1b,25,asked4,2,nothing
+1b,25,asked4,3,nothing
+1b,25,now,1,nothing
+1b,25,now,2,nothing
+1b,25,now,3,nothing
+1b,25,who4,1,nothing
+1b,25,who4,2,counselor
+1b,25,who4,3,nothing
+1b,25,wrong,1,lower_rate
+1b,25,wrong,2,lower_rate
+1b,25,wrong,3,nothing
+1b,25,wrong who4,1,nothing
+1b,25,wrong who4,2,nothing
+1b,25,wrong who4,3,nothing
+1b,25,wrong4,1,nothing
+1b,25,wrong4,2,lower_rate
+1b,25,wrong4,3,lower_rate
+1b,26,asked4,1,clear
+1b,26,asked4,2,clear
+1b,26,asked4,3,clear
+1b,26,now,1,clear
+1b,26,now,2,clear
+1b,26,now,3,clear
+1b,26,who4,1,savings
+1b,26,who4,2,clear
+1b,26,who4,3,savings
+1b,26,wrong,1,nothing
+1b,26,wrong,2,nothing
+1b,26,wrong,3,lower_rate
+1b,26,wrong who4,1,nothing
+1b,26,wrong who4,2,nothing
+1b,26,wrong who4,3,nothing
+1b,26,wrong4,1,lower_rate
+1b,26,wrong4,2,nothing
+1b,26,wrong4,3,lower_rate
+1b,28,asked4,1,nothing
+1b,28,asked4,2,nothing
+1b,28,asked4,3,nothing
+1b,28,now,1,nothing
+1b,28,now,2,lower_rate
+1b,28,now,3,lower_rate
+1b,28,who4,1,lower_rate
+1b,28,who4,2,lower_rate
+1b,28,who4,3,lower_rate
+1b,28,wrong,1,nothing
+1b,28,wrong,2,nothing
+1b,28,wrong,3,nothing
+1b,28,wrong who4,1,nothing
+1b,28,wrong who4,2,nothing
+1b,28,wrong who4,3,nothing
+1b,28,wrong4,1,nothing
+1b,28,wrong4,2,nothing
+1b,28,wrong4,3,nothing
+1b,29,asked4,1,nothing
+1b,29,asked4,2,three_year
+1b,29,asked4,3,nothing
+1b,29,now,1,other
+1b,29,now,2,nothing
+1b,29,now,3,three_year
+1b,29,who4,1,three_year
+1b,29,who4,2,nothing
+1b,29,who4,3,three_year
+1b,29,wrong,1,nothing
+1b,29,wrong,2,nothing
+1b,29,wrong,3,nothing
+1b,29,wrong who4,1,nothing
+1b,29,wrong who4,2,nothing
+1b,29,wrong who4,3,nothing
+1b,29,wrong4,1,lower_rate
+1b,29,wrong4,2,nothing
+1b,29,wrong4,3,nothing
+1b,30,asked4,1,three_year
+1b,30,asked4,2,three_year
+1b,30,asked4,3,three_year
+1b,30,now,1,other
+1b,30,now,2,three_year
+1b,30,now,3,three_year
+1b,30,who4,1,three_year
+1b,30,who4,2,three_year
+1b,30,who4,3,three_year
+1b,30,wrong,1,nothing
+1b,30,wrong,2,nothing
+1b,30,wrong,3,lower_rate
+1b,30,wrong who4,1,nothing
+1b,30,wrong who4,2,nothing
+1b,30,wrong who4,3,nothing
+1b,30,wrong4,1,nothing
+1b,30,wrong4,2,nothing
+1b,30,wrong4,3,nothing
+1b,31,asked4,1,separate
+1b,31,asked4,2,nothing
+1b,31,asked4,3,nothing
+1b,31,now,1,separate
+1b,31,now,2,separate
+1b,31,now,3,separate
+1b,31,who4,1,nothing
+1b,31,who4,2,separate
+1b,31,who4,3,separate
+1b,31,wrong,1,nothing
+1b,31,wrong,2,nothing
+1b,31,wrong,3,nothing
+1b,31,wrong who4,1,nothing
+1b,31,wrong who4,2,nothing
+1b,31,wrong who4,3,nothing
+1b,31,wrong4,1,nothing
+1b,31,wrong4,2,nothing
+1b,31,wrong4,3,nothing
+1b,32,asked4,1,savings
+1b,32,asked4,2,savings
+1b,32,asked4,3,savings
+1b,32,now,1,savings
+1b,32,now,2,savings
+1b,32,now,3,savings
+1b,32,who4,1,savings
+1b,32,who4,2,savings
+1b,32,who4,3,savings
+1b,32,wrong,1,lower_rate
+1b,32,wrong,2,lower_rate
+1b,32,wrong,3,lower_rate
+1b,32,wrong who4,1,nothing
+1b,32,wrong who4,2,nothing
+1b,32,wrong who4,3,nothing
+1b,32,wrong4,1,lower_rate
+1b,32,wrong4,2,lower_rate
+1b,32,wrong4,3,lower_rate
+1b,34,asked4,1,lower_rate
+1b,34,asked4,2,nothing
+1b,34,asked4,3,lower_rate
+1b,34,now,1,lower_rate
+1b,34,now,2,lower_rate
+1b,34,now,3,lower_rate
+1b,34,who4,1,lower_rate
+1b,34,who4,2,lower_rate
+1b,34,who4,3,lower_rate
+1b,34,wrong,1,nothing
+1b,34,wrong,2,nothing
+1b,34,wrong,3,nothing
+1b,34,wrong who4,1,lower_rate
+1b,34,wrong who4,2,nothing
+1b,34,wrong who4,3,nothing
+1b,34,wrong4,1,nothing
+1b,34,wrong4,2,nothing
+1b,34,wrong4,3,nothing
+1b,35,asked4,1,savings
+1b,35,asked4,2,savings
+1b,35,asked4,3,savings
+1b,35,now,1,savings
+1b,35,now,2,savings
+1b,35,now,3,savings
+1b,35,who4,1,savings
+1b,35,who4,2,savings
+1b,35,who4,3,savings
+1b,35,wrong,1,nothing
+1b,35,wrong,2,nothing
+1b,35,wrong,3,nothing
+1b,35,wrong who4,1,nothing
+1b,35,wrong who4,2,nothing
+1b,35,wrong who4,3,nothing
+1b,35,wrong4,1,lower_rate
+1b,35,wrong4,2,lower_rate
+1b,35,wrong4,3,lower_rate
+1b,36,asked4,1,lower_rate
+1b,36,asked4,2,lower_rate
+1b,36,asked4,3,lower_rate
+1b,36,now,1,lower_rate
+1b,36,now,2,lower_rate
+1b,36,now,3,lower_rate
+1b,36,who4,1,lower_rate
+1b,36,who4,2,lower_rate
+1b,36,who4,3,lower_rate
+1b,36,wrong,1,nothing
+1b,36,wrong,2,nothing
+1b,36,wrong,3,nothing
+1b,36,wrong who4,1,lower_rate
+1b,36,wrong who4,2,nothing
+1b,36,wrong who4,3,nothing
+1b,36,wrong4,1,nothing
+1b,36,wrong4,2,nothing
+1b,36,wrong4,3,nothing
+1b,37,asked4,1,separate
+1b,37,asked4,2,separate
+1b,37,asked4,3,separate
+1b,37,now,1,separate
+1b,37,now,2,separate
+1b,37,now,3,separate
+1b,37,who4,1,separate
+1b,37,who4,2,separate
+1b,37,who4,3,separate
+1b,37,wrong,1,nothing
+1b,37,wrong,2,nothing
+1b,37,wrong,3,nothing
+1b,37,wrong who4,1,lower_rate
+1b,37,wrong who4,2,lower_rate
+1b,37,wrong who4,3,nothing
+1b,37,wrong4,1,lower_rate
+1b,37,wrong4,2,nothing
+1b,37,wrong4,3,lower_rate
+1b,38,asked4,1,lower_rate
+1b,38,asked4,2,lower_rate
+1b,38,asked4,3,lower_rate
+1b,38,now,1,lower_rate
+1b,38,now,2,lower_rate
+1b,38,now,3,lower_rate
+1b,38,who4,1,lower_rate
+1b,38,who4,2,lower_rate
+1b,38,who4,3,lower_rate
+1b,38,wrong,1,nothing
+1b,38,wrong,2,nothing
+1b,38,wrong,3,nothing
+1b,38,wrong who4,1,nothing
+1b,38,wrong who4,2,nothing
+1b,38,wrong who4,3,nothing
+1b,38,wrong4,1,nothing
+1b,38,wrong4,2,nothing
+1b,38,wrong4,3,nothing
+1b,39,asked4,1,savings
+1b,39,asked4,2,savings
+1b,39,asked4,3,savings
+1b,39,now,1,savings
+1b,39,now,2,savings
+1b,39,now,3,savings
+1b,39,who4,1,savings
+1b,39,who4,2,savings
+1b,39,who4,3,savings
+1b,39,wrong,1,nothing
+1b,39,wrong,2,lower_rate
+1b,39,wrong,3,lower_rate
+1b,39,wrong who4,1,nothing
+1b,39,wrong who4,2,nothing
+1b,39,wrong who4,3,nothing
+1b,39,wrong4,1,nothing
+1b,39,wrong4,2,nothing
+1b,39,wrong4,3,nothing
+1b,4,asked4,1,lower_rate
+1b,4,asked4,2,lower_rate
+1b,4,asked4,3,lower_rate
+1b,4,now,1,lower_rate
+1b,4,now,2,lower_rate
+1b,4,now,3,lower_rate
+1b,4,who4,1,lower_rate
+1b,4,who4,2,lower_rate
+1b,4,who4,3,lower_rate
+1b,4,wrong,1,nothing
+1b,4,wrong,2,nothing
+1b,4,wrong,3,nothing
+1b,4,wrong who4,1,lower_rate
+1b,4,wrong who4,2,lower_rate
+1b,4,wrong who4,3,lower_rate
+1b,4,wrong4,1,nothing
+1b,4,wrong4,2,nothing
+1b,4,wrong4,3,nothing
+1b,40,asked4,1,savings
+1b,40,asked4,2,clear
+1b,40,asked4,3,clear
+1b,40,now,1,clear
+1b,40,now,2,clear
+1b,40,now,3,clear
+1b,40,who4,1,clear
+1b,40,who4,2,clear
+1b,40,who4,3,clear
+1b,40,wrong,1,nothing
+1b,40,wrong,2,nothing
+1b,40,wrong,3,nothing
+1b,40,wrong who4,1,nothing
+1b,40,wrong who4,2,lower_rate
+1b,40,wrong who4,3,nothing
+1b,40,wrong4,1,nothing
+1b,40,wrong4,2,lower_rate
+1b,40,wrong4,3,nothing
+1b,41,asked4,1,counselor
+1b,41,asked4,2,counselor
+1b,41,asked4,3,counselor
+1b,41,now,1,counselor
+1b,41,now,2,nothing
+1b,41,now,3,nothing
+1b,41,who4,1,counselor
+1b,41,who4,2,counselor
+1b,41,who4,3,counselor
+1b,41,wrong,1,lower_rate
+1b,41,wrong,2,lower_rate
+1b,41,wrong,3,lower_rate
+1b,41,wrong who4,1,nothing
+1b,41,wrong who4,2,nothing
+1b,41,wrong who4,3,nothing
+1b,41,wrong4,1,lower_rate
+1b,41,wrong4,2,lower_rate
+1b,41,wrong4,3,lower_rate
+1b,42,asked4,1,lower_rate
+1b,42,asked4,2,lower_rate
+1b,42,asked4,3,lower_rate
+1b,42,now,1,lower_rate
+1b,42,now,2,lower_rate
+1b,42,now,3,lower_rate
+1b,42,who4,1,lower_rate
+1b,42,who4,2,lower_rate
+1b,42,who4,3,lower_rate
+1b,42,wrong,1,counselor
+1b,42,wrong,2,nothing
+1b,42,wrong,3,nothing
+1b,42,wrong who4,1,nothing
+1b,42,wrong who4,2,lower_rate
+1b,42,wrong who4,3,counselor
+1b,42,wrong4,1,nothing
+1b,42,wrong4,2,nothing
+1b,42,wrong4,3,nothing
+1b,43,asked4,1,separate
+1b,43,asked4,2,separate
+1b,43,asked4,3,separate
+1b,43,now,1,separate
+1b,43,now,2,separate
+1b,43,now,3,separate
+1b,43,who4,1,nothing
+1b,43,who4,2,separate
+1b,43,who4,3,separate
+1b,43,wrong,1,lower_rate
+1b,43,wrong,2,nothing
+1b,43,wrong,3,nothing
+1b,43,wrong who4,1,nothing
+1b,43,wrong who4,2,nothing
+1b,43,wrong who4,3,nothing
+1b,43,wrong4,1,nothing
+1b,43,wrong4,2,nothing
+1b,43,wrong4,3,nothing
+1b,44,asked4,1,counselor
+1b,44,asked4,2,counselor
+1b,44,asked4,3,counselor
+1b,44,now,1,nothing
+1b,44,now,2,counselor
+1b,44,now,3,nothing
+1b,44,who4,1,counselor
+1b,44,who4,2,counselor
+1b,44,who4,3,nothing
+1b,44,wrong,1,nothing
+1b,44,wrong,2,lower_rate
+1b,44,wrong,3,lower_rate
+1b,44,wrong who4,1,nothing
+1b,44,wrong who4,2,nothing
+1b,44,wrong who4,3,nothing
+1b,44,wrong4,1,lower_rate
+1b,44,wrong4,2,lower_rate
+1b,44,wrong4,3,lower_rate
+1b,45,asked4,1,counselor
+1b,45,asked4,2,counselor
+1b,45,asked4,3,counselor
+1b,45,now,1,nothing
+1b,45,now,2,nothing
+1b,45,now,3,nothing
+1b,45,who4,1,counselor
+1b,45,who4,2,nothing
+1b,45,who4,3,counselor
+1b,45,wrong,1,nothing
+1b,45,wrong,2,lower_rate
+1b,45,wrong,3,nothing
+1b,45,wrong who4,1,nothing
+1b,45,wrong who4,2,nothing
+1b,45,wrong who4,3,nothing
+1b,45,wrong4,1,lower_rate
+1b,45,wrong4,2,lower_rate
+1b,45,wrong4,3,lower_rate
+1b,46,asked4,1,nothing
+1b,46,asked4,2,separate
+1b,46,asked4,3,nothing
+1b,46,now,1,separate
+1b,46,now,2,nothing
+1b,46,now,3,separate
+1b,46,who4,1,nothing
+1b,46,who4,2,nothing
+1b,46,who4,3,nothing
+1b,46,wrong,1,nothing
+1b,46,wrong,2,nothing
+1b,46,wrong,3,nothing
+1b,46,wrong who4,1,nothing
+1b,46,wrong who4,2,nothing
+1b,46,wrong who4,3,nothing
+1b,46,wrong4,1,nothing
+1b,46,wrong4,2,nothing
+1b,46,wrong4,3,nothing
+1b,47,asked4,1,nothing
+1b,47,asked4,2,nothing
+1b,47,asked4,3,counselor
+1b,47,now,1,nothing
+1b,47,now,2,nothing
+1b,47,now,3,counselor
+1b,47,who4,1,counselor
+1b,47,who4,2,nothing
+1b,47,who4,3,counselor
+1b,47,wrong,1,nothing
+1b,47,wrong,2,nothing
+1b,47,wrong,3,nothing
+1b,47,wrong who4,1,nothing
+1b,47,wrong who4,2,nothing
+1b,47,wrong who4,3,nothing
+1b,47,wrong4,1,lower_rate
+1b,47,wrong4,2,lower_rate
+1b,47,wrong4,3,nothing
+1b,48,asked4,1,nothing
+1b,48,asked4,2,counselor
+1b,48,asked4,3,counselor
+1b,48,now,1,nothing
+1b,48,now,2,nothing
+1b,48,now,3,nothing
+1b,48,who4,1,nothing
+1b,48,who4,2,counselor
+1b,48,who4,3,counselor
+1b,48,wrong,1,nothing
+1b,48,wrong,2,lower_rate
+1b,48,wrong,3,lower_rate
+1b,48,wrong who4,1,nothing
+1b,48,wrong who4,2,nothing
+1b,48,wrong who4,3,nothing
+1b,48,wrong4,1,nothing
+1b,48,wrong4,2,nothing
+1b,48,wrong4,3,nothing
+1b,49,asked4,1,lower_rate
+1b,49,asked4,2,lower_rate
+1b,49,asked4,3,lower_rate
+1b,49,now,1,nothing
+1b,49,now,2,lower_rate
+1b,49,now,3,nothing
+1b,49,who4,1,lower_rate
+1b,49,who4,2,lower_rate
+1b,49,who4,3,lower_rate
+1b,49,wrong,1,nothing
+1b,49,wrong,2,nothing
+1b,49,wrong,3,nothing
+1b,49,wrong who4,1,nothing
+1b,49,wrong who4,2,nothing
+1b,49,wrong who4,3,nothing
+1b,49,wrong4,1,nothing
+1b,49,wrong4,2,nothing
+1b,49,wrong4,3,nothing
+1b,5,asked4,1,three_year
+1b,5,asked4,2,three_year
+1b,5,asked4,3,three_year
+1b,5,now,1,nothing
+1b,5,now,2,three_year
+1b,5,now,3,nothing
+1b,5,who4,1,three_year
+1b,5,who4,2,nothing
+1b,5,who4,3,three_year
+1b,5,wrong,1,nothing
+1b,5,wrong,2,nothing
+1b,5,wrong,3,nothing
+1b,5,wrong who4,1,nothing
+1b,5,wrong who4,2,nothing
+1b,5,wrong who4,3,nothing
+1b,5,wrong4,1,nothing
+1b,5,wrong4,2,nothing
+1b,5,wrong4,3,nothing
+1b,50,asked4,1,separate
+1b,50,asked4,2,separate
+1b,50,asked4,3,separate
+1b,50,now,1,separate
+1b,50,now,2,separate
+1b,50,now,3,separate
+1b,50,who4,1,separate
+1b,50,who4,2,separate
+1b,50,who4,3,separate
+1b,50,wrong,1,nothing
+1b,50,wrong,2,nothing
+1b,50,wrong,3,nothing
+1b,50,wrong who4,1,nothing
+1b,50,wrong who4,2,nothing
+1b,50,wrong who4,3,nothing
+1b,50,wrong4,1,counselor
+1b,50,wrong4,2,counselor
+1b,50,wrong4,3,counselor
+1b,51,asked4,1,three_year
+1b,51,asked4,2,three_year
+1b,51,asked4,3,three_year
+1b,51,now,1,three_year
+1b,51,now,2,three_year
+1b,51,now,3,three_year
+1b,51,who4,1,three_year
+1b,51,who4,2,three_year
+1b,51,who4,3,three_year
+1b,51,wrong,1,lower_rate
+1b,51,wrong,2,nothing
+1b,51,wrong,3,lower_rate
+1b,51,wrong who4,1,lower_rate
+1b,51,wrong who4,2,lower_rate
+1b,51,wrong who4,3,lower_rate
+1b,51,wrong4,1,lower_rate
+1b,51,wrong4,2,lower_rate
+1b,51,wrong4,3,lower_rate
+1b,52,asked4,1,lower_rate
+1b,52,asked4,2,lower_rate
+1b,52,asked4,3,lower_rate
+1b,52,now,1,lower_rate
+1b,52,now,2,lower_rate
+1b,52,now,3,lower_rate
+1b,52,who4,1,lower_rate
+1b,52,who4,2,lower_rate
+1b,52,who4,3,lower_rate
+1b,52,wrong,1,nothing
+1b,52,wrong,2,nothing
+1b,52,wrong,3,nothing
+1b,52,wrong who4,1,lower_rate
+1b,52,wrong who4,2,lower_rate
+1b,52,wrong who4,3,nothing
+1b,52,wrong4,1,nothing
+1b,52,wrong4,2,nothing
+1b,52,wrong4,3,nothing
+1b,54,asked4,1,three_year
+1b,54,asked4,2,three_year
+1b,54,asked4,3,three_year
+1b,54,now,1,three_year
+1b,54,now,2,three_year
+1b,54,now,3,three_year
+1b,54,who4,1,three_year
+1b,54,who4,2,three_year
+1b,54,who4,3,three_year
+1b,54,wrong,1,lower_rate
+1b,54,wrong,2,lower_rate
+1b,54,wrong,3,lower_rate
+1b,54,wrong who4,1,nothing
+1b,54,wrong who4,2,nothing
+1b,54,wrong who4,3,nothing
+1b,54,wrong4,1,lower_rate
+1b,54,wrong4,2,nothing
+1b,54,wrong4,3,lower_rate
+1b,55,asked4,1,lower_rate
+1b,55,asked4,2,lower_rate
+1b,55,asked4,3,lower_rate
+1b,55,now,1,lower_rate
+1b,55,now,2,lower_rate
+1b,55,now,3,lower_rate
+1b,55,who4,1,lower_rate
+1b,55,who4,2,lower_rate
+1b,55,who4,3,lower_rate
+1b,55,wrong,1,nothing
+1b,55,wrong,2,nothing
+1b,55,wrong,3,nothing
+1b,55,wrong who4,1,nothing
+1b,55,wrong who4,2,nothing
+1b,55,wrong who4,3,nothing
+1b,55,wrong4,1,nothing
+1b,55,wrong4,2,nothing
+1b,55,wrong4,3,nothing
+1b,56,asked4,1,savings
+1b,56,asked4,2,savings
+1b,56,asked4,3,savings
+1b,56,now,1,savings
+1b,56,now,2,savings
+1b,56,now,3,savings
+1b,56,who4,1,savings
+1b,56,who4,2,savings
+1b,56,who4,3,savings
+1b,56,wrong,1,nothing
+1b,56,wrong,2,lower_rate
+1b,56,wrong,3,nothing
+1b,56,wrong who4,1,lower_rate
+1b,56,wrong who4,2,lower_rate
+1b,56,wrong who4,3,lower_rate
+1b,56,wrong4,1,lower_rate
+1b,56,wrong4,2,lower_rate
+1b,56,wrong4,3,lower_rate
+1b,57,asked4,1,counselor
+1b,57,asked4,2,nothing
+1b,57,asked4,3,counselor
+1b,57,now,1,nothing
+1b,57,now,2,nothing
+1b,57,now,3,nothing
+1b,57,who4,1,counselor
+1b,57,who4,2,nothing
+1b,57,who4,3,nothing
+1b,57,wrong,1,lower_rate
+1b,57,wrong,2,lower_rate
+1b,57,wrong,3,lower_rate
+1b,57,wrong who4,1,nothing
+1b,57,wrong who4,2,nothing
+1b,57,wrong who4,3,nothing
+1b,57,wrong4,1,lower_rate
+1b,57,wrong4,2,lower_rate
+1b,57,wrong4,3,lower_rate
+1b,58,asked4,1,nothing
+1b,58,asked4,2,nothing
+1b,58,asked4,3,nothing
+1b,58,now,1,nothing
+1b,58,now,2,counselor
+1b,58,now,3,nothing
+1b,58,who4,1,other
+1b,58,who4,2,nothing
+1b,58,who4,3,other
+1b,58,wrong,1,lower_rate
+1b,58,wrong,2,lower_rate
+1b,58,wrong,3,lower_rate
+1b,58,wrong who4,1,nothing
+1b,58,wrong who4,2,nothing
+1b,58,wrong who4,3,nothing
+1b,58,wrong4,1,lower_rate
+1b,58,wrong4,2,lower_rate
+1b,58,wrong4,3,lower_rate
+1b,59,asked4,1,lower_rate
+1b,59,asked4,2,lower_rate
+1b,59,asked4,3,lower_rate
+1b,59,now,1,lower_rate
+1b,59,now,2,nothing
+1b,59,now,3,lower_rate
+1b,59,who4,1,lower_rate
+1b,59,who4,2,nothing
+1b,59,who4,3,lower_rate
+1b,59,wrong,1,nothing
+1b,59,wrong,2,nothing
+1b,59,wrong,3,nothing
+1b,59,wrong who4,1,nothing
+1b,59,wrong who4,2,nothing
+1b,59,wrong who4,3,nothing
+1b,59,wrong4,1,nothing
+1b,59,wrong4,2,nothing
+1b,59,wrong4,3,nothing
+1b,6,asked4,1,nothing
+1b,6,asked4,2,counselor
+1b,6,asked4,3,counselor
+1b,6,now,1,nothing
+1b,6,now,2,nothing
+1b,6,now,3,nothing
+1b,6,who4,1,lower_rate
+1b,6,who4,2,nothing
+1b,6,who4,3,nothing
+1b,6,wrong,1,lower_rate
+1b,6,wrong,2,lower_rate
+1b,6,wrong,3,lower_rate
+1b,6,wrong who4,1,nothing
+1b,6,wrong who4,2,nothing
+1b,6,wrong who4,3,nothing
+1b,6,wrong4,1,lower_rate
+1b,6,wrong4,2,lower_rate
+1b,6,wrong4,3,lower_rate
+1b,60,asked4,1,savings
+1b,60,asked4,2,savings
+1b,60,asked4,3,savings
+1b,60,now,1,savings
+1b,60,now,2,savings
+1b,60,now,3,savings
+1b,60,who4,1,savings
+1b,60,who4,2,savings
+1b,60,who4,3,savings
+1b,60,wrong,1,nothing
+1b,60,wrong,2,nothing
+1b,60,wrong,3,nothing
+1b,60,wrong who4,1,nothing
+1b,60,wrong who4,2,nothing
+1b,60,wrong who4,3,nothing
+1b,60,wrong4,1,lower_rate
+1b,60,wrong4,2,lower_rate
+1b,60,wrong4,3,lower_rate
+1b,7,asked4,1,lower_rate
+1b,7,asked4,2,lower_rate
+1b,7,asked4,3,lower_rate
+1b,7,now,1,lower_rate
+1b,7,now,2,lower_rate
+1b,7,now,3,lower_rate
+1b,7,who4,1,lower_rate
+1b,7,who4,2,lower_rate
+1b,7,who4,3,lower_rate
+1b,7,wrong,1,nothing
+1b,7,wrong,2,nothing
+1b,7,wrong,3,nothing
+1b,7,wrong who4,1,counselor
+1b,7,wrong who4,2,nothing
+1b,7,wrong who4,3,nothing
+1b,7,wrong4,1,nothing
+1b,7,wrong4,2,nothing
+1b,7,wrong4,3,nothing
+1b,8,asked4,1,nothing
+1b,8,asked4,2,separate
+1b,8,asked4,3,separate
+1b,8,now,1,separate
+1b,8,now,2,separate
+1b,8,now,3,separate
+1b,8,who4,1,separate
+1b,8,who4,2,separate
+1b,8,who4,3,separate
+1b,8,wrong,1,lower_rate
+1b,8,wrong,2,nothing
+1b,8,wrong,3,lower_rate
+1b,8,wrong who4,1,nothing
+1b,8,wrong who4,2,nothing
+1b,8,wrong who4,3,nothing
+1b,8,wrong4,1,lower_rate
+1b,8,wrong4,2,lower_rate
+1b,8,wrong4,3,nothing
+1b,9,asked4,1,lower_rate
+1b,9,asked4,2,lower_rate
+1b,9,asked4,3,lower_rate
+1b,9,now,1,lower_rate
+1b,9,now,2,lower_rate
+1b,9,now,3,lower_rate
+1b,9,who4,1,lower_rate
+1b,9,who4,2,lower_rate
+1b,9,who4,3,lower_rate
+1b,9,wrong,1,nothing
+1b,9,wrong,2,nothing
+1b,9,wrong,3,nothing
+1b,9,wrong who4,1,lower_rate
+1b,9,wrong who4,2,lower_rate
+1b,9,wrong who4,3,lower_rate
+1b,9,wrong4,1,nothing
+1b,9,wrong4,2,nothing
+1b,9,wrong4,3,nothing
+4,1,asked4,1,counselor
+4,1,now,1,counselor
+4,1,who4,1,counselor
+4,1,wrong,1,lower_rate
+4,1,wrong who4,1,lower_rate
+4,1,wrong4,1,lower_rate
+4,10,asked4,1,separate
+4,10,now,1,separate
+4,10,who4,1,separate
+4,10,wrong,1,lower_rate
+4,10,wrong who4,1,lower_rate
+4,10,wrong4,1,lower_rate
+4,11,asked4,1,separate
+4,11,now,1,separate
+4,11,who4,1,separate
+4,11,wrong,1,counselor
+4,11,wrong who4,1,counselor
+4,11,wrong4,1,counselor
+4,13,asked4,1,lower_rate
+4,13,now,1,lower_rate
+4,13,who4,1,lower_rate
+4,13,wrong,1,counselor
+4,13,wrong who4,1,nothing
+4,13,wrong4,1,counselor
+4,14,asked4,1,lower_rate
+4,14,now,1,lower_rate
+4,14,who4,1,lower_rate
+4,14,wrong,1,counselor
+4,14,wrong who4,1,savings
+4,14,wrong4,1,counselor
+4,15,asked4,1,separate
+4,15,now,1,separate
+4,15,who4,1,separate
+4,15,wrong,1,lower_rate
+4,15,wrong who4,1,nothing
+4,15,wrong4,1,lower_rate
+4,16,asked4,1,counselor
+4,16,now,1,counselor
+4,16,who4,1,nothing
+4,16,wrong,1,lower_rate
+4,16,wrong who4,1,other
+4,16,wrong4,1,lower_rate
+4,17,asked4,1,separate
+4,17,now,1,separate
+4,17,who4,1,separate
+4,17,wrong,1,lower_rate
+4,17,wrong who4,1,lower_rate
+4,17,wrong4,1,lower_rate
+4,18,asked4,1,three_year
+4,18,now,1,three_year
+4,18,who4,1,three_year
+4,18,wrong,1,lower_rate
+4,18,wrong who4,1,lower_rate
+4,18,wrong4,1,lower_rate
+4,19,asked4,1,separate
+4,19,now,1,separate
+4,19,who4,1,separate
+4,19,wrong,1,lower_rate
+4,19,wrong who4,1,lower_rate
+4,19,wrong4,1,lower_rate
+4,2,asked4,1,lower_rate
+4,2,now,1,lower_rate
+4,2,who4,1,lower_rate
+4,2,wrong,1,counselor
+4,2,wrong who4,1,nothing
+4,2,wrong4,1,counselor
+4,20,asked4,1,separate
+4,20,now,1,separate
+4,20,who4,1,separate
+4,20,wrong,1,lower_rate
+4,20,wrong who4,1,nothing
+4,20,wrong4,1,lower_rate
+4,21,asked4,1,lower_rate
+4,21,now,1,lower_rate
+4,21,who4,1,lower_rate
+4,21,wrong,1,counselor
+4,21,wrong who4,1,clear
+4,21,wrong4,1,clear
+4,23,asked4,1,counselor
+4,23,now,1,counselor
+4,23,who4,1,counselor
+4,23,wrong,1,lower_rate
+4,23,wrong who4,1,nothing
+4,23,wrong4,1,lower_rate
+4,24,asked4,1,savings
+4,24,now,1,savings
+4,24,who4,1,savings
+4,24,wrong,1,lower_rate
+4,24,wrong who4,1,lower_rate
+4,24,wrong4,1,lower_rate
+4,25,asked4,1,counselor
+4,25,now,1,counselor
+4,25,who4,1,counselor
+4,25,wrong,1,lower_rate
+4,25,wrong who4,1,lower_rate
+4,25,wrong4,1,lower_rate
+4,26,asked4,1,savings
+4,26,now,1,savings
+4,26,who4,1,savings
+4,26,wrong,1,lower_rate
+4,26,wrong who4,1,nothing
+4,26,wrong4,1,lower_rate
+4,28,asked4,1,lower_rate
+4,28,now,1,lower_rate
+4,28,who4,1,lower_rate
+4,28,wrong,1,counselor
+4,28,wrong who4,1,nothing
+4,28,wrong4,1,counselor
+4,29,asked4,1,nothing
+4,29,now,1,savings
+4,29,who4,1,nothing
+4,29,wrong,1,lower_rate
+4,29,wrong who4,1,lower_rate
+4,29,wrong4,1,lower_rate
+4,30,asked4,1,three_year
+4,30,now,1,three_year
+4,30,who4,1,three_year
+4,30,wrong,1,lower_rate
+4,30,wrong who4,1,lower_rate
+4,30,wrong4,1,lower_rate
+4,31,asked4,1,separate
+4,31,now,1,separate
+4,31,who4,1,separate
+4,31,wrong,1,lower_rate
+4,31,wrong who4,1,nothing
+4,31,wrong4,1,lower_rate
+4,32,asked4,1,savings
+4,32,now,1,savings
+4,32,who4,1,savings
+4,32,wrong,1,lower_rate
+4,32,wrong who4,1,lower_rate
+4,32,wrong4,1,lower_rate
+4,34,asked4,1,lower_rate
+4,34,now,1,lower_rate
+4,34,who4,1,lower_rate
+4,34,wrong,1,counselor
+4,34,wrong who4,1,nothing
+4,34,wrong4,1,counselor
+4,35,asked4,1,savings
+4,35,now,1,savings
+4,35,who4,1,savings
+4,35,wrong,1,lower_rate
+4,35,wrong who4,1,nothing
+4,35,wrong4,1,lower_rate
+4,36,asked4,1,lower_rate
+4,36,now,1,lower_rate
+4,36,who4,1,lower_rate
+4,36,wrong,1,counselor
+4,36,wrong who4,1,counselor
+4,36,wrong4,1,counselor
+4,37,asked4,1,separate
+4,37,now,1,separate
+4,37,who4,1,separate
+4,37,wrong,1,lower_rate
+4,37,wrong who4,1,lower_rate
+4,37,wrong4,1,lower_rate
+4,38,asked4,1,lower_rate
+4,38,now,1,lower_rate
+4,38,who4,1,lower_rate
+4,38,wrong,1,counselor
+4,38,wrong who4,1,nothing
+4,38,wrong4,1,counselor
+4,39,asked4,1,savings
+4,39,now,1,savings
+4,39,who4,1,savings
+4,39,wrong,1,lower_rate
+4,39,wrong who4,1,lower_rate
+4,39,wrong4,1,lower_rate
+4,4,asked4,1,lower_rate
+4,4,now,1,lower_rate
+4,4,who4,1,lower_rate
+4,4,wrong,1,counselor
+4,4,wrong who4,1,counselor
+4,4,wrong4,1,counselor
+4,40,asked4,1,clear
+4,40,now,1,savings
+4,40,who4,1,savings
+4,40,wrong,1,lower_rate
+4,40,wrong who4,1,lower_rate
+4,40,wrong4,1,lower_rate
+4,41,asked4,1,counselor
+4,41,now,1,counselor
+4,41,who4,1,counselor
+4,41,wrong,1,lower_rate
+4,41,wrong who4,1,lower_rate
+4,41,wrong4,1,lower_rate
+4,42,asked4,1,lower_rate
+4,42,now,1,lower_rate
+4,42,who4,1,lower_rate
+4,42,wrong,1,counselor
+4,42,wrong who4,1,nothing
+4,42,wrong4,1,counselor
+4,43,asked4,1,separate
+4,43,now,1,separate
+4,43,who4,1,separate
+4,43,wrong,1,lower_rate
+4,43,wrong who4,1,lower_rate
+4,43,wrong4,1,lower_rate
+4,44,asked4,1,counselor
+4,44,now,1,counselor
+4,44,who4,1,counselor
+4,44,wrong,1,lower_rate
+4,44,wrong who4,1,nothing
+4,44,wrong4,1,lower_rate
+4,45,asked4,1,counselor
+4,45,now,1,nothing
+4,45,who4,1,counselor
+4,45,wrong,1,lower_rate
+4,45,wrong who4,1,lower_rate
+4,45,wrong4,1,lower_rate
+4,46,asked4,1,separate
+4,46,now,1,separate
+4,46,who4,1,nothing
+4,46,wrong,1,nothing
+4,46,wrong who4,1,nothing
+4,46,wrong4,1,counselor
+4,47,asked4,1,counselor
+4,47,now,1,counselor
+4,47,who4,1,counselor
+4,47,wrong,1,lower_rate
+4,47,wrong who4,1,nothing
+4,47,wrong4,1,lower_rate
+4,48,asked4,1,counselor
+4,48,now,1,counselor
+4,48,who4,1,counselor
+4,48,wrong,1,lower_rate
+4,48,wrong who4,1,nothing
+4,48,wrong4,1,lower_rate
+4,49,asked4,1,lower_rate
+4,49,now,1,lower_rate
+4,49,who4,1,lower_rate
+4,49,wrong,1,counselor
+4,49,wrong who4,1,nothing
+4,49,wrong4,1,counselor
+4,5,asked4,1,pay_all
+4,5,now,1,three_year
+4,5,who4,1,three_year
+4,5,wrong,1,lower_rate
+4,5,wrong who4,1,lower_rate
+4,5,wrong4,1,lower_rate
+4,50,asked4,1,separate
+4,50,now,1,separate
+4,50,who4,1,separate
+4,50,wrong,1,counselor
+4,50,wrong who4,1,counselor
+4,50,wrong4,1,counselor
+4,51,asked4,1,three_year
+4,51,now,1,three_year
+4,51,who4,1,three_year
+4,51,wrong,1,lower_rate
+4,51,wrong who4,1,lower_rate
+4,51,wrong4,1,lower_rate
+4,52,asked4,1,lower_rate
+4,52,now,1,lower_rate
+4,52,who4,1,lower_rate
+4,52,wrong,1,counselor
+4,52,wrong who4,1,counselor
+4,52,wrong4,1,counselor
+4,54,asked4,1,three_year
+4,54,now,1,three_year
+4,54,who4,1,three_year
+4,54,wrong,1,lower_rate
+4,54,wrong who4,1,lower_rate
+4,54,wrong4,1,lower_rate
+4,55,asked4,1,lower_rate
+4,55,now,1,lower_rate
+4,55,who4,1,lower_rate
+4,55,wrong,1,counselor
+4,55,wrong who4,1,clear
+4,55,wrong4,1,counselor
+4,56,asked4,1,savings
+4,56,now,1,savings
+4,56,who4,1,savings
+4,56,wrong,1,lower_rate
+4,56,wrong who4,1,lower_rate
+4,56,wrong4,1,lower_rate
+4,57,asked4,1,counselor
+4,57,now,1,counselor
+4,57,who4,1,counselor
+4,57,wrong,1,lower_rate
+4,57,wrong who4,1,lower_rate
+4,57,wrong4,1,lower_rate
+4,58,asked4,1,counselor
+4,58,now,1,nothing
+4,58,who4,1,nothing
+4,58,wrong,1,lower_rate
+4,58,wrong who4,1,lower_rate
+4,58,wrong4,1,lower_rate
+4,59,asked4,1,lower_rate
+4,59,now,1,lower_rate
+4,59,who4,1,lower_rate
+4,59,wrong,1,counselor
+4,59,wrong who4,1,nothing
+4,59,wrong4,1,counselor
+4,6,asked4,1,counselor
+4,6,now,1,counselor
+4,6,who4,1,counselor
+4,6,wrong,1,lower_rate
+4,6,wrong who4,1,lower_rate
+4,6,wrong4,1,lower_rate
+4,60,asked4,1,savings
+4,60,now,1,savings
+4,60,who4,1,savings
+4,60,wrong,1,lower_rate
+4,60,wrong who4,1,lower_rate
+4,60,wrong4,1,lower_rate
+4,7,asked4,1,lower_rate
+4,7,now,1,lower_rate
+4,7,who4,1,lower_rate
+4,7,wrong,1,counselor
+4,7,wrong who4,1,counselor
+4,7,wrong4,1,counselor
+4,8,asked4,1,separate
+4,8,now,1,separate
+4,8,who4,1,nothing
+4,8,wrong,1,lower_rate
+4,8,wrong who4,1,nothing
+4,8,wrong4,1,lower_rate
+4,9,asked4,1,lower_rate
+4,9,now,1,lower_rate
+4,9,who4,1,lower_rate
+4,9,wrong,1,counselor
+4,9,wrong who4,1,nothing
+4,9,wrong4,1,nothing

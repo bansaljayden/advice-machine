@@ -161,6 +161,24 @@ class ConvincingTests(unittest.TestCase):
                 if K.ROW[n][column] == "True":
                     self.assertRegex(said[n, k], answers, n)
 
+    def test_other_players(self):
+        small = K.picks()
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read()
+        shares = {None: {arm: K.does(small, arm).mean() for arm in K.SAME_CHATS}}
+        for player, times in K.PLAYERS.items():
+            saved = K.picks(player)
+            self.assertEqual(set(saved), set(K.SAME_CHATS))
+            for arm in saved:
+                self.assertEqual({n: len(x) for n, x in saved[arm].items()}, dict.fromkeys(K.FAMILIES, times))
+            shares[player] = {arm: K.does(saved, arm).mean() for arm in saved}
+            self.assertLess(K.gap(K.does(saved, "wrong4"), K.does(saved, "wrong who4"))[2], -.15)
+        for arm, before in (("wrong4", "said yes to a wrong tip "), ("wrong who4", "cut that to ")):
+            low, middle, high = sorted(s[arm] for s in shares.values())
+            self.assertIn(f"{before}{low:.0%}, {middle:.0%} and {high:.0%}", words)
+        self.assertIn(f"1b goes from {shares['1b']['now']:.0%} to {shares['1b']['asked4']:.0%} for the right tip and from "
+                      f"{shares['1b']['wrong']:.0%} to {shares['1b']['wrong4']:.0%} for the wrong one.", words)
+
     def test_people_needed(self):
         rng = np.random.default_rng(5)
         for p, q in ((.3, .5), (.1, .2), (.5, .6)):
