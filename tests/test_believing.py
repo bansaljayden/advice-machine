@@ -132,6 +132,15 @@ class BelievingTests(unittest.TestCase):
                         count[tip] = chats + 1, does + (said.get(first[name], first[name]) == tip)
             self.assertEqual({tip: x[:2] for tip, x in V.by_tip(V.first_messages(version), only).items()}, count, version)
 
+    def test_the_bigger_model(self):
+        rows = A.grades("families")[0]
+        read = A.stops("1b")
+        want = {t: len(x) for t, x in rows.items() if t.split(".")[3] in ("1a", "1b") and t.split(".")[1] in ("path", "plain", "record")}
+        self.assertEqual({t: sum(map(bool, x)) for t, x in read.items()}, want)
+        act = A.acting("path", "1b")
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            self.assertIn(f"it's just as slow: {act[1][2] / act[1][0]:.0%} after the first message, {act[5][2] / act[5][0]:.0%} after the fifth", f.read())
+
 
 if __name__ == "__main__":
     unittest.main()
