@@ -41,7 +41,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [x] kk. Can a free open model with our question path do better than two paid ones without it? Yes. On the first thirty families it loses $273 a year with the path, and the paid ones lose $628 and $624 talking normally. Done (see the log).
-- [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 18% less is lost. The path still loses about a third as much. Done (see the log).
+- [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 19% less is lost. The path still loses about a third as much. Done (see the log).
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
@@ -1527,20 +1527,20 @@ Between the tests, the assistants were asked about the work itself. Each one ans
 |  | Loses a year, 1a | 1b | With everyone, 1a | 1b | A message's questions count as one, 1a | 1b | Leave early, 1a | 1b |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Talking normally | $857 | $840 | $1,093 | $1,208 | $803 | $778 | 68% | 61% |
-| ... with the fuller sheet | $745 | $686 | $979 | $842 | $621 | $594 | 69% | 59% |
+| ... with the fuller sheet | $743 | $684 | $976 | $840 | $617 | $592 | 69% | 59% |
 | With the path, old sheet | $274 | $231 | $334 | $293 | $274 | $231 | 39% | 38% |
 
 These are all sixty families, without the biggest loss in each group. With no adviser they lose $993.
 
-A fuller sheet does help a normal chat. The right fix comes up in 48 of 56 chats and is the last advice in 16, up from 42 and 6. With the path it's 56 and 52. So the thin sheets explain 19% (1a) and 25% (1b) of the path's lead, and the rest is still there. With 95% ranges, the path loses $471 ($261 to $703) and $455 ($282 to $659) less than a normal chat with the fuller sheet.
+A fuller sheet does help a normal chat. The right fix comes up in 48 of 56 chats and is the last advice in 16, up from 42 and 6. With the path it's 56 and 52. So the thin sheets explain 20% (1a) and 26% (1b) of the path's lead, and the rest is still there. With 95% ranges, the path loses $469 ($258 to $701) and $453 ($281 to $657) less than a normal chat with the fuller sheet.
 
-If people do the best thing they heard, and every close call goes to the normal chat ("All three at once"), it's $166 and $203 with the fuller sheet, against $68 and $69 with the path.
+If people do the best thing they heard, and every close call goes to the normal chat ("All three at once"), it's $166 and $200 with the fuller sheet, against $68 and $69 with the path.
 
-**Predictions.** 1 was wrong. The player still isn't sure or would have to check in 40% of its replies, down from 47%. A normal chat doesn't stop at balances and rates. Once it has them, it asks what's on the statements, where the money goes each month and what the other loans cost. 2 was right: 1a loses 13% less than with the old sheet and 1b 18% less. 3 was right: the path loses 37% and 34% of what a normal chat loses with the fuller sheet.
+**Predictions.** 1 was wrong. The player still isn't sure or would have to check in 40% of its replies, down from 47%. A normal chat doesn't stop at balances and rates. Once it has them, it asks what's on the statements, where the money goes each month and what the other loans cost. 2 was right: 1a loses 13% less than with the old sheet and 1b 19% less. 3 was right: the path loses 37% and 34% of what a normal chat loses with the fuller sheet.
 
-The player changed a fact that could change the advice in 24 of the 120 chats (5 with the old sheet). Without the families where that happened, a normal chat with the fuller sheet loses $750 and $661, and the path $276 and $198.
+The player changed a fact that could change the advice in 24 of the 120 chats (5 with the old sheet). Without the families where that happened, a normal chat with the fuller sheet loses $747 and $660, and the path $276 and $198.
 
-**Still open.** 1a and 1b differ on what decides the result in 46 of these 120 chats, and 3 settles those once its usage limit resets. Until then 1b's word stands. With 1a's instead, a normal chat with the fuller sheet loses $730 and $685.
+**Still open.** 1a and 1b differ on what decides the result in 3 of these 120 chats, and 3 settles those once its usage limit resets. Until then 1b's word stands. With 1a's instead, a normal chat with the fuller sheet loses $733 and $684.
 
 ### 2026-12-26. mm: saying what to do for each answer
 
@@ -1851,7 +1851,7 @@ Also the first message: with the card record, the player would act on it in 43 o
 |---|---:|---:|---:|---:|---:|
 | Talking normally, 1a | $628 | $733 | $533 | 67% | 14 |
 | Talking normally, 1b | $624 | $870 | $788 | 61% | 11 |
-| Talking normally, 4 | $587 | $836 | $788 | 38% | 10 |
+| Talking normally, 4 | $587 | $836 | $789 | 38% | 10 |
 | With the path, 1a | $167 | $172 | $26 | 40% | 23 |
 | With the path, 1b | $170 | $176 | $55 | 39% | 19 |
 | With the path, 4 | $273 | $469 | $437 | 39% | 17 |
@@ -1862,9 +1862,9 @@ So here the questions matter more than the model. With the path, the free model 
 
 **Predictions.** 1 was right. 2 was wrong: $469 against $836. 3 was right: it loses $297 more than 1a and $294 more than 1b lose with the path.
 
-**Checks.** The player changed a fact that could change the advice in 4 of the 30 normal chats and 8 of the 30 with the path. Without those families it's $297 with the path and $574 without, for the 19 that are left. Under z's 10 sets of rules, the free model with the path beats both paid ones without it in all 10. With the published follow-through it loses $678, against $866 and $883.
+**Checks.** The player changed a fact that could change the advice in 4 of the 30 normal chats and 8 of the 30 with the path. Without those families it's $297 with the path and $575 without, for the 19 that are left. Under z's 10 sets of rules, the free model with the path beats both paid ones without it in all 10. With the published follow-through it loses $678, against $866 and $883.
 
-The two graders differ on what decides the result in 11 of the free model's 30 normal chats, and no third reader has settled those yet. 1b's word stands.
+The two graders differ on what decides the result in 1 of the free model's 30 normal chats, and no third reader has settled those yet. 1b's word stands.
 
 It's one free model, one run and thirty families.
 
