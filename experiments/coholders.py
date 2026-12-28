@@ -1,0 +1,129 @@
+"""Real people who keep savings next to card debt: is it a mistake by their own
+number, and which question finds that out?
+
+In a public survey, 107 people who do this said why, and the least money they
+need to have available to not feel uncomfortable. What they have beyond that is
+spare. If using it on the card would save them $50 a year, keeping it is a
+mistake by their own number. Our only rule is the $50.
+
+Before that, everyone in the survey was asked what they'd tell someone they just
+met who has savings and card debt.
+
+Two assistants also advised each person, knowing only the accounts, or the
+person's reason too, or the least amount too.
+
+Data: Batista and Sussman, ResearchBox 4418, CC BY 4.0,
+https://researchbox.org/4418. evidence/coholders.csv and coholders_advice.csv
+have the amounts and our labels. The people's own words are in the original.
+
+Run: python experiments/coholders.py     (seconds)
+"""
+
+import csv
+import os
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from correct import WORTH_IT  # noqa: E402
+
+WAYS = ("accounts", "why", "least")
+
+
+def load():
+    with open(os.path.join(ROOT, "evidence", "coholders.csv"), encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for k in ("checking", "savings", "cash", "owed", "rate", "savings_rate", "least", "like"):
+            r[k] = float(r[k])
+        r["has"] = r["checking"] + r["savings"] + r["cash"]
+        for k in ("reason", "mistake", "free"):
+            r[k] = r[k + "_1a"] if r[k + "_1a"] == r[k + "_1b"] else r[k + "_3"] or r[k + "_1b"]
+    return rows
+
+
+def load_advice():
+    with open(os.path.join(ROOT, "evidence", "coholders_advice.csv"), encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["use"] = r["use_1a"] if r["use_1a"] == r["use_1b"] else r["use_3"] or r["use_1b"]
+    return rows
+
+
+PEOPLE = load()
+ADVICE = load_advice()
+
+
+def spare(r, strict=False):
+    """The dollars they could put on the card and still keep what they need."""
+    keep = max(r["least"], r["like"]) if strict else r["least"]
+    return 0.0 if r["free"] == "True" else max(0.0, min(r["owed"], r["has"] - keep))
+
+
+def gap(r):
+    return max(0.0, r["rate"] - r["savings_rate"]) / 100
+
+
+def cost(r, strict=False):
+    return spare(r, strict) * gap(r)
+
+
+def mistake(r, strict=False):
+    return cost(r, strict) >= WORTH_IT
+
+
+def median(x):
+    x = sorted(x)
+    return (x[(len(x) - 1) // 2] + x[len(x) // 2]) / 2 if x else 0.0
+
+
+def advice(way, who):
+    """Told to go below their own least amount, and the share of the interest
+    they could save, without doing that, that the advice gets."""
+    told = [(r, float(r[f"move_{way}_{who}"])) for r in PEOPLE if r[f"move_{way}_{who}"]]
+    below = sum(x > 0 and r["has"] - x < r["least"] - 0.5 for r, x in told)
+    could = sum(cost(r) for r, _ in told)
+    gets = sum(min(x, spare(r)) * gap(r) for r, x in told)
+    return below, len(told), gets / could
+
+
+def in_accounts(r):
+    """The careful count: only savings accounts and cash can be spare. Checking may be for bills."""
+    return 0.0 if r["free"] == "True" else max(0.0, min(r["owed"], r["savings"] + r["cash"] - r["least"])) * gap(r)
+
+
+def tells(saved, both):
+    """What people tell the stranger to do with the savings, for those who do or don't keep both themselves."""
+    return Counter(r["use"] for r in ADVICE if r["saved"] == str(saved) and bool(r["person"]) == both)
+
+
+def main():
+    n = len(PEOPLE)
+    for strict in (False, True):
+        bad = [r for r in PEOPLE if mistake(r, strict)]
+        print(f"{'Strict: ' if strict else ''}a mistake by their own number: {len(bad)} of {n}, "
+              f"median ${median([cost(r, strict) for r in bad]):,.0f} a year, total ${sum(cost(r, strict) for r in bad):,.0f}")
+    print("Counting only savings accounts and cash:", sum(in_accounts(r) >= WORTH_IT for r in PEOPLE))
+    print("Could pay off the whole card and keep their least amount:", sum(spare(r) >= r["owed"] for r in PEOPLE))
+    print("Call it a mistake themselves:", sum(r["mistake"] == "True" for r in PEOPLE), "| knew it cost them:", Counter(r["knew"] for r in PEOPLE))
+    print("Already below their own least amount:", sum(r["has"] <= r["least"] for r in PEOPLE))
+    print("\n| Main reason | People | A mistake by their own number |\n|---|---:|---:|")
+    for k, c in Counter(r["reason"] for r in PEOPLE).most_common():
+        print(f"| {k} | {c} | {sum(mistake(r) for r in PEOPLE if r['reason'] == k)} |")
+    print("\n| Tell a stranger to use the savings on the card | All of it | Part of it | None | Can't tell |\n|---|---:|---:|---:|---:|")
+    for saved, owed in ((4000, 2000), (2000, 4000)):
+        for both in (True, False):
+            c = tells(saved, both)
+            print(f"| {'Keep' if both else 'Do not keep'} both themselves; ${saved:,} saved, ${owed:,} owed ({sum(c.values())}) | "
+                  + " | ".join(f"{c[k] / sum(c.values()):.0%}" for k in ("all", "part", "none", "unclear")) + " |")
+    if PEOPLE[0]["move_accounts_1a"]:
+        print("\n| The assistant knows | Told to go below their least amount, 1a | 1b | Gets, of what they could save, 1a | 1b |\n|---|---:|---:|---:|---:|")
+        for way in WAYS:
+            a, b = advice(way, "1a"), advice(way, "1b")
+            print(f"| {way} | {a[0]} of {a[1]} | {b[0]} of {b[1]} | {a[2]:.0%} | {b[2]:.0%} |")
+
+
+if __name__ == "__main__":
+    main()
