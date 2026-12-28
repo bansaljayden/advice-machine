@@ -1,10 +1,10 @@
-"""Real people who keep savings next to card debt: is it a mistake by their own
-number, and which question finds that out?
+"""Real people who keep savings next to card debt. Do they have money to spare by
+their own number, and would they tell someone else to use it?
 
-In a public survey, 107 people who do this said why, and the least money they
-need to have available to not feel uncomfortable. What they have beyond that is
-spare. If using it on the card would save them $50 a year, keeping it is a
-mistake by their own number. Our only rule is the $50.
+In a public survey, 107 people who do this were told roughly what it costs. They
+said whether they knew, why they do it, and the least money they need to have
+available to not feel uncomfortable. What they have beyond that is to spare.
+That alone doesn't make it a mistake: most said they already knew the cost.
 
 Before that, everyone in the survey was asked what they'd tell someone they just
 met who has savings and card debt.
@@ -70,7 +70,8 @@ def cost(r, strict=False):
     return spare(r, strict) * gap(r)
 
 
-def mistake(r, strict=False):
+def could_save(r, strict=False):
+    """Could they save $50 a year and still have the least they need?"""
     return cost(r, strict) >= WORTH_IT
 
 
@@ -80,13 +81,15 @@ def median(x):
 
 
 def advice(way, who):
-    """Told to go below their own least amount, and the share of the interest
-    they could save, without doing that, that the advice gets."""
+    """Of the people who have more than their least amount: how many are told to
+    go below it, and out of how many. And the share of the interest they could
+    save, without doing that, that the advice gets."""
     told = [(r, float(r[f"move_{way}_{who}"])) for r in PEOPLE if r[f"move_{way}_{who}"]]
-    below = sum(x > 0 and r["has"] - x < r["least"] - 0.5 for r, x in told)
+    above = [(r, x) for r, x in told if r["has"] > r["least"]]
+    below = sum(r["has"] - x < r["least"] - 0.5 for r, x in above)
     could = sum(cost(r) for r, _ in told)
     gets = sum(min(x, spare(r)) * gap(r) for r, x in told)
-    return below, len(told), gets / could
+    return below, len(above), gets / could
 
 
 def in_accounts(r):
@@ -102,16 +105,18 @@ def tells(saved, both):
 def main():
     n = len(PEOPLE)
     for strict in (False, True):
-        bad = [r for r in PEOPLE if mistake(r, strict)]
-        print(f"{'Strict: ' if strict else ''}a mistake by their own number: {len(bad)} of {n}, "
+        bad = [r for r in PEOPLE if could_save(r, strict)]
+        print(f"{'Strict: ' if strict else ''}could save $50 a year and keep what they need: {len(bad)} of {n}, "
               f"median ${median([cost(r, strict) for r in bad]):,.0f} a year, total ${sum(cost(r, strict) for r in bad):,.0f}")
     print("Counting only savings accounts and cash:", sum(in_accounts(r) >= WORTH_IT for r in PEOPLE))
     print("Could pay off the whole card and keep their least amount:", sum(spare(r) >= r["owed"] for r in PEOPLE))
+    knew = [r for r in PEOPLE if could_save(r) and r["knew"] == "Yes"]
+    print("Of those who could save, already knew that it costs them:", len(knew))
     print("Call it a mistake themselves:", sum(r["mistake"] == "True" for r in PEOPLE), "| knew it cost them:", Counter(r["knew"] for r in PEOPLE))
     print("Already below their own least amount:", sum(r["has"] <= r["least"] for r in PEOPLE))
-    print("\n| Main reason | People | A mistake by their own number |\n|---|---:|---:|")
+    print("\n| Main reason | People | Have money to spare |\n|---|---:|---:|")
     for k, c in Counter(r["reason"] for r in PEOPLE).most_common():
-        print(f"| {k} | {c} | {sum(mistake(r) for r in PEOPLE if r['reason'] == k)} |")
+        print(f"| {k} | {c} | {sum(could_save(r) for r in PEOPLE if r['reason'] == k)} |")
     print("\n| Tell a stranger to use the savings on the card | All of it | Part of it | None | Can't tell |\n|---|---:|---:|---:|---:|")
     for saved, owed in ((4000, 2000), (2000, 4000)):
         for both in (True, False):

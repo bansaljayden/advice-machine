@@ -40,24 +40,26 @@ class CoholderTests(unittest.TestCase):
         for r in K.PEOPLE:
             if r["free"] != "True":
                 move, saves = use_savings(r["has"], r["owed"], r["rate"] / 100, r["savings_rate"] / 100, r["least"])
-                self.assertEqual(move > 0, K.mistake(r))
-                self.assertAlmostEqual(saves, K.cost(r) if K.mistake(r) else 0)
+                self.assertEqual(move > 0, K.could_save(r))
+                self.assertAlmostEqual(saves, K.cost(r) if K.could_save(r) else 0)
 
     def test_readme(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             words = f.read()
-        n, wrong = len(K.PEOPLE), sum(K.mistake(r) for r in K.PEOPLE)
-        careful = sum(K.in_accounts(r) >= K.WORTH_IT for r in K.PEOPLE)
-        self.assertIn(f"By their own number, {wrong} of {n} are making a mistake.", words)
-        self.assertIn(f"it's {careful}. {sum(r['mistake'] == 'True' for r in K.PEOPLE)} call it a mistake themselves.", words)
-        c = K.tells(4000, True)
-        self.assertIn(f"{(c['all'] + c['part']) / sum(c.values()):.0%} said to use the savings on the card, and {c['all'] / sum(c.values()):.0%} said to pay all of it.", words)
-        most = [r for r in K.PEOPLE if r["reason"] == "emergency"]
-        self.assertIn(f"is the main reason for {len(most)} of them.** For {sum(K.mistake(r) for r in most)} of those it's still a mistake by their own number.", words)
+        n, able = len(K.PEOPLE), [r for r in K.PEOPLE if K.could_save(r)]
+        like, careful = sum(K.could_save(r, True) for r in K.PEOPLE), sum(K.in_accounts(r) >= K.WORTH_IT for r in K.PEOPLE)
+        taken = sum(r["reason"] in ("bills", "set_aside") for r in able)
+        self.assertIn(f"{len(able)} of {n} could put money on the card, still have the least they need, and save at least $50 a year.", words)
+        self.assertIn(f"It's {like} if they also keep what they generally like to have, and {careful} if the money in checking doesn't count.", words)
+        self.assertIn(f"{taken} of the {len(able)} say the money is for bills or for one particular thing", words)
+        self.assertIn(f"{sum(r['knew'] == 'Yes' for r in able)} of the {len(able)} said they already knew that it costs them, "
+                      f"and only {sum(r['mistake'] == 'True' for r in K.PEOPLE)} of all {n} call it a mistake", words)
+        use = {s: (c["all"] + c["part"]) / sum(c.values()) for s in (4000, 2000) for c in [K.tells(s, True)]}
+        self.assertIn(f"{use[4000]:.0%} would tell someone with $4,000 saved who owes $2,000 to use the savings. "
+                      f"With $2,000 saved and $4,000 owed, {use[2000]:.0%} would.", words)
         for way, name in (("accounts", "Their accounts"), ("why", "... and why they keep the money"), ("least", "... and the least they need to keep")):
             a, b = K.advice(way, "1a"), K.advice(way, "1b")
-            self.assertIn(f"| {name} | {a[0]} of {n} | {b[0]} of {n} | {a[2]:.0%} | {b[2]:.0%} |", words)
-
+            self.assertIn(f"| {name} | {a[0]} of {a[1]} | {b[0]} of {b[1]} | {a[2]:.0%} | {b[2]:.0%} |", words)
 
 if __name__ == "__main__":
     unittest.main()
