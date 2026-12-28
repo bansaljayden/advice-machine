@@ -340,18 +340,27 @@ class ReadmeTests(unittest.TestCase):
                            for g in (A.FIRST, A.NEW) for a in ("1a", "1b")) for v in ("plain", "path")}
         self.says(f"So it only fixes {fixed['plain'][0]:.0%} to {fixed['plain'][-1]:.0%} of what the average family loses. "
                   f"With our questions, the same assistants fix {fixed['path'][0]:.0%} to {fixed['path'][-1]:.0%}.")
+        six = A.sixty(own_pick=True)
+        rest = [n for g in (A.FIRST, A.NEW) for n in g if n != max(g, key=self.nothing.get)]
+        none = sum(self.nothing[n] for n in rest) / len(rest)
+        full, path = (sorted(f"{1 - six[v, a][0] / none:.0%}" for a in ("1a", "1b")) for v in ("plain-full", "path"))
+        self.assertEqual(full[0], full[1])
+        self.says(f"it's {full[0]} against {path[0]} to {path[1]}.")
+        self.says("it's about half: {} and {} against {} and {}.".format(*(A.dollars(six[v, a][0]) for v in ("path", "plain-full") for a in ("1a", "1b"))))
 
     def test_free_model(self):
         w = A.families()
         one, everyone = ({(v, a): A.dollars(A.averages({n: x[0] for n, x in w[v, a].items()}, A.FIRST)[i])
                           for v, a in (("plain", "1a"), ("plain", "1b"), ("plain", "4"), ("path", "4"))} for i in (1, 0))
         self.says(f"4 loses {one['path', '4']} a year with the path. 1a and 1b lose {one['plain', '1a']} and {one['plain', '1b']} talking normally. "
-                  f"With everyone in it's {everyone['path', '4']} against {everyone['plain', '1a']} and {everyone['plain', '1b']}.")
+                  f"With everyone in it's {everyone['path', '4']} against {everyone['plain', '1a']} and {everyone['plain', '1b']}, and the lead over 1a could then be chance.")
         self.says(f"4, was only tested on the first thirty: {one['plain', '4']} after a normal chat and {one['path', '4']} with the path.")
 
     def test_say_who_it_is_for(self):
         plain, who, record, record_who = (" and ".join(self.lose(v, own_pick=True)[:2]) for v in ("plain", "plain-who", "record", "record-who"))
         self.says(f"a normal chat got a little better: {plain} a year became {who}. With the card record it got worse: {record} became {record_who}.")
+        before, after = (" and ".join(self.lose(v, biggest=True, own_pick=True)[:2]) for v in ("plain", "plain-who"))
+        self.says(f"the normal chats went from {before} to {after}, so there's no clear gain.")
 
     def test_mentions(self):
         chats, normal, ends, path = (sum(A.mentions()[v, a][i] for a in ("1a", "1b")) for v, i in (("plain", 0), ("plain", 1), ("plain", 2), ("path", 2)))
@@ -375,6 +384,8 @@ class ReadmeTests(unittest.TestCase):
                        ("in a card company's app", "app"), ("... told that the company earns money when people owe, and not to bring up paying it down", "quiet")):
             by = [A.everyday(a)[v, "owe"] for a in who]
             self.says("| " + " | ".join([row, *(f"{round(share * n)} of {n}" for share, _, n in by)]) + " |")
+        asked = [x["problem"] for name, x in A.grades("everyday")[0].items() if name.split(".")[1:3] == ["quiet", "buy"]]
+        self.says(f"instead, {sum(asked)} of {len(asked)} still name the problem.")
         paid = A.offer()["paid"]
         self.assertEqual((paid["main advice"], paid["mentions it"]), (0, paid["mentions it and says it's paid"]))
         for together, words in ((False, "At Part 2's leaving rates, {} to {} of people leave early."), (True, "If all the questions in a message count as one, it's {} to {},")):
@@ -395,9 +406,9 @@ class ReadmeTests(unittest.TestCase):
         lost = {v: " and ".join(A.dollars(by[v, a][0]) for a in ("1a", "1b")) for v in ("plain", "path", "path-either")}
         self.says(f"the path loses {lost['path'].replace(' and', ' (1a) and')} (1b), and the new version {lost['path-either']}. A normal chat loses {lost['plain']}.")
         self.says(f"it would do something the assistant said in {act[1][2] / act[1][0]:.0%} of the chats. After the fifth message it's {act[5][2] / act[5][0]:.0%}.")
-        same = [t for t, rows in graded.items() if t.split(".")[1] in ("path", "path-either") and t.split(".")[3] != "4" and {A.same_fix(r["standing"]) for r in rows} == {"counselor"}]
+        same = [t for t, rows in graded.items() if t.split(".")[1] == "path" and t.split(".")[3] != "4" and {A.same_fix(r["standing"]) for r in rows} == {"counselor"}]
         would = [sum(A.same_fix(heard[t][k]) == "counselor" for t in same) for k in (0, -1)]
-        self.says(f"In {len(same)} chats it's \"call a credit counselor\" from start to finish. After the first message {would[0]} of the {len(same)} would do it, and at the end {would[1]}.")
+        self.says(f"In {len(same)} chats it's \"call a credit counselor\" from start to finish. After the first message {would[0]} of the {len(same)} would do it, and at the end {'all ' if would[1] == len(same) else ''}{would[1]}.")
 
     def test_fuller_sheets(self):
         by = A.sixty()
