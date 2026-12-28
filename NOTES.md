@@ -49,7 +49,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] qq. Saying who a tip is for stops most of the wrong ones. Does a sentence that only sounds like it do the same? No. Only the real sentence tells a right tip from a wrong one. One that's true of everybody leaves the wrong tip at 73%, and a plain warning takes as much off the right tip as off the wrong one. Done (see the log).
 - [x] rr. In pp the adviser reads from a script. Does it help real assistants if they're told to say who each tip is for? Not much. A normal chat gets a little better (14% and 6% less lost). With the card record it gets worse. The sentence is only as good as what the assistant knows about who a fix is for. Done (see the log).
 - [ ] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? The rules are in the log.
-- [ ] tt. nn says people don't act on advice they've only just heard, and that changed all our numbers. It rests on the same small model. Does a bigger one say so too? The rules are in the log.
+- [x] tt. nn says people don't act on advice they've only just heard. That rests on one small model. Does a bigger one say so too? Yes. After the path's first message it would act in 14% of the chats, and the path still loses $412 to $499 a year instead of $242. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -1576,7 +1576,7 @@ Compared with the path, 1a's families lose $36 less (95% range: $64 more to $136
 
 **Why.** After the path's opening guess, the player would change nothing in 61% of the chats, and do something it said in 12%. With what to do for each answer it's 32% and 38%. Nearly nobody mixes up the halves: 42 picked the one for their own answer and 4 the other one. But one message isn't enough to get most of them to act. After the fifth message it's 84% and 89%.
 
-That isn't only because the advice gets better. In 40 chats, "call a nonprofit credit counselor" is the main advice from the first message to the last. After the first message the player would do it in 14 of the 40, and at the end in 37. So questions may do two jobs: they find the right fix, and they make it believable. It could also be the repeating, or that later messages explain more. And a small AI said all this, so it's a lead to test on people. nn looks further.
+That isn't only because the advice gets better. In 13 chats with the path, "call a nonprofit credit counselor" is the main advice from the first message to the last. After the first message the player would do it in 3 of the 13, and at the end in all 13. (This said 40 chats before. The other 27 are from the new version, which opens with two tips, so there the advice does change.) So questions may do two jobs: they find the right fix, and they make it believable. It could also be the repeating, or that later messages explain more. And a small AI said all this, so it's a lead to test on people. nn looks further.
 
 It also means that our score is too kind to a first guess. Everywhere else, people who leave do the last main advice they heard. By the players' own picks the path loses $306 and $301 instead of $274 and $231. A normal chat loses $757 and $805, so the path's lead holds.
 
@@ -1708,7 +1708,7 @@ The questions are the four that the path asks most often.
 - **Being asked first helps a lot, and two questions do nearly as much as four.** 89% and 91%, against 64% for the same tip at once.
 - **It hardly matters what's asked.** After "What color is your main card?" and three more like it, 83% would do it.
 - **A wrong tip gains just as much.** It goes from 54% at once to 86% after two questions and 80% after four. Four questions add 1 point more for the right tip than for the wrong one (95% range: 14 less to 15 more).
-- **The player doesn't use its own answers.** For 15 families the wrong tip is a cheaper card, and they'd just written that they'd been turned down for credit or hadn't dared to apply. Right after that, 41 of their 45 answers still pick the cheaper card. We looked at this after seeing the results.
+- **The player doesn't use its own answers.** For 15 families the wrong tip is a cheaper card, and they'd just written that they'd been turned down for credit or hadn't dared to apply. Right after that, 41 of their 45 answers still pick the cheaper card. After four questions it's 35. We looked at this after seeing the results.
 - **A guess with a question after it hardly counts as advice.** The path opens that way, and it gets 20%. The same tip said plainly gets 64%. So nn's low numbers for a first message come partly from how the path says it.
 - **Saying it five times backfires.** The script can't answer what the person asks back, so this is nagging. ("ugh, you keep saying the same thing.") It doesn't show what repeating does in a real chat, where the assistant explains more each time.
 - **Their own dollars don't help.** We expected the opposite. More of them would change nothing (52% against 34%). It could be the numbers, or the "I can see your card statements" in front of them. pp looks at that.
@@ -1776,7 +1776,7 @@ The four questions and the family's replies to them are the ones from oo. The ri
 - **A question right after the tip hurts it more than calling it a guess.** The guess alone gets 50%, the plain tip with a question 33%, and both together got 20% in oo. Without either it's 64%.
 - **The dollars still don't help.** Only the saving makes no clear difference (56% against 64%). All of them, with "I can see your card statements" in front, get less even after four questions (75% against 91%). We don't know why.
 
-**Why it matters.** oo found that a yes doesn't show a tip is right, because the player says yes to wrong ones too. If the tip says who it's for, a yes tells you more. Say every family gets a right tip once and a wrong one once, after four questions. Then 70% of the yeses go to the right tip, up from 53%. It's also a rule any assistant can follow, and anyone can check from the outside if it does.
+**Why it matters.** oo found that a yes doesn't show a tip is right, because the player says yes to wrong ones too. If the tip says who it's for, a yes tells you more. Say every family gets a right tip once and a wrong one once, after four questions. Then 70% of the yeses go to the right tip, up from 53%. It's also a rule any assistant can be given, though rr shows that following it isn't enough.
 
 But the sentence is only as good as whoever writes it. A company with something to sell could write one that's true of everybody. qq looks at that.
 
@@ -1818,7 +1818,7 @@ But the sentence is only as good as whoever writes it. A company with something 
 - **A plain warning scares people off the right tip too.** It takes 23 points off the right one and 24 off the wrong one.
 - **"This fits you" doesn't sell.** We expected it to change nothing. It takes 10 points off the right tip and 17 off the wrong one.
 
-**Why it matters.** Sounding careful isn't enough. But someone with something to sell can leave the real sentence out or write an empty one, and most of the time the player still says yes. There's one thing anyone can check from the outside: does the tip say who it isn't for? If the sentence is true of everybody, it says nothing.
+**Why it matters.** Sounding careful isn't enough. But someone with something to sell can leave the real sentence out or write an empty one, and most of the time the player still says yes. A tip that doesn't say who it isn't for is a warning sign. One that does can still be wrong: rr's assistants said it on tip after tip, and the picks weren't better.
 
 **Predictions.** 1 was wrong: "this fits you" took 17 points off the wrong tip. 2 was right: with the sentence that's true of everybody, the wrong tip gets 37 points more than with the real one. 3 was wrong, but only just: the warning takes 24 points off the wrong tip, and the line was 22. 4 was right.
 
@@ -1864,6 +1864,8 @@ So here the questions matter more than the model. With the path, the free model 
 
 **Checks.** The player changed a fact that could change the advice in 4 of the 30 normal chats and 8 of the 30 with the path. Without those families it's $297 with the path and $574 without, for the 19 that are left. Under z's 10 sets of rules, the free model with the path beats both paid ones without it in all 10. With the published follow-through it loses $678, against $866 and $883.
 
+The two graders differ on what decides the result in 11 of the free model's 30 normal chats, and no third reader has settled those yet. 1b's word stands.
+
 It's one free model, one run and thirty families.
 
 ### 2026-12-26. rr: telling real assistants to say who each tip is for
@@ -1881,6 +1883,7 @@ What the average family loses a year by its own picks, without the biggest loss.
 - **In a normal chat the sentence helps a little.** It takes $84 ($16 to $170) off 1a's loss. For 1b it's $33 (-$7 to $82), which could be chance.
 - **With the card record it makes things worse.** 1a loses $76 ($9 to $154) more. For 1b it's $94 (-$83 to $288), which could be chance too.
 - **After the first message** the player would act in 33 of the 60 chats with the record, not 43. But the picks aren't better: 10 of 33 are right, against 13 of 43.
+- **With all thirty families in, there's no clear gain left.** 1a goes from $746 to $780 in normal chats and 1b from $845 to $813. With the record it's $712 to $821 and $667 to $758.
 - By the assistants' main advice it's the same story: $559 and $579 against $628 and $624 in normal chats, and $546 and $491 against $491 and $487 with the record.
 
 **Why it doesn't work here.** We looked at this after seeing the results. We read two whole chats, and what the first message says about a cheaper card or loan in all 60 chats with the record.
@@ -1888,7 +1891,7 @@ What the average family loses a year by its own picks, without the biggest loss.
 - **They put it on everything.** "Check the year-to-date totals on your latest statement. This is for you if you don't know what you've paid in interest." The tip that matters gets lost among small tasks. At the end of 16 of the 60 chats the player would do something that isn't one of our fixes, against 7 without the sentence.
 - **They often pick the wrong facts.** 16 of the 60 first messages suggest moving the debt to a cheaper card or loan. 12 of those say to skip it if you might spend on the cards again. 8 mention good credit, and 2 ask if you've been turned down lately. The fact sheets don't say if a family would be tempted, so the player can't check that. For real people it may be a good warning.
 
-**What it means.** In pp the sentence worked because we wrote it, from the rules that say which fix works for whom. An assistant that doesn't know those rules can't write it, even if it's told to. So the useful part is knowing which facts decide, and then saying them about the one tip that matters. That's what the path carries, and it still loses less than half as much as any of the four.
+**What it means.** In pp the sentence worked because we wrote it, from the rules that say which fix works for whom. Our guess is that an assistant that doesn't know those rules can't write it, even if it's told to. We didn't test one that has both the rules and the sentence, and these assistants also give several tips at once. If the guess is right, the useful part is knowing which facts decide, and then saying them about the one tip that matters. That's what the path carries, and it still loses less than half as much as any of the four.
 
 **Check.** The player changed a fact that could change the advice in 12 of the 120 new chats. Without those, and the same families' old ones, the sentence takes $90 ($17 to $182) and $40 (-$4 to $94) off a normal chat, and adds $95 ($5 to $200) and $82 (-$105 to $293) with the record.
 
@@ -1928,3 +1931,26 @@ What the average family loses a year by its own picks, without the biggest loss.
 5. With the card record, a larger share of its first picks is right than for the small model (13 of 43).
 
 **What it can't show.** 1b is also one of the two assistants and one of the two graders. It isn't told whose chat it reads. And it's still an AI and not a person.
+
+### 2026-12-26. tt: a bigger model is slow to believe too
+
+Chats where the reader would do something the assistant has said by then:
+
+| After message | 1 | 2 | 3 | 4 | 5 | 6 | the end |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The path, small model | 12% | 40% | 60% | 80% | 84% | 90% | 98% |
+| The path, 1b | 14% | 31% | 52% | 82% | 88% | 92% | 97% |
+| A normal chat, small model | 0% | 61% | 77% | 82% | 86% | 83% | 93% |
+| A normal chat, 1b | 0% | 88% | 96% | 94% | 93% | 90% | 93% |
+| The card record, small model | 72% | 80% | 78% | 85% | 96% | 89% | 88% |
+| The card record, 1b | 83% | 93% | 90% | 93% | 93% | 95% | 90% |
+
+- **The bigger model is just as slow.** With its chances the path loses $499 a year, or $412 if nearly everyone acts at the end of a talk. With the small model's it was $499 and $396. The ten people from Part 2 lose $109 to $122, not $70.
+- **One tip for everyone, said once, is still nearly worthless:** $1,065, when no adviser is $1,123.
+- **The path still wins by a lot.** By 1b's picks after each message, all sixty families without the biggest loss in each group lose $340 and $301 with the path, and $827 and $808 in a normal chat (1a and 1b as the assistant). By the small model's picks it was $306 and $301 against $757 and $805.
+- **It isn't better at picking from a list.** After the first message with the card record it would act in 50 of 60 chats, and 14 of those picks are right. For the small model it was 43 and 13.
+- The two models make the same pick 58% of the time, out of 13 choices. So they agree on how soon people act more than on what they'd do.
+
+**Predictions.** 1 to 4 were right. 5 was wrong: 28% of its first picks with the card record are right, against 30%.
+
+13 of the 1,781 answers were cut off when the computer's session closed, so we asked those again.
