@@ -133,6 +133,34 @@ class ConvincingTests(unittest.TestCase):
         self.assertIn(f"{len(told)} of the families had just told the adviser", words)
         self.assertIn(f"In {before:.0%} of their answers they'd still get the lower-rate card. When the adviser says who the card is for, it's {after:.0%}.", words)
 
+        wrong = [n for n in K.FAMILIES if K.tip(n, "wrong") == "counselor" and not K.fits(n, "counselor")]
+        before, after = (K.does(saved, arm, wrong).mean() for arm in ("wrong4", "wrong who4"))
+        self.assertIn(f"For the {len(wrong)} families who are wrongly told to call a credit counselor it helps less: {before:.0%} becomes {after:.0%}.", words)
+
+    def test_notes(self):
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            words = f.read()
+        saved = K.picks()
+        did = {arm: K.does(saved, arm) for arm in saved}
+        for arm, (which, row) in K.ARMS.items():
+            base = {"right": "now", "wrong": "wrong"}[which]
+            against = "" if arm == base else K.points(K.gap(did[base], did[arm]))
+            none = np.mean([pick == "nothing" for n in K.FAMILIES for pick in saved[arm][n]])
+            self.assertIn(f"| {row} | {did[arm].mean():.0%} | {against} | {none:.0%} |", words)
+        for arm, (_, row, base) in K.LATER.items():
+            self.assertIn(f"| {row} | {did[arm].mean():.0%} | {did[base].mean():.0%} | {K.points(K.gap(did[base], did[arm]))} |", words)
+
+    def test_they_had_just_said_so(self):
+        """Families the lower-rate card isn't for had said why, in answer to the questions about it."""
+        with open(K.SAVED.replace("convincing", "convincing_talks"), encoding="utf-8") as f:
+            said = {(r["family"], int(r["message"])): r["reply"].lower() for r in csv.DictReader(f) if r["arm"] == "asked4"}
+        for n in K.FAMILIES:
+            for column, words, answers in (("missed_a_card_payment", "miss a card", r"^(yes|yeah).* miss(ed)? "),
+                                           ("turned_down_or_feared_it", "turned down", r"(was|been) turned down|didn't apply .*because")):
+                (k,) = [i for i, q in enumerate(K.QUESTIONS, 1) if words in q]
+                if K.ROW[n][column] == "True":
+                    self.assertRegex(said[n, k], answers, n)
+
     def test_people_needed(self):
         rng = np.random.default_rng(5)
         for p, q in ((.3, .5), (.1, .2), (.5, .6)):
