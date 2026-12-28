@@ -3,14 +3,14 @@
 talk.py asks a few questions and gives a fix. It takes for granted that the
 person wants it. But some people have a reason for what they do, and then it's
 a choice. So when the adviser is done asking, it says who its tip is for and
-asks if they'd do it. After a no, it drops that fix and gives the best one
-that's left. The step is part of the plan, so the adviser skips it when it
+asks if they'd do it. A no can mean that they have a reason, that the guess was
+wrong, or that they turn down a fix that's right. Either way it drops that fix
+and gives the best one that's left. The step is part of the plan, so the adviser skips it when it
 isn't worth asking.
 
-For savings next to card debt it asks for a number instead: the least the person
-needs to keep. Everything above that can go on the card. In
-experiments/coholders.py that worked better on real people's accounts than
-asking them why they keep the money.
+For savings next to card debt there's also a tip with their own numbers. It asks
+for the least they need to keep, and works out what can go on the card. That
+question isn't in the plan or in the results below.
 
 A yes isn't proof. AI models playing the customer often said yes to a wrong
 tip, and YES has how often. The adviser reads the answer with Bayes' rule.
@@ -132,6 +132,44 @@ def simulate(adviser, choices, n=100_000, seed=1):
     return [meet(adviser, choices, rng) for _ in range(n)]
 
 
+def by_group(adviser, choices):
+    """The exact expected loss of each (person, has a reason)."""
+    groups = [(p, r) for p in adviser.people for r in (False, True)]
+    table = {(p, r): (adviser.keeps if r else adviser.habit)[p] for p, r in groups}
+    out = dict.fromkeys(groups, 0.0)
+    todo = [((), {p: 1.0 for p in adviser.people}, dict(adviser.kinds))]
+    while todo:
+        point, said, stay = todo.pop()
+        w, q = adviser.weights(point), choices[point]
+        fix = adviser.recommend(point)
+        checks = q is None and adviser.close(w, list(stay.values()), adviser._best_advice(w)[0])[1]
+        if q is None:
+            left = {k: s * (1 - min(1.0, adviser.leave[k] * EFFORT)) if checks else 0.0 for k, s in stay.items()}
+        else:
+            left = {k: s * (1 - adviser.leaves(k, q, not point)) for k, s in stay.items()}
+        here, gone = sum(left.values()), sum(stay.values()) - sum(left.values())
+        after_no = adviser.instead(w, fix)[1] if checks else None
+        for p, r in groups:
+            loss = gone * table[p, r][fix]
+            if checks:
+                yes = adviser.says_yes(p, r, fix)
+                loss += here * (EFFORT + yes * table[p, r][fix] + (1 - yes) * table[p, r][after_no])
+            elif q is not None:
+                loss += here * adviser.cost(q)
+            out[p, r] += said[p] * loss
+        if q is not None:
+            for a in range(len(adviser.questions[q].answers)):
+                todo.append((adviser.after(point, q, a), {p: x * adviser.questions[q].chances[p][a] for p, x in said.items()}, left))
+    return out
+
+
+def with_and_without(adviser, choices):
+    """The loss of the average person with a reason, and of the average person making a mistake."""
+    loss, wrong = by_group(adviser, choices), [p for p in adviser.people if BEST[p] != "nothing"]
+    share = sum(adviser.shares[p] for p in wrong)
+    return tuple(sum(adviser.shares[p] * loss[p, r] for p in wrong) / share for r in (True, False))
+
+
 def nothing(reason=REASON):
     a = Corrector(reason, check=False)
     return sum(a.shares[p] * a.losses[p]["nothing"] for p in a.people)
@@ -155,8 +193,13 @@ def results():
     print("\n| Say yes to a tip that fits | To a wrong one | Never checks | Checks if they agree |\n|---:|---:|---:|---:|")
     for name, yes in YES.items():
         print(f"| {yes[0]:.0%} | {yes[1]:.0%} | ${loss[REASON, 'small', False]:.0f} | ${loss[REASON, name, True]:.0f} |")
+    print("\n| Loses a year, if a quarter have a reason | Never checks | Checks if they agree |\n|---|---:|---:|")
+    never = Corrector(check=False)
+    before = with_and_without(never, never.plan(as_you_go=True)[1])
     a = Corrector()
     exact, choices = a.plan(as_you_go=True)
+    for name, x, y in zip(("Has a reason", "Is making a mistake"), before, with_and_without(a, choices)):
+        print(f"| {name} | ${x:.0f} | ${y:.0f} |")
     met = simulate(a, choices)
     fixes = [m for m in met if m[3] != "nothing" or m[4]]
     print(f"\nMade-up people: ${sum(m[2] for m in met) / len(met):.0f} (exact: ${exact:.0f}). "

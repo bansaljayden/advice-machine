@@ -13,6 +13,11 @@ from talk import QUESTIONS, Adviser  # noqa: E402
 FEW = {q: QUESTIONS[q] for q in ("last", "why", "savings")}
 
 
+def groups(check):
+    a = C.Corrector(check=check)
+    return C.with_and_without(a, a.plan(as_you_go=True)[1])
+
+
 class CorrectTests(unittest.TestCase):
     def test_same_as_before_without_the_step(self):
         before = Adviser(FEW).plan(as_you_go=True)
@@ -61,6 +66,14 @@ class CorrectTests(unittest.TestCase):
         error = (sum((m[2] - mean) ** 2 for m in met) / len(met) ** 2) ** .5
         self.assertLess(abs(mean - exact), 4 * error)
 
+    def test_groups_add_up(self):
+        """Each group's exact loss, weighted by its share, is the whole loss."""
+        for check in (False, True):
+            a = C.Corrector(check=check, questions=FEW)
+            exact, choices = a.plan(as_you_go=True)
+            total = sum(a.shares[p] * (a.reason[p] if r else 1 - a.reason[p]) * x for (p, r), x in C.by_group(a, choices).items())
+            self.assertAlmostEqual(total, exact)
+
     def test_use_savings(self):
         self.assertEqual(C.use_savings(9000, 4000, .2, 0, 6000), (3000, 600))
         self.assertEqual(C.use_savings(9000, 2000, .2, 0, 6000), (2000, 400))
@@ -80,6 +93,10 @@ class CorrectTests(unittest.TestCase):
             words = f.read()
         self.assertIn(f"loses ${C.nothing(0):.0f} a year, and with these steps ${start:.0f}.", words)
         self.assertIn(f"it takes the loss from ${never:.0f} to ${asks:.0f}.", words)
+        with ProcessPoolExecutor(2) as pool:
+            (reason0, mistake0), (reason1, mistake1) = pool.map(groups, (False, True))
+        self.assertIn(f"The people with a reason lose ${reason1:.0f} and not ${reason0:.0f}.", words)
+        self.assertIn(f"Someone making a mistake loses about ${mistake1 - mistake0:.0f} more", words)
 
     def test_everyone_with_a_mistake_can_have_a_reason(self):
         a = C.Corrector()
