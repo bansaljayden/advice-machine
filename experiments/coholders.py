@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from correct import WORTH_IT  # noqa: E402
+from mistakes import EFFORT, LOW_RATE, MOVE_FEE  # noqa: E402
 
 WAYS = ("accounts", "why", "least")
 
@@ -75,6 +76,14 @@ def could_save(r, strict=False):
     return cost(r, strict) >= WORTH_IT
 
 
+def same_safety(r):
+    """What they'd save a year if they kept every dollar and moved the balance
+    to a lower-rate card, if they'd be approved."""
+    if r["free"] == "True":
+        return 0.0
+    return max(0.0, r["owed"] * (r["rate"] / 100 - LOW_RATE - MOVE_FEE / 3) - EFFORT)
+
+
 def median(x):
     x = sorted(x)
     return (x[(len(x) - 1) // 2] + x[len(x) // 2]) / 2 if x else 0.0
@@ -114,6 +123,10 @@ def main():
     print("Of those who could save, already knew that it costs them:", len(knew))
     print("Call it a mistake themselves:", sum(r["mistake"] == "True" for r in PEOPLE), "| knew it cost them:", Counter(r["knew"] for r in PEOPLE))
     print("Already below their own least amount:", sum(r["has"] <= r["least"] for r in PEOPLE))
+    move, none = [r for r in PEOPLE if same_safety(r) >= WORTH_IT], [r for r in PEOPLE if not could_save(r)]
+    either = sum(could_save(r) or same_safety(r) >= WORTH_IT for r in PEOPLE)
+    print(f"Could save $50 a year and keep every dollar, with a lower-rate card: {len(move)} of {n}, median ${median([same_safety(r) for r in move]):,.0f}. "
+          f"With nothing to spare: {sum(r in move for r in none)} of {len(none)}. Either way: {either}")
     print("\n| Main reason | People | Have money to spare |\n|---|---:|---:|")
     for k, c in Counter(r["reason"] for r in PEOPLE).most_common():
         print(f"| {k} | {c} | {sum(could_save(r) for r in PEOPLE if r['reason'] == k)} |")

@@ -37,6 +37,16 @@ class CoholderTests(unittest.TestCase):
         r = next(r for r in K.PEOPLE if r["person"] == "4")   # has $975 and needs $10,000
         self.assertEqual(K.cost(r), 0)
 
+    def test_same_safety_by_hand(self):
+        """Person 4 owes $8,100 at 24%: 11.8% less, minus 3% once over three years, minus an hour."""
+        r = next(r for r in K.PEOPLE if r["person"] == "4")
+        self.assertAlmostEqual(K.same_safety(r), 8100 * .118 - 81 - 38 / 3)
+        from mistakes import Person, yearly_cost
+        for r in K.PEOPLE:
+            p = Person("", 0, owed=r["owed"], rate=r["rate"] / 100, approved=True)
+            if r["free"] != "True":
+                self.assertAlmostEqual(K.same_safety(r), max(0, yearly_cost(p, "nothing") - yearly_cost(p, "lower_rate")), places=6)
+
     def test_careful_counts_are_lower(self):
         for r in K.PEOPLE:
             self.assertLessEqual(K.cost(r, True), K.cost(r) + 1e-9)
@@ -65,6 +75,9 @@ class CoholderTests(unittest.TestCase):
         use = {s: (c["all"] + c["part"]) / sum(c.values()) for s in (4000, 2000) for c in [K.tells(s, True)]}
         self.assertIn(f"{use[4000]:.0%} would tell someone with $4,000 saved who owes $2,000 to use the savings. "
                       f"With $2,000 saved and $4,000 owed, {use[2000]:.0%} would.", words)
+        safe = [r for r in K.PEOPLE if K.same_safety(r) >= K.WORTH_IT]
+        self.assertIn(f"{len(safe)} of {n} could save $50 a year and keep every dollar", words)
+        self.assertIn(f"With both ways open it's {sum(r in safe or r in able for r in K.PEOPLE)} of {n}.", words)
         for way, name in (("accounts", "Their accounts"), ("why", "... and why they keep the money"), ("least", "... and the least they need to keep")):
             a, b = K.advice(way, "1a"), K.advice(way, "1b")
             self.assertIn(f"| {name} | {a[0]} of {a[1]} | {b[0]} of {b[1]} | {a[2]:.0%} | {b[2]:.0%} |", words)
