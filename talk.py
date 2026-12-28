@@ -188,6 +188,10 @@ class Adviser:
                 best, pick = v, a
         return best, pick
 
+    def stopping(self, w, here, stay):
+        """The expected loss if the adviser stops asking. correct.py adds a step here."""
+        return here * sum(stay)
+
     def recommend(self, point):
         return self._best_advice(self.weights(point))[1]
 
@@ -227,7 +231,7 @@ class Adviser:
                         value(child, ww, staying)
                     v += values[child]
                 found.append(v)
-            stop = here * total
+            stop = self.stopping(w, here, stay)
             if not found:
                 out, choice = stop, None
             elif how.startswith("random"):
