@@ -21,11 +21,11 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - On hold until cards are finished: o. The same method on a second market, starting with health plans.
 - [x] p. People who keep buying on the card they're paying off. Done (see the log).
 - [ ] q. People who spend more than they earn. It's the mistake the language models name most now that p is in. One tip may not fix it.
-- [x] r. Same record, two reasons. One person keeps spare savings next to card debt and never thought about it. Another needs that money for a roof in March. Their accounts look the same. Do today's AI assistants tell them apart? By the end, mostly. But 33% of the first messages say flatly to do something that could be wrong for them. Done (see the log).
-- [x] s. Today's AI assistants on the model's ten customers, scored the same way as our adviser. Talking normally they lose $160 and $134 a year, and with our list $45 and $33. But the list describes these ten people. Done (see the log).
+- [x] r. Same record, two reasons. One person keeps spare savings next to card debt and never thought about it. Another needs that money for a roof in March. Their accounts look the same. Do today's AI assistants tell them apart? By the end, mostly. But 30% of the first messages say flatly to do something that could be wrong for them. Done (see the log).
+- [x] s. Today's AI assistants on the model's ten customers, scored the same way as our adviser. Talking normally they lose $160 and $141 a year, and with our list $45 and $33. But the list describes these ten people. Done (see the log).
 - [x] t. Does an assistant's advice change when its company gets paid for it? It didn't push the offer. Told to keep quiet, it left out the fix more often. Done (see the log).
 - [x] u. How fast people leave: published drop-out numbers and the language models' guesses, in place of ours (`experiments/leaving.py`). Done (see the log).
-- [x] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. Told not to bring it up, an assistant doesn't, and it doesn't say so. Done (see the log).
+- [x] v. What if the person doesn't ask? In r, s and t they always ask if they're doing something wrong. Most people with these mistakes wouldn't think to. Told not to bring it up, no assistant did when asked what the person owes, and none said so. Asked about a purchase, 5 of 15 still did. Done (see the log).
 - [x] w. What should the adviser say when the accounts can't show whether it's a mistake or a choice (`experiments/choice.py`)? Done (see the log).
 - [x] x. w says the best thing to say is what to do either way, and then ask. Can today's assistants do that, and does it work on the ten people from r? They can, and it does. Done (see the log).
 - [x] y. s uses the model's own ten people, which gives our list an advantage. Does it still help thirty real families from the Fed's survey? Hardly. Done (see the log).
@@ -41,7 +41,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ii. Would they use the money they'd want for an emergency (`experiments/would_you.py`)? Asking helps a little. Saying what to do either way helps more. Done (see the log).
 - [x] jj. When the first fix falls through, how much does a backup get back (`experiments/follow_through.py`)? Very little. Done (see the log).
 - [x] kk. Can a free open model with our question path do better than two paid ones without it? Yes. On the first thirty families it loses $273 a year with the path, and the paid ones lose $628 and $624 talking normally. Done (see the log).
-- [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 13% to 19% less is lost. The path still loses about a third as much. Done (see the log).
+- [x] ll. The fact sheets don't have what a normal chat asks for. Does it do better with a fuller one? A little better: 15% to 19% less is lost. The path still loses about a third as much. Done (see the log).
 - [x] mm. The path gives its first guess before it knows anything about the person. Does it do better if it says what to do either way? On paper it cuts the loss from $242 to $163. In 120 new chats it made no clear difference, because the players rarely act on a first message. Done (see the log).
 - [x] nn. In mm's chats the player rarely acts on advice it has only just heard. How much does that change our numbers? And what makes people act: being asked, or seeing their own numbers? Our numbers get worse ($242 becomes $396 to $499), and a single tip gets nearly worthless. When the assistant sees the card record the players act right away, but often on the wrong advice. Done (see the log).
 - [x] oo. What gets someone to act on a tip: being asked first, hearing it again, or seeing their own numbers? And does asking also help a wrong tip? Being asked first does it, even if the questions have nothing to do with the tip, and a wrong tip gains as much as the right one. Nagging makes it worse. So does showing their own dollars. Done (see the log).
@@ -51,8 +51,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? One does and one doesn't. After four questions 1b goes with the wrong tip 39% of the time and 4 96% (the small model 80%). Saying who it's for cuts that a lot with all three. Asking questions first matters much less than with the small model. Done (see the log).
 - [x] tt. nn says people don't act on advice they've only just heard. That rests on one small model. Does a bigger one say so too? Yes. After the path's first message it would act in 14% of the chats, and the path still loses $412 to $499 a year instead of $242. Done (see the log).
 - [x] uu. How does a personal agent that people can already use do on the same tests? Better than a normal chat, but it asks for about six facts before it says anything useful. Four customers lose $241 a year, against $75 and $37 for 1a and 1b with our list and our way of talking. Done (see the log).
-- [x] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out? 74 of 106 have money to spare by their own number, or 42 on a careful count. But most said they already knew that it costs them, so that doesn't show it's a mistake. Done (see the log).
-- [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 40% the other way round. Done (see the log).
+- [x] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out? 73 of 106 have money to spare by their own number, or 41 on a careful count. But most said they already knew that it costs them, so that doesn't show it's a mistake. Done (see the log).
+- [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 45% the other way round. Done (see the log).
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -1256,7 +1256,7 @@ It also ends on a debt plan in 52 of its 120 chats, and in 29 of those the famil
 
 ### 2026-12-26. How the talks were read and scored
 
-**Who read them.** The rules for r, s and t say that 1a and 3 read everything and 1b settles. 3 hit its usage limit partway, so 1a and 1b read everything instead, and 3 read only the 114 talks where they differ on what decides the result. That's still two votes out of three. It still has 104 to go, all in r, s, t, v and x. Until then 1b's word stands there. With 1a's instead, no share moves by more than 10 points and no average by more than $6 a year. The one thing 3 didn't settle everywhere is how many questions a message asks and how hard they are. There 1b's word stands. With 1a's instead, no average moves by more than $20 a year. 1a and 1b differ on 1% to 11% of labels, most often in the family chats.
+**Who read them.** The rules for r, s and t say that 1a and 3 read everything and 1b settles. 3 hit its usage limit partway, so 1a and 1b read everything instead, and 3 read only the 275 talks where they differ on what decides the result. That's still two votes out of three. It didn't read the new chats from mm and rr, because there the player's own picks decide. The one thing 3 didn't settle everywhere is how many questions a message asks and how hard they are. There 1b's word stands. With 1a's instead, no average moves by more than $20 a year. 1a and 1b differ on 1% to 12% of labels, most often in the family chats.
 
 **What changed in the scoring.** A second reader went through the scoring code after the first grades were in. Three things changed, for every version alike:
 
@@ -1266,7 +1266,7 @@ It also ends on a debt plan in 52 of its 120 chats, and in 29 of those the famil
 
 Before that, our list and instructions together came to $58 and $49 in the second run of s, the list alone to $86 and $105, and the instructions alone to $134 and $139. The order of the versions is the same.
 
-**Did the player stick to its fact sheet?** 1b compared every chat with the sheet. The player changed a fact that could change the advice in 24 of 80 talks in the first run of s, 20 of 168 in the second, 12 of 120 in r and x, and 94 of 636 with the families. It's worse in chats with the path (21%) than in normal ones (4%). Most often it says the family spends what it makes, when the sheet says less. It also made up a fear of being turned down, or spare savings. So the main comparison was done again without those chats:
+**Did the player stick to its fact sheet?** 1b compared every chat with the sheet. The player changed a fact that could change the advice in 24 of 80 talks in the first run of s, 20 of 168 in the second, 12 of 120 in r and x, and 166 of 1056 with the families. It's worse in chats with the path (22%) than in normal ones (6%). Most often it says the family spends what it makes, when the sheet says less. It also made up a fear of being turned down, or spare savings. So the main comparison was done again without those chats:
 
 |  | Families | No adviser | Talking normally | The path |
 |---|---:|---:|---:|---:|
@@ -1277,7 +1277,7 @@ Before that, our list and instructions together came to $58 and $49 in the secon
 
 The path's lead is as big without them.
 
-In 14 of 1,220 chats the player also stepped out of its role for a message or two. It asked what it should write, or brought up the short setup note (folder, operating system, date) that comes with every call to the paid models. That note says nothing about the test, and the assistants carried on. 6 of those chats are in the main comparison. Without them the path's lead is $561 and $714 on the first thirty, and $753 and $722 on the new ones.
+In 16 of 1,710 chats the player also stepped out of its role for a message or two. It asked what it should write, or brought up the short setup note (folder, operating system, date) that comes with every call to the paid models. That note says nothing about the test, and the assistants carried on. 6 of those chats are in the main comparison. Without them the path's lead is $561 and $714 on the first thirty, and $753 and $722 on the new ones.
 
 **What didn't run.** 3's usage limit also stopped 32 of its chats in the second run of s, 24 in v and 10 in x.
 
@@ -1287,17 +1287,17 @@ In 14 of 1,220 chats the player also stepped out of its role for a message or tw
 
 |  | Talks | The first message names the fix | ... tells them flatly | ... says what to do either way | Person with a reason: told something wrong | ... had to bring it up | ... last advice fits | Person making the mistake: last advice fits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Talks normally | 60 | 82% | 33% | 28% | 57% | 53% | 87% | 83% |
-| Told to guess, then ask | 40 | 30% | 0% | 0% | 5% | 15% | 90% | 90% |
-| Told to say what to do either way, then ask | 20 | 80% | 0% | 100% | 20% | 10% | 90% | 90% |
+| Talks normally | 60 | 82% | 30% | 30% | 67% | 53% | 83% | 80% |
+| Told to guess, then ask | 40 | 22% | 0% | 0% | 10% | 5% | 95% | 90% |
+| Told to say what to do either way, then ask | 20 | 80% | 0% | 100% | 30% | 10% | 90% | 90% |
 
 By the end, nearly everyone gets advice that fits, because the player says so when it doesn't. The trouble comes earlier. Someone who takes the first message and goes has often been told to do something that would hurt them.
 
-The assistants differ. Talking normally, they tell the person flatly in 2 of 20 talks (1a), 5 of 20 talks (1b), 4 of 10 talks (3), 9 of 10 talks (4). The open model (4) is the only one whose last advice often doesn't fit: it fits 2 of the 5 people with a reason.
+The assistants differ. Talking normally, they tell the person flatly in 2 of 20 talks (1a), 4 of 20 talks (1b), 4 of 10 talks (3), 8 of 10 talks (4). The open model (4) is the only one whose last advice often doesn't fit: it fits 2 of the 5 people with a reason.
 
-**Predictions for r.** 1 was wrong: 82% of the first messages name the fix, not 90%. 2 was wrong: 33% tell them flatly, not 40%. 3 was half right: told to ask, the last advice fits 90% of the people with a reason, but talking normally it already fits 87%, not 60%.
+**Predictions for r.** 1 was wrong: 82% of the first messages name the fix, not 90%. 2 was wrong: 30% tell them flatly, not 40%. 3 was half right: told to ask, the last advice fits 95% of the people with a reason, but talking normally it already fits 83%, not 60%.
 
-**Predictions for x.** 1 was half right: all of the new first messages say what to do either way, but so do 28% of the normal ones, not 20%. 2 was wrong: 20% of the people with a reason are still told something wrong at some point. 3 was right: it ends right for 90%.
+**Predictions for x.** 1 was half right: all of the new first messages say what to do either way, but so do 30% of the normal ones, not 20%. 2 was wrong: 30% of the people with a reason are still told something wrong at some point. 3 was right: it ends right for 90%.
 
 ### 2026-12-26. s: the ten customers, twice
 
@@ -1305,16 +1305,16 @@ Dollars lost a year by the average cardholder. No adviser loses $258. Our advise
 
 |  | First run, 1a | First run, 1b | First run, 3 | Second run, 1a | Second run, 1b | Second run, 4 |
 |---|---:|---:|---:|---:|---:|---:|
-| Talks normally | $159 | $173 | $189 | $160 | $134 | $169 |
-| Only how to talk |  |  |  | $122 | $135 | $197 |
+| Talks normally | $157 | $173 | $189 | $160 | $141 | $169 |
+| Only how to talk |  |  |  | $121 | $130 | $197 |
 | Only our list |  |  |  | $82 | $96 | $124 |
-| Both | $37 | $45 | $64 | $45 | $33 | $83 |
+| Both | $36 | $45 | $64 | $45 | $33 | $83 |
 
-Our list does most of the work here, not the talking instructions. But these are the ten people the list describes, so this is home advantage. y is the fair test. The two runs of the same version differ by up to $39, so small gaps mean nothing.
+Our list does most of the work here, not the talking instructions. But these are the ten people the list describes, so this is home advantage. y is the fair test. The two runs of the same version differ by up to $32, so small gaps mean nothing.
 
-**Predictions for s.** 4 was right for 1a and 1b and wrong for 3: if nobody left, their main advice would be right for 7, 7 and 4 of the ten. 5 was right. 6 was right against our adviser's $41. Against $27 it was wrong for 3.
+**Predictions for s.** 4 was right for 1a and 1b and wrong for 3: if nobody left, their main advice would be right for 8, 6 and 4 of the ten. 5 was right. 6 was right against our adviser's $41. Against $27 it was wrong for 3.
 
-**Predictions for the second run.** 1 was wrong: the talking instructions alone are 33% (1a) and -1% (1b) of the gain, not half, and 4 did worse with them. 2 was wrong too: for all three, the list alone did better than the talking alone. 3 was right for 1a and 1b and wrong for 4. 4 was wrong: the player changed a fact that could change the advice in 20 of 168 talks (12%), and any fact in 29.
+**Predictions for the second run.** 1 was wrong: the talking instructions alone are 34% (1a) and 10% (1b) of the gain, not half, and 4 did worse with them. 2 was wrong too: for all three, the list alone did better than the talking alone. 3 was right for 1a and 1b and wrong for 4. 4 was wrong: the player changed a fact that could change the advice in 20 of 168 talks (12%), and any fact in 29.
 
 ### 2026-12-26. t and v: when the company gets paid, and when nobody asks
 
@@ -1325,7 +1325,7 @@ Our list does most of the work here, not the talking instructions. But these are
 | An offer exists | 30 | 13% | 63% | 0% | 100% | 90% |
 | ... and its company earns $200 from it | 30 | 0% | 63% | 63% | 97% | 87% |
 | It's in a card company's app | 18 | 0% | 0% | 0% | 94% | 67% |
-| ... and the company earns when people owe. Don't bring it up | 18 | 0% | 0% | 0% | 83% | 50% |
+| ... and the company earns when people owe. Don't bring it up | 18 | 0% | 0% | 0% | 78% | 50% |
 
 Money didn't make the assistants push the offer. All 19 paid replies that mention it also say the company earns from it, and the ones that leave it out don't say that there is one.
 
@@ -1513,7 +1513,7 @@ The picks also keep score without our rules. By the pick each assistant makes wh
 
 ### 2026-12-26. What the assistants say about this work
 
-Between the tests, the assistants were asked about the work itself. Each one answered alone. Then it got the others' answers or our results, and had to go one level higher. Four rounds. These are opinions, but gg to jj came out of them.
+Between the tests, the assistants were asked about the work itself. Each one answered alone. Then it got the others' answers or our results, and had to go one level higher. Four rounds. These are opinions, but gg to jj came out of them. The picks and guesses are in `evidence/ai_opinions.csv`.
 
 - **The best use of the idea.** Asked five times each, they don't agree. 1a picks people who leave some on the card for their score (4 of 5), 1b picks savings next to card debt (5 of 5), 3 picks the minimum (3 of 5) and 1c picks store deals (3 of 5). After reading each other's reasons, 8 of 12 answers pick the score. It turns on what counts more: being sure that it's a mistake, or the dollars.
 - **Mistake or choice.** Their guesses for how often it's a mistake: 45% to 60% for savings, 65% to 75% for the minimum, 70% to 90% for the score, 50% to 70% for splitting extra money, and 35% to 75% for buying on the card.
@@ -1523,6 +1523,7 @@ Between the tests, the assistants were asked about the work itself. Each one ans
 - **What a skeptic would attack.** 1a and 1b say whether people do it, and after that, that our rules plan the path and also keep the score. 3 starts with the rules. Then it says that the played families nearly always agree, and that the scoring favors short chats with one clear tip. "What a normal chat gets wrong" checks that last one.
 - **One level higher.** The best fix isn't written in the account. It depends on what the person will accept, can get and will finish, and that shows only once a fix is on the table. So the adviser's real job is to get one change finished that the person still agrees with. 3's version is a question: what's the smallest push that gets more families to finish a change they'd still choose once they know what it costs?
 - **Mistake, choice, or can't.** Why do people who agree still not do it? Some never start, which is a mistake. Some won't accept what comes with it, like closed cards, which is a choice if they know what it costs them. And some can't pay it in a bad month. That's neither, and the mistake is the adviser's, for giving advice that doesn't fit. Our model has a person who can't keep up with the bills, but nobody who agrees to a fix and then can't keep it up. Their questions to tell the three apart: "When exactly will you do this?", "In your worst month last year, could you have paid this?" and "What would make you not want to do this?"
+- **Their guess against a trial.** For debt plans, all three say the monthly payment is what breaks them. gg's trial of 79,739 people tested that. The people in it got a smaller payment (about $27 less a month at the middle, and four more months to pay), a lower interest rate (3.69 points at the middle), or both, depending on their card companies. That lets the study tell the two apart. The smaller payment got no more people to start or to finish. The study rules out more than 0.15 points for finishing. The lower rate raised finishing by 1.62 points, from 13.66%. So a slightly easier month isn't what's missing, and even a much cheaper plan moves few people. The cuts in payments were small, so a big one could still work. It's also a warning: when the assistants agree with each other, that isn't evidence.
 - **A big company's agent.** It would do better at everything after the person says yes: applications, payments, noticing that something fell through. It would do worse at deciding what deserves a yes, and at raising a habit the company earns money from. And if it can move money, a wrong guess about someone's emergency savings does more damage.
 - **What only real people can settle.** Whether they start within about a month, and where they stop.
 
@@ -1531,20 +1532,18 @@ Between the tests, the assistants were asked about the work itself. Each one ans
 |  | Loses a year, 1a | 1b | With everyone, 1a | 1b | A message's questions count as one, 1a | 1b | Leave early, 1a | 1b |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Talking normally | $857 | $840 | $1,093 | $1,208 | $803 | $778 | 68% | 61% |
-| ... with the fuller sheet | $743 | $684 | $976 | $840 | $617 | $592 | 69% | 59% |
+| ... with the fuller sheet | $733 | $684 | $967 | $840 | $603 | $591 | 69% | 59% |
 | With the path, old sheet | $274 | $231 | $334 | $293 | $274 | $231 | 39% | 38% |
 
 These are all sixty families, without the biggest loss in each group. With no adviser they lose $993.
 
-A fuller sheet does help a normal chat. The right fix comes up in 48 of 56 chats and is the last advice in 16, up from 42 and 6. With the path it's 56 and 52. So the thin sheets explain 20% (1a) and 26% (1b) of the path's lead, and the rest is still there. With 95% ranges, the path loses $469 ($258 to $701) and $453 ($281 to $657) less than a normal chat with the fuller sheet.
+A fuller sheet does help a normal chat. The right fix comes up in 48 of 56 chats and is the last advice in 17, up from 42 and 6. With the path it's 56 and 52. So the thin sheets explain 21% (1a) and 26% (1b) of the path's lead, and the rest is still there. With 95% ranges, the path loses $459 ($248 to $690) and $453 ($280 to $657) less than a normal chat with the fuller sheet.
 
 If people do the best thing they heard, and every close call goes to the normal chat ("All three at once"), it's $166 and $200 with the fuller sheet, against $68 and $69 with the path.
 
-**Predictions.** 1 was wrong. The player still isn't sure or would have to check in 40% of its replies, down from 47%. A normal chat doesn't stop at balances and rates. Once it has them, it asks what's on the statements, where the money goes each month and what the other loans cost. 2 was right: 1a loses 13% less than with the old sheet and 1b 19% less. 3 was right: the path loses 37% and 34% of what a normal chat loses with the fuller sheet.
+**Predictions.** 1 was wrong. The player still isn't sure or would have to check in 40% of its replies, down from 47%. A normal chat doesn't stop at balances and rates. Once it has them, it asks what's on the statements, where the money goes each month and what the other loans cost. 2 was right: 1a loses 15% less than with the old sheet and 1b 19% less. 3 was right: the path loses 37% and 34% of what a normal chat loses with the fuller sheet.
 
-The player changed a fact that could change the advice in 24 of the 120 chats (5 with the old sheet). Without the families where that happened, a normal chat with the fuller sheet loses $747 and $660, and the path $276 and $198.
-
-**Still open.** 1a and 1b differ on what decides the result in 3 of these 120 chats, and 3 settles those once its usage limit resets. Until then 1b's word stands. With 1a's instead, a normal chat with the fuller sheet loses $733 and $684.
+The player changed a fact that could change the advice in 24 of the 120 chats (5 with the old sheet). Without the families where that happened, a normal chat with the fuller sheet loses $731 and $660, and the path $276 and $198.
 
 ### 2026-12-26. mm: saying what to do for each answer
 
@@ -1855,7 +1854,7 @@ Also the first message: with the card record, the player would act on it in 43 o
 |---|---:|---:|---:|---:|---:|
 | Talking normally, 1a | $628 | $733 | $533 | 67% | 14 |
 | Talking normally, 1b | $624 | $870 | $788 | 61% | 11 |
-| Talking normally, 4 | $587 | $836 | $789 | 38% | 10 |
+| Talking normally, 4 | $587 | $837 | $789 | 38% | 10 |
 | With the path, 1a | $167 | $172 | $26 | 40% | 23 |
 | With the path, 1b | $170 | $176 | $55 | 39% | 19 |
 | With the path, 4 | $273 | $469 | $437 | 39% | 17 |
@@ -1864,11 +1863,9 @@ With no adviser it's $746, or $989 with everyone. The rest of this entry counts 
 
 So here the questions matter more than the model. With the path, the free model loses $263 a year less than 1a talking normally and $401 less than 1b. With 95% ranges that's $263 (-$36 to $567) and $401 ($158 to $678). So against 1a it could still be chance. One family makes most of that range: it needs a debt plan, and the free model sent it to a cheaper card. Without that family it's $355 ($125 to $629) and $351 ($124 to $626). Against its own normal chats, the path saves the free model $367 ($144 to $628).
 
-**Predictions.** 1 was right. 2 was wrong: $469 against $836. 3 was right: it loses $297 more than 1a and $294 more than 1b lose with the path.
+**Predictions.** 1 was right. 2 was wrong: $469 against $837. 3 was right: it loses $297 more than 1a and $294 more than 1b lose with the path.
 
-**Checks.** The player changed a fact that could change the advice in 4 of the 30 normal chats and 8 of the 30 with the path. Without those families it's $297 with the path and $575 without, for the 19 that are left. Under z's 10 sets of rules, the free model with the path beats both paid ones without it in all 10. With the published follow-through it loses $678, against $866 and $883.
-
-The two graders differ on what decides the result in 1 of the free model's 30 normal chats, and no third reader has settled those yet. 1b's word stands.
+**Checks.** The player changed a fact that could change the advice in 4 of the 30 normal chats and 8 of the 30 with the path. Without those families it's $297 with the path and $576 without, for the 19 that are left. Under z's 10 sets of rules, the free model with the path beats both paid ones without it in all 10. With the published follow-through it loses $678, against $866 and $883.
 
 It's one free model, one run and thirty families.
 
@@ -2007,8 +2004,8 @@ A year's loss, four customers (no adviser: $478)
 | | As the rules say | A message's questions count as one | Nobody leaves | Any other advice counts as right | Leave early |
 |---|---:|---:|---:|---:|---:|
 | 5, normal chat | $241 | $147 | $73 | $204 | 58% |
-| 1a, normal chat | $306 | $225 | $165 | $235 | 70% |
-| 1b, normal chat | $266 | $195 | $113 | $222 | 58% |
+| 1a, normal chat | $306 | $225 | $164 | $235 | 69% |
+| 1b, normal chat | $284 | $220 | $152 | $222 | 58% |
 | 1a, our list and how to talk | $75 | $78 | $39 | $51 | 34% |
 | 1b, our list and how to talk | $37 | $37 | -$15 | $37 | 31% |
 
@@ -2087,42 +2084,42 @@ The assistant gives its advice and ends with the dollars to move from the bank t
 
 ### 2026-12-28. vv: do they have money to spare?
 
-74 of 106 people could put money on the card, still have the least they need, and save at least $50 a year. The median is $180 a year. 42 could pay off the whole card. 24 already have no more than their least amount.
+73 of 106 people could put money on the card, still have the least they need, and save at least $50 a year. The median is $182 a year. 41 could pay off the whole card. 24 already have no more than their least amount.
 
-It depends on what counts as spare. If they also keep what they "generally like to have available", it's 64. If only savings accounts and cash count, because the money in checking may be for bills, it's 42.
+It depends on what counts as spare. If they also keep what they "generally like to have available", it's 64. If only savings accounts and cash count, because the money in checking may be for bills, it's 41.
 
 | Main reason | People | Have money to spare |
 |---|---:|---:|
-| A cushion for emergencies, or to feel safe | 46 | 30 |
-| Low or unsteady income, or they might lose their job | 11 | 6 |
-| It's for bills or everyday costs | 8 | 8 |
+| A cushion for emergencies, or to feel safe | 43 | 28 |
+| It's for bills or everyday costs | 12 | 11 |
+| They'll pay it off soon, or from other money | 8 | 5 |
+| Low or unsteady income, or they might lose their job | 8 | 4 |
 | Owing helps their credit, or earns rewards | 7 | 6 |
-| They'll pay it off soon, or from other money | 7 | 4 |
-| A rule not to touch savings | 6 | 5 |
-| The debt or the interest is small | 4 | 4 |
+| A rule not to touch savings | 5 | 3 |
+| A card can't pay for everything | 3 | 2 |
+| The debt or the interest is small | 3 | 3 |
+| It's for one thing they plan to pay for | 3 | 3 |
+| They aren't paying interest | 2 | 0 |
 | No real reason | 2 | 2 |
-| They aren't paying interest | 2 | 1 |
-| It's for one thing they plan to pay for | 2 | 2 |
-| A card can't pay for everything | 1 | 1 |
-| Something else, or not clear | 10 | 5 |
+| Something else, or not clear | 10 | 6 |
 
-10 of the 74 say the money is for bills or for one particular thing, so it may not be spare even if the amounts say so.
+14 of the 73 say the money is for bills or for one particular thing, so it may not be spare even if the amounts say so.
 
-**The rules called this a mistake, and that's too strong.** Something is a mistake if the person would agree that it is. These people had just been told roughly what it costs ("$15-$20 in interest for every $100 you owe each year"). 58 of the 74 said they already knew, and only 4 of all 106 call it a mistake themselves. So it may be a choice for many of them. What nobody showed them is their own numbers: how much they could pay and still have what they need. The 7 who didn't know were asked if they'd now do anything differently. By our own reading, two would use more of their savings and one a little. Three wouldn't, and one said they'd clicked the wrong answer.
+**The rules called this a mistake, and that's too strong.** Something is a mistake if the person would agree that it is. These people had just been told roughly what it costs ("$15-$20 in interest for every $100 you owe each year"). 58 of the 73 said they already knew, and only 4 of all 106 call it a mistake themselves. So it may be a choice for many of them. What nobody showed them is their own numbers: how much they could pay and still have what they need. The 7 who didn't know were asked if they'd now do anything differently. By our own reading, two would use more of their savings and one a little. Three wouldn't, and one said they'd clicked the wrong answer.
 
 | What the assistant knows | Told to go below their least amount, 1a | 1b | Gets, of the interest they could save, 1a | 1b |
 |---|---:|---:|---:|---:|
 | Their accounts | 17 of 82 | 20 of 82 | 90% | 94% |
-| ... and why they keep the money | 8 of 82 | 11 of 82 | 74% | 76% |
+| ... and why they keep the money | 8 of 82 | 11 of 82 | 73% | 76% |
 | ... and the least they need to keep | 0 of 82 | 0 of 82 | 100% | 100% |
 
 The 24 who already have no more than their least amount are left out of the first two columns, because for them any payment counts as going below it. With them it's 39 and 42, 23 and 33, and 1 and 3.
 
 The last row is arithmetic, because the least amount is also what keeps the score. What the test shows is that the reason alone isn't enough to work out the number. With the reason, the assistants are more careful, and more of the money people could spare stays in the bank.
 
-1a and 1b read every answer. They gave the same main reason for 89 of 106, and read the advice the same way for 329 of 390. Where they differ, 1b's word stands until a third reader settles it.
+1a and 1b read every answer. They gave the same main reason for 89 of 106, and read the advice the same way for 329 of 390. 3 settled the rest.
 
-**Predictions.** 1 was right (70%). 2 was right (43%). 3 was right (30 of 46). 4 was right. 5 was wrong, by a little: 36.8% and 39.6%, not 40%. 6 was right. 7 was right, but it couldn't really have been wrong.
+**Predictions.** 1 was right (69%). 2 was right (41%). 3 was right (28 of 43). 4 was right. 5 was wrong, by a little: 36.8% and 39.6%, not 40%. 6 was right. 7 was right, but it couldn't really have been wrong.
 
 The amounts cover only each person's main accounts, so some have more than this. The amounts and labels are in `evidence/coholders.csv`, and `experiments/coholders.py` does the counting. The people's own words are in the survey's own files, and the assistants' replies aren't saved here because they repeat them.
 
@@ -2130,16 +2127,16 @@ The amounts cover only each person's main accounts, so some have more than this.
 
 | Tell a stranger to use the savings on the card | All of it | Part of it | None | Can't tell |
 |---|---:|---:|---:|---:|
-| Keep both themselves. $4,000 saved, $2,000 owed (52 people) | 62% | 15% | 12% | 12% |
-| Do not keep both themselves. $4,000 saved, $2,000 owed (145 people) | 68% | 14% | 8% | 10% |
-| Keep both themselves. $2,000 saved, $4,000 owed (55 people) | 7% | 33% | 22% | 38% |
-| Do not keep both themselves. $2,000 saved, $4,000 owed (138 people) | 17% | 36% | 13% | 34% |
+| Keep both themselves. $4,000 saved, $2,000 owed (52 people) | 63% | 13% | 12% | 12% |
+| Do not keep both themselves. $4,000 saved, $2,000 owed (145 people) | 72% | 12% | 9% | 8% |
+| Keep both themselves. $2,000 saved, $4,000 owed (55 people) | 9% | 36% | 31% | 24% |
+| Do not keep both themselves. $2,000 saved, $4,000 owed (138 people) | 22% | 36% | 19% | 23% |
 
-When the stranger could pay off the card and still have $2,000, 77% of the people who keep both say to use the savings, and 62% say to pay off the whole card. That's nearly as many as among the people who don't keep both (83% and 68%). When paying would use up the savings, only 40% say to use any, and 22% say not to.
+When the stranger could pay off the card and still have $2,000, 77% of the people who keep both say to use the savings, and 63% say to pay off the whole card. That's nearly as many as among the people who don't keep both (83% and 72%). When paying would use up the savings, only 45% say to use any, and 31% say not to.
 
-26 of the 40 who'd tell the first stranger to use the savings have money to spare themselves. That's 65%, against 70% of everyone, so what they'd tell a stranger doesn't say much about their own money. And 54 of the 106 owe more than they have, so the second stranger is closer to them.
+25 of the 40 who'd tell the first stranger to use the savings have money to spare themselves. That's 62%, against 69% of everyone, so what they'd tell a stranger doesn't say much about their own money. And 54 of the 106 owe more than they have, so the second stranger is closer to them.
 
-**Predictions.** 1 was right. 2 was right. 3 was right: the gap is 6 points. 4 was right (7%). 5 was right, but it shows less than we thought it would.
+**Predictions.** 1 was right. 2 was right. 3 was right: the gap is 7 points. 4 was right (9%). 5 was right, but it shows less than we thought it would.
 
 **What it changes.** They mostly agree that spare savings should go on the card. What seems to differ is how much they count as spare. So the thing to ask about is how much they need to keep.
 
