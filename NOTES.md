@@ -52,6 +52,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] tt. nn says people don't act on advice they've only just heard. That rests on one small model. Does a bigger one say so too? Yes. After the path's first message it would act in 14% of the chats, and the path still loses $412 to $499 a year instead of $242. Done (see the log).
 - [x] uu. How does a personal agent that people can already use do on the same tests? Better than a normal chat, but it asks for about six facts before it says anything useful. Four customers lose $241 a year, against $75 and $37 for 1a and 1b with our list and our way of talking. Done (see the log).
 - [ ] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out?
+- [ ] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2047,3 +2048,19 @@ The assistant gives its advice and ends with the dollars to move from the bank t
 7. With the least amount, the advice gets at least 90% of the interest they could save.
 
 **What it can't show.** They're people paid to take a survey online, and they aren't a random sample of the country. All the amounts are what they say. The least amount is a feeling, and it may change once they see what it costs. Nobody was asked again after seeing their own numbers, so this can't show whether they'd agree.
+
+### 2026-12-28. Rules for ww, written before any of it ran
+
+**Why.** Something is a mistake if the person would agree that it is. We can't go back and ask these people. But before the survey brought up their own money, it asked all 390 what they'd tell someone they just met who has savings and owes on a card. For half of them that person has $4,000 saved and owes $2,000. For the other half it's $2,000 saved and $4,000 owed. Someone who'd tell a stranger to use the savings, and doesn't do it with their own, probably agrees that it's a mistake.
+
+**The reading.** 1a and 1b read all 390 answers in mixed order. They don't know who keeps savings next to debt. For each one they say what the stranger should do with the savings now: pay off as much of the card as the savings can (*all*), use part of them (*part*), not use them (*none*), or can't tell (*unclear*). 3 settles the ties. We had seen four of the answers.
+
+**Predictions.** The first three are for the stranger with $4,000 saved who owes $2,000.
+
+1. At least 60% of the people who keep both themselves say *all* or *part*.
+2. At least 40% of them say *all*.
+3. The people who don't keep both say *all* or *part* more often, by at least 5 points.
+4. With $2,000 saved and $4,000 owed, fewer people who keep both say *all* than with $4,000 saved.
+5. Of the people who keep both and say *all* or *part*, at least half are making a mistake by their own number (vv).
+
+**What it can't show.** Advice for a stranger isn't a promise about yourself. A stranger has no reason for keeping the money, and these people may have one.
