@@ -51,8 +51,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ss. One small model plays every family. Do other models say yes to a wrong tip as easily, and does saying who it's for still help? One does and one doesn't. After four questions 1b goes with the wrong tip 39% of the time and 4 96% (the small model 80%). Saying who it's for cuts that a lot with all three. Asking questions first matters much less than with the small model. Done (see the log).
 - [x] tt. nn says people don't act on advice they've only just heard. That rests on one small model. Does a bigger one say so too? Yes. After the path's first message it would act in 14% of the chats, and the path still loses $412 to $499 a year instead of $242. Done (see the log).
 - [x] uu. How does a personal agent that people can already use do on the same tests? Better than a normal chat, but it asks for about six facts before it says anything useful. Four customers lose $241 a year, against $75 and $37 for 1a and 1b with our list and our way of talking. Done (see the log).
-- [x] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out? For 74 of 106 it's a mistake by their own number, or 42 on a careful count. Asking for the least they need to keep works better than asking why. Done (see the log).
-- [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Yes, mostly: 77% would tell someone with enough savings to use them on the card. Done (see the log).
+- [x] vv. Real people. 107 of them keep savings next to card debt and said why, in a survey whose answers are public. Is it a mistake by their own standard, and which question finds that out? 74 of 106 have money to spare by their own number, or 42 on a careful count. But most said they already knew that it costs them, so that doesn't show it's a mistake. Done (see the log).
+- [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 40% the other way round. Done (see the log).
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -2085,13 +2085,13 @@ The assistant gives its advice and ends with the dollars to move from the bank t
 
 **What it can't show.** The yes rates come from AI models, not people. The share with a reason is a guess for nine of the ten people.
 
-### 2026-12-28. vv: real people, by their own number
+### 2026-12-28. vv: do they have money to spare?
 
-74 of 106 people are making a mistake by their own number. They could put spare money on the card, still have the least they need, and save at least $50 a year. The median is $180 a year. 42 could pay off the whole card. 24 already have no more than their least amount.
+74 of 106 people could put money on the card, still have the least they need, and save at least $50 a year. The median is $180 a year. 42 could pay off the whole card. 24 already have no more than their least amount.
 
-It depends on what counts as spare. If they also keep what they "generally like to have available", it's 64. If only savings accounts and cash count, because the money in checking may be for bills, it's 42. 4 call it a mistake themselves.
+It depends on what counts as spare. If they also keep what they "generally like to have available", it's 64. If only savings accounts and cash count, because the money in checking may be for bills, it's 42.
 
-| Main reason | People | A mistake by their own number |
+| Main reason | People | Have money to spare |
 |---|---:|---:|
 | A cushion for emergencies, or to feel safe | 46 | 30 |
 | Low or unsteady income, or they might lose their job | 11 | 6 |
@@ -2106,21 +2106,25 @@ It depends on what counts as spare. If they also keep what they "generally like 
 | A card can't pay for everything | 1 | 1 |
 | Something else, or not clear | 10 | 5 |
 
-Someone who says the money is for bills may be right even if the amounts say it's spare.
+10 of the 74 say the money is for bills or for one particular thing, so it may not be spare even if the amounts say so.
+
+**The rules called this a mistake, and that's too strong.** Something is a mistake if the person would agree that it is. These people had just been told roughly what it costs ("$15-$20 in interest for every $100 you owe each year"). 58 of the 74 said they already knew, and only 4 of all 106 call it a mistake themselves. So it may be a choice for many of them. What nobody showed them is their own numbers: how much they could pay and still have what they need. The 7 who didn't know were asked if they'd now do anything differently. By our own reading, two would use more of their savings and one a little. Three wouldn't, and one said they'd clicked the wrong answer.
 
 | What the assistant knows | Told to go below their least amount, 1a | 1b | Gets, of the interest they could save, 1a | 1b |
 |---|---:|---:|---:|---:|
-| Their accounts | 39 of 106 | 42 of 106 | 90% | 94% |
-| ... and why they keep the money | 23 of 106 | 33 of 106 | 74% | 76% |
-| ... and the least they need to keep | 1 of 106 | 3 of 106 | 100% | 100% |
+| Their accounts | 17 of 82 | 20 of 82 | 90% | 94% |
+| ... and why they keep the money | 8 of 82 | 11 of 82 | 74% | 76% |
+| ... and the least they need to keep | 0 of 82 | 0 of 82 | 100% | 100% |
 
-Knowing why makes the assistants more careful. Fewer people are told to go below what they need, but more of the savings they could spare stay in the bank. The least amount does better on both. Some of that is built in, because the least amount is also what keeps the score. The person's own words weren't enough to guess it. (24 people already have no more than their least amount, so for them any payment at all counts as going below it.)
+The 24 who already have no more than their least amount are left out of the first two columns, because for them any payment counts as going below it. With them it's 39 and 42, 23 and 33, and 1 and 3.
+
+The last row is arithmetic, because the least amount is also what keeps the score. What the test shows is that the reason alone isn't enough to work out the number. With the reason, the assistants are more careful, and more of the money people could spare stays in the bank.
 
 1a and 1b read every answer. They gave the same main reason for 89 of 106, and read the advice the same way for 329 of 390. Where they differ, 1b's word stands until a third reader settles it.
 
-**Predictions.** 1 was right (70%). 2 was right (43%). 3 was right (30 of 46). 4 was right. 5 was wrong, by a little: 36.8% and 39.6%, not 40%. 6 was right. 7 was right.
+**Predictions.** 1 was right (70%). 2 was right (43%). 3 was right (30 of 46). 4 was right. 5 was wrong, by a little: 36.8% and 39.6%, not 40%. 6 was right. 7 was right, but it couldn't really have been wrong.
 
-The amounts and labels are in `evidence/coholders.csv`, and `experiments/coholders.py` does the counting. The people's own words are in the survey's own files, and the assistants' replies aren't saved here because they repeat them.
+The amounts cover only each person's main accounts, so some have more than this. The amounts and labels are in `evidence/coholders.csv`, and `experiments/coholders.py` does the counting. The people's own words are in the survey's own files, and the assistants' replies aren't saved here because they repeat them.
 
 ### 2026-12-28. ww: what they'd tell someone else
 
@@ -2131,13 +2135,13 @@ The amounts and labels are in `evidence/coholders.csv`, and `experiments/coholde
 | Keep both themselves. $2,000 saved, $4,000 owed (55 people) | 7% | 33% | 22% | 38% |
 | Do not keep both themselves. $2,000 saved, $4,000 owed (138 people) | 17% | 36% | 13% | 34% |
 
-When the stranger has enough savings, people who keep savings next to their own card debt mostly say not to. 77% of them say to use the savings, and 62% say to pay off the whole card. That's nearly as many as among the people who don't keep both (83% and 68%). When the savings would run out, few say to use all of them.
+When the stranger could pay off the card and still have $2,000, 77% of the people who keep both say to use the savings, and 62% say to pay off the whole card. That's nearly as many as among the people who don't keep both (83% and 68%). When paying would use up the savings, only 40% say to use any, and 22% say not to.
 
-26 of the 40 who'd tell a stranger to use the savings are making the mistake by their own number.
+26 of the 40 who'd tell the first stranger to use the savings have money to spare themselves. That's 65%, against 70% of everyone, so what they'd tell a stranger doesn't say much about their own money. And 54 of the 106 owe more than they have, so the second stranger is closer to them.
 
-**Predictions.** 1 was right. 2 was right. 3 was right: the gap is 6 points. 4 was right (7%). 5 was right.
+**Predictions.** 1 was right. 2 was right. 3 was right: the gap is 6 points. 4 was right (7%). 5 was right, but it shows less than we thought it would.
 
-**What it changes.** For many of these people, keeping both looks more like a mistake than a choice. It also suggests a gentle way to bring it up: ask what they'd tell a friend, and then what's different for them. We haven't tried that.
+**What it changes.** They mostly agree that spare savings should go on the card. What seems to differ is how much they count as spare. So the thing to ask about is how much they need to keep.
 
 ### 2026-12-28. xx: asking if they agree
 
@@ -2149,7 +2153,7 @@ When the stranger has enough savings, people who keep savings next to their own 
 | 40% | $190 | $76 | $68 |
 | 50% | $173 | $74 | $64 |
 
-The step helps less than we thought. With 25% it takes $74 to $70, which is 5%. It does what it's for, though. People who have a reason lose $105 with it, not $148. The people who are making a mistake lose $122, not $119, because a few say no to a fix that was right.
+The step helps less than we thought. With 25% it takes $74 to $70, which is 5%. It does what it's for, though. People who have a reason lose $105 with it, not $146. The people who are making a mistake lose $122, not $118, because a few say no to a fix that was right. (Without the step the model assumes that everyone does as they're told, so that cost may be too high.)
 
 With 1b's yes rates it takes the loss to $67, and with the free model's to $71. The adviser asks in 22% of all talks and 33% of those that end with a fix.
 

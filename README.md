@@ -12,11 +12,11 @@ A small model of an adviser that asks a person a few questions about their credi
 2. **It asks the question that should save the person the most money,** counting the chance that they leave.
 3. **It updates its guess** after every answer, and says the new one.
 4. **It stops** when one more question isn't worth it.
-5. **It checks if they agree.** It says who its tip is for and asks "Would you do that, or would you rather keep things as they are?" If they say no, it's a choice and not a mistake. The adviser drops that fix and gives the next best one. A yes counts as evidence and not as proof.
+5. **It checks if they agree.** It says who its tip is for and asks "Would you do that, or would you rather keep things as they are?" A no can mean that they have a reason, that the guess was wrong, or that they turn down a fix that's right. Either way, the adviser drops that fix and gives the next best one. A yes counts as evidence and not as proof.
 
-For someone who keeps savings next to card debt, it asks for the least they need to keep and works out how much can go on the card.
+Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. The people with a reason lose $105 and not $146. Someone making a mistake loses about $5 more, because a few say no to a fix that was right. The quarter is a guess, and how often people say yes comes from AI models that play the customer.
 
-Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. Most of that goes to the people with a reason, who lose $105 and not $148. Someone making a mistake loses about $3 more, because a few say no to a fix that was right.
+There's also a tip for people who keep savings next to card debt. It asks for the least they need to keep and works out how much can go on the card. That isn't in the dollar figures above, and no real person has tried it.
 
 ## Part 3: what are today's AI assistants missing?
 
@@ -469,22 +469,22 @@ One case is left, and it may be a common one: the money isn't for anything, and 
 
 #### What 107 real people say
 
-In a [public survey](https://researchbox.org/4418), 107 people in the U.S. who keep money in the bank while they owe on a card said why. They also gave the least money they need to have available "to avoid feeling uncomfortable". What they have beyond that is spare by their own number. Our only rule is that using it has to save them at least $50 a year. (One is left out because their amounts don't add up.)
+In a [public survey](https://researchbox.org/4418), 107 people in the U.S. who keep money in the bank while they owe on a card were told roughly what that costs. (They're the ones behind the 76%.) They said why they do it, and gave the least money they need to have available "to avoid feeling uncomfortable". One is left out here because their amounts don't add up.
 
-- **By their own number, 74 of 106 are making a mistake.** They could use spare money on the card and still keep what they need. The median would save $180 a year. Counting only savings accounts and cash, because the money in checking may be for bills, it's 42. 4 call it a mistake themselves.
-- **Most would tell someone else to use the savings.** Before the survey asked why they do it, half of them were asked what they'd tell someone who has $4,000 saved and owes $2,000. 77% said to use the savings on the card, and 62% said to pay all of it.
-- **"For emergencies" is the main reason for 46 of them.** For 30 of those it's still a mistake by their own number.
-- **Ask for a number, not a reason.** 1a and 1b each advised every person three times, knowing different things:
+- **Most have more than they say they need.** 74 of 106 could put money on the card, still have the least they need, and save at least $50 a year. The median would save $180. It's 64 if they also keep what they generally like to have, and 42 if the money in checking doesn't count. 10 of the 74 say the money is for bills or for one particular thing, so it may not be spare.
+- **That doesn't show it's a mistake.** 58 of the 74 said they already knew that it costs them, and only 4 of all 106 call it a mistake. But nobody showed them their own numbers: how much they could pay and still have what they need. That's what `correct.py` asks about.
+- **They mostly agree that spare savings should go on the card.** 77% would tell someone with $4,000 saved who owes $2,000 to use the savings. With $2,000 saved and $4,000 owed, 40% would.
+- **The reason alone doesn't tell you how much is spare.** 1a and 1b each advised every person three times, knowing different things:
 
 | What the assistant knows | Told to go below their least amount, 1a | 1b | Gets, of the interest they could save, 1a | 1b |
 |---|---:|---:|---:|---:|
-| Their accounts | 39 of 106 | 42 of 106 | 90% | 94% |
-| ... and why they keep the money | 23 of 106 | 33 of 106 | 74% | 76% |
-| ... and the least they need to keep | 1 of 106 | 3 of 106 | 100% | 100% |
+| Their accounts | 17 of 82 | 20 of 82 | 90% | 94% |
+| ... and why they keep the money | 8 of 82 | 11 of 82 | 74% | 76% |
+| ... and the least they need to keep | 0 of 82 | 0 of 82 | 100% | 100% |
 
-Knowing why makes the advice more careful, but it leaves savings in the bank that the person could spare. The least amount does better on both. Part of that is built in, because the least amount is also what keeps the score.
+The last row is arithmetic, because the least amount also keeps the score. The first two columns leave out the 24 people who already have no more than that.
 
-These are people paid to take a survey online, and all the amounts are what they say. Nobody asked them again after they'd seen their own numbers, so this doesn't show that they'd change.
+These are people paid to take a survey online. All the amounts are what they say, and they cover only their main accounts.
 
 ### Where the inputs come from
 
