@@ -2288,3 +2288,29 @@ What matters far more is what being short costs the person, because the best amo
 **What it changes.** The adviser can show a person what their cushion costs and what it buys them. For the family in the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and you save about $481 a year. The chance that a bad year leaves you short goes from 11% to 15%." And the question that's worth asking isn't about the accounts. It's "What would you do if you came up $1,000 short?" Only the person can answer that, which is the mistake-or-choice question again.
 
 **What it can't show.** A year is one year, and a bad stretch can last longer. Costs that people can't name aren't in the survey. The card is lost for 10% of the families in a year, from a study where about three quarters of closed accounts were closed by the person, so that's on the high side. Being short can cost more than money. Which costs need cash is our call. No real person has seen these numbers.
+
+### 2026-12-29. A change to zz, written before it ran again: which costs can go on a card
+
+zz's rules said that home repairs, care and "other" costs need cash and the rest can go on a card. That was our call. It follows the grouping in Telyukova's paper, which rests on a 2004 survey, and the result hangs on it (35% to 76%). The Atlanta Fed's Diary of Consumer Payment Choice can measure it. For three days each fall, a few thousand adults write down every payment: how much, to what kind of payee, and how they paid. When they pay in cash, they're asked if the payee takes cards. We use 2022 to 2025 together.
+
+**The measure.** For each kind of cost, take the payments of $500 or more to that kind of payee. The chance that such a cost can go on a card is the share paid with a credit, debit or prepaid card, plus the rest times the share of cash payers at that kind of payee (any amount) who said it takes cards. So people who paid by check or from their bank account are assumed to have had a card accepted as often as the cash payers. Nobody asked them. Counts aren't weighted. If a kind has fewer than 30 payments of $500 or more, it uses payments of $100 or more.
+
+- Home repairs: building contractors, plumbers, electricians, HVAC.
+- Car repairs: general services, which has auto repair in it along with hairdressers and parking. At $500 or more we take it to be mostly car repair.
+- Medical: hospitals, doctors, dentists, nursing homes.
+- Phone or computer: general merchandise and online stores.
+- Legal costs, taxes or fines: professional services, and government taxes or fees.
+- Care: schools, colleges and childcare centers.
+- Other: every kind of payee except rent, banks and lenders, people, and donations.
+
+In the model, each cost can go on a card with that chance, drawn separately for every cost. Rent and loan payments still need cash, and food can still go on a card.
+
+**Two more rows.** "Only what was paid by card" uses just the share that people did pay by card, which is the least the chance can be. The rules as first written stay in the table too.
+
+**One thing about the files.** In the 2022 and 2023 files, the answer about taking cards is coded the other way round from what their codebooks say. 93% of the cash payments at gas stations are coded as "no" in those two years, and 91% as "yes" in 2024 and 2025. We read 2022 and 2023 the other way round.
+
+**What we expect.** We had seen 2025's counts for contractors (6 of 37 payments of $500 or more were by card) but none of the other years, and no result from the model.
+
+1. Home repairs can go on a card less than half of the time.
+2. With the measured chances, the share of families whose price is above $1.39 lands between the two ends of the first run, 35% and 76%.
+3. The best single amount to keep at $1.39 stays between $2,000 and $5,000.
