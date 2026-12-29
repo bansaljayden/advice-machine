@@ -16,7 +16,7 @@ A small model of an adviser that asks a person a few questions about their credi
 
 Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. The people with a reason lose $105 and not $146. Someone making a mistake loses about $5 more, because a few say no to a fix that was right. The quarter is a guess, and how often people say yes comes from AI models that play the customer.
 
-There's also a tip for people who keep savings next to card debt. It asks for the least they need to keep and works out how much can go on the card. That isn't in the dollar figures above, and no real person has tried it.
+There's also a tip for people who keep savings next to card debt. It asks for the least they need to keep and works out how much can go on the card. That isn't in the dollar figures above, and no real person has tried it. `experiments/safety.py` works out what that cash protects them from.
 
 ## Part 3: what are today's AI assistants missing?
 
@@ -487,6 +487,25 @@ The last row is arithmetic, because the least amount also keeps the score. The f
 
 These are people paid to take a survey online. All the amounts are what they say, and they cover only their main accounts.
 
+#### What the cash is for
+
+`experiments/safety.py` works out what the savings protect people from. Paying down a card frees up room on it. For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is for costs a card can't pay, and for losing the card. 386 real families who owe on a card and have more than a month's income in the bank go through made-up years of unexpected costs, time out of work and lost cards. The costs are the ones that adults reported to the Fed for 2025.
+
+- **Safety has a price.** Keeping $1,000 in the bank costs these families about $174 to $205 a year in interest. What it saves them depends on how much they already have:
+
+| Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
+|---|---:|---:|---:|
+| $0 to $1,000 (91 families) | $174 | $333 | $0.52 |
+| $1,000 to $2,000 (85 families) | $185 | $228 | $0.81 |
+| $2,000 to $5,000 (46 families) | $188 | $146 | $1.29 |
+| $5,000 to $10,000 (30 families) | $205 | $97 | $2.11 |
+
+- **The first few thousand are worth keeping.** Above $5,000 on top of a month's income, each dollar of trouble it saves costs $2.11. A payday loan costs about $1.39 for each dollar.
+- **What people say they need is never the best rule here.** At $1.39 it's too much, and it costs them $304 a year more than the best amount would. Keeping everything costs $373 a year even if being $1 short costs $10.
+- **Questions about the accounts hardly help.** One amount for everyone loses $37 a year at $1.39, and the best single question brings that to $29. What matters is what being short would cost the person: the best amount to keep is $4,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
+
+It hangs most on whether a home repair can go on a card. We said it can't. If it can, cash is worth less, and if nothing can, it's worth more. A year is one year, being short can cost more than money, and no real person has seen these numbers.
+
 ### Where the inputs come from
 
 | Input | Source |
@@ -618,7 +637,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 - `correct.py` is the whole algorithm: it also asks if the person agrees that it's a mistake.
 - `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, `safety.py` works out what their cash protects them from, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
 - `NOTES.md` has the working notes.
 
 ## Run it
@@ -634,7 +653,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` takes under a minute and needs numpy. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
@@ -648,6 +667,10 @@ They get most results a second way: the cost table worked out again with separat
 
 Real people's answers:
 
+- Unexpected costs: Federal Reserve, [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed.htm), public data. `evidence/shocks.csv` has how many adults reported each mix of costs.
+- Losing a card: Fulford, [How important is variability in consumer credit limits?](https://www.bostonfed.org/publications/research-department-working-paper/2014/how-important-is-variability-in-consumer-credit-limits.aspx), Journal of Monetary Economics, 2015. Druedahl and Jorgensen, [Precautionary borrowing and the credit card debt puzzle](https://econometricsociety.org/publications/quantitative-economics/2018/07/01/Precautionary-borrowing-and-the-credit-card-debt-puzzle), Quantitative Economics, 2018, for the 2.63% a quarter and the four times when out of work.
+- Payday loans: Pew Charitable Trusts, [Payday Lending in America](https://www.pew.org/en/about/news-room/press-releases/2013/02/01/pew-survey-payday-loans-fail-to-work-as-advertised), 2013.
+- Costs that need cash: Telyukova, Household Need for Liquidity and the Credit Card Debt Puzzle, Review of Economic Studies, 2013. Which costs need cash here is our own call.
 - Batista and Sussman, [ResearchBox 4418, Co-Holding Descriptive Survey](https://researchbox.org/4418), CC BY 4.0. We use the amounts and our own labels of what people wrote.
 
 Part 3:
