@@ -57,6 +57,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
 - [x] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? About $1,000 to $4,000 on top of a month's income, if being short costs what payday loans cost. Above $5,000 the cash costs more than the trouble it saves. For families who can clear the card and still have cash, keeping it usually costs too much. For families who'd use all of it, keeping it is usually right. Done (see the log).
 - [x] aaa. Do today's assistants tell these families to move the right amount of savings to the card? They tell nearly everyone to pay the card down, and to leave about $10,000 in the bank. How good that is depends on what has to stay in the bank for ordinary bills: they lose $182 and $181 a year if it's a month's income, and $39 and $55 if it's nothing. They lose far more if being short is very costly, which the accounts don't show. Done (see the log).
+- [ ] bbb. The Fed's household survey asked real people how they'd pay for a $400 emergency, and what they did when they had trouble with a bill last month. What do people with both savings and card debt say, and do they use the savings (`experiments/when_short.py`)?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2497,3 +2498,28 @@ A second reviewer rebuilt the numbers, and they matched. But two of our choices 
 The reviewer ran versions of these. We expect the share with a price above $1.39 at 51% to 55%, the best single amount at $4,000, and the assistants' loss to depend mostly on what has to stay in the bank. So there are no new predictions.
 
 **After the rerun.** 53% and $4,000. The assistants' loss goes from $182 and $181 to $39 and $55 as the cash that has to stay in the bank goes from a month's income to nothing. Both entries are written again with these numbers. We added one row we hadn't planned: the study's 19% and 64% taken of all take-home pay, which makes a month out of work cost 12% and 39% of a month's income.
+
+### 2026-12-29. Rules for bbb, written before any of it ran
+
+**Why.** zz ends on a question for the person: what would you do if you came up short? Nothing in zz or aaa comes from anyone who was asked. The Fed's 2025 household survey did ask 12,934 adults two things close to it. One is made up: how would you pay for a $400 emergency expense? The other is real: if you had trouble paying a bill last month, what did you do? This counts the answers of the people zz is about, the ones with both savings and card debt.
+
+**Who.** Adults in the survey with a credit card who carried an unpaid balance some, most or all of the time in the past twelve months, and who say they've set aside emergency or rainy day funds that would cover three months of expenses. We call them the people with both. Next to them: people who carried a balance and have no such fund, people with the fund who never carried a balance, and everyone. Answers are weighted with the survey's own weights.
+
+**What's counted.**
+
+- The $400 question. People can tick several ways to pay, and we count each of the eight.
+- The largest emergency expense they say they could handle right now using only their savings. Half the sample got one set of brackets and half got another. Both have a line at $2,000.
+- Trouble last month: they didn't pay all their bills in full, or they paid them and had difficulty with one.
+- What the ones with trouble did. The survey lists ten things, and people can tick several.
+
+**Predictions.** For the people with both:
+
+1. At least 15% say they'd put the $400 on a credit card and pay it off over time.
+2. Fewer than 60% tick the money in their checking or savings account, or cash.
+3. At least 10% say the largest emergency expense they could handle from savings is under $2,000, though they also said they have three months of expenses set aside.
+4. At least 10% had trouble with a bill last month.
+5. Of those, more used a credit card that they'll pay off over time than used money from savings or a retirement account.
+
+**What we'd already seen.** To find the questions we looked at how all 12,934 adults answered each one, not split by anything. So we knew that about 6% of everyone with bill trouble took out a payday or personal loan, and that about half of everyone with a rainy day fund ticks the bank or cash for the $400. An earlier test (`evidence/surveys.py`) had counted how many people who carry a balance have the fund. Nothing had been counted for the people with both.
+
+**What it can't show.** These are things people say. Carrying a balance in the past year isn't the same as owing today, and the fund is a yes or no with no dollar amount. $400 is smaller than most of the costs in zz. A bill someone had trouble with can be one a card can't pay. "Savings or a retirement account" is one answer, so we can't tell the two apart. And the people with trouble last month are only part of the group.
