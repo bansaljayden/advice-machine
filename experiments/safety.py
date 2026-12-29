@@ -9,7 +9,8 @@ and compares the interest they'd save with how much more often they'd come up
 short.
 
 NOTES.md (zz) has the rules and where each number comes from. evidence/shocks.py
-makes the two data files.
+makes the two data files, and evidence/payments.py counts, from four years of
+payment diaries, how often each kind of cost can go on a card.
 
 Run: python experiments/safety.py     (about a minute, needs numpy)
 """
@@ -21,7 +22,6 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("car", "home", "medical", "phone", "legal", "care", "other")
-CASH_ONLY = {"home", "care", "other"}
 SIZES = {1: (100, 499), 2: (500, 999), 3: (1000, 1999), 4: (2000, 4999), 5: (5000, 20000), 9: (1000, 1999)}
 LOSE = 0.0263          # chance of losing the cards in a quarter
 OUT_OF_WORK = 4        # times as likely in a quarter out of work
@@ -39,6 +39,11 @@ def read(name):
 
 FAMILIES = read("safety_families.csv")
 SHOCKS = read("shocks.csv")
+with open(os.path.join(ROOT, "evidence", "can_go_on_card.csv"), encoding="utf-8", newline="") as _f:
+    _rows = {r["kind"]: r for r in csv.DictReader(_f)}
+CAN = {k: float(_rows[k]["can_go_on_card"]) for k in KINDS}    # the chance that a cost of this kind can go on a card
+PAID = {k: float(_rows[k]["paid_by_card"]) for k in KINDS}     # the share that people did pay by card
+FIRST = {k: float(k not in ("home", "care", "other")) for k in KINDS}   # the rules as first written
 
 
 def group(income):
@@ -48,7 +53,7 @@ def group(income):
 class Years:
     """The same made-up years for every plan, so plans can be compared."""
 
-    def __init__(self, years=YEARS, seed=2026, lose=LOSE, cash_only=CASH_ONLY, still=STILL_COMES_IN, top=20000, families=None):
+    def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, still=STILL_COMES_IN, top=20000, families=None):
         rng, self.years = np.random.default_rng(seed), years
         sizes = {**SIZES, 5: (5000, top)}
         self.families = families or [f for f in FAMILIES if f["cash"] > f["income"] / 12]
@@ -63,19 +68,20 @@ class Years:
                 donors[i, owns] = np.array([[s[k] for k in KINDS] for s in rows]), np.array([s["weight"] for s in rows])
         low = np.array([sizes.get(k, (1, 1))[0] for k in range(10)], float)
         high = np.array([sizes.get(k, (1, 1))[1] for k in range(10)], float)
+        chance = np.array([(card or CAN)[k] for k in KINDS])
         for j, f in enumerate(self.families):
             i = group(f["income"])
             kinds, w = donors[i, int(f["owns_home"])]
             drawn = kinds[rng.choice(len(w), years, p=w / w.sum())].astype(int)
             cost = np.where(drawn > 0, low[drawn] * (high[drawn] / low[drawn]) ** rng.random(drawn.shape), 0)
-            in_cash = np.array([k in cash_only for k in KINDS])
+            can = rng.random(drawn.shape) < chance
             weeks, w = workers[i]
             weeks = weeks[rng.choice(len(w), years, p=w / w.sum())]
             months, coming = weeks * 12 / 52, still * f["income"] / 12
             bills = np.maximum(0, f["home_and_loans"] - coming)
             food = np.maximum(0, f["food"] - max(0, coming - f["home_and_loans"]))
-            self.cash_costs[j] = cost[:, in_cash].sum(1) + months * bills
-            self.card_costs[j] = cost[:, ~in_cash].sum(1) + months * food
+            self.cash_costs[j] = (cost * ~can).sum(1) + months * bills
+            self.card_costs[j] = (cost * can).sum(1) + months * food
             quarters = np.ceil(weeks / 13)
             keeps = (1 - lose) ** (4 - quarters) * (1 - min(1, OUT_OF_WORK * lose)) ** quarters
             self.has_card[j] = rng.random(years) < keeps
@@ -205,8 +211,11 @@ def questions(y, hurts, splits=40, seed=7):
 
 
 PRICES = (PAYDAY, 5, 10)
-SETTINGS = {"Cards are lost twice as often": dict(lose=2 * LOSE), "Nothing can go on a card": dict(cash_only=set(KINDS)),
-            "Home repairs can go on a card": dict(cash_only={"care", "other"}), "No income while out of work": dict(still=0),
+SETTINGS = {"Only costs like the ones people did pay by card": dict(card=PAID),
+            "Home repairs, care and other costs always need cash": dict(card=FIRST),
+            "Nothing can go on a card": dict(card=dict.fromkeys(KINDS, 0.0)),
+            "Home repairs can always go on a card": dict(card={**CAN, "home": 1.0}),
+            "Cards are lost twice as often": dict(lose=2 * LOSE), "No income while out of work": dict(still=0),
             "Big costs go up to $50,000": dict(top=50000)}
 
 
