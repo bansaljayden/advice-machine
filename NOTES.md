@@ -2372,3 +2372,18 @@ A reviewer rebuilt the simulation from the raw surveys and got the same numbers.
 6. **More rows.** Savings that earn 2% or 4% (ours earn 0.4%). A month out of work that takes 20% or 40% of a month's income out of savings, because under the rules it costs four families in five nothing. And the range of the main share when the families are drawn again.
 
 The reviewer ran versions of most of these, so we know roughly what comes out: the main share and the price of each $1,000 hardly move, the $5 and $10 columns shrink a lot, and with cash advances much less cash is worth keeping. So there are no predictions this time.
+
+### 2026-12-29. A third change to zz, written before it ran again: what being out of work costs
+
+The rules said that half of the income is gone while someone is out of work, and that only rent, loans and food have to come from somewhere. That was our call, and under it being out of work costs four families in five nothing. Emergency savings are mostly for losing a job, so this needs a measurement too.
+
+Ganong and Noel followed 182,000 households in the months after someone lost a job, in bank records from 2014 to 2016. All of them got unemployment insurance. Household income fell by 19% while the insurance was paid, and spending fell by 6%. When the insurance ran out after six months, income was down by 64%, and spending fell by another 12%.
+
+**The measure.** We take the gap between the two as what has to come out of savings or go on the card: 13% of a month's income for each of the first six months out of work, and 46% (64% less 18%) for each month after that. Rent and loan payments need cash, so the gap needs cash up to the amount of those payments, and the rest can go on a card. That split is still our call. It's the one that's kinder to keeping cash.
+
+**Two more rows.** "Nobody gets unemployment insurance" uses 46% from the first month, because the study has nobody without it. The rule as first written stays in the table.
+
+**What we expect.** After the review we ran rows at 20% and 40% of a month's income. They gave 50% and 45% of the families with a price above $1.39, and $5,000 as the best single amount. Most times out of work are shorter than six months, so we expect:
+
+1. The share with a price above $1.39 lands between 50% and 60%.
+2. The best single amount at $1.39 is $3,000 to $5,000.
