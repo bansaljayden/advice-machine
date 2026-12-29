@@ -33,7 +33,8 @@ class SafetyTests(unittest.TestCase):
             chance, short, interest = y.plan(move, advance)
             for i in rng.choice(len(y.extra), 20, replace=False):
                 lends = None if advance is None else advance * y.limit[i]
-                years = [by_hand(y.extra[i] - move[i], y.room[i] + move[i], y.has_card[i, n], y.cash_costs[i, n], y.card_costs[i, n], lends)
+                room = max(0, y.limit[i] - y.owed[i] + move[i])
+                years = [by_hand(y.extra[i] - move[i], room, y.has_card[i, n], y.cash_costs[i, n], y.card_costs[i, n], lends)
                          for n in range(y.years)]
                 self.assertAlmostEqual(short[i], np.mean([s for s, _, _ in years]))
                 self.assertAlmostEqual(chance[i], np.mean([s > 0.5 for s, _, _ in years]))
@@ -46,6 +47,40 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(by_hand(3000, 1000, False, 2000, 2500), (1500, 0, 0))
         self.assertEqual(by_hand(1000, 3000, True, 2000, 2500), (1000, 2500, 0))      # after moving $2,000 to the card
         self.assertEqual(by_hand(1000, 3000, True, 2000, 2500, 5000), (500, 2500, 500))   # and the card lends what room is left
+
+    def test_over_the_limit(self):
+        """A family that owes more than its limit gets no room on the card until it's back under it."""
+        y = self.y
+        over = np.flatnonzero(y.owed > y.limit)
+        self.assertEqual(len(over), 1)
+        i, move = int(over[0]), np.zeros_like(y.extra)
+        self.assertEqual(y.room[i], 0)
+        move[i] = min(y.extra[i], (y.owed[i] - y.limit[i]) / 2)
+        self.assertGreater(move[i], 0)
+        costs = y.cash_costs[i] + y.card_costs[i]
+        self.assertAlmostEqual(y.plan(move)[1][i], np.maximum(0, costs - (y.extra[i] - move[i])).mean())   # the card pays for nothing
+        self.assertGreater(y.plan(move)[1][i], y.plan(np.zeros_like(y.extra))[1][i])
+
+    def test_nothing_to_move_has_no_price(self):
+        """With a month of rent, loans and food kept back, a few families have no extra cash. They're left out of the share."""
+        b = S.Years(years=300, lock="bills")
+        price = b.price()[0]
+        none = b.most() <= 0
+        self.assertTrue(0 < none.sum() < 10 and np.isnan(price[none]).all() and not np.isnan(price[~none]).any())
+        self.assertAlmostEqual(S.above(b, price, S.PAYDAY), b.share(price > S.PAYDAY, ~none))
+        self.assertFalse(np.isnan(self.y.price()[0]).any())
+
+    def test_what_is_best(self):
+        """Nothing, part and all add up, and nobody who'd use all of the cash does best using all of it."""
+        for z in (self.y, S.Years(years=300, lock="none")):
+            top = S.what_is_best(z)
+            for shares in top.values():
+                self.assertAlmostEqual(sum(shares), 1)
+                self.assertTrue(all(-1e-9 <= x <= 1 + 1e-9 for x in shares))
+        keep = S.best(self.y, S.PAYDAY)[1]
+        clears = self.y.owed < self.y.extra
+        self.assertAlmostEqual(S.what_is_best(self.y)["uses all"][0], self.y.share(keep >= self.y.extra, ~clears))
+        self.assertAlmostEqual(S.what_is_best(self.y)["clears"][2], self.y.share(self.y.extra - keep >= self.y.owed, clears))
 
     def test_more_cash_never_leaves_you_shorter(self):
         y = self.y
@@ -146,7 +181,8 @@ class SafetyTests(unittest.TestCase):
             self.assertTrue(words.endswith("Would you keep the cash or move it?"))
 
     def test_what_stays_in_the_bank(self):
-        """The same families and the same years in every version. Only the cash that counts as extra changes."""
+        """The same families and the same years in every version. What changes is the cash that counts as extra:
+        that's what a family can move, and it's also what's there when a cost comes."""
         a, b, c = (S.Years(years=300, lock=k) for k in ("income", "bills", "none"))
         self.assertTrue(len(a.families) == len(b.families) == len(c.families))
         self.assertTrue(np.array_equal(a.cash_costs, b.cash_costs) and np.array_equal(a.has_card, c.has_card))
@@ -154,16 +190,27 @@ class SafetyTests(unittest.TestCase):
         for j, f in enumerate(b.families):
             self.assertAlmostEqual(b.extra[j], max(0, f["cash"] - f["home_and_loans"] - f["food"]))
         self.assertTrue((a.extra + a.locked == a.cash).all() and (b.locked <= b.cash).all())
+        self.assertLess((a.owed < a.extra).sum(), (c.owed < c.extra).sum())   # more of them could clear the card
 
     def test_learning_uses_only_its_half(self):
         """Changing the other half's costs doesn't change the amounts that were learned."""
         y = self.y
         table = S.best(y, S.PAYDAY)[0]
-        groups = S.groupings(y)["Do you own your home?"]
         train = S.halves(len(y.weight), 1)[0]
+        groups = S.groupings(y, train)["Do you own your home?"]
         other = table.copy()
         other[:, ~train] += 1e6 * np.arange(len(S.KEEP))[:, None]
         self.assertTrue((S.learn([table], groups, y.weight, train) == S.learn([other], groups, y.weight, train)).all())
+
+    def test_the_cutoffs_use_only_the_learning_half(self):
+        """Changing the other half's answers doesn't move the cutoffs for the thirds."""
+        x = np.arange(100.0)
+        train = np.arange(100) < 50
+        other = x.copy()
+        other[~train] += 1e6
+        self.assertTrue((S.thirds(x, train)[train] == S.thirds(other, train)[train]).all())
+        self.assertEqual(sorted(set(S.thirds(x, train)[train])), [0, 1, 2])
+        self.assertTrue((S.thirds(x, train)[~train] == 2).all())
 
 
 class ReadmeTests(unittest.TestCase):
@@ -175,35 +222,43 @@ class ReadmeTests(unittest.TestCase):
         w, clears = y.weight, y.owed < y.extra
         self.assertIn(f"{len(y.families)} real families who owe on a card and have more than a month's income in the bank", words)
         rows = S.by_the_thousand(y)
-        for low, high, n, interest, short, tag in rows:
-            self.assertIn(f"| ${low:,} to ${high:,} ({n} families) | ${interest:,.0f} | ${short:,.0f} | ${tag:.2f} |", words)
+        for low, high, n, interest, short, tag, below in rows:
+            self.assertIn(f"| ${low:,} to ${high:,} ({n} families) | ${interest:,.0f} | ${short:,.0f} | ${tag:.2f} | {below} |", words)
+            self.assertLessEqual(below, n)
         change = lambda m: 100 * S.middle((then[0] - now[0])[m], w[m])
-        self.assertIn(f"{int(clears.sum())} of the families could clear the card and still have cash left. For {y.share(price > S.PAYDAY, clears):.0%} of them, "
+        self.assertIn(f"{int(clears.sum())} of the families could clear the card and still have more than a month's income in the bank. For {y.share(price > S.PAYDAY, clears):.0%} of them, "
                       f"that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by {change(clears):.1f} points "
                       f"in the middle. For the {int((~clears).sum())} who'd have to use all of their extra cash it's {y.share(price > S.PAYDAY, ~clears):.0%}, "
                       f"and {change(~clears):.1f} points.", words)
+        top = S.what_is_best(y)
+        self.assertIn(f"clearing the card is the best for {top['clears'][2]:.0%} of the {int(clears.sum())}, paying part for {top['clears'][1]:.0%} and paying nothing "
+                      f"for {top['clears'][0]:.0%}. Of the {int((~clears).sum())}, paying nothing is best for {top['uses all'][0]:.0%} and paying part for {top['uses all'][1]:.0%}.", words)
+        self.assertLess(top["uses all"][2], 0.005)
         in_bank = round((S.middle(y.locked, w) + S.one_amount(y, S.PAYDAY)) / 100) * 100
-        self.assertIn(f"The best single amount is ${S.one_amount(y, S.PAYDAY):,.0f}, which is about ${in_bank:,.0f} in the bank for the family in the middle. "
-                      f"If a working card can also lend cash, "
-                      f"at a 5% fee and 30% interest, it's ${S.one_amount(y, S.PAYDAY, 1.0):,.0f}. Above $5,000, each dollar of trouble it saves costs ${rows[-1][5]:.2f} or more.", words)
+        self.assertIn(f"The best single amount is ${S.one_amount(y, S.PAYDAY):,.0f}. For the family in the middle, a month's income plus ${S.one_amount(y, S.PAYDAY):,.0f} "
+                      f"is about ${in_bank:,.0f}. If a working card can also lend cash, at a 5% fee and 30% interest, it's ${S.one_amount(y, S.PAYDAY, 1.0):,.0f}. "
+                      f"The cash from $5,000 to $10,000 costs ${rows[-1][5]:.2f} for each dollar of trouble it saves, on average.", words)
+        self.assertEqual(rows[-1][:2], (5000, 10000))
         floor = {h: S.best(y, h) for h in S.PRICES}
         cost = lambda rule, h: y.share(y.cost(S.RULES[rule](y), h) - floor[h][2])
         self.assertIn(f"it costs them ${cost('Keep what they say they need', S.PAYDAY):,.0f} a year more than the best amount would. "
                       f"Keeping everything costs ${cost('Keep all of it', 10):,.0f} a year even if being $1 short costs $10.", words)
-        self.assertIn(f"the best amount to keep is ${S.one_amount(y, S.PAYDAY):,.0f} at $1.39 and ${S.one_amount(y, 10):,.0f} at $10.", words)
+        self.assertIn(f"The amount moves far more with what being short costs: it's ${S.one_amount(y, S.PAYDAY):,.0f} at $1.39 and ${S.one_amount(y, 10):,.0f} at $10.", words)
         each, one, _ = S.questions(y, S.PAYDAY)
         self.assertIn(f"One amount for everyone loses ${each[S.NO_QUESTION]:,.0f} a year at $1.39. The question that did best on one half of the families "
                       f"loses ${one:,.0f} on the other half.", words)
         self.assertIn(f"we put the chance that a home repair can go on a card at {S.CAN['home']:.0%}.", words)
         self.assertIn(f"For {y.share(price > S.PAYDAY):.0%} of the families, the price of the cash that would go on the card is above $1.39.", words)
         least, most = (S.Years(card=c) for c in (S.PAID, {**S.CAN, "home": 1.0}))
-        self.assertIn(f"It's {least.share(least.price()[0] > S.PAYDAY):.0%} if only costs like the ones people did pay by card can go on one, "
-                      f"and {most.share(most.price()[0] > S.PAYDAY):.0%} if every home repair could.", words)
+        self.assertIn(f"It's {S.above(least, least.price()[0], S.PAYDAY):.0%} if only costs like the ones people did pay by card can go on one, "
+                      f"and {S.above(most, most.price()[0], S.PAYDAY):.0%} if every home repair could.", words)
         self.assertEqual(words.count("- Losing a card: Fulford"), 1)
         bills, nothing = (S.Years(lock=k) for k in ("bills", "none"))
-        self.assertIn(f"If only a month of rent, loans and food has to stay, {bills.share(bills.price()[0] > S.PAYDAY):.0%} of the families have a price above $1.39, "
-                      f"and if nothing has to, {nothing.share(nothing.price()[0] > S.PAYDAY):.0%}.", words)
-        self.assertIn("Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes, and by 25% once it ran out.", words)
+        self.assertIn(f"If only a month of rent, loans and food has to stay, {S.above(bills, bills.price()[0], S.PAYDAY):.0%} of the families have a price above $1.39, "
+                      f"and if nothing has to, {S.above(nothing, nothing.price()[0], S.PAYDAY):.0%}.", words)
+        self.assertIn("Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes. "
+                      "Once it ran out we put the fall at 25%, which is the $470 scaled by the study's own percentages.", words)
+        self.assertEqual((round(470 / 6334, 2), round(470 * 64 / 19 / 6334, 2)), (0.07, 0.25))
         self.assertIn(f'For a family near the middle: "{S.example(y)}"', words)
 
 
