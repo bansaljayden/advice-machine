@@ -25,7 +25,13 @@ KINDS = ("car", "home", "medical", "phone", "legal", "care", "other")
 SIZES = {1: (100, 499), 2: (500, 999), 3: (1000, 1999), 4: (2000, 4999), 5: (5000, 20000), 9: (1000, 1999)}   # 9: doesn't know how much
 LOSE = 0.0263          # chance of losing the cards in a quarter
 OUT_OF_WORK = 4        # times as likely in a quarter out of work
-WORK = (0.13, 0.46)    # of a month's income to find for each month out of work: while insured, and after
+LOST_INSURED, STUDY_INCOME = 470, 6334   # a month out of work, and a month's income before taxes, in the study
+WORK = (LOST_INSURED / STUDY_INCOME, LOST_INSURED / STUDY_INCOME * 64 / 19)   # of a month's income: while insured, and after
+WORK_WITH_CUTS = ((LOST_INSURED - 158) / STUDY_INCOME, (LOST_INSURED * 64 / 19 - 158 - 252) / STUDY_INCOME)   # less the spending they cut
+WORK_OF_PAY = tuple(x * (1 - 0.0765 - 0.15) * 5002 / STUDY_INCOME for x in (0.19, 0.64))   # its 19% and 64%, of all take-home pay
+LOCKS = {"income": lambda f: f["income"] / 12,                 # what has to stay in the bank for ordinary bills
+         "bills": lambda f: f["home_and_loans"] + f["food"],
+         "none": lambda f: 0.0}
 INSURED_WEEKS = 26     # unemployment insurance lasts six months
 STILL_COMES_IN = 0.5   # of the family's income, in the rule as first written
 SAVINGS_RATE = 0.004
@@ -57,7 +63,7 @@ class Years:
     """The same made-up years for every plan, so plans can be compared."""
 
     def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, work=WORK, still=STILL_COMES_IN, top=20000,
-                 savings=SAVINGS_RATE):
+                 savings=SAVINGS_RATE, lock="income"):
         rng, self.years, self.savings = np.random.default_rng(seed), years, savings
         sizes = {**SIZES, 5: (5000, top)}
         self.families = [f for f in FAMILIES if f["cash"] > f["income"] / 12]
@@ -101,7 +107,9 @@ class Years:
         col = lambda k: np.array([f[k] for f in self.families])
         self.weight, self.owed, self.rate, self.income = col("weight"), col("bank_card_owed"), col("rate"), col("income")
         self.limit = col("limit")
-        self.extra = col("cash") - self.income / 12
+        self.cash = col("cash")
+        self.locked = np.minimum(self.cash, np.array([LOCKS[lock](f) for f in self.families]))
+        self.extra = self.cash - self.locked
         self.room = np.maximum(0, self.limit - self.owed)
         self.says = col("emergency_number")
 
@@ -288,7 +296,11 @@ SETTINGS = {"Only costs like the ones people did pay by card": dict(card=PAID),
             "Nothing can go on a card": dict(card=dict.fromkeys(KINDS, 0.0)),
             "Home repairs can always go on a card": dict(card={**CAN, "home": 1.0}),
             "Cards are lost twice as often": dict(lose=2 * LOSE),
+            "Only a month of rent, loans and food has to stay in the bank": dict(lock="bills"),
+            "Nothing has to stay in the bank": dict(lock="none"),
             "Nobody gets unemployment insurance": dict(work=(WORK[1], WORK[1])),
+            "Out of work, less the spending the study saw them cut": dict(work=WORK_WITH_CUTS),
+            "Out of work, with the study's percentages of all take-home pay": dict(work=WORK_OF_PAY),
             "Out of work as first written: only rent, loans and food beyond half of the income": dict(work=None),
             "Big costs go up to $50,000": dict(top=50000),
             "Savings earn 2%": dict(savings=0.02),
@@ -305,8 +317,8 @@ def their_numbers(y, i, keep=None):
     then = "and the card is paid off" if move[i] >= y.owed[i] - 0.5 else f"and you'd still owe ${y.owed[i] - move[i]:,.0f}"
     return (f"You have ${y.extra[i]:,.0f} more than a month's income in the bank, and you owe ${y.owed[i]:,.0f} at {y.rate[i]:.0%}. "
             f"If you put ${move[i]:,.0f} on the card, you still have ${y.extra[i] - move[i]:,.0f} of it, {then}. That saves you about "
-            f"${after[2][i] - before[2][i]:,.0f} a year. The chance that a bad year leaves you short goes from {before[0][i]:.0%} to {after[0][i]:.0%}. "
-            f"Would you keep the cash or move it?")
+            f"${after[2][i] - before[2][i]:,.0f} a year. By our count, the chance that a bad year leaves you short goes from "
+            f"{before[0][i]:.0%} to {after[0][i]:.0%}. Would you keep the cash or move it?")
 
 
 def example(y):
