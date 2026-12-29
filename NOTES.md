@@ -2456,3 +2456,15 @@ On the 120 families that 3 answered, 3 loses $117 without cash advances, 1a $215
 **Predictions.** 1 was right (97% and 96%). 2 was right (95% and 99%). 3 was right: by $171 and $167. 4 was right (75% and 76%). 5 was right: $38 and $43 against $62.
 
 **What it can't show.** One question and one answer isn't a conversation. The amount an assistant says to move is capped at the extra cash, so telling a family to go below a month's income costs it nothing here. The score is zz's model of one year, with its limits. 1a and 1b come from one company, and 3 answered only 120 families. Every reply is in `evidence/assistants/cushion_advice.csv`, and `experiments/cushion_advice.py` scores them.
+
+### 2026-12-29. A fourth change to zz and a change to aaa, after a second review, written before they ran again
+
+A second reviewer rebuilt the numbers, and they matched. But two of our choices decide results, and some sentences said more than the replies do.
+
+1. **Being out of work, again.** The third change took the study's percentages and multiplied them by the families' income before taxes. But the 19% and 64% are shares of take-home pay and unemployment insurance, which is a much smaller base. In the study's own dollars, income falls by $470 a month while the insurance is paid, and its households make $6,334 a month before taxes. So a month out of work takes 7% of a month's income before taxes, not 13%. Once the insurance has run out it's 25%, not 46%. We now count the whole income lost, because a family with cash doesn't have to cut its spending. A row shows it with the spending cuts the study found (5% and 18%).
+2. **What has to stay in the bank.** The rules keep a month's income before taxes in the bank for ordinary bills, and only count the cash above it. That's our call, and nobody told the assistants about it. In aaa, an assistant that says "keep $5,000 in the bank" is scored as keeping nothing if the family makes $5,000 a month. Both entries now show three versions: a month of income before taxes (the rule), a month of the family's own rent, loans and food, and nothing.
+3. **aaa's comparison.** "Keeps $5,000" is the model's own best amount, found on these same families. It stays in the table under that name, next to the rows that nobody tuned. Cash advances get the 30% column too. The row for an adviser that asks moves out of the table. Both of its amounts are the model's best under each version, so it can't lose. We'll report what the question adds over one amount for everyone, and what a wrong answer costs.
+4. **What the replies say.** "None brings it up" was about the words "cash advance". Many replies do name the freed-up limit as a backup. The counting rules go into the script.
+5. **Words.** The payday number is what the usual borrower pays in fees over a year for each dollar of the loan, not the cost of one loan.
+
+The reviewer ran versions of these. We expect the share with a price above $1.39 at 51% to 55%, the best single amount at $4,000, and the assistants' loss to depend mostly on what has to stay in the bank. So there are no new predictions.
