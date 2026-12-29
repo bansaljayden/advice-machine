@@ -2330,3 +2330,16 @@ In the model, each cost can go on a card with that chance, drawn separately for 
 1. Home repairs can go on a card less than half of the time.
 2. With the measured chances, the share of families whose price is above $1.39 lands between the two ends of the first run, 35% and 76%.
 3. The best single amount to keep at $1.39 stays between $2,000 and $5,000.
+
+### 2026-12-29. A second change to zz, after an outside review, written before it ran again
+
+A reviewer rebuilt the simulation from the raw surveys and got the same numbers. It also found things that are wrong or missing. These change before the next run.
+
+1. **Being out of work can't cost more than the income it takes away.** The rules charged rent and loan payments beyond the income that still comes in. One family with no income and $27,253 a month in payments was charged all of it, and it made up most of the $5 and $10 columns in two tables. Now a month out of work costs at most the income lost.
+2. **Cards with no limit.** Three families say their cards have no limit. They were counted as having a limit of $0. Now it's $1,000,000.
+3. **Words.** "All their extra cash" was wrong for the families who owe less than their extra cash. For them, only the part that clears the card moves. The two groups are now reported separately. The survey's cost types are also wider than our names: "a major house or appliance repair" and "a major vehicle repair or replacement". And two choices weren't in the rules: a cost of "$1 to $499" is drawn from $100 up, and "don't know" counts as $1,000 to $1,999.
+4. **Which question helps.** The best question was picked on the same half it was scored on. Now it's picked on the half that the amounts are learned from and scored on the other. The count for knowing what being short costs is scored the same way.
+5. **Cash advances, in new rows.** The rules count a family as short when a cost needs cash and the cash is gone, even if its card still works and has room. But a card can lend cash. The usual fee is 5%, and the most common rate is 30% from the first day, so a dollar that's owed for a year costs 35 cents. In the new rows, a working card's unused room covers a cash gap at that price, with all of the room or with at most 30% of the limit. The 30% is our guess, because we found no count of it.
+6. **More rows.** Savings that earn 2% or 4% (ours earn 0.4%). A month out of work that takes 20% or 40% of a month's income out of savings, because under the rules it costs four families in five nothing. And the range of the main share when the families are drawn again.
+
+The reviewer ran versions of most of these, so we know roughly what comes out: the main share and the price of each $1,000 hardly move, the $5 and $10 columns shrink a lot, and with cash advances much less cash is worth keeping. So there are no predictions this time.
