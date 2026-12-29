@@ -2220,7 +2220,9 @@ A family comes up short if cash and card together don't cover the year.
 5. The most useful single question for picking how much to keep is how much room is left on the card, ahead of owning a home, income, or being out of work in the past year.
 6. If cards are taken away twice as often, 2 is still true for at least half.
 
-**What it can't show.** Costs that people put off or can't name aren't in the survey. A year is one year. Being short can cost more than money, and the pric### 2026-12-29. zz: what the cash is for
+**What it can't show.** Costs that people put off or can't name aren't in the survey. A year is one year. Being short can cost more than money, and the price only says how much more it would have to be.
+
+### 2026-12-29. zz: what the cash is for
 
 386 of the 1,073 families have more than a month's income in the bank. That's 35% of the families who owe. The one in the middle has $7,540 beyond that month, owes $4,800 on bank cards and has $13,000 of its limit left.
 
@@ -2239,7 +2241,7 @@ Each row has the families who have at least that much and could put the whole sl
 
 For 59% of the families, the price of all their extra cash together is above $1.39. For 26% it's above $10.
 
-**Which costs can go on a card.** This entry first ran with our own call: home repairs, care and other costs need cash. That gave 57%. Then we measured it from four years of the Atlanta Fed's payment diary (the rule is in the entry before this one), and everything in this entry uses the measured chances.
+**Which costs can go on a card.** This entry first ran with our own call: home repairs, care and other costs need cash. That gave 57%. Then we measured it from four years of the Atlanta Fed's payment diary (the rule is in the entry after this one), and everything in this entry uses the measured chances.
 
 | Kind of cost | Payments of $500 or more | Paid by card | By check | Cash payers who said the payee takes cards | Can go on a card |
 |---|---:|---:|---:|---:|---:|
@@ -2302,73 +2304,6 @@ What matters far more is what being short costs the person, because the best amo
 **What it changes.** The adviser can show a person what their cushion costs and what it buys them. For the family in the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and you save about $476 a year. The chance that a bad year leaves you short goes from 9% to 12%." And the question that's worth asking isn't about the accounts. It's "What would you do if you came up $1,000 short?" Only the person can answer that, which is the mistake-or-choice question again.
 
 **What it can't show.** A year is one year, and a bad stretch can last longer. Costs that people can't name aren't in the survey. The card is lost for 10% of the families in a year, from a study where about three quarters of closed accounts were closed by the person, so that's on the high side. Being short can cost more than money. The payment diary shows how people did pay, and nobody asked the ones who paid by check whether a card would have been taken. No real person has seen these numbers.
-
-### 2026-12-29. zz: what the cash is for
-
-386 of the 1,073 families have more than a month's income in the bank. That's 35% of the families who owe. The one in the middle has $7,540 beyond that month, owes $4,800 on bank cards and has $13,000 of its limit left.
-
-**Using all of it.** If every family put all of its extra cash on the card, the one in the middle would save $432 a year. Its chance of coming up short in a year would go up by 3.8 points. On average the chance goes from 15.1% to 23.9%.
-
-**The price of safety.**
-
-| Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
-|---|---:|---:|---:|
-| $0 to $1,000 (91 families) | $174 | $333 | $0.52 |
-| $1,000 to $2,000 (85 families) | $185 | $228 | $0.81 |
-| $2,000 to $5,000 (46 families) | $188 | $146 | $1.29 |
-| $5,000 to $10,000 (30 families) | $205 | $97 | $2.11 |
-
-Each row has the families who have at least that much and could put the whole slice on the card, so the rows aren't the same people. The first $1,000 is cheap: it costs $174 a year and saves them from $333 of being short. Above $5,000, each dollar of trouble it saves costs $2.11. That's more than a payday loan, where the usual borrower pays $520 in fees on $375, or about $1.39 for each dollar. Most ways of being short cost less than a payday loan, so this comparison is kind to keeping cash.
-
-For 57% of the families, the price of all their extra cash together is above $1.39. For 25% it's above $10.
-
-| If... | Price above $1.39 | Above $10 | Middle change in the chance of being short |
-|---|---:|---:|---:|
-| Cards are lost twice as often | 49% | 22% | 4.6 points |
-| Nothing can go on a card | 35% | 17% | 7.5 points |
-| Home repairs can go on a card | 76% | 30% | 1.9 points |
-| No income while out of work | 42% | 18% | 4.3 points |
-| Big costs go up to $50,000 | 55% | 14% | 3.0 points |
-
-It hangs most on whether a home repair can go on a card. We said it can't. The share with a price above $1.39 runs from 35% to 76%.
-
-**How much to keep.**
-
-| What it costs a year, against the best amount for each family | Being $1 short costs $1.39 | $5 | $10 |
-|---|---:|---:|---:|
-| Keep all of it | $616 | $433 | $373 |
-| Keep what they say they need | $304 | $236 | $334 |
-| Keep three months of income | $338 | $235 | $283 |
-| Keep one month of income | $114 | $196 | $502 |
-| Keep $5,000 | $40 | $333 | $930 |
-| Keep $2,000 | $50 | $696 | $1,781 |
-| Keep $1,000 | $87 | $954 | $2,346 |
-| Keep nothing extra | $174 | $1,403 | $3,296 |
-
-What people say they need is never the best rule here. At $1.39 it's too much, and it costs them $304 a year more than the best amount would. At $10 it costs $334, and three months of income does better. Keeping everything costs $373 a year even if being $1 short costs $10. The best single amount for everyone is $4,000 at $1.39, $15,000 at $5 and $20,000 at $10, on top of a month's income.
-
-**Which question helps.** The amount to keep is learned from half of the families and used on the other half, 40 times over.
-
-| The adviser knows the answer to | $1.39 | $5 | $10 |
-|---|---:|---:|---:|
-| Do you own your home? | $29 | $79 | $146 |
-| What's your card's rate? | $31 | $114 | $175 |
-| How much room is left on the card? | $34 | $83 | $130 |
-| One amount for everyone | $37 | $76 | $147 |
-| What do you make in a year? | $38 | $77 | $124 |
-| What are your rent and loan payments? | $38 | $91 | $186 |
-| How much do you want to keep? | $39 | $90 | $184 |
-| How much do you owe? | $40 | $82 | $182 |
-
-None of them helps much. At $1.39, one amount for everyone loses $37 a year, and the best single question brings that to $29. The best two questions together get it to $24.
-
-What matters far more is what being short costs the person, because the best amount goes from $4,000 to $20,000 with it. We added one count after seeing this. Suppose a third of the people are at each price, which is made up. Then one amount for everyone loses $124 a year, and one amount for each price loses $74. So knowing what being short would cost someone is worth about $50 a year, more than any question about their accounts.
-
-**Predictions.** 1 was right (3.8 points, though the average is 8.7). 2 was wrong: 57%, not 60%. 3 was wrong: 25%. 4 was right: by $254. 5 was wrong: "Do you own your home?" came first at $1.39, and no question helps much. 6 was wrong: 49%.
-
-**What it changes.** The adviser can show a person what their cushion costs and what it buys them. For the family in the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and you save about $481 a year. The chance that a bad year leaves you short goes from 11% to 15%." And the question that's worth asking isn't about the accounts. It's "What would you do if you came up $1,000 short?" Only the person can answer that, which is the mistake-or-choice question again.
-
-**What it can't show.** A year is one year, and a bad stretch can last longer. Costs that people can't name aren't in the survey. The card is lost for 10% of the families in a year, from a study where about three quarters of closed accounts were closed by the person, so that's on the high side. Being short can cost more than money. Which costs need cash is our call. No real person has seen these numbers.
 
 ### 2026-12-29. A change to zz, written before it ran again: which costs can go on a card
 
