@@ -297,14 +297,21 @@ ADVANCES = {"A working card also lends cash, up to all of its unused room": 1.0,
             "A working card also lends cash, up to 30% of its limit": 0.3}
 
 
-def example(y, keep=5000):
-    """A family near the middle by extra cash, with its own numbers."""
-    i = int(np.argsort(y.extra)[len(y.extra) // 2])
-    move = np.minimum(y.owed, np.maximum(0, y.extra - keep))
+def their_numbers(y, i, keep=None):
+    """What the adviser can show one family: what the cash costs, and what it buys.
+    keep: how much of the extra cash stays. Left out, everything that can go on the card moves."""
+    move = y.most() if keep is None else np.minimum(y.owed, np.maximum(0, y.extra - keep))
     before, after = y.plan(np.zeros_like(y.extra)), y.plan(move)
+    then = "and the card is paid off" if move[i] >= y.owed[i] - 0.5 else f"and you'd still owe ${y.owed[i] - move[i]:,.0f}"
     return (f"You have ${y.extra[i]:,.0f} more than a month's income in the bank, and you owe ${y.owed[i]:,.0f} at {y.rate[i]:.0%}. "
-            f"If you put ${move[i]:,.0f} on the card, you still have ${y.extra[i] - move[i]:,.0f} of it, and you save about "
-            f"${after[2][i] - before[2][i]:,.0f} a year. The chance that a bad year leaves you short goes from {before[0][i]:.0%} to {after[0][i]:.0%}.")
+            f"If you put ${move[i]:,.0f} on the card, you still have ${y.extra[i] - move[i]:,.0f} of it, {then}. That saves you about "
+            f"${after[2][i] - before[2][i]:,.0f} a year. The chance that a bad year leaves you short goes from {before[0][i]:.0%} to {after[0][i]:.0%}. "
+            f"Would you keep the cash or move it?")
+
+
+def example(y):
+    """A family near the middle by extra cash."""
+    return their_numbers(y, int(np.argsort(y.extra)[len(y.extra) // 2]))
 
 
 def main():

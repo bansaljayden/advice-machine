@@ -132,6 +132,18 @@ class SafetyTests(unittest.TestCase):
             for k in (0.0, 2000.0, 1e9):
                 self.assertTrue((y.cost(np.full_like(y.extra, k), h) >= floor - 1e-9).all())
 
+    def test_their_numbers(self):
+        """The sentence for one family says what the plan says."""
+        y = self.y
+        before, after = y.plan(np.zeros_like(y.extra)), y.plan(y.most())
+        for i in (0, 5, int(np.argmax(y.owed < y.extra))):
+            words = S.their_numbers(y, i)
+            self.assertIn(f"put ${y.most()[i]:,.0f} on the card", words)
+            self.assertIn(f"about ${after[2][i] - before[2][i]:,.0f} a year", words)
+            self.assertIn(f"from {before[0][i]:.0%} to {after[0][i]:.0%}", words)
+            self.assertEqual("the card is paid off" in words, bool(y.owed[i] <= y.extra[i]))
+            self.assertTrue(words.endswith("Would you keep the cash or move it?"))
+
     def test_learning_uses_only_its_half(self):
         """Changing the other half's costs doesn't change the amounts that were learned."""
         y = self.y
@@ -175,6 +187,7 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f"It's {least.share(least.price()[0] > S.PAYDAY):.0%} if only costs like the ones people did pay by card can go on one, "
                       f"and {most.share(most.price()[0] > S.PAYDAY):.0%} if every home repair could.", words)
         self.assertEqual(words.count("- Losing a card: Fulford"), 1)
+        self.assertIn(f'For a family near the middle: "{S.example(y)}"', words)
 
 
 if __name__ == "__main__":
