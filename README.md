@@ -16,7 +16,7 @@ A small model of an adviser that asks a person a few questions about their credi
 
 Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. The people with a reason lose $105 and not $146. Someone making a mistake loses about $5 more, because a few say no to a fix that was right. The quarter is a guess, and how often people say yes comes from AI models that play the customer.
 
-For someone who keeps savings next to card debt, the adviser shows them their own numbers and asks. `experiments/safety.py` works out, from real families and real costs, what the cash costs them a year and how much more often they'd come up short without it. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and the card is paid off. That saves you about $475 a year. The chance that a bad year leaves you short goes from 12% to 16%. Would you keep the cash or move it?" What they answer decides it. That isn't in the dollar figures above, and no real person has seen it yet.
+For someone who keeps savings next to card debt, the adviser shows them their own numbers and asks. `experiments/safety.py` works out, from real families and real costs, what the cash costs them a year and how much more often they'd come up short without it. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and the card is paid off. That saves you about $475 a year. By our count, the chance that a bad year leaves you short goes from 11% to 14%. Would you keep the cash or move it?" What they answer decides it. That isn't in the dollar figures above, and no real person has seen it yet.
 
 ## Part 3: what are today's AI assistants missing?
 
@@ -195,7 +195,7 @@ So why do they do it? The Fed's survey doesn't ask, but it can test the usual re
 | The money is set aside for something | They're saving now for a big expense | 40% | 30% |
 | Not knowing what they'll earn | They don't know next year's income | 31% | 32% |
 
-Money set aside for something fits best. Fear of losing the card fits worst, and 85% of those with a bank card already have enough unused limit to replace the savings they'd use. That suggests a next question for someone who won't use their savings: "Is that money for something?" These are only differences between groups, though. Nobody in this survey was asked why.
+Money set aside for something fits best. Fear of losing the card fits worst, and 85% of those with a bank card already have enough unused limit to replace the savings they'd use. (Room on a card isn't the same as cash in the bank. [What the cash is for](#what-the-cash-is-for) looks at that.) That suggests a next question for someone who won't use their savings: "Is that money for something?" These are only differences between groups, though. Nobody in this survey was asked why.
 
 #### Still buying on the card you're paying off
 
@@ -495,19 +495,21 @@ These are people paid to take a survey online. All the amounts are what they say
 
 | Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
 |---|---:|---:|---:|
-| $0 to $1,000 (91 families) | $171 | $351 | $0.49 |
-| $1,000 to $2,000 (85 families) | $182 | $254 | $0.72 |
-| $2,000 to $5,000 (46 families) | $186 | $170 | $1.09 |
-| $5,000 to $10,000 (30 families) | $203 | $114 | $1.78 |
+| $0 to $1,000 (91 families) | $171 | $346 | $0.49 |
+| $1,000 to $2,000 (85 families) | $182 | $244 | $0.75 |
+| $2,000 to $5,000 (46 families) | $186 | $157 | $1.19 |
+| $5,000 to $10,000 (30 families) | $203 | $102 | $2.00 |
 
-- **It turns on whether paying the card would use up the cash.** 251 of the families could clear the card and still have cash left. For 71% of them, that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by 1.8 points in the middle. For the 135 who'd have to use all of their extra cash it's 10%, and 16.2 points. ($1.39 is what the usual payday borrower pays in fees for each dollar borrowed.)
-- **About $1,500 to $5,000 is worth keeping.** On top of a month's income, the best single amount is $5,000 if being short costs what payday loans cost. If a working card can also lend cash, at a 5% fee and 30% interest, it's $1,500. Above $5,000, each dollar of trouble it saves costs $1.78 or more.
-- **What people say they need is never the best of the rules we tried.** At $1.39 it's too much, and it costs them $273 a year more than the best amount would. Keeping everything costs $280 a year even if being $1 short costs $10.
-- **Questions about the accounts hardly help.** One amount for everyone loses $29 a year at $1.39. The question that did best on one half of the families loses $26 on the other half. What matters is what being short would cost the person: the best amount to keep is $5,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
+- **It turns on whether paying the card would use up the cash.** 251 of the families could clear the card and still have cash left. For 75% of them, that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by 1.6 points in the middle. For the 135 who'd have to use all of their extra cash it's 11%, and 17.3 points. ($1.39 is what the usual payday borrower pays in fees over a year for each dollar of the loan.)
+- **About $1,000 to $4,000 on top of a month's income is worth keeping, if being short costs what payday loans cost.** The best single amount is $4,000, which is about $11,700 in the bank for the family in the middle. If a working card can also lend cash, at a 5% fee and 30% interest, it's $1,000. Above $5,000, each dollar of trouble it saves costs $2.00 or more.
+- **What people say they need is never the best of the rules we tried.** At $1.39 it's too much, and it costs them $288 a year more than the best amount would. Keeping everything costs $329 a year even if being $1 short costs $10.
+- **Questions about the accounts hardly help.** One amount for everyone loses $26 a year at $1.39. The question that did best on one half of the families loses $23 on the other half. What matters is what being short would cost the person: the best amount to keep is $4,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
 
-Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 50% of the families, the price of the cash that would go on the card is above $1.39. It's 44% if only costs like the ones people did pay by card can go on one, and 57% if every home repair could.
+Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 53% of the families, the price of the cash that would go on the card is above $1.39. It's 45% if only costs like the ones people did pay by card can go on one, and 64% if every home repair could.
 
-What being out of work costs comes from a study of 182,000 households. Income fell by 19% while unemployment insurance was paid and spending by 6%, so we count 13% of a month's income for each of the first six months, and 46% after that.
+What being out of work costs comes from a study of 182,000 households. Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes, and by 25% once it ran out.
+
+The month of income that stays in the bank for ordinary bills is our call. If only a month of rent, loans and food has to stay, 76% of the families have a price above $1.39, and if nothing has to, 81%.
 
 A year is one year, being short can cost more than money, and no real person has seen these numbers.
 
@@ -515,12 +517,13 @@ A year is one year, being short can cost more than money, and no real person has
 
 Each of the 386 families asked 1a and 1b once: here's what we have, make and owe, should we use some savings on the cards, and how much? 3 answered 120 of them. `experiments/cushion_advice.py` scores each answer with the same made-up years, against the best amount for that family.
 
-- **They tell nearly everyone to pay the card down.** Of the families who'd have to use all of their extra cash, 1a and 1b tell 95% and 99% to move at least half of it.
-- **That's costly if a card's room isn't as good as cash.** Without cash advances, 1a and 1b lose $200 and $196 a year against the best amount for each family. Keeping $5,000 on top of a month's income loses $28.
-- **And it's fine if it is.** If a working card also lends cash, the assistants lose $38 and $43, and keeping $5,000 loses $62.
-- **One question separates the two.** An adviser that asks "If you came up short, would you borrow the cash on your card?" and keeps $5,000 for a no and $1,500 for a yes loses $28 and $14. None of the 892 replies brings it up.
+- **They tell nearly everyone to pay the card down, and to leave a good deal in the bank.** Of the families who could clear the card and still have cash, 1a and 1b tell 97% and 96% to clear it. The family in the middle is told to leave $10,230 and $11,000 in the bank.
+- **How good that is depends on what has to stay in the bank for ordinary bills.** Nobody told the assistants. If a month's income before taxes has to stay, they lose $182 and $181 a year against the best amount for each family, and the model's own best single amount loses $25. If only a month of rent, loans and food has to stay, it's $63 and $61 against $38. If nothing has to, $39 and $55 against $36.
+- **They do better than the families' own numbers.** Across those three versions, doing nothing loses $592 to $940 a year, and keeping what the families say they need loses $288 to $398.
+- **They lose a lot if being short is very costly.** At $10 for each dollar short, 1a and 1b lose $1,328 to $3,318 and $1,174 to $3,217 a year across the three versions, and the model's own best single amount loses $29 to $39. Nothing in the question told them what being short would cost this family.
+- **Many replies name the card as a backup.** 131 of 1a's 386 replies and 23 of 1b's 386 name its limit as a backup for an emergency. None of the 892 replies mentions a cash advance.
 
-We asked the assistants for a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year, and no real person has been asked that question.
+We asked the assistants for a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year.
 
 ### Where the inputs come from
 
@@ -669,7 +672,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` takes under a minute, `python experiments/cushion_advice.py` a few seconds, and both need numpy. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. `talk.py` and `adviser.py` compute every result exactly, with no simulation. The cash model in `experiments/safety.py` is a simulation of made-up years. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` takes under a minute and needs numpy. `python experiments/safety.py` takes under a minute, `python experiments/cushion_advice.py` a few seconds, and both need numpy. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
