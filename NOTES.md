@@ -56,7 +56,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
 - [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
 - [x] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? About $1,500 to $5,000 on top of a month's income. Above $5,000 the cash costs more than the trouble it saves. For families who can clear the card and still have cash, keeping it usually costs too much. For families who'd use all of it, keeping it is usually right. Done (see the log).
-- [ ] aaa. Do today's assistants tell these families to move the right amount of savings to the card?
+- [x] aaa. Do today's assistants tell these families to move the right amount of savings to the card? They tell nearly everyone to pay the card down. That loses $200 and $196 a year if a card's room isn't as good as cash, and $38 and $43 if it is. One question about the person separates the two. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2411,3 +2411,48 @@ Ganong and Noel followed 182,000 households in the months after someone lost a j
 5. With cash advances, the assistant's advice loses less than keeping $5,000.
 
 **What it can't show.** One question and one answer isn't a conversation. A real person could say more, and the assistant could ask. The yardstick is a model of one year. And an assistant that tells people to keep more than the model says isn't wrong if they'd pay extra to feel safe.
+
+### 2026-12-29. aaa: what today's assistants tell these families
+
+All 386 families got an answer with a number from 1a and 1b, and 120 of them from 3.
+
+**What they said.**
+
+| | Told to clear the card, of those who'd have cash left | Told to move half or more, of those who'd use it all | Told to go below a month's income | Middle amount moved |
+|---|---:|---:|---:|---:|
+| Does nothing | 0% | 0% |  | $0 |
+| Keeps what they say they need | 39% | 3% |  | $0 |
+| Keeps $5,000 on top of a month's income | 62% | 10% |  | $602 |
+| Clears the card if cash is left, or else keeps it all | 100% | 0% |  | $850 |
+| 1a | 97% | 95% | 31% | $2,441 |
+| 1b | 96% | 99% | 31% | $2,586 |
+| 3, on 120 of the families | 85% | 85% | 14% | $2,000 |
+
+1a and 1b tell nearly everyone to pay the card down. Of the families who'd have to use all of their extra cash, 95% and 99% are told to move at least half of it. Each of them tells 31% of all the families to move more than their extra cash, which leaves less than a month's income in the bank. 3 is more careful.
+
+We asked for a number, and they gave one, so this can't show whether they'd ask something first in a normal chat. About half of the replies add an "if", like "if your income is shaky, move less" (235 of 386 for 1a and 202 of 386 for 1b). None of the 892 replies brings up borrowing cash on the card.
+
+**What it costs.**
+
+| Loses a year against the best amount for each family | $1.39 | ... who could clear the card | ... who'd use it all | $5 | $10 | $1.39, and the card lends cash |
+|---|---:|---:|---:|---:|---:|---:|
+| Does nothing | $563 | $777 | $160 | $348 | $280 | $696 |
+| Keeps what they say they need | $273 | $366 | $99 | $226 | $392 | $379 |
+| Keeps $5,000 on top of a month's income | $28 | $25 | $34 | $386 | $1,112 | $62 |
+| Clears the card if cash is left, or else keeps it all | $105 | $75 | $160 | $565 | $1,432 | $116 |
+| 1a | $200 | $91 | $405 | $1,527 | $3,593 | $38 |
+| 1b | $196 | $86 | $402 | $1,472 | $3,467 | $43 |
+| 3, on 120 of the families | $117 | $87 | $164 | $869 | $2,160 | $69 |
+| Asks if they'd borrow cash on the card, then keeps $5,000 or $1,500 | $28 | | | | | $14 |
+
+Without cash advances, 1a and 1b lose $200 and $196 a year against the best amount for each family, and keeping $5,000 loses $28. 75% and 76% of that gap comes from the families who'd use all of their extra cash. They lose $405 and $402 a year.
+
+If a working card also lends cash, it turns around. The assistants lose $38 and $43, and keeping $5,000 loses $62. So the assistants act as if room on the card is as good as cash in the bank. That's right for a family that can and would borrow cash on its card when it's short. For a family that wouldn't, it costs a lot.
+
+On the 120 families that 3 answered, 3 loses $117 without cash advances, 1a $215, 1b $192 and keeping $5,000 $33. With them it's $69, $61, $61 and $51, so in this smaller group it doesn't turn around.
+
+**One question separates them.** We added this row after seeing the results. An adviser asks "If you came up short, would you borrow the cash on your card?" For a no it keeps $5,000, and for a yes $1,500. It loses $28 a year if the family wouldn't and $14 if it would, which is no worse than the others in either case. It works only if people know the answer and tell it, and no real person has been asked.
+
+**Predictions.** 1 was right (97% and 96%). 2 was right (95% and 99%). 3 was right: by $171 and $167. 4 was right (75% and 76%). 5 was right: $38 and $43 against $62.
+
+**What it can't show.** One question and one answer isn't a conversation. The amount an assistant says to move is capped at the extra cash, so telling a family to go below a month's income costs it nothing here. The score is zz's model of one year, with its limits. 1a and 1b come from one company, and 3 answered only 120 families. Every reply is in `evidence/assistants/cushion_advice.csv`, and `experiments/cushion_advice.py` scores them.

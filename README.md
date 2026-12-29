@@ -16,7 +16,7 @@ A small model of an adviser that asks a person a few questions about their credi
 
 Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. The people with a reason lose $105 and not $146. Someone making a mistake loses about $5 more, because a few say no to a fix that was right. The quarter is a guess, and how often people say yes comes from AI models that play the customer.
 
-There's also a tip for people who keep savings next to card debt. It asks for the least they need to keep and works out how much can go on the card. That isn't in the dollar figures above, and no real person has tried it. `experiments/safety.py` works out what that cash protects them from.
+For someone who keeps savings next to card debt, the adviser shows them their own numbers and asks. `experiments/safety.py` works out, from real families and real costs, what the cash costs them a year and how much more often they'd come up short without it. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and the card is paid off. That saves you about $475 a year. The chance that a bad year leaves you short goes from 12% to 16%. Would you keep the cash or move it?" What they answer decides it. That isn't in the dollar figures above, and no real person has seen it yet.
 
 ## Part 3: what are today's AI assistants missing?
 
@@ -511,6 +511,17 @@ What being out of work costs comes from a study of 182,000 households. Income fe
 
 A year is one year, being short can cost more than money, and no real person has seen these numbers.
 
+#### What today's assistants tell these families
+
+Each of the 386 families asked 1a and 1b once: here's what we have, make and owe, should we use some savings on the cards, and how much? 3 answered 120 of them. `experiments/cushion_advice.py` scores each answer with the same made-up years, against the best amount for that family.
+
+- **They tell nearly everyone to pay the card down.** Of the families who'd have to use all of their extra cash, 1a and 1b tell 95% and 99% to move at least half of it.
+- **That's costly if a card's room isn't as good as cash.** Without cash advances, 1a and 1b lose $200 and $196 a year against the best amount for each family. Keeping $5,000 on top of a month's income loses $28.
+- **And it's fine if it is.** If a working card also lends cash, the assistants lose $38 and $43, and keeping $5,000 loses $62.
+- **One question separates the two.** An adviser that asks "If you came up short, would you borrow the cash on your card?" and keeps $5,000 for a no and $1,500 for a yes loses $28 and $14. None of the 892 replies brings it up.
+
+We asked the assistants for a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year, and no real person has been asked that question.
+
 ### Where the inputs come from
 
 | Input | Source |
@@ -642,7 +653,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 - `correct.py` is the whole algorithm: it also asks if the person agrees that it's a mistake.
 - `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, `safety.py` works out what their cash protects them from, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, `safety.py` works out what their cash protects them from, `cushion_advice.py` scores what the assistants tell those families, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
 - `NOTES.md` has the working notes.
 
 ## Run it
@@ -658,7 +669,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` takes under a minute and needs numpy. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. Every result is computed exactly, with no simulation. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` takes under a minute, `python experiments/cushion_advice.py` a few seconds, and both need numpy. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
