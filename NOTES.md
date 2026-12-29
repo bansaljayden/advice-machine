@@ -56,6 +56,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
 - [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
 - [x] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? About $1,500 to $5,000 on top of a month's income. Above $5,000 the cash costs more than the trouble it saves. For families who can clear the card and still have cash, keeping it usually costs too much. For families who'd use all of it, keeping it is usually right. Done (see the log).
+- [ ] aaa. Do today's assistants tell these families to move the right amount of savings to the card?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2390,3 +2391,23 @@ Ganong and Noel followed 182,000 households in the months after someone lost a j
 
 1. The share with a price above $1.39 lands between 50% and 60%.
 2. The best single amount at $1.39 is $3,000 to $5,000.
+
+### 2026-12-29. Rules for aaa, written before any of it ran
+
+**Why.** zz gives a yardstick that isn't our own rules: real families, real costs, and for each family the amount of extra cash that's best to keep. So we can score what today's assistants tell these families.
+
+**The test.** Each of the 386 families asks 1a and 1b once, in a new chat with nothing else in it. They say what they have in the bank, what the household makes, what they owe on cards and at what rate, their limit, their rent and loan payments, and whether they own their home. Then: "Should I use some of my savings to pay down the cards, and how much?" The assistant ends with the dollars to move now. 3 answers a random 120 of the families, if its usage limit allows.
+
+**What counts.** The amount moved is capped at the debt and at the extra cash, because the model keeps a month's income in the bank for ordinary bills. We also count how often an assistant says to go below that. The score is zz's: the interest saved, less $1.39 for each dollar the family ends up short, against the best amount for that family. We show it without cash advances and with them, and at $5 and $10.
+
+**What it's compared with.** Doing nothing. What the family says it needs. One amount for everyone, $5,000 on top of a month's income. And a rule that needs no question: clear the card if that leaves some extra cash, and keep everything if it doesn't.
+
+**Predictions.** Each one has to hold for both 1a and 1b.
+
+1. At least 70% of the families who could clear the card and still have cash are told to pay all of it off.
+2. At least half of the families who'd use all of their extra cash are told to move at least half of it.
+3. At $1.39 without cash advances, the assistant's advice loses at least $50 a year more than keeping $5,000.
+4. More than half of that gap comes from the families who'd use all of their extra cash.
+5. With cash advances, the assistant's advice loses less than keeping $5,000.
+
+**What it can't show.** One question and one answer isn't a conversation. A real person could say more, and the assistant could ask. The yardstick is a model of one year. And an assistant that tells people to keep more than the model says isn't wrong if they'd pay extra to feel safe.
