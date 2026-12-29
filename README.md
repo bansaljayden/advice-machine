@@ -528,6 +528,20 @@ Each of the 386 families asked 1a and 1b once: here's what we have, make and owe
 
 We asked the assistants for one answer with a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year. The best amount for a family is the best of 15 amounts we tried, so an answer in between can beat it by a few dollars.
 
+#### What real people say they'd do
+
+`experiments/when_short.py` counts what 12,932 adults told the Fed in its 2025 household survey. 1,692 of them have both: a credit card balance they carried some, most or all of the time in the past year, and emergency funds they say would cover three months of expenses. That's 13% of adults.
+
+- **Most would use the bank for a $400 emergency, and one in five would borrow.** 65% of them would pay with money in the bank or cash, and 20% would put it on a card and pay it off over time. People can give more than one answer. 1% would use a payday loan or an overdraft.
+- **For a third of them, the fund isn't much.** 36% say the largest emergency they could handle right now from savings alone is under $2,000, though they also say they have three months of expenses set aside.
+- **One in five had trouble with a bill last month.** Of those 329 people, 52% cut back on other spending, 37% used savings or a retirement account, 37% used a credit card that they'll pay off over time, 27% paid a bill late and 3% took out another loan, such as a payday or personal loan.
+
+We wrote five predictions before counting. Three held: the 20% who'd borrow on a card, the 36% with a small fund, and that 19% had trouble with a bill last month. Two didn't. We said fewer than 60% would use the bank. And we said more of the ones with trouble would use a card than savings, and it's a tie: a gap of -0.6 points, give or take 7.6.
+
+The model above prices a dollar short at what payday loans cost. These answers say that's rare for people like these. What they do most is cut back and pay late, and the survey puts no dollar price on those.
+
+These are things people say. Carrying a balance in the past year isn't the same as owing today, and $400 is smaller than most of the costs in the model.
+
 ### Where the inputs come from
 
 | Input | Source |
@@ -659,7 +673,7 @@ The plan asks about spending first for everyone, then about months with a balanc
 - `correct.py` is the whole algorithm: it also asks if the person agrees that it's a mistake.
 - `evidence/` has the 21 mistakes with sources, the 34 lists, the survey results, the language models' ratings and guesses, and the scripts that made them. `evidence/assistants/` has every chat from Part 3, with its grades and the exact instructions, and the sixty families' fact sheets.
 - `matrix.py`, `adviser.py` and `paths.py` are the first version: the loss matrix for cards, its adviser, and 1,000 saved question paths.
-- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, `safety.py` works out what their cash protects them from, `cushion_advice.py` scores what the assistants tell those families, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
+- `experiments/` has follow-up experiments. For Part 3: `assistants.py` scores the chats, `real_families.py` builds the adviser from the survey, `in_words.py` writes its questions out for an assistant, `both_ways.py` tries saying what to do for each answer, `believing.py` counts again for people who don't act right away, `convincing.py` has an adviser that reads from a script, `agent.py` scores the personal agent, `coholders.py` counts what 107 real people said, `safety.py` works out what their cash protects them from, `cushion_advice.py` scores what the assistants tell those families, `when_short.py` counts what adults told the Fed they'd do about an emergency, and `follow_through.py` and `would_you.py` test what happens when people don't do it.
 - `NOTES.md` has the working notes.
 
 ## Run it
@@ -675,7 +689,7 @@ python adviser.py
 python paths.py
 ```
 
-`talk.py` takes about two minutes and `adviser.py` about 20 seconds. `talk.py` and `adviser.py` compute every result exactly, with no simulation. The cash model in `experiments/safety.py` is a simulation of made-up years. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` takes under a minute and needs numpy. `python experiments/safety.py` takes under a minute, `python experiments/cushion_advice.py` a few seconds, and both need numpy. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
+`talk.py` takes about two minutes and `adviser.py` about 20 seconds. `talk.py` and `adviser.py` compute every result exactly, with no simulation. The cash model in `experiments/safety.py` is a simulation of made-up years. `experiments/what_if.py` and everything in Part 3 need numpy, `evidence/chart.py` needs matplotlib and numpy, and `evidence/surveys.py` and `evidence/families.py` need pandas and the survey files. `python correct.py` takes about a minute, and `python experiments/coholders.py` a few seconds. `python experiments/safety.py` and `python experiments/cushion_advice.py` take about a minute each and need numpy, and `python experiments/when_short.py` takes a second. Part 3's tables come from `python experiments/assistants.py` and `convincing.py` (seconds), `real_families.py`, `follow_through.py`, `both_ways.py`, `believing.py` and `would_you.py` (up to three minutes each). They score the saved chats, so no model has to run again.
 
 To run the checks (a few minutes):
 
@@ -689,7 +703,7 @@ They get most results a second way: the cost table worked out again with separat
 
 Real people's answers:
 
-- Unexpected costs: Federal Reserve, [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed.htm), public data. `evidence/shocks.csv` has how many adults reported each mix of costs.
+- Unexpected costs: Federal Reserve, [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed.htm), public data. `evidence/shocks.csv` has how many adults reported each mix of costs, and `evidence/when_short.csv` has how they'd pay for a $400 emergency and what they did when a bill was hard to pay.
 - How costs get paid: Federal Reserve Bank of Atlanta, [Survey and Diary of Consumer Payment Choice](https://www.atlantafed.org/banking-and-payments/consumer-payments/survey-and-diary-of-consumer-payment-choice), 2022 to 2025, public data. `evidence/can_go_on_card.csv` has the counts.
 - Losing a card: Fulford, [How important is variability in consumer credit limits?](https://www.bostonfed.org/publications/research-department-working-paper/2014/how-important-is-variability-in-consumer-credit-limits.aspx), Journal of Monetary Economics, 2015. Druedahl and Jorgensen, [Precautionary borrowing and the credit card debt puzzle](https://econometricsociety.org/publications/quantitative-economics/2018/07/01/Precautionary-borrowing-and-the-credit-card-debt-puzzle), Quantitative Economics, 2018, for the 2.63% a quarter and the four times when out of work.
 - Being out of work: Ganong and Noel, [Consumer Spending during Unemployment: Positive and Normative Implications](https://www.aeaweb.org/articles?id=10.1257/aer.20170537), American Economic Review, 2019.

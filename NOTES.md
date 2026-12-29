@@ -57,7 +57,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
 - [x] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? About $1,000 to $4,000 on top of a month's income, if being short costs what payday loans cost. For most families who can clear the card and still have cash above that month, the cash costs more than payday loans would. For most who'd use all of it, using all of it is worse than using none, and about a third of them would do best paying part. Done (see the log).
 - [x] aaa. Do today's assistants tell these families to move the right amount of savings to the card? They tell nearly everyone to pay the card down, and their answers leave about $10,000 to $11,000 in the bank for the family in the middle. How good that is depends on what has to stay in the bank for ordinary bills: they lose $185 and $183 a year if it's a month's income, and $39 and $54 if it's nothing. They lose far more if being short is very costly, which nothing in the question told them. Done (see the log).
-- [ ] bbb. The Fed's household survey asked real people how they'd pay for a $400 emergency, and what they did when they had trouble with a bill last month. What do people with both savings and card debt say, and do they use the savings (`experiments/when_short.py`)?
+- [x] bbb. The Fed's household survey asked real people how they'd pay for a $400 emergency, and what they did when they had trouble with a bill last month. What do people with both savings and card debt say, and do they use the savings (`experiments/when_short.py`)? 65% of the people with both would use the bank or cash for $400, and 20% would put it on a card and pay it off over time. 36% couldn't handle $2,000 from savings. 19% had trouble with a bill last month, and as many of them used savings as used a card. Hardly anyone turns to a payday loan. Three of our five predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2636,3 +2636,59 @@ The reviewers ran versions of these, so we know roughly what comes out. The main
 The question that did best on the learning half loses $22 and the best pair $15, where we'd said about $21 and $14. The cutoffs alone give $21 and $14, and the family over its limit adds about a dollar. Of the families who'd use all of their extra cash, 66% do best paying nothing and 34% paying part. On 3's 120 families, with a month of rent, loans and food kept back, 1a, 1b and 3 lose $97, $99 and $83, where we'd said about $94, $97 and $85. At $10, 1a and 1b lose $265 to $1,312 if the card lends cash and $1,183 to $3,352 if it doesn't.
 
 We read the sentences that put the card and an emergency together. 130 of 1a's 131 name the card as a backup. 13 of 1b's 23 do, 8 say not to count on it, and 2 are about something else. Both entries and the README are written again with these numbers, and zz's entry has the first score of its predictions back.
+
+### 2026-12-29. bbb: what real people say they'd do when they come up short
+
+1,692 of the survey's 12,932 adults have both: a credit card, a balance they carried some, most or all of the time in the past year, and emergency funds they say would cover three months of expenses. That's 13% of adults. A second count, written apart from the first, gave the same numbers.
+
+| | Both | Card debt, no fund | Fund, no card debt | Everyone |
+|---|---:|---:|---:|---:|
+| Share of all adults | 13% | 19% | 36% | 100% |
+| The most they could handle from savings is under $2,000 | 36% | 87% | 14% | 50% |
+| Had trouble with a bill last month | 19% | 50% | 5% | 28% |
+
+**The $400 emergency.** People can give more than one answer.
+
+| How they'd pay for a $400 emergency | Both (1,692) | Card debt, no fund (2,456) | Fund, no card debt (4,921) | Everyone (12,932) |
+|---|---:|---:|---:|---:|
+| Card, paid in full at the next statement | 32% | 15% | 67% | 38% |
+| Card, paid off over time | 20% | 45% | 2% | 15% |
+| Money in the bank, or cash | 65% | 35% | 47% | 43% |
+| Bank loan or line of credit | 3% | 6% | 1% | 3% |
+| Borrow from a friend or family member | 3% | 18% | 1% | 10% |
+| Payday loan, deposit advance or overdraft | 1% | 5% | 0% | 2% |
+| Sell something | 3% | 11% | 1% | 7% |
+| Couldn't pay right now | 2% | 16% | 1% | 12% |
+
+65% of the people with both would use money in the bank or cash. 20% would put it on a card and pay it off over time, though they say they have three months of expenses set aside. 1% would use a payday loan, a deposit advance or an overdraft, and 2% couldn't pay it right now.
+
+**How big the fund is.** 36% of them say the largest emergency expense they could handle right now, using only their savings, is under $2,000. So for a third of the people with both, the fund is small by their own count, or it isn't money they'd use.
+
+**Trouble with a bill.** 19% of them had trouble with a bill last month. That's 329 people, so these shares are rougher.
+
+| What the ones with trouble did | Both (329) | Card debt, no fund (1,211) | Fund, no card debt (231) | Everyone (3,406) |
+|---|---:|---:|---:|---:|
+| Paid a bill late | 27% | 47% | 20% | 42% |
+| Negotiated a lower payment or more time | 11% | 15% | 12% | 16% |
+| Cut back on other expenses | 52% | 55% | 52% | 48% |
+| Increased income | 13% | 14% | 11% | 12% |
+| Used savings or a retirement account | 37% | 21% | 40% | 18% |
+| Used a credit card, to pay off over time | 37% | 42% | 16% | 23% |
+| Borrowed or got money from friends or family | 11% | 22% | 9% | 22% |
+| Took out another loan, such as a payday or personal loan | 3% | 8% | 4% | 6% |
+| Sold or pawned something | 5% | 10% | 6% | 12% |
+| Other | 7% | 5% | 12% | 11% |
+| The card and not savings | 21% | 31% | 9% | 17% |
+| Savings and not the card | 22% | 10% | 33% | 12% |
+
+Half of them cut back on other spending. As many used savings as used a card (37% and 37%). The gap is -0.6 points, give or take 7.6. 27% paid a bill late, and 3% took out another loan, such as a payday or personal loan.
+
+**Predictions.** 1 was right: 20% would put the $400 on a card and pay it off over time, and we'd said at least 15%. 2 was wrong: 65% would use the bank or cash, and we'd said fewer than 60%. 3 was right: 36%, and we'd said at least 10%. 4 was right: 19%, and we'd said at least 10%. 5 was wrong: we'd said more of them would use a card than savings, and it's a tie (37% against 37%). So three of five. We'd expected these people to hold on to their savings more than they do.
+
+**What it changes.**
+
+- The adviser's question can be answered. The Fed asks a version of it, and its eight answers are a ready list for ours.
+- zz prices a dollar short at what payday loans cost. For these people that's rare: 1% would use a payday loan, a deposit advance or an overdraft for the $400, and 3% of the ones with trouble took out another loan, such as a payday or personal loan. What they did most was cut back and pay late, and the survey puts no dollar price on those. So the payday price is a yardstick that few of them pay, and what being short costs a person depends on which of these they'd do. That's what the question has to find out.
+- "Savings next to card debt" covers very different people. A third of this group couldn't handle $2,000 from savings. The families in zz all have more than a month's income in the bank, so they're the better-off part of it.
+
+**What it can't show.** These are things people say. Carrying a balance in the past year isn't the same as owing today, and the fund is a yes or no with no dollar amount. $400 is smaller than most of the costs in zz. A bill someone had trouble with can be one a card can't pay. "Savings or a retirement account" is one answer, so we can't tell the two apart. Trouble with a bill last month isn't the same as zz's short year, where neither the cash nor the card covers a cost. And nobody here was asked our question.
