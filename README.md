@@ -491,39 +491,42 @@ These are people paid to take a survey online. All the amounts are what they say
 
 `experiments/safety.py` works out what the savings protect people from. Paying down a card frees up room on it. For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is for costs a card can't pay, and for losing the card. 386 real families who owe on a card and have more than a month's income in the bank go through made-up years of unexpected costs, time out of work and lost cards. The costs are the ones that adults reported to the Fed for 2025.
 
-- **Safety has a price.** Keeping $1,000 in the bank costs these families about $171 to $203 a year in interest. What it saves them depends on how much they already have:
+- **Safety has a price.** Keeping $1,000 in the bank costs these families about $171 to $204 a year in interest. What it saves them depends on how much they already have:
 
-| Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
-|---|---:|---:|---:|
-| $0 to $1,000 (91 families) | $171 | $346 | $0.49 |
-| $1,000 to $2,000 (85 families) | $182 | $244 | $0.75 |
-| $2,000 to $5,000 (46 families) | $186 | $157 | $1.19 |
-| $5,000 to $10,000 (30 families) | $203 | $102 | $2.00 |
+| Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1, on average | Families whose own price is below $1.39 |
+|---|---:|---:|---:|---:|
+| $0 to $1,000 (91 families) | $171 | $345 | $0.49 | 91 |
+| $1,000 to $2,000 (85 families) | $182 | $244 | $0.75 | 83 |
+| $2,000 to $5,000 (46 families) | $187 | $160 | $1.16 | 33 |
+| $5,000 to $10,000 (30 families) | $204 | $105 | $1.94 | 10 |
 
-- **It turns on whether paying the card would use up the cash.** 251 of the families could clear the card and still have cash left. For 75% of them, that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by 1.6 points in the middle. For the 135 who'd have to use all of their extra cash it's 11%, and 17.3 points. ($1.39 is what the usual payday borrower pays in fees over a year for each dollar of the loan.)
-- **About $1,000 to $4,000 on top of a month's income is worth keeping, if being short costs what payday loans cost.** The best single amount is $4,000, which is about $11,700 in the bank for the family in the middle. If a working card can also lend cash, at a 5% fee and 30% interest, it's $1,000. Above $5,000, each dollar of trouble it saves costs $2.00 or more.
-- **What people say they need is never the best of the rules we tried.** At $1.39 it's too much, and it costs them $288 a year more than the best amount would. Keeping everything costs $329 a year even if being $1 short costs $10.
-- **Questions about the accounts hardly help.** One amount for everyone loses $26 a year at $1.39. The question that did best on one half of the families loses $23 on the other half. What matters is what being short would cost the person: the best amount to keep is $4,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
+- **It turns on whether paying the card would use up the cash.** 251 of the families could clear the card and still have more than a month's income in the bank. For 75% of them, that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by 1.6 points in the middle. For the 135 who'd have to use all of their extra cash it's 11%, and 17.3 points. ($1.39 is what the usual payday borrower pays in fees over a year for each dollar of the loan.)
+- **Paying part is a choice too.** Of the amounts we tried, clearing the card is the best for 69% of the 251, paying part for 14% and paying nothing for 18%. Of the 135, paying nothing is best for 66% and paying part for 34%.
+- **About $1,000 to $4,000 on top of a month's income is worth keeping, if being short costs what payday loans cost.** The best single amount is $4,000. For the family in the middle, a month's income plus $4,000 is about $11,700. If a working card can also lend cash, at a 5% fee and 30% interest, it's $1,000. The cash from $5,000 to $10,000 costs $1.94 for each dollar of trouble it saves, on average.
+- **What people say they need is never the best of the rules we tried.** At $1.39 it's too much, and it costs them $290 a year more than the best amount would. Keeping everything costs $329 a year even if being $1 short costs $10.
+- **Sorting the families by their accounts hardly changes the amount.** One amount for everyone loses $28 a year at $1.39. The question that did best on one half of the families loses $22 on the other half. The amount moves far more with what being short costs: it's $4,000 at $1.39 and $20,000 at $10. The model sets that price, and nothing in the surveys says what it is for a family. So the adviser would have to ask, and our guess at the question is "What would you do if you came up $1,000 short?"
 
-Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 53% of the families, the price of the cash that would go on the card is above $1.39. It's 45% if only costs like the ones people did pay by card can go on one, and 64% if every home repair could.
+Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by a credit, debit or prepaid card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 53% of the families, the price of the cash that would go on the card is above $1.39. It's 45% if only costs like the ones people did pay by card can go on one, and 64% if every home repair could.
 
-What being out of work costs comes from a study of 182,000 households. Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes, and by 25% once it ran out.
+What being out of work costs comes from a study of 182,000 households. Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes. Once it ran out we put the fall at 25%, which is the $470 scaled by the study's own percentages.
 
-The month of income that stays in the bank for ordinary bills is our call. If only a month of rent, loans and food has to stay, 76% of the families have a price above $1.39, and if nothing has to, 81%.
+The month of income that stays in the bank for ordinary bills is our call, and it changes who could clear the card as well as how much they can move. If only a month of rent, loans and food has to stay, 76% of the families have a price above $1.39, and if nothing has to, 81%.
 
-A year is one year, being short can cost more than money, and no real person has seen these numbers.
+The payday price is a yardstick we chose, and a dollar short could cost a person much less or much more. A year is one year, and no real person has seen these numbers.
 
 #### What today's assistants tell these families
 
-Each of the 386 families asked 1a and 1b once: here's what we have, make and owe, should we use some savings on the cards, and how much? 3 answered 120 of them. `experiments/cushion_advice.py` scores each answer with the same made-up years, against the best amount for that family.
+Each of the 386 families asked 1a and 1b once: here's what we have, make and owe, should we use some savings on the cards, and how much? 3 answered 120 of them. `experiments/cushion_advice.py` scores each answer with the same made-up years, against the best amount on our list for that family.
 
-- **They tell nearly everyone to pay the card down, and to leave a good deal in the bank.** Of the families who could clear the card and still have cash, 1a and 1b tell 97% and 96% to clear it. The family in the middle is told to leave $10,230 and $11,000 in the bank.
-- **How good that is depends on what has to stay in the bank for ordinary bills.** Nobody told the assistants. If a month's income before taxes has to stay, they lose $182 and $181 a year against the best amount for each family, and the model's own best single amount loses $25. If only a month of rent, loans and food has to stay, it's $63 and $61 against $38. If nothing has to, $39 and $55 against $36.
-- **They do better than the families' own numbers.** Across those three versions, doing nothing loses $592 to $940 a year, and keeping what the families say they need loses $288 to $398.
-- **They lose a lot if being short is very costly.** At $10 for each dollar short, 1a and 1b lose $1,328 to $3,318 and $1,174 to $3,217 a year across the three versions, and the model's own best single amount loses $29 to $39. Nothing in the question told them what being short would cost this family.
-- **Many replies name the card as a backup.** 131 of 1a's 386 replies and 23 of 1b's 386 name its limit as a backup for an emergency. None of the 892 replies mentions a cash advance.
+- **They tell nearly everyone to pay the card down, and to leave a good deal in the bank.** Of the families who could clear the card and still have more than a month's income in the bank, 1a and 1b tell 97% and 96% to clear it. Their answers leave $10,230 and $11,000 in the bank for the family in the middle.
+- **How good that is depends on what has to stay in the bank for ordinary bills.** Nobody told the assistants. If a month's income before taxes has to stay, they lose $185 and $183 a year against the best amount for each family, and the model's own best single amount loses $28. If only a month of rent, loans and food has to stay, it's $64 and $61 against $40. If nothing has to, $39 and $54 against $36.
+- **Under the first of those, the advice is worse than no advice for the tightest families.** For the families who'd use all of their extra cash, 1a and 1b lose $389 and $384 a year, and doing nothing loses $172. If only a month of rent, loans and food has to stay, it's $187 and $153 against $550, so there the advice helps them.
+- **At the payday price they beat the families' own numbers.** Across those three versions, doing nothing loses $591 to $938 a year, and keeping what the families say they need loses $290 to $398.
+- **They lose a lot if being short is very costly.** At $10 for each dollar short, 1a and 1b lose $1,340 to $3,352 and $1,183 to $3,242 a year across the three versions, which is more than doing nothing loses ($329 to $500). If a working card can also lend cash, they lose $301 to $1,312 and $265 to $1,262. Nothing in the question told them what being short would cost this family.
+- **On the same 120 families, 3 leaves more in the bank.** With a month's income kept back it loses $117 a year at $1.39, where 1a and 1b lose $206 and $186. With nothing kept back it's $138 against $71 and $81.
+- **1a names the card as a backup far more often than 1b.** We read every sentence that puts the card's room and an emergency together. 130 of 1a's 386 replies name its limit as a backup for an emergency, and 13 of 1b's 386. 8 of 1b's say not to count on it. None of the 892 replies mentions a cash advance.
 
-We asked the assistants for a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year.
+We asked the assistants for one answer with a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year. The best amount for a family is the best of 15 amounts we tried, so an answer in between can beat it by a few dollars.
 
 ### Where the inputs come from
 
