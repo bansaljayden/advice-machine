@@ -3,10 +3,10 @@ keeping more cost them?
 
 Paying down a card frees up room on it. For a cost that can go on a card, that
 room does the same job as cash, unless the card is taken away. So the cash is for
-costs a card can't pay, and for losing the card. This puts 1,073 real families
-through made-up years of real unexpected costs, time out of work and lost cards,
-and compares the interest they'd save with how much more often they'd come up
-short.
+costs a card can't pay, and for losing the card. The real families who owe on a
+card and have more than a month's income in the bank go through made-up years of
+real unexpected costs, time out of work and lost cards. That shows the interest
+they'd save by paying the card down, and how much more often they'd come up short.
 
 NOTES.md (zz) has the rules and where each number comes from. evidence/shocks.py
 makes the two data files, and evidence/payments.py counts, from four years of
@@ -22,12 +22,13 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("car", "home", "medical", "phone", "legal", "care", "other")
-SIZES = {1: (100, 499), 2: (500, 999), 3: (1000, 1999), 4: (2000, 4999), 5: (5000, 20000), 9: (1000, 1999)}
+SIZES = {1: (100, 499), 2: (500, 999), 3: (1000, 1999), 4: (2000, 4999), 5: (5000, 20000), 9: (1000, 1999)}   # 9: doesn't know how much
 LOSE = 0.0263          # chance of losing the cards in a quarter
 OUT_OF_WORK = 4        # times as likely in a quarter out of work
 STILL_COMES_IN = 0.5   # of the family's income while someone is out of work
 SAVINGS_RATE = 0.004
-PAYDAY = 520 / 375     # fees for each dollar a payday loan covers
+PAYDAY = 520 / 375     # what the usual payday borrower pays in fees for each dollar borrowed
+ADVANCE = 0.05 + 0.30  # a cash advance on a card: the fee, and a year at the most common rate
 YEARS = 4000
 INCOMES = (25_000, 50_000, 100_000)
 
@@ -53,10 +54,11 @@ def group(income):
 class Years:
     """The same made-up years for every plan, so plans can be compared."""
 
-    def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, still=STILL_COMES_IN, top=20000, families=None):
-        rng, self.years = np.random.default_rng(seed), years
+    def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, still=STILL_COMES_IN, top=20000,
+                 savings=SAVINGS_RATE, needs=None):
+        rng, self.years, self.savings = np.random.default_rng(seed), years, savings
         sizes = {**SIZES, 5: (5000, top)}
-        self.families = families or [f for f in FAMILIES if f["cash"] > f["income"] / 12]
+        self.families = [f for f in FAMILIES if f["cash"] > f["income"] / 12]
         n = len(self.families)
         self.cash_costs, self.card_costs, self.has_card = (np.zeros((n, years)) for _ in range(3))
         donors, workers = {}, {}
@@ -78,8 +80,14 @@ class Years:
             weeks, w = workers[i]
             weeks = weeks[rng.choice(len(w), years, p=w / w.sum())]
             months, coming = weeks * 12 / 52, still * f["income"] / 12
-            bills = np.maximum(0, f["home_and_loans"] - coming)
-            food = np.maximum(0, f["food"] - max(0, coming - f["home_and_loans"]))
+            lost = f["income"] / 12 - coming   # a month out of work can't cost more than the income it takes away
+            if needs is None:                  # rent, loans and food that the income still coming in doesn't cover
+                bills = min(max(0.0, f["home_and_loans"] - coming), lost)
+                food = min(max(0.0, f["food"] - max(0.0, coming - f["home_and_loans"])), lost - bills)
+            else:                              # or this share of a month's income has to come out of savings
+                find = min(needs * f["income"] / 12, lost)
+                bills = min(find, f["home_and_loans"])
+                food = find - bills
             self.cash_costs[j] = (cost * ~can).sum(1) + months * bills
             self.card_costs[j] = (cost * can).sum(1) + months * food
             quarters = np.ceil(weeks / 13)
@@ -87,46 +95,61 @@ class Years:
             self.has_card[j] = rng.random(years) < keeps
         col = lambda k: np.array([f[k] for f in self.families])
         self.weight, self.owed, self.rate, self.income = col("weight"), col("bank_card_owed"), col("rate"), col("income")
+        self.limit = col("limit")
         self.extra = col("cash") - self.income / 12
-        self.room = np.maximum(0, col("limit") - col("bank_card_owed"))
+        self.room = np.maximum(0, self.limit - self.owed)
         self.says = col("emergency_number")
 
-    def plan(self, move):
+    def plan(self, move, advance=None):
         """Every family moves this much from the bank to the card. Returns the
-        chance of coming up short, the dollars short, and the interest saved."""
+        chance of coming up short, the dollars short, and the interest saved.
+        advance: a working card also lends cash for costs that need it, up to
+        this share of its limit, at ADVANCE for each dollar."""
         cash = (self.extra - move)[:, None]
         room = (self.room + move)[:, None] * self.has_card
-        short = np.maximum(0, self.cash_costs - cash)
+        gap = np.maximum(0, self.cash_costs - cash)
         left = np.maximum(0, cash - self.cash_costs)
         on_card = np.minimum(np.maximum(0, self.card_costs - left), room)
-        short = short + np.maximum(0, self.card_costs - left - room)
+        lent = np.zeros_like(gap)
+        if advance is not None:
+            lent = np.minimum(gap, np.minimum(room - on_card, advance * self.limit[:, None] * self.has_card))
+        short = gap - lent + np.maximum(0, self.card_costs - left - room)
         # what goes on the card is owed for half of the year, on average
-        interest = self.rate * (move - on_card.mean(1) / 2) - SAVINGS_RATE * move
+        interest = self.rate * (move - on_card.mean(1) / 2) - self.savings * move - ADVANCE * lent.mean(1)
         return (short > 0.5).mean(1), short.mean(1), interest
 
     def most(self):
+        """What can go on the card: all of the extra cash, or less if that clears the card."""
         return np.minimum(self.owed, self.extra)
 
-    def price(self, move=None):
-        """Interest saved for each extra dollar short."""
-        a, b = self.plan(np.zeros_like(self.extra)), self.plan(self.most() if move is None else move)
+    def price(self, advance=None):
+        """Interest saved for each extra dollar short, if they move what can go on the card."""
+        a, b = self.plan(np.zeros_like(self.extra), advance), self.plan(self.most(), advance)
         with np.errstate(divide="ignore"):
             return np.where(b[1] - a[1] > 1e-9, (b[2] - a[2]) / np.maximum(b[1] - a[1], 1e-9), np.inf), a, b
 
-    def cost(self, keep, hurts):
+    def cost(self, keep, hurts, advance=None):
         """Dollars a year a family loses by keeping this much extra cash:
         interest it could have saved, and being short, at this price a dollar."""
         move = np.minimum(self.owed, np.maximum(0, self.extra - keep))
-        _, short, interest = self.plan(move)
+        _, short, interest = self.plan(move, advance)
         return hurts * short - interest
 
-    def share(self, x):
-        return float((self.weight * x).sum() / self.weight.sum())
+    def share(self, x, among=None):
+        w = self.weight if among is None else np.where(among, self.weight, 0)
+        return float((w * x).sum() / w.sum())
 
 
 def middle(x, w, q=0.5):
     order = np.argsort(x)
     return float(x[order][np.searchsorted(np.cumsum(w[order]), q * w.sum())])
+
+
+def drawn_again(flag, w, draws=2000, seed=3):
+    """The share with the families drawn again, with replacement: the middle 95%."""
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, len(w), (draws, len(w)))
+    return np.quantile((w[pick] * flag[pick]).sum(1) / w[pick].sum(1), (0.025, 0.975))
 
 
 RULES = {
@@ -140,18 +163,25 @@ RULES = {
     "Keep nothing extra": lambda y: np.zeros_like(y.extra),
 }
 KEEP = (0, 250, 500, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 1e9)
+PRICES = (PAYDAY, 5, 10)
 
 
-def best(y, hurts):
-    """The best amount for each family on its own, from KEEP."""
-    table = np.array([y.cost(np.full_like(y.extra, k), hurts) for k in KEEP])
+def best(y, hurts, advance=None):
+    """Every family's cost at each amount in KEEP, the best amount for each family on its own, and its cost."""
+    table = np.array([y.cost(np.full_like(y.extra, k), hurts, advance) for k in KEEP])
     return table, np.array(KEEP)[table.argmin(0)], table.min(0)
+
+
+def one_amount(y, hurts, advance=None):
+    """The single amount that's best for everyone together."""
+    table = best(y, hurts, advance)[0]
+    return KEEP[int(np.argmin([y.share(row) for row in table]))]
 
 
 BANDS = ((0, 1000), (1000, 2000), (2000, 5000), (5000, 10000), (10000, 20000), (20000, 50000))
 
 
-def by_the_thousand(y):
+def by_the_thousand(y, advance=None):
     """What each slice of extra cash costs to keep, for the families who have it
     and could put it on the card: interest a year for each $1,000, the dollars
     short it saves them from, and the price."""
@@ -161,7 +191,7 @@ def by_the_thousand(y):
         if has.sum() < 20:
             continue
         less, more = (np.minimum(y.owed, np.maximum(0, y.extra - k)) for k in (low, high))
-        a, b = y.plan(less), y.plan(more)
+        a, b = y.plan(less, advance), y.plan(more, advance)
         w, size = np.where(has, y.weight, 0), (high - low) / 1000
         interest, short = ((w * x).sum() / w.sum() / size for x in (a[2] - b[2], a[1] - b[1]))
         rows.append((low, high, int(has.sum()), interest, short, interest / short))
@@ -181,56 +211,90 @@ QUESTIONS = {
     "How much do you want to keep?": lambda y: thirds(y.says),
     "How much do you owe?": lambda y: thirds(y.owed),
 }
+NO_QUESTION = "One amount for everyone"
 
 
-def fit(table, groups, w, train):
-    """The best amount to keep in each group, learned from the families in `train`."""
-    whole = int(np.argmin((table[:, train] * w[train]).sum(1)))
-    return {g: int(np.argmin((table[:, m] * w[m]).sum(1))) if (m := train & (groups == g)).sum() >= 15 else whole for g in np.unique(groups)}
-
-
-def questions(y, hurts, splits=40, seed=7):
-    """The loss when the amount to keep is learned from half of the families and
-    used on the other half: one amount for everyone, after one question, and
-    after the best two."""
-    table, _, floor = best(y, hurts)
-    w, rng, n = y.weight, np.random.default_rng(seed), len(y.families)
+def groupings(y):
+    """The families sorted by the answer to each question, and to each pair of questions."""
     answers = {q: ask(y) for q, ask in QUESTIONS.items()}
-    names, out = list(answers), {}
-    tries = {"One amount for everyone": np.zeros(n, int), **answers,
-             **{(a, b): answers[a] * 10 + answers[b] for i, a in enumerate(names) for b in names[i + 1:]}}
-    halves = [rng.permutation(n) < n // 2 for _ in range(splits)]
-    for q, groups in tries.items():
-        loss = []
-        for train in halves:
-            amount, test = fit(table, groups, w, train), ~train
-            got = np.array([table[amount.get(g, 0), i] for i, g in enumerate(groups)])
-            loss.append(((got - floor)[test] * w[test]).sum() / w[test].sum())
-        out[q] = float(np.mean(loss))
-    return out
+    names = list(answers)
+    return {NO_QUESTION: np.zeros(len(y.families), int), **answers,
+            **{(a, b): answers[a] * 10 + answers[b] for i, a in enumerate(names) for b in names[i + 1:]}}
 
 
-PRICES = (PAYDAY, 5, 10)
+def halves(n, splits=40, seed=7):
+    rng = np.random.default_rng(seed)
+    return [rng.permutation(n) < n // 2 for _ in range(splits)]
+
+
+def learn(tables, groups, w, train):
+    """For each family, the amount that loses least for its group on the training half."""
+    total = sum(tables)
+    whole = int(np.argmin((total[:, train] * w[train]).sum(1)))
+    pick = {}
+    for g in np.unique(groups):
+        m = train & (groups == g)
+        pick[g] = int(np.argmin((total[:, m] * w[m]).sum(1))) if m.sum() >= 15 else whole
+    return np.array([pick[g] for g in groups])
+
+
+def lost(table, floor, amount, w, m):
+    got = table[amount, np.arange(len(amount))]
+    return float(((got - floor)[m] * w[m]).sum() / w[m].sum())
+
+
+def questions(y, hurts):
+    """The amount to keep is learned from half of the families and used on the
+    other half. Returns each question's loss on the other half, and the loss
+    when the question (or pair) is the one that did best on the learning half."""
+    table, _, floor = best(y, hurts)
+    w, tries = y.weight, groupings(y)
+    seen, one, two = {q: [] for q in tries}, [], []
+    for train in halves(len(w)):
+        score = {}
+        for q, groups in tries.items():
+            amount = learn([table], groups, w, train)
+            score[q] = lost(table, floor, amount, w, train), lost(table, floor, amount, w, ~train)
+            seen[q].append(score[q][1])
+        one.append(score[min((q for q in QUESTIONS), key=lambda q: score[q][0])][1])
+        two.append(score[min((q for q in tries if isinstance(q, tuple)), key=lambda q: score[q][0])][1])
+    return {q: float(np.mean(v)) for q, v in seen.items()}, float(np.mean(one)), float(np.mean(two))
+
+
+def not_knowing(y):
+    """If a third of the people are at each price, and the adviser can't tell
+    who: the loss on the other half with one amount for everyone, with the
+    account question that did best on the learning half, and with one amount for
+    each price. The last one is what it's worth to know what being short costs a person."""
+    found = [best(y, h) for h in PRICES]
+    tables, w, tries = [t for t, _, _ in found], y.weight, groupings(y)
+    both = lambda amount, m: float(np.mean([lost(t, floor, amount, w, m) for t, _, floor in found]))
+    blind, asked, knows = [], [], []
+    for train in halves(len(w)):
+        amounts = {q: learn(tables, tries[q], w, train) for q in (NO_QUESTION, *QUESTIONS)}
+        blind.append(both(amounts[NO_QUESTION], ~train))
+        asked.append(both(amounts[min(QUESTIONS, key=lambda q: both(amounts[q], train))], ~train))
+        knows.append(float(np.mean([lost(t, floor, learn([t], tries[NO_QUESTION], w, train), w, ~train) for t, _, floor in found])))
+    return float(np.mean(blind)), float(np.mean(asked)), float(np.mean(knows))
+
+
 SETTINGS = {"Only costs like the ones people did pay by card": dict(card=PAID),
             "Home repairs, care and other costs always need cash": dict(card=FIRST),
             "Nothing can go on a card": dict(card=dict.fromkeys(KINDS, 0.0)),
             "Home repairs can always go on a card": dict(card={**CAN, "home": 1.0}),
-            "Cards are lost twice as often": dict(lose=2 * LOSE), "No income while out of work": dict(still=0),
-            "Big costs go up to $50,000": dict(top=50000)}
+            "Cards are lost twice as often": dict(lose=2 * LOSE),
+            "No income while out of work": dict(still=0),
+            "A month out of work takes 20% of a month's income": dict(needs=0.2),
+            "A month out of work takes 40% of a month's income": dict(needs=0.4),
+            "Big costs go up to $50,000": dict(top=50000),
+            "Savings earn 2%": dict(savings=0.02),
+            "Savings earn 4%": dict(savings=0.04)}
+ADVANCES = {"A working card also lends cash, up to all of its unused room": 1.0,
+            "A working card also lends cash, up to 30% of its limit": 0.3}
 
 
-def not_knowing(y):
-    """If a third of the people are at each price: the loss with one amount for
-    everyone, and with one amount for each price. The gap is what it's worth to
-    know what being short costs a person."""
-    tables = [np.array([y.share(row) for row in best(y, h)[0]]) for h in PRICES]
-    floors = [y.share(best(y, h)[2]) for h in PRICES]
-    blind = min(sum(t[k] for t in tables) for k in range(len(KEEP)))
-    return (blind - sum(floors)) / 3, (sum(t.min() for t in tables) - sum(floors)) / 3
-
-
-def example(y, keep=4000):
-    """The family in the middle by extra cash, with its own numbers."""
+def example(y, keep=3000):
+    """A family near the middle by extra cash, with its own numbers."""
     i = int(np.argsort(y.extra)[len(y.extra) // 2])
     move = np.minimum(y.owed, np.maximum(0, y.extra - keep))
     before, after = y.plan(np.zeros_like(y.extra)), y.plan(move)
@@ -242,37 +306,43 @@ def example(y, keep=4000):
 def main():
     y = Years()
     price, now, then = y.price()
-    w = y.weight
+    w, clears = y.weight, y.owed < y.extra
     print(f"{len(y.families)} families have cash beyond a month's income ({w.sum() / sum(f['weight'] for f in FAMILIES):.0%} of those who owe). "
           f"The middle one has ${middle(y.extra, w):,.0f} extra, owes ${middle(y.owed, w):,.0f} and has ${middle(y.room, w):,.0f} left on the card.")
-    print(f"Use all of it on the card: saves ${middle(then[2] - now[2], w):,.0f} a year in the middle, ${y.share(then[2] - now[2]):,.0f} on average")
-    print(f"Chance of coming up short: {middle(now[0], w):.1%} to {middle(then[0], w):.1%} in the middle; average {y.share(now[0]):.1%} to {y.share(then[0]):.1%}; "
-          f"middle change {100 * middle(then[0] - now[0], w):.1f} points; dollars short {y.share(now[1]):,.0f} to {y.share(then[1]):,.0f}")
-    print("Price of safety: " + ", ".join(f"above ${x:g}: {y.share(price > x):.0%}" for x in (PAYDAY, 5, 10, 25)) + f"; middle ${middle(price, w):.2f}")
-    print("\n| If... | Price above $1.39 | Above $10 | Middle change in the chance of being short |\n|---|---:|---:|---:|")
+    print(f"{int(clears.sum())} could clear the card and have cash left ({y.share(clears):.0%}); {int((~clears).sum())} would use all of it.")
+    print(f"Moving what can go on the card saves ${middle(then[2] - now[2], w):,.0f} a year in the middle, ${y.share(then[2] - now[2]):,.0f} on average. "
+          f"The card is lost in {1 - y.has_card.mean():.0%} of the years.")
+    low, high = drawn_again(price > PAYDAY, w)
+    print(f"Price above $1.39: {y.share(price > PAYDAY):.0%} ({low:.0%} to {high:.0%} with the families drawn again); above $5: {y.share(price > 5):.0%}; above $10: {y.share(price > 10):.0%}")
+    for name, m in (("Could clear the card", clears), ("Would use all of it", ~clears)):
+        print(f"  {name}: above $1.39 {y.share(price > PAYDAY, m):.0%}; chance of being short {y.share(now[0], m):.1%} to {y.share(then[0], m):.1%}; "
+              f"middle change {100 * middle((then[0] - now[0])[m], w[m]):.1f} points")
+    print("\n| If... | Price above $1.39 | Above $10 | The best single amount at $1.39 |\n|---|---:|---:|---:|")
     for name, setting in SETTINGS.items():
         z = Years(**setting)
-        p, a, b = z.price()
-        print(f"| {name} | {z.share(p > PAYDAY):.0%} | {z.share(p > 10):.0%} | {100 * middle(b[0] - a[0], z.weight):.1f} points |")
-    print("\n| A year's cost against the best amount for each family | $1.39 | $5 | $10 |\n|---|---:|---:|---:|")
+        p = z.price()[0]
+        print(f"| {name} | {z.share(p > PAYDAY):.0%} | {z.share(p > 10):.0%} | ${one_amount(z, PAYDAY):,.0f} |")
+    for name, advance in ADVANCES.items():
+        p = y.price(advance)[0]
+        print(f"| {name} | {y.share(p > PAYDAY):.0%} | {y.share(p > 10):.0%} | ${one_amount(y, PAYDAY, advance):,.0f} |")
     floor = {h: best(y, h) for h in PRICES}
+    print("\n| A year's cost against the best amount for each family | $1.39 | $5 | $10 |\n|---|---:|---:|---:|")
     for name, rule in RULES.items():
-        print(f"| {name} | " + " | ".join(f"${y.share(y.cost(rule(y), h) - floor[h][2]):,.0f}" for h in floor) + " |")
-    print("\n| Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them | Price of $1 |\n|---|---:|---:|---:|")
-    for low, high, n, interest, short, tag in by_the_thousand(y):
-        print(f"| ${low:,} to ${high:,} ({n} families) | ${interest:,.0f} | ${short:,.0f} | ${tag:.2f} |")
+        print(f"| {name} | " + " | ".join(f"${y.share(y.cost(rule(y), h) - floor[h][2]):,.0f}" for h in PRICES) + " |")
+    print("Best single amount: " + ", ".join(f"${one_amount(y, h):,.0f} at ${h:.2f}" for h in PRICES))
+    for name, advance in ((None, None), *ADVANCES.items()):
+        print(f"\n| Extra cash{', ' + name[0].lower() + name[1:] if name else ''} | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |\n|---|---:|---:|---:|")
+        for low, high, n, interest, short, tag in by_the_thousand(y, advance):
+            print(f"| ${low:,} to ${high:,} ({n} families) | ${interest:,.0f} | ${short:,.0f} | ${tag:.2f} |")
     print("\n| Lost a year against the best amount for each family | $1.39 | $5 | $10 |\n|---|---:|---:|---:|")
-    found = {h: questions(y, h) for h in floor}
-    single = [q for q in found[PAYDAY] if isinstance(q, str)]
-    for q in sorted(single, key=lambda q: found[PAYDAY][q]):
-        print(f"| {q} | " + " | ".join(f"${found[h][q]:,.0f}" for h in floor) + " |")
-    for h in floor:
-        pair = min((q for q in found[h] if not isinstance(q, str)), key=found[h].get)
-        print(f"Best two questions at ${h:.2f}: {pair[0]} {pair[1]} ${found[h][pair]:,.0f}")
-    blind, knows = not_knowing(y)
-    print(f"A third at each price: one amount for everyone loses ${blind:,.0f} a year, and one amount for each price ${knows:,.0f}.")
+    found = {h: questions(y, h) for h in PRICES}
+    for q in sorted((q for q in found[PAYDAY][0] if isinstance(q, str)), key=found[PAYDAY][0].get):
+        print(f"| {q} | " + " | ".join(f"${found[h][0][q]:,.0f}" for h in PRICES) + " |")
+    print("| The question that did best on the learning half | " + " | ".join(f"${found[h][1]:,.0f}" for h in PRICES) + " |")
+    print("| The pair of questions that did best on the learning half | " + " | ".join(f"${found[h][2]:,.0f}" for h in PRICES) + " |")
+    blind, asked, knows = not_knowing(y)
+    print(f"A third at each price: one amount for everyone loses ${blind:,.0f} a year, the best account question ${asked:,.0f}, and knowing the price ${knows:,.0f}.")
     print(example(y))
-    print("Best single amount: " + ", ".join(f"${KEEP[int(np.argmin([y.share(row) for row in floor[h][0]]))]:,.0f} at ${h:.2f}" for h in floor))
 
 
 if __name__ == "__main__":

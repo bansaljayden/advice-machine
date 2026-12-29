@@ -3,7 +3,11 @@
 Writes safety_families.csv: the families in card_families.csv, with their credit
 limit, their monthly rent, mortgage and loan payments, and the weeks someone was out of work.
 Writes shocks.csv: every combination of large unexpected costs that adults
-reported for the past year, with how common it is, by income and home.
+reported for the past year, with how common it is, by income and home. The
+survey's types are wider than the short names here: "a major house or appliance
+repair", "a major vehicle repair or replacement", "legal expenses, taxes, or
+fines" and "increases in childcare or dependent care expenses". Two of its
+12,934 rows don't parse and are left out.
 
 The survey files aren't in this repo; surveys.py says where to get them.
 
@@ -22,6 +26,7 @@ import families
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = {"b": "car", "c": "home", "a": "medical", "d": "phone", "e": "legal", "f": "care", "g": "other"}
 SIZES = {"$1 to $499": 1, "$500 to $999": 2, "$1,000 to $1,999": 3, "$2,000 to $4,999": 4, "$5,000 or higher": 5}
+NO_LIMIT = 1_000_000   # three families say their cards have no limit
 INCOMES = {"Less than $25,000": 0, "$25,000–$49,999": 1, "$50,000–$99,999": 2, "$100,000 or more": 3}
 
 
@@ -33,7 +38,7 @@ def scf(full_path, summary_path):
     rows = []
     for r in d.itertuples():
         weeks = max((r.x6781 if r.x6780 == 1 else 0), (r.x6785 if r.x6784 == 1 else 0), 0)
-        rows.append({"weight": round(r.WGT, 2), "owed": r.x413 + max(r.x421, 0), "bank_card_owed": r.x413, "limit": max(r.x414, 0),
+        rows.append({"weight": round(r.WGT, 2), "owed": r.x413 + max(r.x421, 0), "bank_card_owed": r.x413, "limit": NO_LIMIT if r.x414 == -1 else max(r.x414, 0),
                      "rate": r.x7132 / 1e4, "cash": r.LIQ, "emergency_number": max(r.x7187, 0), "income": round(max(r.INCOME, 0)),
                      "owns_home": int(r.HOUSECL == 1), "home_and_loans": round(r.RENT + r.TPAY - r.REVPAY),
                      "food": round(r.FOODHOME / 12), "weeks_out_of_work": weeks})
