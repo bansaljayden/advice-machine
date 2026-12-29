@@ -2523,3 +2523,36 @@ The reviewer ran versions of these. We expect the share with a price above $1.39
 **What we'd already seen.** To find the questions we looked at how all 12,934 adults answered each one, not split by anything. So we knew that about 6% of everyone with bill trouble took out a payday or personal loan, and that about half of everyone with a rainy day fund ticks the bank or cash for the $400. An earlier test (`evidence/surveys.py`) had counted how many people who carry a balance have the fund. Nothing had been counted for the people with both.
 
 **What it can't show.** These are things people say. Carrying a balance in the past year isn't the same as owing today, and the fund is a yes or no with no dollar amount. $400 is smaller than most of the costs in zz. A bill someone had trouble with can be one a card can't pay. "Savings or a retirement account" is one answer, so we can't tell the two apart. And the people with trouble last month are only part of the group.
+
+### 2026-12-29. A fifth change to zz and a second change to aaa, after two more reviews, written before they ran again
+
+Two more outside reviews read the corrected work, one of them with a different kind of model. Both worked the published numbers out again and got the same ones. Both found sentences that say more than the numbers show, and one found two small faults in the code. This is what changes.
+
+**In the code.**
+
+- One family owes more than its limit ($21,000 against $6,000). After a payment the model gave it room on the card equal to the whole payment, when most of the payment only brings it back under the limit. Room after a payment becomes the limit less what's still owed. It's one family with 0.15% of the weight.
+- If only a month of rent, loans and food has to stay in the bank, three families have nothing they could move. Their price came out as higher than any price, so they were counted with the families whose cash costs too much. They'll be left out of that share.
+- Four questions sort the families into thirds (rent and loans, the card's rate, what they want to keep, what they owe). The cutoffs were set on all 386 families, including the half the amounts are tested on. They'll be set on the learning half.
+
+**In what's counted.**
+
+- "Right to keep it" compared using all of the extra cash with using none. Paying part is a third choice. We'll count how often each of the three is the best on our list of amounts, for both kinds of families, in each version of what has to stay in the bank.
+- 3 answered 120 of the families. In four of the five columns its loss stood beside what 1a and 1b lose on all 386. Every comparison with 3 will be on its 120 families.
+- The costly cases ($5 and $10 for each dollar short) were shown only without cash advances. All 27 combinations of the price, what has to stay in the bank and cash advances will be shown.
+- Three different amounts were called what a family "keeps" or "leaves in the bank": what a reply says to leave, what's left after our cap, and what a rule aims for. They'll be named apart.
+- What families say they need was counted on top of the month's income. We'll also count it as the whole amount in the bank.
+- What the assistants lose will be shown for the two kinds of families apart.
+
+**In the words.**
+
+- "Above $5,000, each dollar of trouble it saves costs $2.00 or more" is an average over the 30 families who have that much and could move it. It'll say so.
+- The payment diary counts credit, debit and prepaid cards together. "By card" will say that.
+- The 25% of a month's income once the insurance runs out isn't read off the study. It's the study's $470, scaled by its 64% and 19%. And the row with the spending cuts is 5% and 19%, where a note said 18%.
+- The count of replies that name the card as a backup is a count of sentences with two kinds of words in them. A reviewer read 1b's 23 and found 8 that say not to count on the card. We'll read them and report what they say.
+- The assistants "do better than the families' own numbers" only at $1.39. It'll say so.
+- "The accounts don't show what being short costs a person" isn't something we found. The model has no such cost for any family, so it couldn't be in the accounts. What we found is that sorting the families by an account answer hardly changes the best amount at a given price.
+- The rules for aaa called zz "a yardstick that isn't our own rules". The families, the costs and the job-loss numbers come from surveys and studies. How much cash is tied up in ordinary bills, how long a card balance lasts and what a dollar short costs are still our calls, and the first of them moves the main share from 53% to 76% and 81%.
+
+**The record of zz's first predictions.** When the first results went up, prediction 6 was scored a miss (49%). When we rewrote that entry we scored the first rules again with newer code, called it a hit (50%), and changed the numbers for 1 to 4 as well. The entry will give the numbers and verdicts as first published, with the newer ones beside them.
+
+The reviewers ran versions of these, so we know roughly what comes out. The main numbers shouldn't move by more than a rounding. The question that did best on the learning half should lose about $21 where it lost $23, and the best pair about $14 where it lost $16. Among the families who'd use all of their extra cash, keeping all of it should be the best choice for about two thirds and paying part for about one third. On 3's 120 families, with a month of rent, loans and food kept back, 1a, 1b and 3 should lose about $94, $97 and $85. At $10 with cash advances, 1a and 1b should lose about $250 to $1,300, where they lose about $1,200 to $3,300 without them.
