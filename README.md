@@ -491,20 +491,22 @@ These are people paid to take a survey online. All the amounts are what they say
 
 `experiments/safety.py` works out what the savings protect people from. Paying down a card frees up room on it. For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is for costs a card can't pay, and for losing the card. 386 real families who owe on a card and have more than a month's income in the bank go through made-up years of unexpected costs, time out of work and lost cards. The costs are the ones that adults reported to the Fed for 2025.
 
-- **Safety has a price.** Keeping $1,000 in the bank costs these families about $174 to $205 a year in interest. What it saves them depends on how much they already have:
+- **Safety has a price.** Keeping $1,000 in the bank costs these families about $168 to $203 a year in interest. What it saves them depends on how much they already have:
 
 | Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
 |---|---:|---:|---:|
-| $0 to $1,000 (91 families) | $174 | $333 | $0.52 |
-| $1,000 to $2,000 (85 families) | $185 | $228 | $0.81 |
-| $2,000 to $5,000 (46 families) | $188 | $146 | $1.29 |
-| $5,000 to $10,000 (30 families) | $205 | $97 | $2.11 |
+| $0 to $1,000 (91 families) | $168 | $283 | $0.59 |
+| $1,000 to $2,000 (85 families) | $181 | $199 | $0.91 |
+| $2,000 to $5,000 (46 families) | $186 | $130 | $1.43 |
+| $5,000 to $10,000 (30 families) | $203 | $80 | $2.53 |
 
-- **The first few thousand are worth keeping.** Above $5,000 on top of a month's income, each dollar of trouble it saves costs $2.11. A payday loan costs about $1.39 for each dollar.
-- **What people say they need is never the best rule here.** At $1.39 it's too much, and it costs them $304 a year more than the best amount would. Keeping everything costs $373 a year even if being $1 short costs $10.
-- **Questions about the accounts hardly help.** One amount for everyone loses $37 a year at $1.39, and the best single question brings that to $29. What matters is what being short would cost the person: the best amount to keep is $4,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
+- **The first $2,000 is worth keeping.** From there to $5,000 it's about the price of a payday loan, which costs about $1.39 for each dollar. Above $5,000 on top of a month's income, each dollar of trouble it saves costs $2.53.
+- **What people say they need is never the best rule here.** At $1.39 it's too much, and it costs them $318 a year more than the best amount would. Keeping everything costs $375 a year even if being $1 short costs $10.
+- **Questions about the accounts hardly help.** One amount for everyone loses $30 a year at $1.39, and the best single question brings that to $23. What matters is what being short would cost the person: the best amount to keep is $3,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
 
-It hangs most on whether a home repair can go on a card. We said it can't. If it can, cash is worth less, and if nothing can, it's worth more. A year is one year, being short can cost more than money, and no real person has seen these numbers.
+Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 59% of the families, the price of all their extra cash is above $1.39. It's 46% if only costs like the ones people did pay by card can go on one, and 73% if every home repair could.
+
+A year is one year, being short can cost more than money, and no real person has seen these numbers.
 
 ### Where the inputs come from
 
@@ -670,7 +672,12 @@ Real people's answers:
 - Unexpected costs: Federal Reserve, [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed.htm), public data. `evidence/shocks.csv` has how many adults reported each mix of costs.
 - Losing a card: Fulford, [How important is variability in consumer credit limits?](https://www.bostonfed.org/publications/research-department-working-paper/2014/how-important-is-variability-in-consumer-credit-limits.aspx), Journal of Monetary Economics, 2015. Druedahl and Jorgensen, [Precautionary borrowing and the credit card debt puzzle](https://econometricsociety.org/publications/quantitative-economics/2018/07/01/Precautionary-borrowing-and-the-credit-card-debt-puzzle), Quantitative Economics, 2018, for the 2.63% a quarter and the four times when out of work.
 - Payday loans: Pew Charitable Trusts, [Payday Lending in America](https://www.pew.org/en/about/news-room/press-releases/2013/02/01/pew-survey-payday-loans-fail-to-work-as-advertised), 2013.
-- Costs that need cash: Telyukova, Household Need for Liquidity and the Credit Card Debt Puzzle, Review of Economic Studies, 2013. Which costs need cash here is our own call.
+- Costs that need cash: Telyukova, Household Need for Liquidity and the Credit Card Debt Puzzle, Review of Economic Studies, 2013. That's where the idea comes from. How often each kind of cost can go on a card is counted from the payment diary.
+- Unexpected costs: Federal Reserve, [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed.htm), public data. `evidence/shocks.csv` has how many adults reported each mix of costs.
+- How costs get paid: Federal Reserve Bank of Atlanta, [Survey and Diary of Consumer Payment Choice](https://www.atlantafed.org/banking-and-payments/consumer-payments/survey-and-diary-of-consumer-payment-choice), 2022 to 2025, public data. `evidence/can_go_on_card.csv` has the counts.
+- Losing a card: Fulford, [How important is variability in consumer credit limits?](https://www.bostonfed.org/publications/research-department-working-paper/2014/how-important-is-variability-in-consumer-credit-limits.aspx), Journal of Monetary Economics, 2015. Druedahl and Jorgensen, [Precautionary borrowing and the credit card debt puzzle](https://econometricsociety.org/publications/quantitative-economics/2018/07/01/Precautionary-borrowing-and-the-credit-card-debt-puzzle), Quantitative Economics, 2018, for the 2.63% a quarter and the four times when out of work.
+- Payday loans: Pew Charitable Trusts, [Payday Lending in America](https://www.pew.org/en/about/news-room/press-releases/2013/02/01/pew-survey-payday-loans-fail-to-work-as-advertised), 2013.
+- Costs that need cash: Telyukova, Household Need for Liquidity and the Credit Card Debt Puzzle, Review of Economic Studies, 2013. That's where the idea comes from. How often each kind of cost can go on a card is counted from the payment diary.
 - Batista and Sussman, [ResearchBox 4418, Co-Holding Descriptive Survey](https://researchbox.org/4418), CC BY 4.0. We use the amounts and our own labels of what people wrote.
 
 Part 3:
