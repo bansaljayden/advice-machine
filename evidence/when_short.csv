@@ -1,0 +1,93 @@
+group,question,answer,share,standard_error,people,ticked,effective_people
+both,group,of all adults,0.1309,0.0032,12932,1692,11305.6
+both,$400,"card, paid in full at the next statement",0.3229,0.0121,1692,547,1496.1
+both,$400,"card, paid off over time",0.2014,0.0104,1692,345,1496.1
+both,$400,"money in the bank, or cash",0.6504,0.0123,1692,1099,1496.1
+both,$400,bank loan or line of credit,0.0279,0.0043,1692,44,1496.1
+both,$400,borrow from a friend or family member,0.0272,0.0042,1692,44,1496.1
+both,$400,"payday loan, deposit advance or overdraft",0.0117,0.0028,1692,18,1496.1
+both,$400,sell something,0.0277,0.0042,1692,47,1496.1
+both,$400,couldn't pay right now,0.024,0.004,1692,36,1496.1
+both,largest from savings,"under $2,000",0.3617,0.0124,1692,612,1496.1
+both,last month,had trouble with a bill,0.1946,0.0102,1692,329,1496.1
+both,did,paid a bill late,0.2713,0.0261,329,86,290.2
+both,did,negotiated a lower payment or more time,0.1124,0.0185,329,37,290.2
+both,did,cut back on other expenses,0.5188,0.0293,329,177,290.2
+both,did,increased income,0.1285,0.0196,329,41,290.2
+both,did,used savings or a retirement account,0.3719,0.0284,329,134,290.2
+both,did,"used a credit card, to pay off over time",0.3664,0.0283,329,118,290.2
+both,did,borrowed or got money from friends or family,0.1089,0.0183,329,35,290.2
+both,did,"took out another loan, such as a payday or personal loan",0.0308,0.0101,329,9,290.2
+both,did,sold or pawned something,0.053,0.0131,329,18,290.2
+both,did,other,0.0701,0.015,329,23,290.2
+both,did,the card and not savings,0.2147,0.0241,329,65,290.2
+both,did,savings and not the card,0.2202,0.0243,329,81,290.2
+"card debt, no fund",group,of all adults,0.1923,0.0037,12932,2456,11305.6
+"card debt, no fund",$400,"card, paid in full at the next statement",0.1536,0.0078,2456,362,2156.9
+"card debt, no fund",$400,"card, paid off over time",0.4545,0.0107,2456,1129,2156.9
+"card debt, no fund",$400,"money in the bank, or cash",0.3452,0.0102,2456,840,2156.9
+"card debt, no fund",$400,bank loan or line of credit,0.0578,0.005,2456,134,2156.9
+"card debt, no fund",$400,borrow from a friend or family member,0.1821,0.0083,2456,414,2156.9
+"card debt, no fund",$400,"payday loan, deposit advance or overdraft",0.0458,0.0045,2456,103,2156.9
+"card debt, no fund",$400,sell something,0.1114,0.0068,2456,256,2156.9
+"card debt, no fund",$400,couldn't pay right now,0.1645,0.008,2456,418,2156.9
+"card debt, no fund",largest from savings,"under $2,000",0.8676,0.0073,2456,2129,2156.9
+"card debt, no fund",last month,had trouble with a bill,0.5027,0.0108,2456,1211,2156.9
+"card debt, no fund",did,paid a bill late,0.4696,0.0153,1211,562,1064.1
+"card debt, no fund",did,negotiated a lower payment or more time,0.1545,0.0111,1211,187,1064.1
+"card debt, no fund",did,cut back on other expenses,0.5484,0.0153,1211,671,1064.1
+"card debt, no fund",did,increased income,0.1437,0.0108,1211,167,1064.1
+"card debt, no fund",did,used savings or a retirement account,0.2086,0.0125,1211,255,1064.1
+"card debt, no fund",did,"used a credit card, to pay off over time",0.4154,0.0151,1211,517,1064.1
+"card debt, no fund",did,borrowed or got money from friends or family,0.2155,0.0126,1211,254,1064.1
+"card debt, no fund",did,"took out another loan, such as a payday or personal loan",0.0838,0.0085,1211,96,1064.1
+"card debt, no fund",did,sold or pawned something,0.0978,0.0091,1211,119,1064.1
+"card debt, no fund",did,other,0.0482,0.0066,1211,64,1064.1
+"card debt, no fund",did,the card and not savings,0.3116,0.0142,1211,388,1064.1
+"card debt, no fund",did,savings and not the card,0.1048,0.0094,1211,126,1064.1
+"fund, no card debt",group,of all adults,0.358,0.0045,12932,4921,11305.6
+"fund, no card debt",$400,"card, paid in full at the next statement",0.6692,0.0071,4921,3300,4404.8
+"fund, no card debt",$400,"card, paid off over time",0.0177,0.002,4921,74,4404.8
+"fund, no card debt",$400,"money in the bank, or cash",0.4715,0.0075,4921,2324,4404.8
+"fund, no card debt",$400,bank loan or line of credit,0.0089,0.0014,4921,39,4404.8
+"fund, no card debt",$400,borrow from a friend or family member,0.0075,0.0013,4921,30,4404.8
+"fund, no card debt",$400,"payday loan, deposit advance or overdraft",0.0004,0.0003,4921,2,4404.8
+"fund, no card debt",$400,sell something,0.007,0.0013,4921,29,4404.8
+"fund, no card debt",$400,couldn't pay right now,0.0075,0.0013,4921,32,4404.8
+"fund, no card debt",largest from savings,"under $2,000",0.1389,0.0052,4921,662,4404.8
+"fund, no card debt",last month,had trouble with a bill,0.0493,0.0033,4921,231,4404.8
+"fund, no card debt",did,paid a bill late,0.1985,0.0285,231,35,196.5
+"fund, no card debt",did,negotiated a lower payment or more time,0.1162,0.0229,231,27,196.5
+"fund, no card debt",did,cut back on other expenses,0.5232,0.0356,231,123,196.5
+"fund, no card debt",did,increased income,0.1135,0.0226,231,25,196.5
+"fund, no card debt",did,used savings or a retirement account,0.3955,0.0349,231,98,196.5
+"fund, no card debt",did,"used a credit card, to pay off over time",0.1575,0.026,231,35,196.5
+"fund, no card debt",did,borrowed or got money from friends or family,0.0873,0.0201,231,17,196.5
+"fund, no card debt",did,"took out another loan, such as a payday or personal loan",0.0418,0.0143,231,7,196.5
+"fund, no card debt",did,sold or pawned something,0.0647,0.0175,231,15,196.5
+"fund, no card debt",did,other,0.1186,0.0231,231,27,196.5
+"fund, no card debt",did,the card and not savings,0.0947,0.0209,231,21,196.5
+"fund, no card debt",did,savings and not the card,0.3327,0.0336,231,84,196.5
+everyone,group,of all adults,1.0,0.0,12932,12932,11305.6
+everyone,$400,"card, paid in full at the next statement",0.384,0.0046,12932,5137,11305.6
+everyone,$400,"card, paid off over time",0.1531,0.0034,12932,1936,11305.6
+everyone,$400,"money in the bank, or cash",0.4317,0.0047,12932,5605,11305.6
+everyone,$400,bank loan or line of credit,0.0298,0.0016,12932,362,11305.6
+everyone,$400,borrow from a friend or family member,0.1018,0.0028,12932,1187,11305.6
+everyone,$400,"payday loan, deposit advance or overdraft",0.0234,0.0014,12932,272,11305.6
+everyone,$400,sell something,0.0695,0.0024,12932,824,11305.6
+everyone,$400,couldn't pay right now,0.1223,0.0031,12932,1529,11305.6
+everyone,largest from savings,"under $2,000",0.5034,0.0047,12932,6278,11305.6
+everyone,last month,had trouble with a bill,0.2781,0.0042,12932,3406,11305.6
+everyone,did,paid a bill late,0.4206,0.0091,3406,1404,2957.1
+everyone,did,negotiated a lower payment or more time,0.1627,0.0068,3406,552,2957.1
+everyone,did,cut back on other expenses,0.4796,0.0092,3406,1677,2957.1
+everyone,did,increased income,0.1229,0.006,3406,406,2957.1
+everyone,did,used savings or a retirement account,0.1834,0.0071,3406,668,2957.1
+everyone,did,"used a credit card, to pay off over time",0.2322,0.0078,3406,814,2957.1
+everyone,did,borrowed or got money from friends or family,0.217,0.0076,3406,721,2957.1
+everyone,did,"took out another loan, such as a payday or personal loan",0.0647,0.0045,3406,207,2957.1
+everyone,did,sold or pawned something,0.1177,0.0059,3406,395,2957.1
+everyone,did,other,0.1124,0.0058,3406,374,2957.1
+everyone,did,the card and not savings,0.1676,0.0069,3406,581,2957.1
+everyone,did,savings and not the card,0.1188,0.0059,3406,435,2957.1
