@@ -98,13 +98,26 @@ class SafetyTests(unittest.TestCase):
 
     def test_out_of_work_costs_no_more_than_the_income_lost(self):
         """With every cost on a card, what needs cash is only rent and loans while out of work."""
-        for setting in ({}, {"still": 0}, {"needs": 0.4}):
-            y = S.Years(years=300, card=dict.fromkeys(S.KINDS, 1.0), **setting)
-            still = setting.get("still", S.STILL_COMES_IN)
+        for work, most in ((S.WORK, S.WORK[1]), (None, 1 - S.STILL_COMES_IN), ((S.WORK[1], S.WORK[1]), S.WORK[1])):
+            y = S.Years(years=300, card=dict.fromkeys(S.KINDS, 1.0), work=work)
             for j, f in enumerate(y.families):
-                self.assertLessEqual(y.cash_costs[j].max(), (1 - still) * f["income"] + 1e-6)
+                self.assertLessEqual(y.cash_costs[j].max(), most * f["income"] + 1e-6)
+                self.assertLessEqual(y.cash_costs[j].max(), 12 * f["home_and_loans"] + 1e-6)
                 if f["income"] == 0:
                     self.assertEqual(y.cash_costs[j].max(), 0)
+
+    def test_out_of_work_by_hand(self):
+        """$60,000 a year: three months out of work cost 3 x 13% x $5,000, and a whole year 6 x 13% + 6 x 46%."""
+        month = 60000 / 12
+        gap = lambda weeks: (min(weeks, S.INSURED_WEEKS) * S.WORK[0] + max(0, weeks - S.INSURED_WEEKS) * S.WORK[1]) * 12 / 52 * month
+        self.assertAlmostEqual(gap(13), 3 * 0.13 * month)
+        self.assertAlmostEqual(gap(52), (6 * 0.13 + 6 * 0.46) * month)
+        y = S.Years(years=400, card=dict.fromkeys(S.KINDS, 1.0))
+        none = S.Years(years=400, card=dict.fromkeys(S.KINDS, 1.0), work=(0.0, 0.0))
+        extra = (y.cash_costs + y.card_costs) - (none.cash_costs + none.card_costs)
+        for j, f in enumerate(y.families):
+            self.assertLessEqual(extra[j].max(), gap(52) / month * f["income"] / 12 + 1e-6)
+        self.assertGreater(extra.max(), 0)
 
     def test_cards_are_lost_about_as_often_as_planned(self):
         """Nobody out of work would be 1 - 0.9737^4 of the years. Time out of work adds a little."""

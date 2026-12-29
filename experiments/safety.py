@@ -25,7 +25,9 @@ KINDS = ("car", "home", "medical", "phone", "legal", "care", "other")
 SIZES = {1: (100, 499), 2: (500, 999), 3: (1000, 1999), 4: (2000, 4999), 5: (5000, 20000), 9: (1000, 1999)}   # 9: doesn't know how much
 LOSE = 0.0263          # chance of losing the cards in a quarter
 OUT_OF_WORK = 4        # times as likely in a quarter out of work
-STILL_COMES_IN = 0.5   # of the family's income while someone is out of work
+WORK = (0.13, 0.46)    # of a month's income to find for each month out of work: while insured, and after
+INSURED_WEEKS = 26     # unemployment insurance lasts six months
+STILL_COMES_IN = 0.5   # of the family's income, in the rule as first written
 SAVINGS_RATE = 0.004
 PAYDAY = 520 / 375     # what the usual payday borrower pays in fees for each dollar borrowed
 ADVANCE = 0.05 + 0.30  # a cash advance on a card: the fee, and a year at the most common rate
@@ -54,8 +56,8 @@ def group(income):
 class Years:
     """The same made-up years for every plan, so plans can be compared."""
 
-    def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, still=STILL_COMES_IN, top=20000,
-                 savings=SAVINGS_RATE, needs=None):
+    def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, work=WORK, still=STILL_COMES_IN, top=20000,
+                 savings=SAVINGS_RATE):
         rng, self.years, self.savings = np.random.default_rng(seed), years, savings
         sizes = {**SIZES, 5: (5000, top)}
         self.families = [f for f in FAMILIES if f["cash"] > f["income"] / 12]
@@ -79,17 +81,20 @@ class Years:
             can = rng.random(drawn.shape) < chance
             weeks, w = workers[i]
             weeks = weeks[rng.choice(len(w), years, p=w / w.sum())]
-            months, coming = weeks * 12 / 52, still * f["income"] / 12
-            lost = f["income"] / 12 - coming   # a month out of work can't cost more than the income it takes away
-            if needs is None:                  # rent, loans and food that the income still coming in doesn't cover
+            months = weeks * 12 / 52
+            if work is None:   # as first written: rent, loans and food that the income still coming in doesn't cover
+                coming = still * f["income"] / 12
+                lost = f["income"] / 12 - coming   # a month out of work can't cost more than the income it takes away
                 bills = min(max(0.0, f["home_and_loans"] - coming), lost)
-                food = min(max(0.0, f["food"] - max(0.0, coming - f["home_and_loans"])), lost - bills)
-            else:                              # or this share of a month's income has to come out of savings
-                find = min(needs * f["income"] / 12, lost)
-                bills = min(find, f["home_and_loans"])
-                food = find - bills
-            self.cash_costs[j] = (cost * ~can).sum(1) + months * bills
-            self.card_costs[j] = (cost * can).sum(1) + months * food
+                in_cash = months * bills
+                on_card = months * min(max(0.0, f["food"] - max(0.0, coming - f["home_and_loans"])), lost - bills)
+            else:              # the gap between the income lost and the spending cut. Rent and loans need cash
+                insured = np.minimum(weeks, INSURED_WEEKS) * 12 / 52
+                gap = (insured * work[0] + (months - insured) * work[1]) * f["income"] / 12
+                in_cash = np.minimum(gap, months * f["home_and_loans"])
+                on_card = gap - in_cash
+            self.cash_costs[j] = (cost * ~can).sum(1) + in_cash
+            self.card_costs[j] = (cost * can).sum(1) + on_card
             quarters = np.ceil(weeks / 13)
             keeps = (1 - lose) ** (4 - quarters) * (1 - min(1, OUT_OF_WORK * lose)) ** quarters
             self.has_card[j] = rng.random(years) < keeps
@@ -283,9 +288,8 @@ SETTINGS = {"Only costs like the ones people did pay by card": dict(card=PAID),
             "Nothing can go on a card": dict(card=dict.fromkeys(KINDS, 0.0)),
             "Home repairs can always go on a card": dict(card={**CAN, "home": 1.0}),
             "Cards are lost twice as often": dict(lose=2 * LOSE),
-            "No income while out of work": dict(still=0),
-            "A month out of work takes 20% of a month's income": dict(needs=0.2),
-            "A month out of work takes 40% of a month's income": dict(needs=0.4),
+            "Nobody gets unemployment insurance": dict(work=(WORK[1], WORK[1])),
+            "Out of work as first written: only rent, loans and food beyond half of the income": dict(work=None),
             "Big costs go up to $50,000": dict(top=50000),
             "Savings earn 2%": dict(savings=0.02),
             "Savings earn 4%": dict(savings=0.04)}
@@ -293,7 +297,7 @@ ADVANCES = {"A working card also lends cash, up to all of its unused room": 1.0,
             "A working card also lends cash, up to 30% of its limit": 0.3}
 
 
-def example(y, keep=3000):
+def example(y, keep=5000):
     """A family near the middle by extra cash, with its own numbers."""
     i = int(np.argsort(y.extra)[len(y.extra) // 2])
     move = np.minimum(y.owed, np.maximum(0, y.extra - keep))
