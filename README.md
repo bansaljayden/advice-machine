@@ -491,23 +491,25 @@ These are people paid to take a survey online. All the amounts are what they say
 
 `experiments/safety.py` works out what the savings protect people from. Paying down a card frees up room on it. For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is for costs a card can't pay, and for losing the card. 386 real families who owe on a card and have more than a month's income in the bank go through made-up years of unexpected costs, time out of work and lost cards. The costs are the ones that adults reported to the Fed for 2025.
 
-- **Safety has a price.** Keeping $1,000 in the bank costs these families about $168 to $203 a year in interest. What it saves them depends on how much they already have:
+- **Safety has a price.** Keeping $1,000 in the bank costs these families about $171 to $203 a year in interest. What it saves them depends on how much they already have:
 
 | Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
 |---|---:|---:|---:|
-| $0 to $1,000 (91 families) | $168 | $283 | $0.59 |
-| $1,000 to $2,000 (85 families) | $181 | $198 | $0.91 |
-| $2,000 to $5,000 (46 families) | $186 | $130 | $1.43 |
-| $5,000 to $10,000 (30 families) | $203 | $80 | $2.53 |
+| $0 to $1,000 (91 families) | $171 | $351 | $0.49 |
+| $1,000 to $2,000 (85 families) | $182 | $254 | $0.72 |
+| $2,000 to $5,000 (46 families) | $186 | $170 | $1.09 |
+| $5,000 to $10,000 (30 families) | $203 | $114 | $1.78 |
 
-- **It turns on whether paying the card would use up the cash.** 251 of the families could clear the card and still have cash left. For 80% of them, that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by 1.4 points in the middle. For the 135 who'd have to use all of their extra cash it's 22%, and 14.6 points. ($1.39 is what the usual payday borrower pays in fees for each dollar borrowed.)
-- **About $1,000 to $3,000 is worth keeping.** On top of a month's income, the best single amount is $3,000 if being short costs what payday loans cost. If a working card can also lend cash, at a 5% fee and 30% interest, it's $1,000. Above $5,000, each dollar of trouble it saves costs $2.53 or more.
-- **What people say they need is never the best of the rules we tried.** At $1.39 it's too much, and it costs them $329 a year more than the best amount would. Keeping everything costs $384 a year even if being $1 short costs $10.
-- **Questions about the accounts hardly help.** One amount for everyone loses $22 a year at $1.39. The question that did best on one half of the families loses $16 on the other half. What matters is what being short would cost the person: the best amount to keep is $3,000 at $1.39 and $15,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
+- **It turns on whether paying the card would use up the cash.** 251 of the families could clear the card and still have cash left. For 71% of them, that cash costs more than $1.39 for each dollar of trouble it saves, and their chance of a short year goes up by 1.8 points in the middle. For the 135 who'd have to use all of their extra cash it's 10%, and 16.2 points. ($1.39 is what the usual payday borrower pays in fees for each dollar borrowed.)
+- **About $1,500 to $5,000 is worth keeping.** On top of a month's income, the best single amount is $5,000 if being short costs what payday loans cost. If a working card can also lend cash, at a 5% fee and 30% interest, it's $1,500. Above $5,000, each dollar of trouble it saves costs $1.78 or more.
+- **What people say they need is never the best of the rules we tried.** At $1.39 it's too much, and it costs them $273 a year more than the best amount would. Keeping everything costs $280 a year even if being $1 short costs $10.
+- **Questions about the accounts hardly help.** One amount for everyone loses $29 a year at $1.39. The question that did best on one half of the families loses $26 on the other half. What matters is what being short would cost the person: the best amount to keep is $5,000 at $1.39 and $20,000 at $10. So the question to ask is "What would you do if you came up $1,000 short?"
 
-Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 60% of the families, the price of the cash that would go on the card is above $1.39. It's 47% if only costs like the ones people did pay by card can go on one, and 73% if every home repair could.
+Which costs can go on a card comes from 99,981 payments in the Atlanta Fed's payment diary, 2022 to 2025. Of the payments of $500 or more to contractors, plumbers and electricians, 21% were made by card and 57% by check, and we put the chance that a home repair can go on a card at 37%. For medical bills it's 96%. For 50% of the families, the price of the cash that would go on the card is above $1.39. It's 44% if only costs like the ones people did pay by card can go on one, and 57% if every home repair could.
 
-A year is one year, being out of work costs most of these families nothing in the model, being short can cost more than money, and no real person has seen these numbers.
+What being out of work costs comes from a study of 182,000 households. Income fell by 19% while unemployment insurance was paid and spending by 6%, so we count 13% of a month's income for each of the first six months, and 46% after that.
+
+A year is one year, being short can cost more than money, and no real person has seen these numbers.
 
 ### Where the inputs come from
 
@@ -673,6 +675,7 @@ Real people's answers:
 - Unexpected costs: Federal Reserve, [Survey of Household Economics and Decisionmaking 2025](https://www.federalreserve.gov/consumerscommunities/shed.htm), public data. `evidence/shocks.csv` has how many adults reported each mix of costs.
 - How costs get paid: Federal Reserve Bank of Atlanta, [Survey and Diary of Consumer Payment Choice](https://www.atlantafed.org/banking-and-payments/consumer-payments/survey-and-diary-of-consumer-payment-choice), 2022 to 2025, public data. `evidence/can_go_on_card.csv` has the counts.
 - Losing a card: Fulford, [How important is variability in consumer credit limits?](https://www.bostonfed.org/publications/research-department-working-paper/2014/how-important-is-variability-in-consumer-credit-limits.aspx), Journal of Monetary Economics, 2015. Druedahl and Jorgensen, [Precautionary borrowing and the credit card debt puzzle](https://econometricsociety.org/publications/quantitative-economics/2018/07/01/Precautionary-borrowing-and-the-credit-card-debt-puzzle), Quantitative Economics, 2018, for the 2.63% a quarter and the four times when out of work.
+- Being out of work: Ganong and Noel, [Consumer Spending during Unemployment: Positive and Normative Implications](https://www.aeaweb.org/articles?id=10.1257/aer.20170537), American Economic Review, 2019.
 - Payday loans: Pew Charitable Trusts, [Payday Lending in America](https://www.pew.org/en/about/news-room/press-releases/2013/02/01/pew-survey-payday-loans-fail-to-work-as-advertised), 2012 and 2013.
 - Cash advances: CFPB, [Credit card cash advance fees spike after legalization of sports gambling](https://www.consumerfinance.gov/data-research/research-reports/data-spotlight-credit-card-cash-advance-fees-spike-after-legalization-of-sports-gambling/), 2024, for the 5% fee and the 30% rate.
 - Costs that need cash: Telyukova, Household Need for Liquidity and the Credit Card Debt Puzzle, Review of Economic Studies, 2013. That's where the idea comes from. How often each kind of cost can go on a card is counted from the payment diary.

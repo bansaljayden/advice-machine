@@ -55,7 +55,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 45% the other way round. Done (see the log).
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
 - [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
-- [x] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? About $1,000 to $3,000 on top of a month's income. Above $5,000 the cash costs more than the trouble it saves. For families who can clear the card and still have cash, keeping it usually costs too much. For families who'd use all of it, keeping it is usually right. Done (see the log).
+- [x] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? About $1,500 to $5,000 on top of a month's income. Above $5,000 the cash costs more than the trouble it saves. For families who can clear the card and still have cash, keeping it usually costs too much. For families who'd use all of it, keeping it is usually right. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2231,34 +2231,34 @@ A family comes up short if cash and card together don't cover the year.
 | | Could clear the card | Would use all of it | Everyone |
 |---|---:|---:|---:|
 | Families | 251 | 135 | 386 |
-| Price above $1.39 | 80% | 22% | 60% |
-| Chance of coming up short in a year | 8.3% | 24.6% | 14.0% |
-| ... after moving it | 12.1% | 38.9% | 21.4% |
-| Middle change | 1.4 points | 14.6 points | 3.1 points |
+| Price above $1.39 | 71% | 10% | 50% |
+| Chance of coming up short in a year | 10.3% | 30.2% | 17.2% |
+| ... after moving it | 15.0% | 47.1% | 26.1% |
+| Middle change | 1.8 points | 16.2 points | 3.6 points |
 
-So it's two different answers. Most families who can clear the card and still have cash are paying a lot for very little safety. Most families who'd have to use all of it are right to keep it. The 60% for everyone is 54% to 66% when the families are drawn again, so it's a rough number.
+So it's two different answers. Most families who can clear the card and still have cash are paying a lot for very little safety. Most families who'd have to use all of it are right to keep it. The 50% for everyone is 44% to 56% when the families are drawn again, so it's a rough number.
 
 **The price of safety.**
 
 | Extra cash | Interest a year for each $1,000 kept | Dollars short it saves them from | Price of $1 |
 |---|---:|---:|---:|
-| $0 to $1,000 (91 families) | $168 | $283 | $0.59 |
-| $1,000 to $2,000 (85 families) | $181 | $198 | $0.91 |
-| $2,000 to $5,000 (46 families) | $186 | $130 | $1.43 |
-| $5,000 to $10,000 (30 families) | $203 | $80 | $2.53 |
+| $0 to $1,000 (91 families) | $171 | $351 | $0.49 |
+| $1,000 to $2,000 (85 families) | $182 | $254 | $0.72 |
+| $2,000 to $5,000 (46 families) | $186 | $170 | $1.09 |
+| $5,000 to $10,000 (30 families) | $203 | $114 | $1.78 |
 
-Each row has the families who have at least that much and could put the whole slice on the card, so the rows aren't the same people. The first $1,000 is cheap: it costs $168 a year and saves them from $283 of being short. From $2,000 to $5,000 it's about what payday loans cost. The usual payday borrower pays $520 in fees a year on loans of $375, about $1.39 for each dollar borrowed. Above $5,000, each dollar of trouble it saves costs $2.53. Most ways of being short cost less than a payday loan, so this comparison is kind to keeping cash. On the other side, the price is a break-even for someone who doesn't mind risk. People pay more than the expected loss for insurance, so a careful person could want more.
+Each row has the families who have at least that much and could put the whole slice on the card, so the rows aren't the same people. The first $1,000 is cheap: it costs $171 a year and saves them from $351 of being short. Up to $5,000, a dollar of trouble costs less to avoid than payday loans cost. The usual payday borrower pays $520 in fees a year on loans of $375, about $1.39 for each dollar borrowed. Above $5,000, each dollar of trouble it saves costs $1.78. Most ways of being short cost less than a payday loan, so this comparison is kind to keeping cash. On the other side, the price is a break-even for someone who doesn't mind risk. People pay more than the expected loss for insurance, so a careful person could want more.
 
 **If the card can also lend cash.** The rules count a family as short when a cost needs cash and the cash is gone, even if its card still works and has room. But a card can lend cash. The usual fee is 5%, and the most common rate is 30% from the first day, so a dollar that's owed for a year costs 35 cents. If a working card covers a cash gap at that price:
 
 | Extra cash | Price of $1, no cash from the card | Up to all of its unused room | Up to 30% of its limit |
 |---|---:|---:|---:|
-| $0 to $1,000 | $0.59 | $1.23 | $0.99 |
-| $1,000 to $2,000 | $0.91 | $2.17 | $1.66 |
-| $2,000 to $5,000 | $1.43 | $3.58 | $2.73 |
-| $5,000 to $10,000 | $2.53 | $6.59 | $5.30 |
+| $0 to $1,000 | $0.49 | $0.89 | $0.73 |
+| $1,000 to $2,000 | $0.72 | $1.63 | $1.24 |
+| $2,000 to $5,000 | $1.09 | $2.68 | $2.01 |
+| $5,000 to $10,000 | $1.78 | $4.56 | $3.60 |
 
-Then 80% of the families have a price above $1.39 (75% if only 30% of the limit can be taken as cash, which is our guess), and the best single amount to keep is $1,000, not $3,000. Only the first $1,000 is worth keeping. Cash advances are real, so about $1,000 to $3,000 is the honest range.
+Then 75% of the families have a price above $1.39 (64% if only 30% of the limit can be taken as cash, which is our guess), and the best single amount to keep is $1,500, not $5,000 ($2,000 with the 30%). Cash advances are real, so about $1,500 to $5,000 is the honest range.
 
 **Which costs can go on a card.** This entry first ran with our own call: home repairs, care and other costs need cash. Then we measured it from four years of the Atlanta Fed's payment diary (the rule is in the entry after this one), and everything here uses the measured chances.
 
@@ -2274,65 +2274,68 @@ Then 80% of the families have a price above $1.39 (75% if only 30% of the limit 
 
 Most large payments to contractors are made by check, and few cash payers say the contractor takes cards. So home repairs mostly do need cash, but about a third can go on a card. The survey's type is "a major house or appliance repair", and appliances come from stores, so 37% is on the low side. The last column assumes that people who paid by check would have had a card accepted as often as the cash payers.
 
+**Being out of work.** The rules first said that half of the income is gone and only rent, loans and food have to come from somewhere. Under that, being out of work cost four families in five nothing, and 60% had a price above $1.39. Then we took the cost from Ganong and Noel's study of 182,000 households (the rule is three entries after this one): 13% of a month's income for each of the first six months, and 46% after. That's what everything here uses, and it's why the share is 50%. If nobody got unemployment insurance it would be 46%.
+
 **Other settings.**
 
 | If... | Price above $1.39 | Above $10 | Best single amount at $1.39 |
 |---|---:|---:|---:|
-| Only costs like the ones people did pay by card | 47% | 21% | $5,000 |
-| Home repairs, care and other costs always need cash | 58% | 26% | $4,000 |
-| Nothing can go on a card | 35% | 17% | $10,000 |
-| Home repairs can always go on a card | 73% | 29% | $1,500 |
-| Cards are lost twice as often | 54% | 24% | $4,000 |
-| No income while out of work | 44% | 19% | $5,000 |
-| A month out of work takes 20% of a month's income | 50% | 21% | $5,000 |
-| A month out of work takes 40% of a month's income | 45% | 17% | $5,000 |
-| Big costs go up to $50,000 | 57% | 14% | $3,000 |
-| Savings earn 2% | 54% | 24% | $4,000 |
-| Savings earn 4% | 51% | 24% | $4,000 |
+| Only costs like the ones people did pay by card | 44% | 17% | $7,500 |
+| Home repairs, care and other costs always need cash | 49% | 19% | $5,000 |
+| Nothing can go on a card | 32% | 14% | $15,000 |
+| Home repairs can always go on a card | 57% | 22% | $3,000 |
+| Cards are lost twice as often | 48% | 17% | $5,000 |
+| Nobody gets unemployment insurance | 46% | 17% | $5,000 |
+| Out of work as first written: only rent, loans and food beyond half of the income | 60% | 26% | $3,000 |
+| Big costs go up to $50,000 | 49% | 13% | $5,000 |
+| Savings earn 2% | 48% | 19% | $5,000 |
+| Savings earn 4% | 45% | 17% | $7,500 |
 
 **How much to keep.**
 
 | What it costs a year, against the best amount for each family | Being $1 short costs $1.39 | $5 | $10 |
 |---|---:|---:|---:|
-| Keep all of it | $647 | $448 | $384 |
-| Keep what they say they need | $329 | $225 | $294 |
-| Keep three months of income | $349 | $175 | $145 |
-| Keep one month of income | $118 | $110 | $311 |
-| Keep $5,000 | $31 | $198 | $641 |
-| Keep $2,000 | $27 | $508 | $1,385 |
-| Keep $1,000 | $54 | $729 | $1,875 |
-| Keep nothing extra | $122 | $1,106 | $2,679 |
+| Keep all of it | $563 | $348 | $280 |
+| Keep what they say they need | $273 | $226 | $392 |
+| Keep three months of income | $273 | $103 | $98 |
+| Keep one month of income | $82 | $182 | $550 |
+| Keep $5,000 | $28 | $386 | $1,112 |
+| Keep $2,000 | $63 | $833 | $2,129 |
+| Keep $1,000 | $110 | $1,129 | $2,770 |
+| Keep nothing extra | $208 | $1,616 | $3,794 |
 
-What people say they need is never the best of these rules. At $1.39 it's too much, and it costs them $329 a year more than the best amount would. At $10 it costs $294, and three months of income does better. Keeping everything costs $384 a year even if being $1 short costs $10. The best single amount for everyone is $3,000 at $1.39, $15,000 at $5 and $15,000 at $10, on top of a month's income.
+What people say they need is never the best of these rules. At $1.39 it's too much, and it costs them $273 a year more than the best amount would. At $10 it costs $392, and three months of income does better. Keeping everything costs $280 a year even if being $1 short costs $10. The best single amount for everyone is $5,000 at $1.39, $15,000 at $5 and $20,000 at $10, on top of a month's income.
 
 **Which question helps.** The amount to keep for each answer is learned from half of the families and used on the other half, 40 times over. The numbers are what's lost on the other half.
 
 | The adviser knows the answer to | $1.39 | $5 | $10 |
 |---|---:|---:|---:|
-| Do you own your home? | $15 | $20 | $25 |
-| What's your card's rate? | $15 | $19 | $12 |
-| How much room is left on the card? | $19 | $26 | $26 |
-| One amount for everyone | $22 | $25 | $24 |
-| What do you make in a year? | $22 | $23 | $20 |
-| How much do you owe? | $23 | $28 | $27 |
-| What are your rent and loan payments? | $24 | $28 | $28 |
-| How much do you want to keep? | $24 | $24 | $26 |
-| The question that did best on the learning half | $16 | $21 | $15 |
-| The pair that did best on the learning half | $12 | $25 | $17 |
+| Do you own your home? | $24 | $33 | $46 |
+| What's your card's rate? | $25 | $26 | $36 |
+| How much room is left on the card? | $26 | $33 | $22 |
+| One amount for everyone | $29 | $32 | $46 |
+| What do you make in a year? | $30 | $19 | $34 |
+| How much do you owe? | $31 | $34 | $45 |
+| How much do you want to keep? | $31 | $31 | $42 |
+| What are your rent and loan payments? | $32 | $25 | $45 |
+| The question that did best on the learning half | $26 | $26 | $37 |
+| The pair that did best on the learning half | $18 | $25 | $35 |
 
-None of them helps much. At $1.39, one amount for everyone loses $22 a year. The question that did best on the learning half loses $16, and the best pair $12. This tries one amount for each answer, so it shows that this use of the answers doesn't help, not that the answers hold nothing.
+None of them helps much. At $1.39, one amount for everyone loses $29 a year. The question that did best on the learning half loses $26, and the best pair $18. This tries one amount for each answer, so it shows that this use of the answers doesn't help, not that the answers hold nothing.
 
-What matters far more is what being short costs the person, because the best amount goes from $3,000 to $15,000 with it. We added one count after seeing this. Suppose a third of the people are at each price, which is made up. Then one amount for everyone loses $74 a year, the account question that did best on the learning half loses $74, and one amount for each price loses $24. So knowing what being short would cost someone is worth about $50 a year, and the questions about their accounts are worth nothing.
+What matters far more is what being short costs the person, because the best amount goes from $5,000 to $20,000 with it. We added one count after seeing this. Suppose a third of the people are at each price, which is made up. Then one amount for everyone loses $93 a year, the account question that did best on the learning half loses $86, and one amount for each price loses $36. So knowing what being short would cost someone is worth about $57 a year, and the questions about their accounts are worth $6.
 
 **Predictions.** These were made for the rules as first written, so they're scored that way. 1 was right (3.6 points in the middle, though the average is 8.7 and the two kinds of families are far apart). 2 was wrong: 58%, not 60%, which is inside the range from drawing the families again. 3 was wrong: 26%. 4 was right: by $272. 5 was wrong: "Do you own your home?" came first at $1.39, and no question helps much. It also named being out of work in the past year, which we never tried as a question. 6 was right: 50%.
 
-**What we expected from the payment records.** 1 was right: 37%. 2 was right: 60%. 3 was right: $3,000.
+**What we expected from the payment records.** These are scored with being out of work as it was then. 1 was right: 37%. 2 was right: 60%. 3 was right: $3,000.
 
-**What the review changed.** The entry after next lists it. One family with no income had made up most of the $5 and $10 columns, and "one amount for everyone" had lost $71 and $142 there. The share with a price above $1.39 went from 59% to 60%. The cash advance rows and the two kinds of families are new.
+**What we expected from the study of people out of work.** 1 was wrong, by a hair: 49.98%, not 50% or more. 2 was right: $5,000.
 
-**What it changes.** The adviser can show a person what their cushion costs and what it buys them. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and you save about $476 a year. The chance that a bad year leaves you short goes from 9% to 12%." It should also ask first if paying the card would use up all of their extra cash, because that's where the answer turns. And the question that's worth asking isn't about the accounts. It's "What would you do if you came up $1,000 short?" Only the person can answer that, which is the mistake-or-choice question again.
+**What the review changed.** The entry after next lists it. One family with no income had made up most of the $5 and $10 columns, and "one amount for everyone" had lost $71 and $142 there. The cash advance rows and the two kinds of families are new. The share with a price above $1.39 was 59% before the review, 60% after its fixes, and 50% once being out of work was measured.
 
-**What it can't show.** A year is one year, and a bad stretch can last longer. Costs that people can't name aren't in the survey. Being out of work costs four families in five nothing under the rules, so this hardly tests losing a job, which is what emergency savings are usually for. The card is lost in 12% of the years, and a lost card counts as gone for the whole year. That comes from Fulford's study, where about three quarters of closed accounts were closed by the person, so it's on the high side. Being short can cost more than money. The payment diary shows how people did pay, and nobody asked the ones who paid by check whether a card would have been taken. No real person has seen these numbers.
+**What it changes.** The adviser can show a person what their cushion costs and what it buys them. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and you save about $475 a year. The chance that a bad year leaves you short goes from 12% to 16%." It should also ask first if paying the card would use up all of their extra cash, because that's where the answer turns. And the question that's worth asking isn't about the accounts. It's "What would you do if you came up $1,000 short?" Only the person can answer that, which is the mistake-or-choice question again.
+
+**What it can't show.** A year is one year, and a bad stretch can last longer. Costs that people can't name aren't in the survey. The study of people out of work has only people who got unemployment insurance, and how much of that gap needs cash is our call. The card is lost in 12% of the years, and a lost card counts as gone for the whole year. That comes from Fulford's study, where about three quarters of closed accounts were closed by the person, so it's on the high side. Being short can cost more than money. The payment diary shows how people did pay, and nobody asked the ones who paid by check whether a card would have been taken. No real person has seen these numbers.
 
 ### 2026-12-29. A change to zz, written before it ran again: which costs can go on a card
 
