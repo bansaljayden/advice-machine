@@ -55,6 +55,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ww. In the same survey everyone was asked what they'd tell someone else with savings and card debt. Do people who keep both tell others not to? Only if there's enough: 77% would tell someone with $4,000 saved who owes $2,000 to use the savings, and 45% the other way round. Done (see the log).
 - [x] xx. The adviser finds the likely mistake but never checks whether the person agrees that it's one. What does it gain if that's built in (`correct.py`)? It helps a little: $74 becomes $70 if a quarter have a reason. Nearly all of that goes to the people with a reason. Done (see the log).
 - [x] yy. One level above "mistake or choice". What's the question above it, and what does it change for the 106 real people? Should the adviser correct mistakes, or get people the safety they want at the lowest cost? 60 of 106 could pay less and keep all their savings, if they'd be approved for a lower rate. Done (see the log).
+- [ ] zz. How much cash does someone who owes on a card really need to keep, and what does keeping more cost them? (`experiments/safety.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2190,3 +2191,33 @@ All of it depends on being approved, and the survey can't tell us that. Some of 
 **Predictions.** 1 was right (57%). 2 was right (61%). 3 was right (88%).
 
 **What it changes.** The adviser doesn't have to settle whether it's a mistake before it can help. If someone wants to keep the money, `correct.py` already offers the lower rate next.
+
+### 2026-12-29. Rules for zz, written before any of it ran
+
+**Why.** yy ended on a question: should the adviser correct mistakes, or get people the safety they want at the lowest cost? So far "safety" is whatever number the person says. This works out what the cash protects them from. Paying down a card also frees up room on it. For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is really for two things: costs a card can't pay, and losing the card.
+
+**The families.** The 1,073 families from the Fed's 2025 survey who owe on a card and pay interest. A month's income stays in the bank for ordinary bills. Everything above that is the cash in question, and only the families who have some count.
+
+**A year of bad luck.** Each family gets thousands of made-up years, built from what people reported:
+
+- Large unexpected costs come from a random adult in the Fed's 2025 household survey with about the same income, the same kind of home (owned or not), and who also carries a balance. They come with their sizes, and one person can have several in a year. The survey gives sizes in brackets. Inside a bracket, any size is as likely on a log scale. The top one is $5,000 or more, and we stop at $20,000.
+- Time out of work comes from a random one of the 1,073 families with about the same income. In those weeks half of the income is gone, and rent, loans and food have to come from somewhere.
+- The card can be taken away. In any quarter 2.63% of people lose access to their cards (Fulford). When someone's out of work it's four times as likely, as in Druedahl and Jorgensen. Once it's gone, it's gone for the year.
+- Home repairs, care, "other" costs, rent and loans have to be paid in cash. Car repairs, medical bills, phones, legal costs and food can go on a card.
+
+A family comes up short if cash and card together don't cover the year.
+
+**The price of safety.** If a family uses its extra cash on the card, it saves interest and expects to be short by a few more dollars. Dividing one by the other gives a price: how many dollars being $1 short would have to cost them before keeping the cash is worth it. A payday loan is a real price for being short: the usual borrower pays $520 in fees on $375, or about $1.40 for each dollar. If the price is far above what being short really costs, keeping the cash is hard to defend. If it's below, keeping it is right.
+
+**How much to keep.** Rules that a person could follow (keep it all, keep what they say they need, a fixed amount, one or three months of income) are scored by the interest they give up plus the cost of being short, at $1.40, $5 and $10 per dollar.
+
+**Predictions.**
+
+1. If the median family uses all of its extra cash on the card, the chance of coming up short in a year goes up by less than 5 points.
+2. For at least 60% of the families, the price is above $1.40.
+3. For at least 30%, it's above $10.
+4. At $1.40, keeping a fixed $2,000 beats keeping what they say they need, by at least $50 a year for the average family.
+5. The most useful single question for picking how much to keep is how much room is left on the card, ahead of owning a home, income, or being out of work in the past year.
+6. If cards are taken away twice as often, 2 is still true for at least half.
+
+**What it can't show.** Costs that people put off or can't name aren't in the survey. A year is one year. Being short can cost more than money, and the price only says how much more it would have to be.
