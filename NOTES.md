@@ -83,6 +83,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? The numbers fit the risks better than we'd guessed: with its own number in the bank the typical family would still run out in 5 to 10 years out of 100. So the adviser takes the number as it is, shows what paying does to the chance of running out and what it saves, and asks. Three of the seven predictions held. Done (see the log).
 - [x] bbbb. A fourth outside check, of uuu, www, xxx, yyy and the rules for ttt and vvv. Every main number came out the same. The yes or no about bills was coded wrong, 63% is 44% once this month's bills are set aside, their own numbers don't back up the model, and what the bills are is worth about half of what the price is. Done (see the log).
 - [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, so the adviser asks that first and shows what its advice does afterwards. Four of the seven predictions held. Done (see the log).
+- [ ] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? (`experiments/number_or_price.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4265,3 +4266,29 @@ The rules went up at 5:11 AM and the script first ran at 5:25. Four of the seven
 - Weighing a small chance for more than its size doesn't have to be a mistake. We count what a family loses at its own price for a dollar short, and it may really mind the chance that much.
 
 *Checked a second way.* Going through every family and price one by one in plain Python gives the same $2.01, $0.61, $0.35 and $3.11 for the first kind and $11.88, $3.35, $1.03 and $11.99 for the second (no question, the yes or no, five amounts, and five with the curve for losses). With three other sets of made-up years the seven predictions come out the same.
+
+### 2026-12-30. Rules for cccc, written before it ran
+
+*The question.* We have two ways to tell if a family that keeps savings next to card debt is making a mistake. One is its own number: once this month's bills are set aside and the card is paid, does it still have what it says it needs for emergencies? The other is the price: does paying beat keeping even when a dollar short costs $1.13 on top of the dollar, the studies' highest main figure? How often do the two agree? And where they don't, does what the family is saving for explain it?
+
+A survey of older savers ran into the same kind of gap, between what a model works out from people's answers and what they say when asked directly. Its authors used the gap to look for what the model leaves out ("Long Term Care Insurance, Annuities, and the Under-Insurance Puzzle", a draft of 2015), and found that people who had given money to their family had the bigger gaps. This does the same with what the Fed's survey asks.
+
+*What we know already.* Of the ones who could clear the card 44% say pay by their number and 89% by the price (yyy, bbbb), so the two have to disagree for at least 45% of them. Of all the families whose spare savings could cut their card debt, 40% are saving for a big expense, against 30% of others with the same income and age who owe on a card. We haven't looked at that for these 386.
+
+*What it counts* (`experiments/number_or_price.py`), by survey weight, with each family's own spending for the bills and our sizes for surprise bills:
+
+1. For both kinds of family, how many are in each of four groups: both say pay, only the price does, only the number does, and neither does. Paying means moving all that can go, so for the ones who could clear the card it's the whole card.
+2. In each group, how many say yes to "Are you saving for these expenses now?", after the survey asks about major expenses they expect in the next five to ten years.
+3. How much of the interest they could save without going under their number, if they can pay a part.
+4. What it loses at the studies' prices to go by the number alone, against no question.
+5. The groups again with the bigger bills from the second survey, and with the families drawn again 2,000 times.
+
+*Predictions.*
+
+1. Where both say pay, fewer than half of the ones who could clear the card are saving for a big expense.
+2. So at least 25% of all who could clear the card have told the survey nothing that explains keeping the money, and at least 15% at the low end when the families are drawn again.
+3. What they're saving for doesn't explain the gap: saving for a big expense is less than 10 points more common, or less common, where only the price says pay than where both do.
+4. Without going under their number the ones who could clear the card could save less than 60% of the interest that clearing it saves, and the others less than 10% of what moving all that can go saves.
+5. Going by the number alone loses the ones who could clear the card more than $100 a year at the studies' prices.
+
+*How we'll read it.* If both say pay and the family isn't saving for anything big, we'll call keeping the money a mistake by its own words, and the adviser can say so flatly. If saving for something big is at least 10 points more common where the two disagree, it explains some of the gap, and the adviser should ask what the money is for before it asks about a trade. If it isn't, the trade comes first there. The survey asks about the next five to ten years and not when the expense comes, so being on that list isn't proof of a good reason.
