@@ -229,6 +229,10 @@ class ThePredictions(unittest.TestCase):
                       f"{max(first):.0%} at each of the nine prices. For the ones who'd use all of their extra cash it's the best for more than half at {sum(x > 0.5 for x in second)} of the nine, "
                       f"and for {loan[0]:.0%} at the price of another loan, where {loan[1]:.0%} do best to move part and {loan[2]:.0%} to keep it all.", words)
         self.assertEqual([k for k in P.ANSWERS if at_price[k][1][0] <= 0.5], ["h"])
+        draws = P.other_draws()
+        self.assertEqual((len(draws), {n for _, n in draws}), (5, {sum(x > 0.5 for x in second)}))
+        self.assertIn(f"In five other draws of the made-up years the {min(first):.0%} is {min(low for low, _ in draws):.0%} to {max(low for low, _ in draws):.0%}, "
+                      f"and it's {sum(x > 0.5 for x in second)} of the nine each time.", words)
         top = {k: best(P.flat(p[k][3])) for k in P.ANSWERS}
         first = [top[k][0][0] for k in P.ANSWERS]
         self.assertIn(f"With the highest of the nine replies in place of the assistants' price, moving it all is still the best for {min(first):.0%} to {max(first):.0%} of the first kind. "

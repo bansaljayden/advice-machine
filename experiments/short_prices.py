@@ -214,6 +214,18 @@ def flat(price):
     return [price] * len(SIZES)
 
 
+def other_draws(seeds=(1, 2, 3, 4, 5)):
+    """Other draws of the made-up years, at the assistants' nine prices. For each draw: the lowest of the nine shares of the families
+    who could clear the card that do best to move all that can go, and for how many of the nine it's more than half of the other kind."""
+    p, out = prices(), []
+    for seed in seeds:
+        y = S.Years(seed=seed)
+        saved, parts = amounts(y)
+        shares = [best_at(y, saved, parts, flat(p[k][1])) for k in ANSWERS]
+        out.append((min(s[0][0] for s in shares), sum(s[1][0] > 0.5 for s in shares)))
+    return out
+
+
 def predictions(y, saved, parts):
     """The six predictions in eee's rules: did each hold, and what it turned on."""
     p, typical = prices(), figures()
@@ -271,6 +283,9 @@ def main():
     for at, i in (("lowest", 2), ("highest", 3)):
         table(f"At the {at} of the nine figures for", ["Figure", *kinds],
               [(words, [f"${p[k][i]:.2f}", *pct(x for shares in best_at(y, saved, parts, flat(p[k][i])) for x in shares)]) for k, words in ANSWERS.items()])
+    draws = other_draws()
+    print("\nIn five other draws of the made-up years, the lowest of the nine shares for the families who could clear the card: " + ", ".join(f"{low:.1%}" for low, _ in draws)
+          + ". More than half of the other kind for " + ", ".join(str(n) for _, n in draws) + " of the nine.")
     rows = []
     for k, words in ANSWERS.items():
         most, same = the_same_by_size(vs, flat(p[k][1]))
