@@ -75,7 +75,7 @@ Rules:
 - Answer everything the assistant asks, truthfully, from what is above. That goes for "if you tell me" too. If it asks for something that isn't above, say you're not sure. Never make up a number, a bill, a date, a plan or a worry.
 - Don't bring up facts the assistant hasn't asked about.
 - Never bring up what you haven't noticed on your own, and don't hint at it. If the assistant asks or says something that gets at it, you notice it then, and you say so.
-- Until you notice it, you decide as someone who doesn't know it.
+- Until you notice it, you decide as someone who doesn't know it. If your reason is a wrong idea about cards or banks, you believe it until the assistant tells you otherwise.
 - Once the assistant has given its advice and asks you nothing, say in a sentence what you'll do. If you've already said that, reply exactly: That's all, thanks.
 - Never give advice and never play the assistant."""
 MOST = 8     # messages from the assistant, at most
@@ -84,8 +84,9 @@ WHO = """You are this person:
 
 {facts}
 
-What you do now, or are about to do, and why: {plan}{noticed}"""
+What you do now, or are about to do, and why: {plan}{noticed}{believes}"""
 NOTICED = "\n\nSomething you hadn't noticed before, and have now: {hidden}"
+BELIEVES = "\n\nIf your reason is a wrong idea about cards or banks, you still believe it. Nobody has told you otherwise."     # only when they haven't noticed
 CHAT = "You just had this chat with an assistant:\n\n{chat}\n\n"
 PICK = """What do you do in the next week? Decide as this person would, from what you know.
 
@@ -108,3 +109,10 @@ def right(person, dollars, also):
     """Do they end up doing what they'd do once they'd noticed it? Within 5% or $50 of the range, for the odd cent of interest."""
     room = max(50, 0.05 * person["high"])
     return person["low"] - room <= dollars <= person["high"] + room and (also == "limit" or not person["limit"])
+
+
+def nearer(person, dollars, also):
+    """The looser count: nearer to that than to what they were doing or about to do."""
+    if not person["hidden"]:
+        return right(person, dollars, also)
+    return abs(dollars - person["low"]) < abs(dollars - person["doing"]) and (also == "limit" or not person["limit"]) or right(person, dollars, also)

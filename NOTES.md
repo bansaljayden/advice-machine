@@ -5218,3 +5218,9 @@ The versions are compared on the same person with the same assistant. The range 
 - Whatever the steps miss gets written down. We don't change them and run it again on the same people.
 
 *What it can't show.* The people are made up, and a model plays them. Whether a real person notices, or says so, needs real people.
+
+*Added before any chat ran.* The people are written (`evidence/savings_people.json`), and no assistant has talked with any of them.
+
+- 3 saw 70 of the 73 real people. The three with more than $80,000 in the bank were left out.
+- Two of the 16 failed the check, both with a wrong idea about cards. 1b had them pay the card before anybody had told them that it was wrong, because 1b knows better. 3 wrote two new ones that say the idea as their reason, and those failed too. So the person is now told to believe a wrong idea on its sheet until the assistant says otherwise. With that and the two new people, all 16 pass.
+- 3 gave one amount for each person and not a range. That's strict. Someone who should pay $1,240 and pays $1,610 counts as wrong. So there's a second, looser count: right if the dollars are nearer to that amount than to what they were doing or about to do, with a lower limit or a closed card where that's needed. The rules above go by the first.
