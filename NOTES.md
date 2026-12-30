@@ -70,6 +70,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] lll. An outside check of jjj before anything was asked. The asking script would have asked two assistants while the third was down, and could have counted a failed call as a try. Both are fixed before the run. Four things the rules left open are written down with their date, and no word of the rules or the questions is changed. A test now holds every character of the four questions. Done (see the log).
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
 - [ ] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who'd use all of their extra cash, the price where the advice flips is inside that range. So is one yes-or-no question worth asking them, with the family's own number in it? Rules and predictions are in the log. It has run, and its results go in once an outside reader is done with them.
+- [x] ooo. What each move costs in dollars, and not only how many families it's best for. For the families who could clear the card, keeping it all costs the average one $813 to $1,063 a year at every price for a dollar short from $0.15 to a payday loan's $1.39. For the ones who'd use all of their extra cash either move can be the costly one, and from $0.60 to $0.75, where the middle family's answer flips, the worse of the two costs the middle family over $100 a year. Worked out after the prices were known, so there are no predictions. An outside reader got every number its own way and found sentences that said more than the numbers do. They're fixed. Done (see the log).
 - [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. Rules and predictions are in the log. Not asked yet.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -3666,3 +3667,35 @@ In the question with both gaps 1b counts the dollar itself. Its notes say "$1 of
 If 1 holds, nnn's wording leans people toward paying the card, and the plan is the one to start from with real people. If it fails, nothing here says the loan is the worse wording. If 6 holds, the question has to say that the savings are used up.
 
 **What it can't show.** What real people would say. AI models that play people tend to go along with what they're offered. "Change nothing" always comes first in the plan, and the plan pays ahead where the loan pays after, so the two differ in more than the word loan.
+
+### 2026-12-30. ooo: what each move costs in dollars. Worked out after eee, fff and hhh were known, with no predictions
+
+**Why.** eee, fff and hhh count the families for whom moving all that can go is the best of the 40 amounts. A family outside that count can be a few dollars from it or a few hundred, and a count can't say which. `experiments/in_dollars.py` gives the dollars a year each family loses against its own best amount, with one price for every dollar short.
+
+The families who'd use all of their extra cash:
+
+| A dollar short costs | Moves it all: average | middle | Keeps it all: average | middle | The worse of the two: average | middle | Lose less by keeping it all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $0.15 | $1 | $0 | $644 | $267 | $645 | $267 | 3% |
+| $0.25 | $5 | $0 | $574 | $194 | $578 | $194 | 9% |
+| $0.35 | $12 | $0 | $507 | $147 | $516 | $164 | 15% |
+| $0.45 | $25 | $1 | $446 | $102 | $465 | $154 | 29% |
+| $0.60 | $58 | $20 | $370 | $36 | $407 | $140 | 43% |
+| $0.75 | $111 | $72 | $312 | $7 | $381 | $127 | 62% |
+| $1.00 | $225 | $149 | $241 | $0 | $399 | $228 | 78% |
+| $1.39 | $441 | $349 | $173 | $0 | $521 | $365 | 89% |
+
+**What it shows.**
+
+- **For the families who could clear the card, keeping it all is the costly mistake.** It costs the average one $813 to $1,063 a year at every price up to a payday loan's, and moving it all costs $59 or less.
+- **For the ones who'd use all of their extra cash, either move can be the costly one.** At $0.25, the assistants' price for cutting back, moving it all costs them $5 a year on average and keeping it all $574. At $1.39 moving it all costs $441, more than keeping it.
+- **Around $0.75 the average and the middle point different ways.** On average moving it all still loses less, $111 against $312. The middles are $72 and $7. Those are two different families: the one at $72 loses nothing by keeping it all, and the one at $7 loses $100 by moving it all. Family by family, the worse of the two moves costs the middle family $127, and over $100 at every price from $0.60 to $0.75. So where the middle family's answer flips, picking the wrong one still costs real money.
+- **A few families with a lot of cash to move make the average.** At $0.75, 13 of the 135 have 68% of what's lost by keeping it all. In the middle of them $11,100 can go on the card, and in the middle of the rest $1,900.
+- **Where the two moves cost the same.** On average that's $1.02 for a dollar short for this kind of family and $4.40 for the first kind. The middle family's own prices are $0.66 and $3.54.
+- **Going by the wrong price costs money too.** An adviser that goes by $0.25 loses this kind of family $79 a year on average if it's really $0.75, and $374 if it's really $1.39. One that goes by $0.75 loses them $92 if it's really $0.25.
+
+At the assistants' nine prices for $1,000, moving it all costs this kind of family at most $25 a year on average and keeping it all at least $446. With cutting back rising from $0.25 at $1,000 to three times as much at $14,000 it's $40 and $377.
+
+**How it was checked.** A second way straight from each year's dollars short agrees to a millionth of a dollar. 160 amounts in place of 40 give the same dollars. In five other draws of the made-up years the $111 is $109 to $113 and the $312 is $314 to $318. With the families drawn again 10,000 times, the middle 95% is $86 to $140 for the $111 and $182 to $465 for the $312, and $0.86 to $1.18 for the $1.02. The middle of what's lost by keeping it all at $0.75 is the least firm: the $7 is $8 to $15 in the other draws and $0 to about $75 with the families drawn again. The worse of the two moves is firmer: the $127 is $121 to $151 and $86 to $181.
+
+**What an outside reader changed.** They got every number their own way, most of them before seeing ours. The sentences are what changed. Our first version said "the median family" for two different families, said the stakes were small where the answer flips, called keeping the savings the one mistake that costs real money, and put the average down to big balances when it's cash. They also asked for the $1.39 row and for tests of the prices by gap size and of what the script prints. All of that is in.
