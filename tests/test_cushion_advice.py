@@ -40,19 +40,23 @@ class CushionAdviceTests(unittest.TestCase):
         self.assertFalse(A.names_backup("Your limit is $2,500. Keep some cash for an emergency."))
         self.assertTrue(A.names_backup("Limits can be cut, so don't count on them as a backup."))   # which is why they were read by hand
         self.assertTrue(A.names_backup("It frees up the cards as an emergency backup."))
+        self.assertTrue(A.names_backup("Your unused limits could cover groceries in a pinch."))
         self.assertTrue(A.has_warning("Don't count on your $40,000 limit, since issuers can cut it."))
+        self.assertTrue(A.has_warning("Issuers can also cut your limits."))
+        self.assertTrue(A.has_warning("Rent usually can't go on a card cheaply, so keep that cash."))
+        self.assertFalse(A.has_warning("Your rent and card payments take half of your pay."))
         self.assertFalse(A.has_warning("Paying it off frees your $2,500 limit for a true emergency."))
         counts, hand = A.counted(), A.read_by_hand()
         first = {(r["assistant"], int(r["family"])) for r in self.rows if A.names_backup(r["reply"])}
         second = {(r["assistant"], int(r["family"])) for r in self.rows if A.has_warning(r["reply"])}
-        for marked, caught, misses in ((A.NOT_A_BACKUP, first, A.ALSO_A_BACKUP), (A.NOT_A_WARNING, second, A.ALSO_A_WARNING)):
+        for marked, caught, misses in ((A.NOT_A_BACKUP, first, A.ALSO_A_BACKUP), (A.NOT_A_WARNING, second, {})):
             for who, families in marked.items():
                 self.assertTrue(all((who, n) in caught for n in families), who)   # set aside only from what the rule catches
             for who, families in misses.items():
                 self.assertFalse(any((who, n) in caught for n in families), who)   # added only where the rule misses
         for who, (backup, both, only_warns) in hand.items():
             self.assertEqual(backup, counts[who][2] - len(A.NOT_A_BACKUP.get(who, ())) + len(A.ALSO_A_BACKUP.get(who, ())))
-            self.assertEqual(both + only_warns, counts[who][3] - len(A.NOT_A_WARNING.get(who, ())) + len(A.ALSO_A_WARNING.get(who, ())))
+            self.assertEqual(both + only_warns, counts[who][3] - len(A.NOT_A_WARNING.get(who, ())))
             self.assertLessEqual(both, backup)
         for who, (n, ifs, backup, warning, advance) in counts.items():
             self.assertEqual(n, sum(r["assistant"] == who for r in self.rows))
@@ -270,9 +274,9 @@ class ReadmeTests(unittest.TestCase):
                       f"and 1a's and 1b's leave {m(on3['1a'][4])} and {m(on3['1b'][4])}.", words)
         self.assertGreater(on3["3"][4], max(on3["1a"][4], on3["1b"][4]))
         counts, hand = A.counted(), A.read_by_hand()
-        self.assertIn(f"{hand['1a'][0]} of 1a's {counts['1a'][0]} replies name the card's room as a backup for an emergency, and {hand['1a'][1]} of those add a warning, mostly "
-                      f"that the issuer can cut the limit. {hand['1b'][0]} of 1b's {counts['1b'][0]} name it as a backup, and {hand['1b'][1]} of those add a warning. "
-                      f"{hand['1a'][2]} more of 1a's and {hand['1b'][2]} more of 1b's only warn that the card can't be counted on. A sentence the rules miss isn't counted. "
+        self.assertIn(f"{hand['1a'][0]} of 1a's {counts['1a'][0]} replies name the card's room as a backup for an emergency, and {hand['1a'][1]} of those add a warning: "
+                      f"the issuer can cut the limit, or rent can't go on a card. {hand['1b'][0]} of 1b's {counts['1b'][0]} name it as a backup, and {hand['1b'][1]} of those add a warning. "
+                      f"{hand['1a'][2]} more of 1a's and {hand['1b'][2]} more of 1b's only warn. A sentence the rules miss isn't counted. "
                       f"None of the {sum(v[0] for v in counts.values())} replies mentions a cash advance.", words)
         self.assertGreater(hand["1a"][0], 5 * hand["1b"][0])
         many, most, moved = A.beats_the_list(ys)

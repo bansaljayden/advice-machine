@@ -37,23 +37,26 @@ COSTLY = (5, 10)   # dollars for each dollar short, when being short costs more 
 
 # How the replies are counted. Two word rules pick the sentences to read, and the reading is by hand.
 # The first: one sentence has a word for the card or its room and a word for an emergency.
-# The second: one sentence has a word for the card or its issuer and a warning word.
+# The second: one sentence has a word for the card or its issuer and a warning word,
+# or a word for rent, a word for the card and a word for "can't".
 ROOM = re.compile(r"\b(limits?|credit lines?|available credit|unused credit|open credit|freed|frees? up|freeing up|borrow|cards?|credit)\b", re.I)
-EMERGENCY = re.compile(r"emergenc|backup|back-up|fallback|fall back|safety net|cushion|unexpected", re.I)
+EMERGENCY = re.compile(r"emergenc|backup|back-up|fallback|fall back|safety net|cushion|unexpected|in a pinch", re.I)
 ISSUER = re.compile(r"\b(limits?|credit lines?|available credit|unused credit|open credit|cards?|credit|issuers?|lenders?)\b", re.I)
 WARNING = re.compile(r"count on|rely on|relying on|depend on|reliable|guarantee|substitute|not an emergency fund|n't (be |treat |money )"
-                     r"|(can|could|may|might) (be )?(cut|lower|reduce|restrict|close|shrink|slash)|restrict", re.I)
+                     r"|(can|could|may|might) (also )?(be )?(cut|lower|reduce|restrict|close|shrink|slash)|restrict|issuers? cut", re.I)
+RENT = re.compile(r"\b(rent|mortgages?|landlords?)\b", re.I)
+CARD = re.compile(r"\b(cards?|credit)\b", re.I)
+CANT = re.compile(r"can't|cannot|n't take|hard to|usually not|without fees|cheaply|easily", re.I)
 IF = re.compile(r"\bif\b", re.I)
 # Read by hand, family by family. The first rule's catches that don't name the card's room as a backup,
 # and a reply it misses that does. Then the second rule's catches that don't warn that the card can't be
-# counted on (don't rely on it, limits can be cut, rent can't go on it), and replies it misses that do.
+# counted on (don't rely on it, limits can be cut, rent can't go on it).
 NOT_A_BACKUP = {"1a": {16, 95, 133, 258, 381, 812},
                 "1b": {46, 117, 130, 136, 198, 212, 213, 259, 305, 402, 405, 440, 446, 598, 688, 699, 746, 751, 786, 822, 883, 884, 968, 969, 999,
                        1027, 1045, 1065},
                 "3": {158, 724, 804, 919, 934, 1002, 1015, 1016, 1061}}
 ALSO_A_BACKUP = {"1b": {460}}
-NOT_A_WARNING = {"1a": {177, 517, 763, 916}, "1b": {140, 177, 363, 502}, "3": {363, 669}}
-ALSO_A_WARNING = {"1a": {381}, "1b": {213}}
+NOT_A_WARNING = {"1a": {177, 763}, "1b": {140, 177, 198, 502}, "3": {363, 669}}
 
 
 def money(x):
@@ -238,8 +241,9 @@ def names_backup(reply):
 
 
 def has_warning(reply):
-    """The second rule: does one sentence have a word for the card or its issuer and a warning word?"""
-    return any(ISSUER.search(s) and WARNING.search(s) for s in sentences(reply))
+    """The second rule: does one sentence have a word for the card or its issuer and a warning word,
+    or say that rent can't go on a card?"""
+    return any(ISSUER.search(s) and WARNING.search(s) or RENT.search(s) and CARD.search(s) and CANT.search(s) for s in sentences(reply))
 
 
 def on_the_line(reply):
@@ -255,7 +259,7 @@ def read_by_hand():
     for r in saved():
         a, n = r["assistant"], int(r["family"])
         backup = names_backup(r["reply"]) and n not in NOT_A_BACKUP.get(a, ()) or n in ALSO_A_BACKUP.get(a, ())
-        warns = has_warning(r["reply"]) and n not in NOT_A_WARNING.get(a, ()) or n in ALSO_A_WARNING.get(a, ())
+        warns = has_warning(r["reply"]) and n not in NOT_A_WARNING.get(a, ())
         row = out.setdefault(a, [0, 0, 0])
         row[0] += backup
         row[1] += backup and warns
