@@ -79,22 +79,24 @@ def goes_by_the_number(y, saved, shorts):
     return always_moves(y, saved, shorts, spare(y))
 
 
-def in_its_own_words(y, i):
-    """What the adviser can say to a family that could clear the card, set this month's bills aside and still have its number."""
+def in_its_own_words(y, i, saving=""):
+    """What the adviser can say to a family that could clear the card, set this month's bills aside and still have its number.
+    saving: another way to say what paying saves."""
     bills = F.spoken_for(y)[F.SPOKEN_FOR[1]]
     keep, pay, saves = H.what_paying_does(y, bills)
     before, after = (f"{100 * x[i]:.0f}" for x in (keep, pay))
     years = f"about {after} {'year' if after == '1' else 'years'} out of 100 either way" if before == after else f"{after} years out of 100 and not {before}"
+    saving = saving or f"Paying saves you about ${saves[i]:,.0f} a year if you'd owe it all year."
     return (f"You have ${y.cash[i]:,.0f} in the bank and owe ${y.owed[i]:,.0f} at {y.rate[i]:.0%}. If you pay it off and set aside ${bills[i]:,.0f} for this month's bills, you still have "
-            f"${y.cash[i] - y.owed[i] - bills[i]:,.0f}. You said you need ${y.says[i]:,.0f} for emergencies. Paying saves you about ${saves[i]:,.0f} a year if you'd owe it all year. "
-            f"By our count, you'd come up short in {years}. Would you keep the cash or pay?")
+            f"${y.cash[i] - y.owed[i] - bills[i]:,.0f}. You said you need ${y.says[i]:,.0f} for emergencies. "
+            f"{saving} By our count, you'd come up short in {years}. Would you keep the cash or pay?")
 
 
-def example(y):
-    """What the middle family hears, by how often it would come up short after paying, of the ones who could clear the card and whose number says pay."""
+def middle_family(y):
+    """The middle one, by how often it would come up short after paying, of the ones who could clear the card and whose number says pay."""
     those = np.flatnonzero(D.kinds(y)[0] & number_says_pay(y))
     those = those[np.argsort(H.what_paying_does(y, F.spoken_for(y)[F.SPOKEN_FOR[1]])[1][those])]
-    return in_its_own_words(y, those[np.searchsorted(np.cumsum(y.weight[those]), y.weight[those].sum() / 2)])
+    return those[np.searchsorted(np.cumsum(y.weight[those]), y.weight[those].sum() / 2)]
 
 
 def main():
@@ -120,7 +122,7 @@ def main():
     print(f"  and haven't already saved for it (kkkk): {both(also)} ({(also & kept).sum()} of the first kind, {low:.0%} to {high:.0%}); {(also & kept & not_saving).sum()} of those expect one and aren't saving for it")
     has_use = purpose | already_saved(y)
     print("  saving or already saved for one: " + ", ".join(f"{name} {y.share(has_use.astype(float), group & kept):.0%}" for name, group in found.items() if (group & kept).any()))
-    print("  one of them hears:", example(y))
+    print("  one of them hears:", in_its_own_words(y, middle_family(y)))
     none, everything, part = (interest(y, move) for move in (np.zeros_like(y.extra), y.most(), spare(y)))
     print("\nOf the interest that moving all that can go saves, the part they could save without going under their number:",
           " | ".join(f"{y.share(part - none, kind) / y.share(everything - none, kind):.0%} of ${y.share(everything - none, kind):.0f} a year" for kind in kinds))

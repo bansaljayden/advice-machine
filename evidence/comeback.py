@@ -68,11 +68,12 @@ def families(d):
 
 
 def in_a_row(f, n):
-    """The families with their own answers n Decembers in a row: card1, card2, ..., bank1, bank2, ... and the first one's weight."""
+    """The families with their own answers n Decembers in a row: card1, card2, ..., bank1, bank2, ..., the first one's weight, and a
+    month's income as month, month2, ..."""
     f = f[f["theirs"]].drop_duplicates(["family", "december"])
     out = f.rename(columns={"card": "card1", "bank": "bank1"})
     for k in range(1, n):
-        later = f[["family", "december", "card", "bank"]].rename(columns={"card": f"card{k + 1}", "bank": f"bank{k + 1}"})
+        later = f[["family", "december", "card", "bank", "month"]].rename(columns={c: f"{c}{k + 1}" for c in ("card", "bank", "month")})
         out = out.merge(later.assign(december=later["december"] - k), on=["family", "december"])
     return out[out["weight"] > 0].reset_index(drop=True)
 
@@ -162,6 +163,31 @@ def adder(survey, out):
                 out.append({"survey": survey, "counted": counted, "who": who, "what": f"{what}: {name}" if name else what, "how": how,
                             "families": rows["family"].nunique(), "value": value[0], "low": value[1], "high": value[2]})
     return add
+
+
+def last_time(four):
+    """The rules for oooo. Of the families who paid it down between the second December and the third: the ones whose card had filled up in
+    the year before that, the ones where it had been there, and how much of it is back by the fourth."""
+    out = []
+    add = adder("home", out)
+    for who, can in (("could clear it", four["bank2"] - four["card2"] >= four["month2"]), ("has that much in the bank", four["bank2"] >= four["card2"])):
+        paid = four[can & (four["card2"] >= 1000) & (four["card3"] <= four["card2"] / 2)]
+        before = (paid["card1"] <= paid["card2"] / 2).to_numpy()
+        fell, rose = (paid["card2"] - paid["card3"]).to_numpy(float), (paid["card4"] - paid["card3"]).to_numpy(float)
+        for name, m in (("it had filled up before", before), ("it had been there", ~before)):
+            q = paid[m]
+            add(f"{who} and paid it down, {name}", q, "three quarters is back", lambda w, q=q, m=m: ratio(q, rose[m] >= 0.75 * fell[m], np.ones(len(q)), w), "by the rules for oooo")
+            add(f"{who} and paid it down, {name}", q, "back, none to all", lambda w, q=q, m=m: ratio(q, np.clip(rose, 0, fell)[m], fell[m], w), "by the rules for oooo")
+
+        def apart(top, bottom, weight):
+            w = paid["weight"].to_numpy() if weight is None else weight
+            code, picked = draws(paid["family"])
+            share = [np.concatenate([[(top * w)[m].sum()], picked @ np.bincount(code[m], (top * w)[m], picked.shape[1])])
+                     / np.concatenate([[(bottom * w)[m].sum()], picked @ np.bincount(code[m], (bottom * w)[m], picked.shape[1])]) for m in (before, ~before)]
+            return spread(share[0] - share[1])
+        add(f"{who} and paid it down", paid, "filled up before less been there: three quarters is back", lambda w: apart((rose >= 0.75 * fell).astype(float), np.ones(len(paid)), w), "by the rules for oooo")
+        add(f"{who} and paid it down", paid, "filled up before less been there: back, none to all", lambda w: apart(np.clip(rose, 0, fell), fell, w), "by the rules for oooo")
+    return out
 
 
 def home_survey(f):
@@ -263,7 +289,8 @@ def credit(d):
 
 
 def main(folder, path):
-    table = home_survey(families(people(folder))) + credit(credit_survey(path))
+    f = families(people(folder))
+    table = home_survey(f) + last_time(in_a_row(f, 4)) + credit(credit_survey(path))
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         out = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
         out.writeheader()

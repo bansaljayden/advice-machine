@@ -112,6 +112,18 @@ class WholeThing(unittest.TestCase):
         between = "could clear it and paid it down, and between a quarter and three quarters is back"
         self.assertEqual([got[between, what]["value"] for what in ("middle change on the card, the year after", "middle change in the bank, the year after", "the bank went up by at least half of what came back")], [2000, 1000, 1])
 
+    def test_last_time(self):
+        d = []
+        for k in range(30):
+            d += alone(f"up{k}", [0, 4000, 0, 4000 if k < 15 else 0], [20000] * 4) + alone(f"there{k}", [4000, 4000, 1000, 1000 if k < 24 else 2500], [20000] * 4)
+        got = {(r["who"], r["what"]): r for r in c.last_time(c.in_a_row(c.families(pd.DataFrame(d)), 4)) if r["how"] == "weighted"}
+        value = lambda who, what: round(got["could clear it and paid it down" + who, what]["value"], 4)
+        self.assertEqual(value(", it had filled up before", "three quarters is back"), 0.5)
+        self.assertEqual(value(", it had been there", "three quarters is back"), 0)
+        self.assertEqual(value(", it had been there", "back, none to all"), 0.1)
+        self.assertEqual(value("", "filled up before less been there: three quarters is back"), 0.5)
+        self.assertEqual(value("", "filled up before less been there: back, none to all"), 0.4)
+
     def test_three_answers_four_months_apart(self):
         d = pd.DataFrame({"family": [1, 1, 1, 2, 2, 2, 3, 3], "when": [0, 4, 8, 0, 4, 12, 0, 4], "weight": 1.0,
                           "card": [2000, 0, 500, 2000, 0, 500, 2000, np.nan]})
@@ -137,6 +149,27 @@ class WholeThing(unittest.TestCase):
 
 
 class Texts(unittest.TestCase):
+    def test_last_time_in_the_notes(self):
+        with open(os.path.join(ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
+            rows = {(r["who"], r["what"]): r for r in csv.DictReader(f) if r["how"] == "weighted"}
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        paid, most, some = "could clear it and paid it down", "three quarters is back", "back, none to all"
+        cell = lambda who, what: "{:.0%} ({:.0%} to {:.0%})".format(*(float(rows[who, what][k]) for k in ("value", "low", "high")))
+        for name, end in (("It had filled up the year before", ", it had filled up before"), ("It had been there", ", it had been there")):
+            self.assertIn(f"| {name} | {rows[paid + end, most]['families']} | {cell(paid + end, most)} | {cell(paid + end, some)} |", notes)
+        points = lambda who, what: "{:.0f} points ({:.0f} to {:.0f})".format(*(100 * float(rows[who, "filled up before less been there: " + what][k]) for k in ("value", "low", "high")))
+        self.assertIn(f"| The first less the second | | {points(paid, most)} | {points(paid, some)} |", notes)
+        wide = "has that much in the bank and paid it down"
+        families = [rows[wide + end, most]["families"] for end in (", it had filled up before", ", it had been there")]
+        shares = [f"{float(rows[wide + end, most]['value']):.0%}" for end in (", it had filled up before", ", it had been there")]
+        self.assertIn(f"({families[0]} and {families[1]} families) it's {shares[0]} and {shares[1]}, a gap of {points(wide, most)}", notes)
+        value = lambda what: float(rows["could clear it and paid it down, owes $1,000 or more, all years", what]["value"])
+        self.assertTrue(0.65 < value("a quarter or less is back") < 0.75 and 0.15 < value("three quarters or more is back") < 0.25)
+        self.assertIn("7 in 10 still had it down a year later, and 1 in 5 had nearly all of it back. In dollars about a third came back", readme)
+
     def test_the_notes(self):
         with open(os.path.join(ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
             rows = {(r["who"], r["what"]): r for r in csv.DictReader(f) if r["how"] == "weighted"}

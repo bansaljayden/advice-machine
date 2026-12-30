@@ -94,8 +94,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 - [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
 - [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Where it came back the savings mostly didn't. Done (see the log). (`evidence/comeback.py`)
-- [ ] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
-- [ ] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
+- [x] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
+- [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5098,3 +5098,75 @@ For each, how many have three quarters or more of what they paid back on the car
 - If the ones whose card had filled up before are at least 10 points higher, and the range leaves out 0, last time says something about next time, and the $67 has something behind it.
 - If not, $67 is only what it's worth if a person's own answer tells more than two Decembers do. Then we say so wherever the number stands, and a test with real people has to show it.
 - If the ones where it had been there are at least 10 points higher, the better thing to ask is how long they've owed.
+
+### 2026-12-30. nnnn: what does paying save if the card fills up again?
+
+**In short.** Less, and less each year. For the average family that could clear the card it's about $900 in the first year, $590 in the second and $380 in the third, where it was $1,111 every year. For most of those families paying is still right. For the ones who'd use all of their extra cash it's only right if they build the savings back. And someone whose card comes right back, with no savings built back, should almost never just pay it.
+
+`experiments/fills_up_again.py` did it. The dollars are for the average family that could clear the card. The shares are the families who do better paying than keeping it all, over three years, with a dollar short at $1.13:
+
+| | Saved in years 1, 2 and 3 | Could clear the card (251) | Would use all their extra cash (135) | Could clear it and still have their number (111) |
+|---|---|---:|---:|---:|
+| The card stays paid | $1,111, $1,111, $1,111 | 89% | 55% | 99% |
+| 65% is left, built back | $905, $590, $384 | 91% | 60% | 99% |
+| 40% is left, built back | $729, $293, $117 | 91% | 61% | 99% |
+| 65% is left, not built back | $894, $565, $352 | 70% | 14% | 93% |
+| 40% is left, not built back | $710, $258, $77 | 53% | 5% | 81% |
+
+(The README has 53% where the first row has 55%. There a family uses its card before the part of the month's income that isn't for bills, and here after it.)
+
+If the savings aren't built back, 39% of what was paid has to be left after a year before paying is right for the middle family that could clear the card. For the middle one of the others it's 94%.
+
+**Three kinds of people.** The best of three pieces of advice, as a share of the families who could clear the card:
+
+| | Keep it all | Pay | Pay, with a lower limit |
+|---|---:|---:|---:|
+| It stays down | 11% | 89% | 0% |
+| It comes right back, and the savings are built back | 8% | 44% | 47% |
+| It comes right back, and they aren't | 52% | 0% | 47% |
+
+In the last row just paying costs the average one $201 a year more than keeping it all. Paying with the best lower limit saves $406.
+
+**The predictions.** Three of the seven held: 2, 4 and 7 (81%, where we'd said at least 80%).
+
+- 1 is wrong for the second kind. When the savings are built back, 60% or 61% of them do better paying, and not 55%. Each further dollar that leaves the bank adds more risk than the one before, so ending up with only part of it moved suits some of them better.
+- 3 is wrong. At 40% left with nothing built back, 53% of the first kind still do better paying. We'd said fewer than half.
+- 5 is wrong for the first kind. Paying with a lower limit is best for 47%, and we'd said at least half.
+- 6 is wrong. Knowing which of the three kinds a person is would be worth $67 a year to both kinds of family, and we'd said less than $20. With 1 answer in 5 wrong it's $33 and $32.
+
+**How we read it, by our rules.**
+
+- At least half of the first kind do better paying at both rates and both ways. So the advice stands, and what the adviser says about the saving changes.
+- A lower limit is best for 47% of the ones whose card comes right back. That's under half, so it isn't the advice for everybody who says so. (For the 111 it's 68%. The rule didn't name them, so that's a hint and not a result.) The adviser has each family's numbers, so it can work out which of the two is better for them. What it shouldn't say to them is just "pay".
+- In the model the question about last time is worth asking. Whether a real answer tells that much is the next entry.
+
+**What it changes.** The adviser doesn't say "$260 a year" any more. The family in the README hears "about $260 over the next year if the card stays paid, and about $60 if it fills right back up".
+
+**Counted after the results were in.**
+
+- *At the studies' usual price.* With a dollar short at $0.58, about their average, paying is right for 95% of the first kind if the card stays paid. If it fills up and the savings aren't built back it's 85% at 65% left and 70% at 40%. For the second kind it's 77%, 44% and 12%, and 81% if they're built back. So for them it turns on building the savings back at that price too.
+- *What it saves someone whose card comes right back.* $253 in the first year for the average one of the first kind, about a quarter of the $1,111.
+
+**Checked.** A second program does the sums with plain loops, one family, one year and one quarter at a time. For every twelfth family and 600 made-up years it gets the same figures in eight versions, and the same worth for the question. No outside reader has checked it yet.
+
+### 2026-12-30. oooo: does last time say anything about next time?
+
+**In short.** Not here. The families whose card had filled up in the year before they paid it weren't likelier to see it fill up again.
+
+| Could clear the card and paid it down | Families | Three quarters or more back | Back, each kept between none and all |
+|---|---:|---:|---:|
+| It had filled up the year before | 99 | 17% (10% to 24%) | 24% (12% to 39%) |
+| It had been there | 75 | 24% (14% to 35%) | 34% (19% to 49%) |
+| The first less the second | | -7 points (-20 to 5) | -10 points (-29 to 12) |
+
+Both predictions held: the two differ by less than 10 points, and the first isn't higher. For everybody who had at least as much in the bank as they owed (142 and 112 families) it's 17% and 29%, a gap of -11 points (-23 to -1). That points the same way, but our rule goes by the first group.
+
+**How we read it, by our rules.** The $67 is only what the question is worth if a person's own answer tells more than two Decembers do. A test with real people has to show that.
+
+**Counted after the results were in.** If the answer tells no more than the two Decembers do, it's worth $0.55 a year to the average family that could clear the card, under the $2.50 we count for someone's patience. If it told exactly whose card comes right back it would be $50.
+
+**What it changes.** The adviser can still ask what happened last time, because the answer can be the reason they keep the cash. It shouldn't use it to guess what happens next.
+
+**What it can't see.** A card that filled up and was paid off between two Decembers. And why it filled up. A car repair and a habit look the same here.
+
+**Checked.** The second program from mmmm, which shares no code with the first, gets the same eight figures. No outside reader has checked it yet.

@@ -223,6 +223,30 @@ home,after,"could clear it and paid it down, and three quarters or more is back"
 home,after,"could clear it and paid it down, and three quarters or more is back","middle change in the bank, the year after",each the same,112,-1600.0,-6000.0,460.0
 home,after,"could clear it and paid it down, and three quarters or more is back",the bank went up by at least half of what came back,weighted,112,0.3564,0.257,0.4544
 home,after,"could clear it and paid it down, and three quarters or more is back",the bank went up by at least half of what came back,each the same,112,0.3304,0.2411,0.4109
+home,by the rules for oooo,"could clear it and paid it down, it had filled up before",three quarters is back,weighted,99,0.166,0.0961,0.2388
+home,by the rules for oooo,"could clear it and paid it down, it had filled up before",three quarters is back,each the same,99,0.1919,0.121,0.2626
+home,by the rules for oooo,"could clear it and paid it down, it had filled up before","back, none to all",weighted,99,0.2397,0.116,0.3879
+home,by the rules for oooo,"could clear it and paid it down, it had filled up before","back, none to all",each the same,99,0.2264,0.1217,0.3625
+home,by the rules for oooo,"could clear it and paid it down, it had been there",three quarters is back,weighted,75,0.2404,0.1447,0.3463
+home,by the rules for oooo,"could clear it and paid it down, it had been there",three quarters is back,each the same,75,0.2533,0.16,0.36
+home,by the rules for oooo,"could clear it and paid it down, it had been there","back, none to all",weighted,75,0.3378,0.1944,0.4888
+home,by the rules for oooo,"could clear it and paid it down, it had been there","back, none to all",each the same,75,0.3399,0.201,0.4858
+home,by the rules for oooo,could clear it and paid it down,filled up before less been there: three quarters is back,weighted,174,-0.0744,-0.1987,0.0511
+home,by the rules for oooo,could clear it and paid it down,filled up before less been there: three quarters is back,each the same,174,-0.0614,-0.186,0.0687
+home,by the rules for oooo,could clear it and paid it down,"filled up before less been there: back, none to all",weighted,174,-0.0981,-0.2901,0.1174
+home,by the rules for oooo,could clear it and paid it down,"filled up before less been there: back, none to all",each the same,174,-0.1135,-0.2861,0.0911
+home,by the rules for oooo,"has that much in the bank and paid it down, it had filled up before",three quarters is back,weighted,142,0.1722,0.1097,0.2401
+home,by the rules for oooo,"has that much in the bank and paid it down, it had filled up before",three quarters is back,each the same,142,0.1901,0.1268,0.2606
+home,by the rules for oooo,"has that much in the bank and paid it down, it had filled up before","back, none to all",weighted,142,0.219,0.1146,0.3442
+home,by the rules for oooo,"has that much in the bank and paid it down, it had filled up before","back, none to all",each the same,142,0.2119,0.1199,0.3259
+home,by the rules for oooo,"has that much in the bank and paid it down, it had been there",three quarters is back,weighted,112,0.2867,0.2017,0.3742
+home,by the rules for oooo,"has that much in the bank and paid it down, it had been there",three quarters is back,each the same,112,0.2857,0.2054,0.375
+home,by the rules for oooo,"has that much in the bank and paid it down, it had been there","back, none to all",weighted,112,0.3249,0.221,0.4402
+home,by the rules for oooo,"has that much in the bank and paid it down, it had been there","back, none to all",each the same,112,0.3234,0.2263,0.432
+home,by the rules for oooo,has that much in the bank and paid it down,filled up before less been there: three quarters is back,weighted,254,-0.1145,-0.2255,-0.0059
+home,by the rules for oooo,has that much in the bank and paid it down,filled up before less been there: three quarters is back,each the same,254,-0.0956,-0.2005,0.0092
+home,by the rules for oooo,has that much in the bank and paid it down,"filled up before less been there: back, none to all",weighted,254,-0.1058,-0.2554,0.0518
+home,by the rules for oooo,has that much in the bank and paid it down,"filled up before less been there: back, none to all",each the same,254,-0.1116,-0.2495,0.0388
 credit,by the rules,"owes $1,000 or more",still owes half as much four months later,weighted,3718,0.7404,0.7204,0.7578
 credit,by the rules,"owes $1,000 or more",still owes half as much four months later,each the same,3718,0.7474,0.7332,0.7612
 credit,by the rules,"owes $1,000 or more and paid it down",card: back,weighted,1043,0.1909,0.0882,0.4359
