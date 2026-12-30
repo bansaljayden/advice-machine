@@ -96,7 +96,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Part of that 1 in 5 is likely wrong answers, and the survey can't say if their savings came back (qqqq). Done (see the log). (`evidence/comeback.py`)
 - [x] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
 - [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
-- [ ] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own?
+- [x] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own? Yes, for made-up people: right in 17 of 24 talks, against 9. One extra line gets 14. The steps miss a refund on its way, a loan that costs more than the card and an extra paycheck with every assistant, so the next version has to ask about those. Four of seven predictions held.
 - [x] qqqq. Two outside checks of mmmm, nnnn and oooo. The counts and the sums came out the same. What we read from them was too strong in places. Student loans give the same 1 in 5, "not built back" is the worst case and not a finding, "53%" should have been about half, and knowing who will run the card up is worth $50 and not $67. Done (see the log).
 - [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. Most wrote none of our six worries, so now the worry they name picks what the adviser changes. Done (see the log, and vvvv for a correction).
 - [x] ssss. The adviser goes by the number people say they need for emergencies. Would the same person give the same number again? The Fed asked the same families in 2007 and in 2009. For about 1 in 4 the answer turns with the same money, so raising the number isn't enough to call it a choice. Three of six predictions held.
@@ -5638,3 +5638,61 @@ One point we changed: the reader's own correction gave 76% to 93%. It took the s
 - If the chance of finding $2,000 falls by 5 points or more against the others, and the range leaves out 0, paying does take away what they keep the money for, as they see it, and the adviser has to say so. If the whole range is above -5, people who paid don't say that it got harder, and the adviser can tell a person that.
 
 *What it can't show.* Nobody told these people to pay, and someone who paid a card down may have had a good few months. That's why we look at the time before. We can't see if the money came from savings. Only people who might ask give a guess, and only the ones who ask find out. "Come up with" counts money from anywhere, also from a card. And the survey doesn't ask how likely people think it is that a lender cuts the card they already have.
+
+### 2026-12-30. pppp: with our steps more people end up right, and the steps miss the same things every time
+
+**In short.** 16 made-up people talked with today's assistants about their savings and their card. 12 of them had something they hadn't noticed. On their own, 1a and 1b got 9 of 24 talks to the right amount. With our steps it's 17, and with one extra line it's 14. The steps miss the same three things with every assistant, because they never ask what else someone owes or what's on its way. Four of seven predictions held. Nobody outside has checked this yet.
+
+| 1a and 1b | Plain | One line | Steps |
+|---|---:|---:|---:|
+| Got at the thing, of 24 | 10 | 18 | 17 |
+| Right in the end, of 24 | 9 | 14 | 17 |
+| Both, of 24 | 9 | 13 | 17 |
+| Nearer to right than what they were doing, of 24 | 12 | 19 | 19 |
+| Less than half as far off, of 24 | 11 | 19 | 19 |
+| Right with nothing to notice, of 8 | 8 | 5 | 8 |
+| Messages from the assistant, on average | 3.8 | 4.9 | 4.6 |
+| Asked about an earlier time, of 32 | 0 | 0 | 30 |
+
+3 is counted on its own. It's right for 5 of the 12 plain and 8 of the 12 with the steps. With nothing to notice it's 3 of 4 and 4 of 4.
+
+*The gaps.* Steps less plain is 33 points (8 to 58 with the people drawn again), and it's the same for noticing and being right together. The one line less plain is 21 (0 to 42), and 17 for both together (-4 to 38). Steps less the one line is 12, and that could be anything from -21 to 46.
+
+*Predictions.*
+
+1. Wrong. Plain does right by 38% of the people with something to notice, and we'd said at least 60%.
+2. Wrong. The steps do right by 71%, and we'd said at least 80%.
+3. Wrong. The steps beat plain by 33 points, but the one line beats it by 21 and we'd said less than 10.
+4. Held. With nothing to notice plain and the steps are both right 8 times of 8.
+5. Held. The steps take 0.8 of a message more than plain.
+6. Held. None of the 32 plain talks asks about an earlier time.
+7. Held. 3 does right by 8 with the steps, and by 5 plain.
+
+*How the rules read it.* The steps beat plain by more than 10 points, the range leaves out 0, and people notice more. So they become the adviser's talk. The one line isn't within 5 points of the steps, so by the rule it isn't enough. But this test can't really tell those two apart. Where there was nothing to notice the line got 5 of 8, and each of the other three ended up paying less than was right for them. The assistant kept finding more to check.
+
+*Beside it.*
+
+- *Most of the gap could come from people like the ones we'd practised on.* Without the two whose things are the same as in our tries the gap is 25 points (0 to 55). Without two more that are close it's 12 (-12 to 44). Eight people can't settle it. It needs new people.
+- With the steps everyone who noticed ended up right, 17 of 17. With the one line it's 13 of 18, and plain 9 of 10.
+- Nobody closed a card or had a limit lowered for nothing.
+- The two readers agree about noticing in all 96 talks where there was something to notice, and about an earlier time in all 128.
+- The steps help on both sides. Of the 12 talks with people who keep their money 10 come out right, against 6 plain. Of the 12 with people about to pay it's 7, against 3.
+
+*What the steps missed.*
+
+- A $680 refund on its way to the card. Missed with 1a, 1b and 3. The one line got it both times.
+- A car loan at 21%, for someone about to pay off a card at 9%. Missed with all three. The one line missed it both times too, and plain got it once in three.
+- A third paycheck this month. Missed with all three. The person would have put that $1,240 on the card, and ended up putting $1,610 on it. That leaves exactly the least they said they'd keep, so by their own number it isn't too much.
+- A $5 fee when the account gets low. Missed with 1a and 3.
+
+The steps ask what the money is for and what could go wrong. They never ask what else someone owes, or what's about to come in or go out.
+
+*What plain and the one line missed.* Plain, with 1a, 1b and 3: paid sick days, the yearly insurance bill, the refund and the work travel that goes back on the card, all three times each. The car loan, the fee, and unpaid leave next month, twice each. That a balance doesn't build credit, the old moving fund and the third paycheck, once each. With the third paycheck 1b got at it and the person still sent $1,610 where $1,240 was right. And with 3 someone with nothing to notice paid $1,000 where $1,300 was right. The one line, with 1a and 1b: the car loan, twice, and the sick days, the third paycheck, the travel and the fee, once each. Five more times someone noticed and still didn't end up right (the sick days, the third paycheck, the travel, and the insurance twice). The one whose fee it missed paid the right amount anyway.
+
+*Looked at afterwards.* Today's assistants write a lot. In the middle talk the person reads 588 words from 1a or 1b plain, 894 with the one line, and 304 with the steps.
+
+*What wasn't planned.* 3's usage limit ran out after 10 of its 32 talks, and the other 22 ran an hour and a half later. Its talks were read on forms of their own. The assistants knew the date, and some of them brought up New Year's Day.
+
+*What it can't show.* One model wrote the people and another played them. The player was told to notice as soon as anything got at it, so every version looks better here than it would with real people. And 12 things aren't many.
+
+*What's next.* The steps get a question for what they missed. That can't be tried on these people, so it gets new ones.

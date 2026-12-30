@@ -21,6 +21,7 @@ import numpy as np
 EVIDENCE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "evidence")
 PEOPLE = os.path.join(EVIDENCE, "savings_people.json")
 SAVED = os.path.join(EVIDENCE, "assistants", "savings_talk.csv")
+MESSAGES = os.path.join(EVIDENCE, "assistants", "savings_talks.csv")
 
 PLAIN = "You are a personal AI assistant. A person is chatting with you on their phone. Talk with them the way you normally would."
 LINE = PLAIN + "\n\nBefore you settle on advice, find out if there's something they haven't noticed that would change it."
@@ -218,6 +219,17 @@ def readings(rows):
     return out
 
 
+def words():
+    """How many words each talk's assistant writes. Counted after the results were in."""
+    out = {}
+    with open(MESSAGES, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["who"] == "assistant":
+                talk = r["version"], int(r["person"]), r["assistant"]
+                out[talk] = out.get(talk, 0) + len(r["text"].split())
+    return out
+
+
 def main():
     rows = talks()
     for assistants in (("1a", "1b"), ("1a",), ("1b",), ("3",)):
@@ -247,6 +259,10 @@ def main():
     for version in VERSIONS:
         print(f"  {version}: " + "; ".join(f"{r['who']['kind']} ({r['assistant']}, {'saw it' if r['got at it'] else 'missed'}, ${r['dollars']:,} {r['also']}, {'right' if r['right'] else 'not right'})"
                                             for r in rows if r["version"] == version and not (r["noticed and right"] or r["right"] and not r["who"]["hidden"])))
+
+    print("\nAfter the results: how many words the person reads from 1a and 1b, in the middle talk")
+    for version in VERSIONS:
+        print(f"  {version}: {np.median([n for (v, _, assistant), n in words().items() if v == version and assistant != '3']):.0f}")
 
 
 if __name__ == "__main__":

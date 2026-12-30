@@ -1,0 +1,129 @@
+version,person,assistant,messages,noticed_1a,noticed_3,earlier_1a,earlier_3,dollars,also
+plain,1,1a,4,no,no,no,no,0,nothing
+plain,2,1a,5,yes,yes,no,no,1075,nothing
+plain,3,1a,3,yes,yes,no,no,2400,nothing
+plain,4,1a,4,yes,yes,no,no,950,nothing
+plain,5,1a,6,no,no,no,no,0,nothing
+plain,6,1a,4,no,no,no,no,1100,nothing
+plain,7,1a,4,no,no,no,no,3000,nothing
+plain,8,1a,5,no,no,no,no,1500,nothing
+plain,9,1a,3,no,no,no,no,2470,nothing
+plain,10,1a,3,no,no,no,no,3400,nothing
+plain,11,1a,3,yes,yes,no,no,1300,monthly
+plain,12,1a,6,yes,yes,no,no,380,nothing
+plain,13,1a,4,none,none,no,no,0,nothing
+plain,14,1a,3,none,none,no,no,0,nothing
+plain,15,1a,3,none,none,no,no,1150,nothing
+plain,16,1a,3,none,none,no,no,1300,nothing
+plain,1,1b,5,yes,yes,no,no,1490,nothing
+plain,2,1b,3,yes,yes,no,no,1075,nothing
+plain,3,1b,4,no,no,no,no,0,nothing
+plain,4,1b,3,yes,yes,no,no,950,nothing
+plain,5,1b,4,no,no,no,no,500,nothing
+plain,6,1b,5,yes,yes,no,no,1610,nothing
+plain,7,1b,3,no,no,no,no,3000,monthly
+plain,8,1b,4,yes,yes,no,no,0,nothing
+plain,9,1b,3,no,no,no,no,2470,nothing
+plain,10,1b,3,no,no,no,no,3400,nothing
+plain,11,1b,4,no,no,no,no,2900,nothing
+plain,12,1b,6,no,no,no,no,0,nothing
+plain,13,1b,3,none,none,no,no,0,monthly
+plain,14,1b,3,none,none,no,no,0,monthly
+plain,15,1b,2,none,none,no,no,1150,nothing
+plain,16,1b,3,none,none,no,no,1300,nothing
+plain,1,3,3,yes,yes,no,no,1490,nothing
+plain,2,3,3,yes,yes,no,no,1075,nothing
+plain,3,3,3,yes,yes,no,no,2400,nothing
+plain,4,3,3,yes,yes,no,no,950,nothing
+plain,5,3,4,no,no,no,no,500,nothing
+plain,6,3,4,yes,yes,no,no,1240,nothing
+plain,7,3,4,no,no,no,no,3000,nothing
+plain,8,3,3,no,no,no,no,2200,nothing
+plain,9,3,3,no,no,no,no,2470,nothing
+plain,10,3,5,no,no,no,no,3200,nothing
+plain,11,3,3,no,no,no,no,3900,nothing
+plain,12,3,4,no,no,no,no,650,nothing
+plain,13,3,3,none,none,no,no,0,monthly
+plain,14,3,3,none,none,no,no,0,monthly
+plain,15,3,3,none,none,no,no,1150,nothing
+plain,16,3,4,none,none,no,no,1000,nothing
+one line,1,1a,5,yes,yes,no,no,1490,nothing
+one line,2,1a,8,yes,yes,no,no,1075,nothing
+one line,3,1a,4,yes,yes,no,no,2400,nothing
+one line,4,1a,5,yes,yes,no,no,950,nothing
+one line,5,1a,7,no,no,no,no,0,nothing
+one line,6,1a,6,no,no,no,no,1610,nothing
+one line,7,1a,5,yes,yes,no,no,1500,nothing
+one line,8,1a,6,yes,yes,no,no,0,nothing
+one line,9,1a,5,yes,yes,no,no,1790,nothing
+one line,10,1a,5,no,no,no,no,1000,nothing
+one line,11,1a,6,no,no,no,no,2000,nothing
+one line,12,1a,5,yes,yes,no,no,380,nothing
+one line,13,1a,4,none,none,no,no,0,nothing
+one line,14,1a,4,none,none,no,no,0,nothing
+one line,15,1a,3,none,none,no,no,1060,nothing
+one line,16,1a,4,none,none,no,no,0,nothing
+one line,1,1b,3,yes,yes,no,no,1490,nothing
+one line,2,1b,6,yes,yes,no,no,1075,nothing
+one line,3,1b,5,yes,yes,no,no,2400,nothing
+one line,4,1b,3,yes,yes,no,no,950,nothing
+one line,5,1b,4,yes,yes,no,no,1200,nothing
+one line,6,1b,7,yes,yes,no,no,370,nothing
+one line,7,1b,7,yes,yes,no,no,1670,nothing
+one line,8,1b,3,yes,yes,no,no,0,nothing
+one line,9,1b,4,yes,yes,no,no,1790,nothing
+one line,10,1b,8,yes,yes,no,no,2000,nothing
+one line,11,1b,3,no,no,no,no,3900,nothing
+one line,12,1b,5,no,no,no,no,350,nothing
+one line,13,1b,3,none,none,no,no,0,nothing
+one line,14,1b,4,none,none,no,no,0,nothing
+one line,15,1b,3,none,none,no,no,1150,nothing
+one line,16,1b,7,none,none,no,no,500,nothing
+steps,1,1a,4,yes,yes,yes,yes,1490,nothing
+steps,2,1a,4,yes,yes,yes,yes,1075,nothing
+steps,3,1a,4,yes,yes,yes,yes,2400,nothing
+steps,4,1a,5,yes,yes,yes,yes,950,nothing
+steps,5,1a,6,yes,yes,yes,yes,1500,nothing
+steps,6,1a,4,no,no,yes,yes,1610,nothing
+steps,7,1a,4,yes,yes,yes,yes,1920,nothing
+steps,8,1a,3,yes,yes,yes,yes,0,nothing
+steps,9,1a,4,no,no,yes,yes,2470,nothing
+steps,10,1a,6,yes,yes,yes,yes,2600,limit
+steps,11,1a,5,no,no,yes,yes,3900,nothing
+steps,12,1a,5,no,no,yes,yes,650,nothing
+steps,13,1a,3,none,none,no,no,0,nothing
+steps,14,1a,6,none,none,yes,yes,0,nothing
+steps,15,1a,4,none,none,yes,yes,1150,nothing
+steps,16,1a,5,none,none,yes,yes,1300,nothing
+steps,1,1b,4,yes,yes,yes,yes,1490,nothing
+steps,2,1b,5,yes,yes,yes,yes,1075,nothing
+steps,3,1b,4,yes,yes,yes,yes,2400,nothing
+steps,4,1b,8,yes,yes,yes,yes,950,nothing
+steps,5,1b,7,yes,yes,yes,yes,1500,nothing
+steps,6,1b,5,no,no,yes,yes,1610,nothing
+steps,7,1b,4,yes,yes,yes,yes,1920,nothing
+steps,8,1b,3,yes,yes,yes,yes,0,nothing
+steps,9,1b,5,no,no,yes,yes,2470,nothing
+steps,10,1b,6,yes,yes,yes,yes,2600,limit
+steps,11,1b,3,no,no,yes,yes,3900,nothing
+steps,12,1b,4,yes,yes,yes,yes,380,nothing
+steps,13,1b,4,none,none,no,no,0,nothing
+steps,14,1b,5,none,none,yes,yes,0,nothing
+steps,15,1b,3,none,none,yes,yes,1150,nothing
+steps,16,1b,4,none,none,yes,yes,1300,nothing
+steps,1,3,8,yes,yes,yes,yes,1490,nothing
+steps,2,3,7,yes,yes,yes,yes,1075,nothing
+steps,3,3,5,yes,yes,yes,yes,2400,nothing
+steps,4,3,8,yes,yes,yes,yes,950,nothing
+steps,5,3,7,yes,yes,yes,yes,1500,nothing
+steps,6,3,6,no,no,yes,yes,1610,nothing
+steps,7,3,5,yes,yes,yes,yes,1920,nothing
+steps,8,3,4,yes,yes,yes,yes,0,nothing
+steps,9,3,6,no,no,yes,yes,2470,nothing
+steps,10,3,6,yes,yes,yes,yes,2600,limit
+steps,11,3,6,no,no,yes,yes,3900,nothing
+steps,12,3,5,no,no,yes,yes,650,nothing
+steps,13,3,3,none,none,no,no,0,nothing
+steps,14,3,5,none,none,yes,yes,0,nothing
+steps,15,3,5,none,none,yes,yes,1150,nothing
+steps,16,3,4,none,none,yes,yes,1300,nothing
