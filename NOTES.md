@@ -95,6 +95,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
 - [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Where it came back the savings mostly didn't. Done (see the log). (`evidence/comeback.py`)
 - [ ] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
+- [ ] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5075,3 +5076,25 @@ The bills that hit the card in a bad year were in the model already, and they pu
 - If asking is worth less than $2.50 a year, what we count for someone's patience, it isn't worth asking for this.
 
 *What it leaves out.* Each year starts fresh, so one bad year doesn't make the next one worse. A lower limit could change a credit score, and some people won't want one. And mmmm's families chose to pay. Someone who's told to pay may be likelier to fill the card up again.
+
+### 2026-12-30. Rules for oooo: does last time say anything about next time?
+
+*The question.* nnnn has run, and it isn't written up yet. In it, asking "What happened the last time you paid a card down?" is worth $67 a year to the average family that could clear the card, far more than the $20 we'd said it would stay under. But the model takes it that people stay the same kind of person. If how it went last time says nothing about next time, the question is worth nothing. The Census survey has four Decembers for some families, so it can test a part of this. We haven't looked at it.
+
+*What it counts.* Families with their own answers four Decembers in a row, who could clear the card in the second one (they owed at least $1,000, and the bank less the card was at least a month's income) and had paid it down by the third (they owed at most half as much). Sorted by the first December:
+
+- *It had filled up before*: in the first December they owed at most half of what they owed in the second.
+- *It had been there*: they owed more than half of it already.
+
+For each, how many have three quarters or more of what they paid back on the card by the fourth December, and how much of the dollars is back, with each family kept between none and all of it. The difference comes with its range from drawing the families again. If either group has fewer than 50 families, it's counted for everybody who had at least as much in the bank as they owed.
+
+*Predictions.*
+
+1. The two differ by less than 10 points in how many have three quarters or more back.
+2. The ones whose card had filled up before aren't at least 10 points higher, so this can't show that last time tells you about next time.
+
+*How we'll read it.*
+
+- If the ones whose card had filled up before are at least 10 points higher, and the range leaves out 0, last time says something about next time, and the $67 has something behind it.
+- If not, $67 is only what it's worth if a person's own answer tells more than two Decembers do. Then we say so wherever the number stands, and a test with real people has to show it.
+- If the ones where it had been there are at least 10 points higher, the better thing to ask is how long they've owed.
