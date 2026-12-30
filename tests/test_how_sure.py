@@ -92,6 +92,29 @@ class TheFamilies(unittest.TestCase):
                 self.assertAlmostEqual(short(y.cash[f], 0), keep[f], 3)
                 self.assertAlmostEqual(short(y.cash[f] - y.owed[f], y.owed[f]), pay[f], 3)
 
+    def test_numbers_dealt_out_at_random(self):
+        """If every family gave the same number, dealing them out changes nothing. And the families get their own back."""
+        y = S.Years(years=200)
+        own, y.says = y.says, np.full(len(y.says), 10_000.0)
+        chance = H.with_their_number(y)[0]
+        np.testing.assert_allclose(H.dealt_out(y, draws=3), [[D.middle(y, chance, kind) for kind in D.kinds(y)]] * 3)
+        y.says = own
+        H.dealt_out(y, draws=2)
+        self.assertIs(y.says, own)
+
+    def test_bills_as_often_as_in_the_study(self):
+        count = lambda rows, kind: sum(r["weight"] for r in rows if r[kind]) / sum(r["weight"] for r in rows)
+        rows, more = H.as_often(), H.as_often(0.2)
+        for kind in S.KINDS:
+            self.assertAlmostEqual(count(rows, kind), H.STUDY[kind]["had_one"], delta=0.004, msg=kind)
+        self.assertAlmostEqual(count(more, "other"), 1 - (1 - H.STUDY["other"]["had_one"]) * 0.8, delta=0.004)
+        self.assertAlmostEqual(sum(r["weight"] for r in rows), sum(r["weight"] for r in S.SHOCKS), 3)
+        mine = S.SHOCKS
+        same, none = H.with_these_bills(mine, years=100), H.with_these_bills([{**r, **{k: 0 for k in S.KINDS}} for r in mine], years=100)
+        self.assertIs(S.SHOCKS, mine)
+        np.testing.assert_array_equal(same.cash_costs, S.Years(years=100).cash_costs)
+        self.assertLess(none.cash_costs.mean(), same.cash_costs.mean())
+
     def test_the_first_score(self):
         """zzz's seven predictions, as they came out the first time."""
         y, big = self.years["ours"], self.years["bigger"]
@@ -124,15 +147,22 @@ class TheFamilies(unittest.TestCase):
                "all who could clear the card (251): the middle one needs more than it has in 1.1% of years if it keeps it all and 3.0% if it pays off the card, and paying saves it $500 a year",
                "comes up short in 2.9% of years if it keeps it all and 6.3% if it moves all that can go, and that saves it $487 a year", "comes up short in 7.6% of years if it keeps it all and 10.3% if it moves all that can go, and that saves it $482 a year",
                "comes up short in 15.3% of years if it keeps it all and 24.3% if it moves all that can go, and that saves it $401 a year", "comes up short in 20.4% of years if it keeps it all and 27.2% if it moves all that can go, and that saves it $400 a year",
+               "with the numbers dealt out among them at random it's 4.6% (3.2% to 5.9%) | 5.6% (3.0% to 7.5%). Of the ones who could clear the card, 27% need more than their own number in under 1% of years and 27% in over 10%",
+               "on average 7.1% and 10.2%, and it saves $1,111. The middle change is 0.9 points", "on average 20.4% and 28.9%, and it saves $785. The middle change is 5.9 points",
+               "on average 10.0% and 12.8%, and it saves $1,097.", "on average 23.4% and 31.2%, and it saves $778.",
+               "bills as big and as common as in the study: $3.28, 85% (85% to 86%) | $1.13, 50% (48% to 52%)", "with its gifts, loans to family and moving costs too: $3.00, 83% (82% to 84%) | $1.06, 43% (42% to 45%)",
                "owning a home, with the same income: +26% (+4% to +51%)", "someone out of work in the past year, with the same income: +30% (+2% to +71%)",
                "the middle prices $2.99 | $0.66; do better moving all that can go at $0.58 91% | 60%; at $1.13 78% | 17%",
                "the middle prices $3.60 | $1.26; do better moving all that can go at $0.58 95% | 77%; at $1.13 87% | 53%")
     in_notes = ("Three of the seven held (3, 6 and 7), and 1, 2, 4 and 5 were wrong.", "| The 251 who could clear the card | 5.4% | 9.5% |", "| The 93 of them who'd have less than their number after paying | 1.1% | 5.3% |",
                 "| The 135 who'd use all of their extra cash | 6.7% | 11.3% |", "| The 158 who'd still have their number | 1, 5 | 1, 6 | $475 |", "| The 25 who have it now and wouldn't after | 1, 5 | 6, 9 | $1,517, $1,482 |",
-                "| The 68 who don't have it now | 6, 10 | 8, 11 | $341 |", "| All 251 | 1, 6 | 3, 8 | $500, $492 |")
-    in_readme = ("would still need more in 5 years out of 100", "With those it's 9 or 10 years out of 100.", "moves the years it would come up short from 3 in 100 to 6, or from 8 to 10 with the bigger bills, and saves it about $490 a year in interest", "takes it from 15 in 100 to 24, or from 20 to 27, and saves $400",
+                "| The 68 who don't have it now | 6, 10 | 8, 11 | $341 |", "| All 251 | 1, 6 | 3, 8 | $500, $492 |",
+                "give 4.6% for the 251 (3.2% to 5.9%) and 5.6% for the 135 (3.0% to 7.5%)", "7.1% of years if they keep it all and 10.2% if they pay, or 20.4% and 28.9%, and paying saves them $1,111 or $785 a year",
+                "paying is better at $1.13 for 85% and 50%, and with its gifts, loans to family and moving costs too for 83% and 43%")
+    in_readme = ("would still need more in 5 years out of 100", "With those it's 9 or 10 years out of 100.", "27% of them would need more in under 1 year of 100, and 27% in over 10", "come up short in 7 years out of 100 if they keep it all and in 10 if they pay, and paying saves them $1,111 a year", "The others go from 20 to 29, and save $785. (With the bigger bills it's 10 to 13, and 23 to 31.)",
+                 "from 3 years to 6 and about $490 a year for the ones who could clear the card, and from 15 to 24 and $400 for the others", "If bills also come as often as in that survey it's 85% and 50%, and with its gifts, loans to family and moving costs too it's 83% and 43%.",
                  "for 87% and 53% of the two kinds of family, by their own spending, where it was 89% and 53%. The middle price for the first kind falls from $5.07 to $3.60.",
-                 "and 68 of them have less already", "The middle answer is 30% for people with card debt, and by our count it's about 3%.")
+                 "and 68 of them have less already", "The middle answer is 30% for people who have a credit card among their debts, whether or not the ones who owe $0 on it count, and by our count it's about 3%.")
 
 
 if __name__ == "__main__":

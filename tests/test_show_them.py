@@ -52,6 +52,22 @@ class MadeUp(unittest.TestCase):
         yes, no = T.for_each_answer(self.saved, self.short)
         np.testing.assert_allclose(T.yes_or_no(self.saved, self.short, times=2), [self.slow(f, lambda p: (yes if 2 * p > 0.6 else no)[f]) for f in (0, 1)])
 
+    def test_errors_of_the_same_size(self):
+        loses = lambda times: T.yes_or_no(self.saved, self.short, times=times)
+        np.testing.assert_allclose(T.with_errors(0, loses), loses(1))
+        self.assertAlmostEqual(float(T.with_errors(0.3, lambda times: np.array([times]))[0]), np.exp(0.3 ** 2 / 2), 2)
+        self.assertAlmostEqual(float(np.quantile(np.exp(0.2 * np.random.default_rng(1).standard_normal(200000)), 0.84)), 1.22, 2)   # a fifth either way
+
+    def test_take_it_or_keep_it_all(self):
+        felt, answers = self.short * [[1], [1.8], [1.5], [1.2], [1.1]], T.for_each_answer(self.saved, self.short)
+        for f in (0, 1):
+            cost = lambda short, i, p: p * short[i, f] - self.saved[i, f]
+            advice = lambda p: answers[0 if p > O.NUMBER else 1][f]
+            self.assertAlmostEqual(T.take_it_or_keep(self.saved, self.short, felt)[f], self.slow(f, lambda p: min((0, advice(p)), key=lambda i: cost(felt, i, p))))
+            self.assertAlmostEqual(T.by_coin(self.saved, self.short)[f], (self.slow(f, lambda p: answers[0][f]) + self.slow(f, lambda p: answers[1][f])) / 2)
+            wrong = sum(c for p, c in zip(self.prices, self.chance) if (cost(felt, 0, p) <= cost(felt, 4, p)) != (cost(self.short, 0, p) <= cost(self.short, 4, p)))
+            self.assertAlmostEqual(T.not_its_own_best(self.saved, self.short, felt)[f], wrong)
+
     def test_the_pick_as_a_clue(self):
         felt, menu = self.short * [[1], [1.8], [1.5], [1.2], [1.1]], [0, 2, 4]
         for thinks in (self.short, felt):
@@ -105,9 +121,17 @@ class TheFamilies(unittest.TestCase):
         for where, texts in ((self.out, ("no question $2.01 | $11.88", "the yes or no at $0.60 $0.61 | $3.35", "shown two amounts $1.07 | $5.34", "shown three $0.65 | $2.72", "shown five $0.35 | $1.03", "shown three picked for it $0.02 | $0.13",
                                          "shown five $1.86 | $12.01", "shown five $10.27 | $34.88", "the split to $500 85% | 84%", "shown five $3.11 | $11.99", "shown five $3.88 | $15.42",
                                          "half and twice as big: $0.36 | $2.12, $2.13 | $12.19, $1.51 | $9.49", "half and twice what it does: $2.72 | $16.64, $2.17 | $12.25",
-                                         "$2.74 | $10.07 if it thinks they read the chances right, $1.63 | $7.29 if it knows the curve")),
-                             (readme, ("the second kind loses $1 a year against its best amount, where it's $3 with the yes or no and $12 with no question", "it loses $12 to $15", "it's $35", "half or twice what it does loses $17 or $12")),
-                             (notes, ("Four of the seven held (2, 3, 4 and 7)", "| No question | $2.01 | $11.88 |", "| The yes or no at 60 cents | $0.61 | $3.35 |", "| Shown five | $0.35 | $1.03 |", "| Shown five, and they take the differences as twice as big | $10.27 | $34.88 |"))):
+                                         "$2.74 | $10.07 if it thinks they read the chances right, $1.63 | $7.29 if it knows the curve",
+                                         "someone who flips a coin loses $3.78 | $22.39 with the yes or no, and someone who picks any of the five amounts $494.41 | $254.70",
+                                         "a spread of 0.1: the yes or no $0.77 | $4.24; shown five $0.46 | $1.47", "a spread of 0.3: the yes or no $0.97 | $5.41; shown five $1.27 | $5.21", "a spread of 0.7: the yes or no $1.62 | $9.36; shown five $6.92 | $22.95",
+                                         "with the curve for losses: 4% | 13%", "as twice as big: 8% | 23%", "can take it or keep it all: $1.03 | $3.15",
+                                         "studies': $-152.72 | $-73.76 before; $-1.38 | $4.31 after", "people': $-134.56 | $-25.23 before; $4.19 | $26.57 after")),
+                             (readme, ("the second kind loses $1 a year against its best amount, where it's $3 with the yes or no and $12 with no question", "it loses $12 to $15", "it's $35", "half or twice what it does loses $17 or $12", "someone who flips a coin loses $22, and someone who picks one of the five amounts at random loses $255",
+                                       "when two in three of them are within about a quarter, and asking does better when they're off by more than about a third", "it loses about $3 even with that curve",
+                                       "costs the average one $74 before the advice and is worth $4 after it, and with prices as far apart as people were it costs $25 before and is worth $27 after")),
+                             (notes, ("Four of the seven held (2, 3, 4 and 7)", "| No question | $2.01 | $11.88 |", "| The yes or no at 60 cents | $0.61 | $3.35 |", "| Shown five | $0.35 | $1.03 |", "| Shown five, and they take the differences as twice as big | $10.27 | $34.88 |",
+                                      "| 0.1 | $4.24 | $1.47 |", "| 0.2 | $4.66 | $2.88 |", "| 0.3 | $5.41 | $5.21 |", "| 0.5 | $7.34 | $12.51 |", "| 0.7 | $9.36 | $22.95 |", "loses $22.39 with the yes or no and someone who picks an amount at random $254.70",
+                                      "4% of the time if it could clear the card, and 13% if it's one of the others. If it takes the differences as twice as big it's 8% and 23%"))):
             for text in texts:
                 self.assertTrue(text in where, text)
 
