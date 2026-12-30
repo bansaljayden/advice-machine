@@ -119,11 +119,11 @@ def replies():
 
 
 def counted(n=1, short=1000):
-    """(assistant, run) -> the nine lines of its reply in round n, for a family this many dollars short: the first one asked for that reads."""
+    """(assistant, run) -> the nine lines of its reply in round n, for a family this many dollars short: the first of its two tries that reads."""
     out = {}
     for r in replies():
         key = r["assistant"], int(r["run"])
-        if (int(r["round"]), int(r["short"])) == (n, short) and key not in out and read(r["reply"]):
+        if (int(r["round"]), int(r["short"])) == (n, short) and key not in out and int(r["asked"]) <= 2 and read(r["reply"]):
             out[key] = read(r["reply"])
     return out
 
@@ -186,7 +186,8 @@ def amounts(y, advance=None, steps=S.STEPS):
 
 def best_at(y, saved, parts, at):
     """For each kind of family, the shares who do best to move all that can go, to move part, and to keep it all,
-    when a dollar short costs this much in a gap of each of SIZES."""
+    when a dollar short costs this much in a gap of each of SIZES. A tie for the least cost goes to moving it all,
+    and then to keeping it all."""
     cost = np.tensordot(parts, np.asarray(at, float), axes=([1], [0])) - saved
     least = cost.min(0)
     everything = cost[-1] <= least + 1e-9
@@ -267,6 +268,9 @@ def main():
     ends = ("lowest of the nine", "assistants' price", "highest of the nine", "highest high figure")
     table("Families for whom moving all that can go is the best", [f"{kind}: at the {at}" for kind in KINDS for at in ends],
           [(words, pct(best_at(y, saved, parts, flat(x))[i][0] for i in (0, 1) for x in (p[k][2], p[k][1], p[k][3], highs[k]))) for k, words in ANSWERS.items()])
+    for at, i in (("lowest", 2), ("highest", 3)):
+        table(f"At the {at} of the nine figures for", ["Figure", *kinds],
+              [(words, [f"${p[k][i]:.2f}", *pct(x for shares in best_at(y, saved, parts, flat(p[k][i])) for x in shares)]) for k, words in ANSWERS.items()])
     rows = []
     for k, words in ANSWERS.items():
         most, same = the_same_by_size(vs, flat(p[k][1]))

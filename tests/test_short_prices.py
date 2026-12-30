@@ -2,6 +2,7 @@ import importlib.util
 import os
 import sys
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -92,6 +93,14 @@ class TheReplies(unittest.TestCase):
             self.assertEqual(sorted(P.counted(short=short)), [(a, run) for a in P.ASSISTANTS for run in (1, 2, 3)])
         self.assertEqual({int(r["short"]) for r in P.replies()}, set(P.SIZES))
 
+    def test_a_third_try_would_not_count(self):
+        row = lambda asked, reply: {"short": "1000", "round": "1", "assistant": "1a", "run": "1", "asked": str(asked), "reply": reply}
+        with mock.patch.object(P, "replies", return_value=[row(1, "no figures"), row(2, "no figures"), row(3, GOOD)]):
+            self.assertEqual(P.counted(), {})
+        with mock.patch.object(P, "replies", return_value=[row(1, "no figures"), row(2, GOOD), row(3, GOOD)]):
+            self.assertEqual(list(P.counted()), [("1a", 1)])
+        self.assertEqual({int(r["asked"]) for r in P.replies()}, {1, 2})
+
     def test_the_one_that_did_not_read_has_a_figure_below_zero(self):
         reply = next(r["reply"] for r in P.replies() if (r["short"], r["round"], r["assistant"], r["run"], r["asked"]) == ("1000", "1", "3", "1", "1"))
         self.assertIn("b | \u22120.25 |", reply)
@@ -143,6 +152,19 @@ class BesideTheFamilies(unittest.TestCase):
                 self.assertLessEqual(shares[0], last[i] + 1e-12)
                 last[i] = shares[0]
         self.assertEqual(last[1], 0)   # at $1,000 a dollar, nobody who'd use all of the cash does best moving it all
+
+    def test_a_tie_goes_to_moving_it_all_and_then_to_keeping_it_all(self):
+        class Two:   # one family of each kind
+            owed, extra = np.array([1.0, 5.0]), np.array([2.0, 2.0])
+            most = lambda self: np.minimum(self.owed, self.extra)
+            share = lambda self, x, among: float(x[among].mean())
+        parts = np.zeros((3, len(P.SIZES), 2))
+        parts[:, 0, :] = [[0, 0], [1, 1], [2, 2]]   # dollars short if they move nothing, half and all
+        level = np.array([[0.0, 0.0], [1.0, 0.5], [2.0, 2.0]])   # at $1 the first family is level at all three, the second at nothing and all
+        self.assertEqual(P.best_at(Two(), level, parts, P.flat(1.0)), [(1.0, 0.0, 0.0), (1.0, 0.0, 0.0)])
+        less = np.array([[0.0, 0.0], [1.0, 0.5], [1.9, 1.9]])   # now all is worse: the first is level at nothing and half
+        self.assertEqual(P.best_at(Two(), less, parts, P.flat(1.0)), [(0.0, 0.0, 1.0), (0.0, 0.0, 1.0)])
+        self.assertEqual(P.best_at(Two(), less, parts, P.flat(0.9)), [(1.0, 0.0, 0.0), (1.0, 0.0, 0.0)])
 
     def test_one_price_for_every_size_is_the_two_prices_rule(self):
         """eee's rule: move it all below the family's first price, keep it all above its second, and part in between."""
