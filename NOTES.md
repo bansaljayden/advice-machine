@@ -62,6 +62,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and for some families moving part beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
 - [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
 - [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. They say it costs the same or less: cutting back is $0.25 at every size, and another loan falls from $0.45 to $0.30. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine answers. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
+- [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2847,7 +2848,7 @@ Between a family's own two prices, moving part does best. So at 35 cents, "the c
 | The draw we use | $3.54 | $0.66 | $24.47 |
 | Five other draws | $3.58 to $3.85 | $0.65 to $0.67 | $24.72 to $39.03 |
 
-For the first group, ours is the lowest of the six. With 20,000 or 40,000 years in place of 4,000 (four runs), the middle prices come to $3.50 to $3.63 and $0.65, and the last column to $30.77 to $38.07. With the families drawn again, the middle 95% is $2.73 to $5.11 and $0.56 to $0.73. So "about $3.50" and "about 65 cents" is as much as these carry, and the price that a quarter of the first group are above is $25 to $40 over these draws of the years. With the families drawn again it's $13 to $72.
+For the first group, ours is the lowest of the six. With 20,000 or 40,000 years in place of 4,000 (eight runs: seeds 2026, 1, 2 and 3 at each length), the middle prices come to $3.50 to $3.64 and $0.65, and the last column to $24.83 to $38.07. With the families drawn again, the middle 95% is $2.73 to $5.11 and $0.56 to $0.73. So "about $3.50" and "about 65 cents" is as much as these carry, and the price that a quarter of the first group are above is $25 to $40 over these draws of the years. With the families drawn again it's $13 to $72.
 
 The best amount for the lowest third of card rates isn't firm either. $10,000 beats $7,500 by 27 cents a year, and $7,500 is the best under three of the five other draws. Renters' $2,000, owners' $5,000 and the single amounts ($4,000, $15,000 and $20,000) are the same under all six.
 
@@ -3122,3 +3123,42 @@ Over the 45 versions, moving all that can go is the most common best move for bo
 - The script ran twice from start to end and printed the same thing both times.
 - The line that prints the sizes of the gaps was added after those runs. Its numbers are the ones eee counted.
 - `tests/test_short_prices.py` has 24 tests, and one of them holds the README's new sentences to the code.
+
+### 2026-12-29. ggg: two outside checks of ddd
+
+Two readers who hadn't seen the work went through the commit ddd ended on. Each had the code, the notes and the README, and ran scripts of its own. Neither found a bug. Each redid the main numbers its own way and got ours. Both found sentences that say more than the numbers do. We checked every point ourselves before changing anything.
+
+**Wrong, and fixed.**
+
+- "Each of the 45 versions changes one thing." They're 15 settings, each with three ways a card lends cash, so 28 change two things. The top ends, $12.07 and $2.86, are two changes together: nothing kept back, and cash up to all of the card's unused room. Over the 17 versions that are no more than one change from the main one, the middle prices run from $1.41 to $7.78 and from $0.37 to $1.36.
+- "In between, moving part does best." The two prices in ddd's table are middles over all the families, and the price between them is a third middle. It's true between one family's own two. At $3.54 moving part is the best for 18% of the families who could clear the card, and at $0.66 for 60% of the ones who'd use all of their extra cash.
+- The README called two lists "our list". At 35 cents, moving it all is the best of the 15 amounts to keep for 96% and 75%, and of the 40 evenly spaced amounts for 94% and 74%.
+- "If a working card can also lend cash, it's $1,000." That's with all of its unused room. With up to 30% of its limit it's $2,000.
+- The long runs. ddd gave four and didn't say which. Eight runs, 20,000 and 40,000 years with seeds 2026, 1, 2 and 3, give $3.50 to $3.64 and $0.65, and $24.83 to $38.07 for the price a quarter of the first group are above.
+- "The middle prices move by about 30 cents with the draw of the years, and by a dollar or more with the draw of the families." That's the first group. The second moves by a cent or two, and by up to 10 cents.
+- "Each of the 386 families asked 1a and 1b once." We asked, with each family's numbers.
+- "One in five would borrow" for a $400 emergency. 20% would put it on a card and pay it off over time.
+- "It's a tie" between a card and savings. The gap is -0.6 points, give or take 7.6, so there's no clear difference.
+- "That moves no average by more than $2.16." It's the most that either assistant's average over all of its families moves.
+
+**Left out, and added.**
+
+- 39 of the 251 families who could clear the card have no price: moving all that can go never left them more short in 4,000 years. With 20,000 or 40,000 years it's 35 to 37.
+- With the families drawn again, the price a quarter of the first group are above runs from $13.12 to $72.46. ddd's "$25 to $40" was from the draw of the years only.
+- The advice's $1.07 for the families who'd use all of their extra cash rests on two rules. If a working card lends cash up to 30% of its limit it's $2.05 and $2.06. If only a month of rent, loans and food has to stay in the bank it's $1.87 and $2.01, and if nothing has to stay, $2.85 and $2.93.
+- What the advice's average weighs. It's the interest saved over the extra dollars short, both totalled. The families who'd use all of their extra cash have 60% and 60% of the extra dollars short and 27% and 26% of the interest saved.
+- 77 of the 386 families have less than $2,000 above the month's income that's kept back. And the survey's small fund is what people say they could handle, where the model's is an account balance.
+- Paying down frees room on a card only once the balance is under the limit. One family owes more than its limit.
+
+**The hand counts.** One reader found a warning the second rule has no word for: 1b tells one family that "rent needs cash". It's counted now, so 22 of 1b's replies only warn, as 22 of 1a's do. The other reader drew 20 of the caught replies and 15 of the uncaught ones for each of 1a and 1b, and labelled all 70 as we had. It also found that "the issuer can cut the limit, or rent can't go on a card" is narrower than what was counted. Of the 125 warnings, about 100 say the limit can be cut, and about 15 say only that a card isn't an emergency fund. The README says "most often" now.
+
+**In the code.** Two cases that don't come up in these families are handled now. Amounts that do exactly the same aren't rivals in `part_or_all`, and `evens_out` gives no number when the advice brings no extra dollars short. No number in the README or the notes changed with either.
+
+**Not changed, and why.**
+
+- One reader said the payday yardstick is an example of what a loan costs, and a family's own cost of being short is unknown. That's right, and it's what eee and fff are for.
+- One reader would say what a made-up year holds wherever the result is summed up. The README's section says it once, at the top.
+
+**What they reproduced.** The 386 families and the two kinds, the middle prices and quartiles, the two prices, the fix to the "Savings earn 4%" row, the five other draws, the families drawn again, the ranges over 45 and 39 versions, the advice's cutoffs and the 13 of 45, the 162 of 24,084, and the survey's counts from the public file.
+
+**What nobody outside has checked.** eee, fff and the fixes above. They were made after these two reads.
