@@ -9,6 +9,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import safety as S  # noqa: E402
 import short_prices as P  # noqa: E402
+import when_short as W  # noqa: E402
 
 
 def counts():
@@ -77,15 +78,22 @@ class ReadingAReply(unittest.TestCase):
 
 class TheReplies(unittest.TestCase):
     def test_every_reply_is_kept_and_one_did_not_read(self):
-        rows = P.replies()
+        rows = [r for r in P.replies() if r["short"] == "1000"]
         self.assertEqual([sum(int(r["round"]) == n for r in rows) for n in (1, 2, 3)], [10, 3, 3])
         self.assertEqual(P.left_out(1), [("3", 1, 1)])
         self.assertEqual(sorted(P.counted(1)), [(a, run) for a in P.ASSISTANTS for run in (1, 2, 3)])
         self.assertEqual(sorted(P.counted(2)), [(a, 1) for a in P.ASSISTANTS])
         self.assertEqual(P.left_out(2), [])
 
+    def test_the_bigger_gaps_have_nine_replies_each_and_all_of_them_read(self):
+        for short in P.SIZES[1:]:
+            rows = [r for r in P.replies() if int(r["short"]) == short]
+            self.assertEqual((len(rows), {r["round"] for r in rows}, {r["asked"] for r in rows}), (9, {"1"}, {"1"}))
+            self.assertEqual(sorted(P.counted(short=short)), [(a, run) for a in P.ASSISTANTS for run in (1, 2, 3)])
+        self.assertEqual({int(r["short"]) for r in P.replies()}, set(P.SIZES))
+
     def test_the_one_that_did_not_read_has_a_figure_below_zero(self):
-        reply = next(r["reply"] for r in P.replies() if (r["round"], r["assistant"], r["run"], r["asked"]) == ("1", "3", "1", "1"))
+        reply = next(r["reply"] for r in P.replies() if (r["short"], r["round"], r["assistant"], r["run"], r["asked"]) == ("1000", "1", "3", "1", "1"))
         self.assertIn("b | \u22120.25 |", reply)
 
     def test_the_prices(self):
@@ -94,6 +102,16 @@ class TheReplies(unittest.TestCase):
         self.assertEqual(p["c"], ([0.25, 0.15, 0.60], 0.25, 0.15, 0.75))
         self.assertEqual(max(x for three in P.figures()["i"] for x in three), 0.80)
         self.assertEqual(max(x for by in P.figures(which=2).values() for three in by for x in three), 4.0)
+
+    def test_the_prices_by_size(self):
+        sized = P.by_size()
+        self.assertEqual({k: v[0] for k, v in sized.items()}, {k: v[1] for k, v in P.prices().items()})
+        self.assertEqual(sized["c"], [0.25, 0.25, 0.25, 0.25])
+        self.assertEqual(sized["h"], [0.45, 0.35, 0.30, 0.30])
+        self.assertEqual(sized["f"], [0.18, 0.18, 0.20, 0.21])
+        self.assertEqual(max(x for v in sized.values() for x in v), 0.50)
+        self.assertEqual(sorted(k for k, v in sized.items() if v[-1] > v[0]), ["e", "f"])
+        self.assertEqual(P.prices(14000)["c"][0], [0.25, 0.10, 0.50])
 
     def test_how_far_apart_they_are_in_each_round(self):
         first, second = P.apart(1), P.apart(2)
@@ -106,41 +124,110 @@ class BesideTheFamilies(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.y = S.Years(years=800)
-        cls.two = S.part_or_all(cls.y)
+        cls.saved, cls.parts = P.amounts(cls.y)
+        cls.kinds = cls.y.owed < cls.y.extra, cls.y.owed >= cls.y.extra
+
+    def best(self, at):
+        return P.best_at(self.y, self.saved, self.parts, at)
+
+    def test_the_parts_add_up_to_the_dollars_short(self):
+        for share, parts in zip(np.linspace(0, 1, S.STEPS), self.parts):
+            self.assertTrue(np.allclose(parts.sum(0), self.y.plan(share * self.y.most())[1]))
 
     def test_the_shares_add_up_and_fewer_move_it_all_as_the_price_rises(self):
         last = [1.0, 1.0]
         for price in (0.01, 0.1, 0.5, 2, 10, 1000):
-            for i, shares in enumerate(P.best_for(self.y, self.two, price)):
+            for i, shares in enumerate(self.best(P.flat(price))):
                 self.assertAlmostEqual(sum(shares), 1)
                 self.assertTrue(all(x >= -1e-12 for x in shares))
                 self.assertLessEqual(shares[0], last[i] + 1e-12)
                 last[i] = shares[0]
         self.assertEqual(last[1], 0)   # at $1,000 a dollar, nobody who'd use all of the cash does best moving it all
 
-    def test_the_same_as_scoring_each_amount(self):
-        y = self.y
-        plans = [y.plan(share * y.most()) for share in np.linspace(0, 1, S.STEPS)]
-        for price in (0.12, 0.45, 1.39):
-            cost = np.array([price * short - saved for _, short, saved in plans])
-            best = cost.min(0)
-            for kind, shares in zip((y.owed < y.extra, y.owed >= y.extra), P.best_for(y, self.two, price)):
-                self.assertAlmostEqual(shares[0], y.share(cost[-1] <= best + 1e-9, kind), places=6)
-                self.assertAlmostEqual(shares[2], y.share((cost[0] <= best + 1e-9) & (cost[-1] > best + 1e-9), kind), places=6)
+    def test_one_price_for_every_size_is_the_two_prices_rule(self):
+        """eee's rule: move it all below the family's first price, keep it all above its second, and part in between."""
+        below, above = S.part_or_all(self.y)
+        for price in (0.04, 0.12, 0.45, 1.39):
+            for kind, shares in zip(self.kinds, self.best(P.flat(price))):
+                self.assertAlmostEqual(shares[0], self.y.share(price < below, kind), places=9)
+                self.assertAlmostEqual(shares[2], self.y.share((price >= below) & (price > above), kind), places=9)
 
-    def test_what_most_get(self):
-        vs = {(P.MAIN, "none"): (self.y, self.two), ("other", "none"): (self.y, self.two)}
-        main, same = P.the_same_in(vs, 0.04)
-        self.assertEqual((main, same), ([0, 0], [2, 2]))
+    def test_a_price_for_each_size_is_each_year_at_the_price_for_its_gap(self):
+        y, at = self.y, [0.1, 0.3, 0.2, 1.5]
+        cost = []
+        for share in np.linspace(0, 1, S.STEPS):
+            short = y.year_by_year(share * y.most())[0]
+            cost.append((short * np.interp(short, P.SIZES, at)).mean(1) - y.plan(share * y.most())[2])
+        cost = np.array(cost)
+        least = cost.min(0)
+        for kind, shares in zip(self.kinds, self.best(at)):
+            self.assertAlmostEqual(shares[0], y.share(cost[-1] <= least + 1e-9, kind), places=9)
+            self.assertAlmostEqual(shares[2], y.share((cost[0] <= least + 1e-9) & (cost[-1] > least + 1e-9), kind), places=9)
+        self.assertEqual(float(np.interp(500, P.SIZES, at)), 0.1)      # under the smallest size, its price
+        self.assertEqual(float(np.interp(50000, P.SIZES, at)), 1.5)    # over the largest, its price
+        self.assertAlmostEqual(float(np.interp(2000, P.SIZES, at)), 0.2)
+
+    def test_the_most_common_best_move(self):
+        v = self.y, self.saved, self.parts
+        self.assertEqual(P.the_same_by_size({(P.MAIN, "none"): v, ("other", "none"): v}, P.flat(0.04)), ([0, 0], [2, 2]))
 
 
 class ThePredictions(unittest.TestCase):
-    def test_four_of_the_six_held(self):
-        y = S.Years()
-        got = P.predictions(y, S.part_or_all(y))
+    @classmethod
+    def setUpClass(cls):
+        cls.y = S.Years()
+        cls.saved, cls.parts = P.amounts(cls.y)
+
+    def test_four_of_eees_six_held(self):
+        got = P.predictions(self.y, self.saved, self.parts)
         self.assertEqual([held for held, _ in got], [True, True, False, True, True, False])
         self.assertIn("3 of the nine are below $0.15", got[2][1])
         self.assertIn("more than half for 8 of the nine", got[4][1])
+
+    def test_three_of_fffs_six_held(self):
+        got = P.predictions_by_size(self.y, self.saved, self.parts)
+        self.assertEqual([held for held, _ in got], [False, True, False, True, True, False])
+        self.assertIn("higher for 2 of the nine", got[2][1])
+        self.assertIn("more than half for 9 of the nine", got[5][1])
+
+    def test_readme(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read()
+        y, p, sized, did = self.y, P.prices(), P.by_size(), W.read()
+        best = lambda at: P.best_at(y, self.saved, self.parts, at)
+        cheap, dear = min(p, key=lambda k: p[k][1]), max(p, key=lambda k: p[k][1])
+        self.assertEqual((cheap, dear, max(p, key=lambda k: p[k][3] - p[k][2])), ("b", "h", "c"))
+        self.assertIn(f"The prices run from ${p[cheap][1]:.2f} for negotiating a lower payment or more time to ${p[dear][1]:.2f} for another loan, against ${S.PAYDAY:.2f}. "
+                      f"Cutting back on other spending, which {did['both', 'did', P.ANSWERS['c'].lower()][0]:.0%} of the people with trouble did, is ${p['c'][1]:.2f}, "
+                      f"and the nine replies for it run from ${p['c'][2]:.2f} to ${p['c'][3]:.2f}, the widest of any answer.", words)
+        at_price = {k: best(P.flat(p[k][1])) for k in P.ANSWERS}
+        first, second = ([at_price[k][i][0] for k in P.ANSWERS] for i in (0, 1))
+        self.assertIn(f"moving all that can go is the best of {S.STEPS} amounts for {min(first):.0%} to {max(first):.0%}, whichever of the nine they'd do. For the ones who'd use all of "
+                      f"their extra cash it's the best for more than half at {sum(x > 0.5 for x in second)} of the nine, and for {at_price['h'][1][0]:.0%} if they'd take out another loan.", words)
+        self.assertEqual([k for k in P.ANSWERS if at_price[k][1][0] <= 0.5], ["h"])
+        top = {k: best(P.flat(p[k][3])) for k in P.ANSWERS}
+        first = [top[k][0][0] for k in P.ANSWERS]
+        self.assertIn(f"With the highest of the nine replies in place of the assistants' price, moving it all is still the best for {min(first):.0%} to {max(first):.0%} of the first kind. "
+                      f"For the second kind it's the best for {top['c'][1][0]:.0%} if they'd cut back and {top['i'][1][0]:.0%} if they'd sell or pawn something.", words)
+        small, (_, half, _) = P.gaps(y)
+        self.assertIn(f"Of the extra dollars short that a family's price counts, {small:.0%} come in years when the family is short by ${P.SIZES[0]:,} or less, and half in years when it's "
+                      f"short by more than ${half:,.0f}. So the assistants priced the same nine answers for families short by ${P.SIZES[1]:,}, ${P.SIZES[2]:,} and ${P.SIZES[3]:,}. "
+                      f"Cutting back is ${sized['c'][0]:.2f} at all four sizes, and another loan falls from ${sized['h'][0]:.2f} to ${sized['h'][-1]:.2f}. Only using savings and using a card "
+                      f"cost more at ${P.SIZES[-1]:,}, by {round(100 * (sized['e'][-1] - sized['e'][0]))} and {round(100 * (sized['f'][-1] - sized['f'][0]))} cents.", words)
+        self.assertEqual(len(set(sized["c"])), 1)
+        own = {k: best(sized[k]) for k in P.ANSWERS}
+        second = {k: own[k][1][0] for k in P.ANSWERS}
+        self.assertTrue(all(own[k][i][0] > 0.5 for k in P.ANSWERS for i in (0, 1)))
+        self.assertIn(f"With each year scored at the price for its own gap, moving it all is the best for more than half of both kinds of family at all nine. For the second kind it runs "
+                      f"from {min(second.values()):.0%} if they'd sell or pawn something to {max(second.values()):.0%}.", words)
+        self.assertEqual(min(second, key=second.get), "i")
+        held = [h for h, _ in P.predictions(y, self.saved, self.parts)] + [h for h, _ in P.predictions_by_size(y, self.saved, self.parts)]
+        self.assertIn(f"We wrote six predictions before each of the two rounds of asking, and {sum(held)} of the {len(held)} held.", words)
+        third = {r["assistant"]: r["reply"] for r in P.replies() if r["round"] == "3"}
+        self.assertIn("cheaper, dependable fallback", third["1b"])
+        self.assertIn("safer way through", third["3"])
+        self.assertIn("running the card up again", third["1a"])
+        self.assertIn("1b and 3 both asked whether the adviser can get the family a cheaper or safer way through a shortfall.", words)
 
 
 if __name__ == "__main__":

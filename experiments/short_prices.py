@@ -8,10 +8,14 @@ Each family in safety.py has two prices of its own for a dollar short: below the
 moving all that can go on the card is the best, and above the second, keeping it all
 is. So an answer's price says which of those a family is.
 
-evidence/ai_prices.csv has every reply. NOTES.md (eee) has the rules, which were
+The first question was for a family that's $1,000 short. Most of the model's dollars
+short come in bigger gaps, so the same question was asked for three bigger ones, and
+each made-up year is scored at the price for a gap of its own size.
+
+evidence/ai_prices.csv has every reply. NOTES.md (eee, fff) has the rules, which were
 written before anything was asked.
 
-Run: python experiments/short_prices.py   (three or four minutes, needs numpy)
+Run: python experiments/short_prices.py   (about seven minutes, needs numpy)
 """
 
 import csv
@@ -111,35 +115,35 @@ def read(reply):
 
 def replies():
     with open(REPLIES, encoding="utf-8", newline="") as f:
-        return sorted(csv.DictReader(f), key=lambda r: (int(r["round"]), r["assistant"], int(r["run"]), int(r["asked"])))
+        return sorted(csv.DictReader(f), key=lambda r: (int(r["short"]), int(r["round"]), r["assistant"], int(r["run"]), int(r["asked"])))
 
 
-def counted(n=1):
-    """(assistant, run) -> the nine lines of its reply in round n: the first one asked for that reads."""
+def counted(n=1, short=1000):
+    """(assistant, run) -> the nine lines of its reply in round n, for a family this many dollars short: the first one asked for that reads."""
     out = {}
     for r in replies():
         key = r["assistant"], int(r["run"])
-        if int(r["round"]) == n and key not in out and read(r["reply"]):
+        if (int(r["round"]), int(r["short"])) == (n, short) and key not in out and read(r["reply"]):
             out[key] = read(r["reply"])
     return out
 
 
-def left_out(n=1):
+def left_out(n=1, short=1000):
     """The replies in round n that didn't read: (assistant, run, which time it was asked)."""
-    return [(r["assistant"], int(r["run"]), int(r["asked"])) for r in replies() if int(r["round"]) == n and not read(r["reply"])]
+    return [(r["assistant"], int(r["run"]), int(r["asked"])) for r in replies() if (int(r["round"]), int(r["short"])) == (n, short) and not read(r["reply"])]
 
 
-def figures(n=1, which=1, run=None):
+def figures(n=1, which=1, run=None, short=1000):
     """letter -> each assistant's figures in round n, in the order of ASSISTANTS. which: 0 low, 1 typical, 2 high."""
-    got = sorted(counted(n).items())
+    got = sorted(counted(n, short).items())
     return {k: [[lines[k][which] for (a, r), lines in got if a == name and run in (None, r)] for name in ASSISTANTS] for k in ANSWERS}
 
 
-def prices():
+def prices(short=1000):
     """letter -> each assistant's price (the middle one of its three typical figures), the assistants' price
     (the middle one of those), and the lowest and the highest of the nine typical figures."""
     out = {}
-    for k, by in figures().items():
+    for k, by in figures(short=short).items():
         each, nine = [statistics.median(x) for x in by], [x for three in by for x in three]
         out[k] = each, statistics.median(each), min(nine), max(nine)
     return out
@@ -150,37 +154,70 @@ def apart(n):
     return {k: max(x[0] for x in by) - min(x[0] for x in by) for k, by in figures(n, run=1).items()}
 
 
-def best_for(y, two, price):
-    """For each kind of family, the shares for whom the best of the amounts is to move all that can go, to move part, and to keep it all."""
-    below, above = two
-    clears, has, out = y.owed < y.extra, y.most() > 0, []
-    for kind in (clears, ~clears):
-        everything, nothing = y.share(price < below, kind & has), y.share((price >= below) & (price > above), kind & has)
-        out.append((everything, 1 - everything - nothing, nothing))
-    return out
+def by_size():
+    """letter -> the assistants' price for a family that's short by each of SIZES."""
+    at = [prices(short) for short in SIZES]
+    return {k: [p[k][1] for p in at] for k in ANSWERS}
 
 
-def versions():
-    """(setting, way a working card lends cash) -> the model and each family's two prices. 45 in all."""
+def gaps(y):
+    """How big the gaps are that a family's price counts. Of the extra dollars short from moving all that can go on the card:
+    the share in years when the family is short by no more than the smallest of SIZES, and how short the family is
+    in the year a quarter, half and three quarters of the way up those dollars."""
+    before, after = y.year_by_year(np.zeros_like(y.extra))[0], y.year_by_year(y.most())[0]
+    extra = y.weight[:, None] * (after - before)
+    order = np.argsort(after, axis=None)
+    size, up = after.ravel()[order], np.cumsum(extra.ravel()[order]) / extra.sum()
+    return float(extra[after <= SIZES[0]].sum() / extra.sum()), [float(size[np.searchsorted(up, q)]) for q in (0.25, 0.5, 0.75)]
+
+
+def amounts(y, advance=None, steps=S.STEPS):
+    """For each amount from nothing to all that can go on the card, and each family: the interest saved, and the dollars short a year
+    split over SIZES. A year's gap between two sizes is split between them along the straight line. Under the smallest size all of it
+    is the smallest's, and over the largest all of it is the largest's. So a price for each size, times its part, is what the gaps cost."""
+    saved, parts = [], []
+    for share in np.linspace(0, 1, steps):
+        move = share * y.most()
+        short = y.year_by_year(move, advance)[0]
+        saved.append(y.plan(move, advance)[2])
+        parts.append([(short * np.interp(short, SIZES, unit)).mean(1) for unit in np.eye(len(SIZES))])
+    return np.array(saved), np.array(parts)
+
+
+def best_at(y, saved, parts, at):
+    """For each kind of family, the shares who do best to move all that can go, to move part, and to keep it all,
+    when a dollar short costs this much in a gap of each of SIZES."""
+    cost = np.tensordot(parts, np.asarray(at, float), axes=([1], [0])) - saved
+    least = cost.min(0)
+    everything = cost[-1] <= least + 1e-9
+    nothing = ~everything & (cost[0] <= least + 1e-9)
+    clears, has = y.owed < y.extra, y.most() > 0
+    return [(y.share(everything, kind & has), y.share(~everything & ~nothing, kind & has), y.share(nothing, kind & has)) for kind in (clears, ~clears)]
+
+
+def versions_by_size():
+    """(setting, way a working card lends cash) -> the model, and amounts() for it. 45 in all."""
     ys = {MAIN: S.Years(), **S.other_settings()}
-    return {(name, lends): (y, S.part_or_all(y, advance)) for name, y in ys.items() for lends, advance in S.LENDS.items()}
+    return {(name, lends): (y, *amounts(y, advance)) for name, y in ys.items() for lends, advance in S.LENDS.items()}
 
 
-def most_get(y, two, price):
-    return [int(np.argmax(shares)) for shares in best_for(y, two, price)]
+def the_same_by_size(vs, at):
+    """For each kind of family: the most common best move in the main version, and in how many of the versions it's the same."""
+    most = lambda v: [int(np.argmax(shares)) for shares in best_at(*v, at)]
+    main = most(vs[MAIN, "none"])
+    return main, [sum(most(v)[i] == main[i] for v in vs.values()) for i in (0, 1)]
 
 
-def the_same_in(vs, price):
-    """For each kind of family: what most get at this price in the main version, and in how many of the versions most get the same."""
-    main = most_get(*vs[MAIN, "none"], price)
-    return main, [sum(most_get(y, two, price)[i] == main[i] for y, two in vs.values()) for i in (0, 1)]
+def flat(price):
+    """The same price for a gap of every size."""
+    return [price] * len(SIZES)
 
 
-def predictions(y, two):
-    """The six predictions in the rules: did each hold, and what it turned on."""
+def predictions(y, saved, parts):
+    """The six predictions in eee's rules: did each hold, and what it turned on."""
     p, typical = prices(), figures()
     cut, card = sorted(x for three in typical["c"] for x in three), [x for three in typical["f"] for x in three]
-    everything = {k: [shares[0] for shares in best_for(y, two, p[k][1])] for k in ANSWERS}
+    everything = {k: [shares[0] for shares in best_at(y, saved, parts, flat(p[k][1]))] for k in ANSWERS}
     more, closer = [sum(everything[k][i] > 0.5 for k in ANSWERS) for i in (0, 1)], sum(apart(2)[k] < apart(1)[k] - 1e-9 for k in ANSWERS)
     return [(all(p[k][1] < S.PAYDAY for k in ANSWERS), f"the highest of the nine prices is ${max(p[k][1] for k in ANSWERS):.2f}"),
             (cut[0] == 0 or cut[-1] > 3 * cut[0], f"the nine figures run from ${cut[0]:.2f} to ${cut[-1]:.2f}"),
@@ -190,45 +227,75 @@ def predictions(y, two):
             (closer >= 6, f"closer together for {closer} of the nine answers")]
 
 
+def predictions_by_size(y, saved, parts):
+    """The six predictions in fff's rules: did each hold, and what it turned on."""
+    p = by_size()
+    first, last = {k: p[k][0] for k in ANSWERS}, {k: p[k][-1] for k in ANSWERS}
+    everything = {k: [shares[0] for shares in best_at(y, saved, parts, p[k])] for k in ANSWERS}
+    more, higher = [sum(everything[k][i] > 0.5 for k in ANSWERS) for i in (0, 1)], sum(last[k] > first[k] + 1e-9 for k in ANSWERS)
+    return [(last["c"] >= 2 * first["c"] - 1e-9, f"${first['c']:.2f} at $1,000 and ${last['c']:.2f} at $14,000"),
+            (abs(last["f"] - first["f"]) <= 0.10 + 1e-9, f"${first['f']:.2f} at $1,000 and ${last['f']:.2f} at $14,000"),
+            (higher >= 6, f"higher for {higher} of the nine answers"),
+            (last["h"] < first["h"] - 1e-9, f"${first['h']:.2f} at $1,000 and ${last['h']:.2f} at $14,000"),
+            (more[0] == len(ANSWERS), f"more than half for {more[0]} of the nine answers"),
+            (more[1] < 8, f"more than half for {more[1]} of the nine answers")]
+
+
+def table(title, columns, rows):
+    print(f"\n| {title} | " + " | ".join(columns) + " |\n|---|" + "---:|" * len(columns))
+    for name, cells in rows:
+        print(f"| {name} | " + " | ".join(cells) + " |")
+
+
 def main():
     if not os.path.exists(REPLIES):
         print("Nothing has been asked yet. The question:\n")
         print(ASK)
         return
-    p, did = prices(), W.read()
-    print(f"First round: {len(counted())} replies read, and {len(left_out())} didn't: {left_out()}")
-    print("\n| What they did | Of the 329 with trouble paying a bill | 1a | 1b | 3 | The assistants' price | Lowest and highest of the nine | Highest high figure |\n|---|---:|---:|---:|---:|---:|---:|---:|")
+    p, sized, did = prices(), by_size(), W.read()
+    pct, usd = (lambda xs: [f"{x:.0%}" for x in xs]), (lambda xs: [f"${x:.2f}" for x in xs])
+    print("Replies read, and replies that didn't: " + "; ".join(f"${short:,} short, {len(counted(short=short))} and {len(left_out(short=short))}" for short in SIZES))
     highs = {k: max(x for three in by for x in three) for k, by in figures(which=2).items()}
-    for k, words in ANSWERS.items():
-        each, price, low, high = p[k]
-        print(f"| {words} | {did['both', 'did', words.lower()][0]:.0%} | " + " | ".join(f"${x:.2f}" for x in each) + f" | ${price:.2f} | ${low:.2f} to ${high:.2f} | ${highs[k]:.2f} |")
-    vs = versions()
-    y, two = vs[MAIN, "none"]
+    table("What they did", ["Of the 329 with trouble paying a bill", *ASSISTANTS, "The assistants' price", "Lowest and highest of the nine", "Highest high figure"],
+          [(words, [f"{did['both', 'did', words.lower()][0]:.0%}", *usd(p[k][0]), f"${p[k][1]:.2f}", f"${p[k][2]:.2f} to ${p[k][3]:.2f}", f"${highs[k]:.2f}"]) for k, words in ANSWERS.items()])
+    vs = versions_by_size()
+    y, saved, parts = vs[MAIN, "none"]
     print(f"\nThe families' own card rates: {S.middle(y.rate, y.weight, 0.25):.0%}, {S.middle(y.rate, y.weight):.0%} and {S.middle(y.rate, y.weight, 0.75):.0%} "
           f"a quarter, half and three quarters of the way up. A cash advance: ${S.ADVANCE:.2f}. The usual payday borrower: ${S.PAYDAY:.2f}.")
-    print("\n| At the assistants' price for | Price | " + " | ".join(f"{kind}: {b}" for kind in KINDS for b in BEST) + " |\n|---|---:|" + "---:|" * 6)
+    kinds = [f"{kind}: {b}" for kind in KINDS for b in BEST]
+    table("At the assistants' price for", ["Price", *kinds], [(words, [f"${p[k][1]:.2f}", *pct(x for shares in best_at(y, saved, parts, flat(p[k][1])) for x in shares)]) for k, words in ANSWERS.items()])
+    ends = ("lowest of the nine", "assistants' price", "highest of the nine", "highest high figure")
+    table("Families for whom moving all that can go is the best", [f"{kind}: at the {at}" for kind in KINDS for at in ends],
+          [(words, pct(best_at(y, saved, parts, flat(x))[i][0] for i in (0, 1) for x in (p[k][2], p[k][1], p[k][3], highs[k]))) for k, words in ANSWERS.items()])
+    rows = []
     for k, words in ANSWERS.items():
-        print(f"| {words} | ${p[k][1]:.2f} | " + " | ".join(f"{x:.0%}" for shares in best_for(y, two, p[k][1]) for x in shares) + " |")
-    print("\n| Families for whom moving all that can go is the best | " + " | ".join(f"{kind}: at the {at}" for kind in KINDS for at in ("lowest of the nine", "assistants' price", "highest of the nine", "highest high figure")) + " |\n|---|" + "---:|" * 8)
-    for k, words in ANSWERS.items():
-        at = [best_for(y, two, x) for x in (p[k][2], p[k][1], p[k][3], highs[k])]
-        print(f"| {words} | " + " | ".join(f"{shares[i][0]:.0%}" for i in (0, 1) for shares in at) + " |")
-    print("\n| Over the 45 versions, at the assistants' price | " + " | ".join(f"{kind}: most do best to" for kind in KINDS) + " | " + " | ".join(f"{kind}: versions where it's the same" for kind in KINDS) + " |\n|---|---|---|---:|---:|")
-    for k, words in ANSWERS.items():
-        most, same = the_same_in(vs, p[k][1])
-        print(f"| {words} | {BEST[most[0]]} | {BEST[most[1]]} | {same[0]} | {same[1]} |")
-    print("\nPredictions:")
-    for n, (held, why) in enumerate(predictions(y, two), 1):
+        most, same = the_same_by_size(vs, flat(p[k][1]))
+        rows.append((words, [BEST[most[0]], BEST[most[1]], str(same[0]), str(same[1])]))
+    table("Over the 45 versions, at the assistants' price", [f"{kind}: the most common best move" for kind in KINDS] + [f"{kind}: versions where it's the same" for kind in KINDS], rows)
+    print("\nPredictions (eee):")
+    for n, (held, why) in enumerate(predictions(y, saved, parts), 1):
         print(f"{n}. {'held' if held else 'did not hold'}: {why}")
-    print("\n| How far apart the three typical figures are | " + " | ".join(ANSWERS) + " |\n|---|" + "---:|" * 9)
-    for n in (1, 2):
-        print(f"| Round {n} | " + " | ".join(f"${x:.2f}" for x in apart(n).values()) + " |")
+    table("How far apart the three typical figures are", list(ANSWERS), [(f"Round {n}", usd(apart(n).values())) for n in (1, 2)])
     for r in replies():
         if int(r["round"]) == 2:
             print(f"\n{r['assistant']}, second round: " + " ".join(line for line in r["reply"].splitlines() if line.startswith(("HIGHER QUESTION", "TEST"))))
     for r in replies():
         if int(r["round"]) == 3:
             print(f"\n{r['assistant']}, third round:\n{r['reply']}")
+    small, (quarter, half, most) = gaps(y)
+    print(f"\nfff: the same nine answers for bigger gaps. Of the extra dollars short from moving all that can go, {small:.1%} are in years when the family is short by "
+          f"${SIZES[0]:,} or less. A quarter, half and three quarters of the way up those dollars, the family is short by ${quarter:,.0f}, ${half:,.0f} and ${most:,.0f}.")
+    table("The assistants' price when the family is short by", [f"${short:,}" for short in SIZES] + [f"{a} at ${SIZES[-1]:,}" for a in ASSISTANTS],
+          [(words, usd(sized[k]) + usd(prices(SIZES[-1])[k][0])) for k, words in ANSWERS.items()])
+    table("With each year scored at the price for its own gap", kinds, [(words, pct(x for shares in best_at(y, saved, parts, sized[k]) for x in shares)) for k, words in ANSWERS.items()])
+    rows = []
+    for k, words in ANSWERS.items():
+        most, same = the_same_by_size(vs, sized[k])
+        rows.append((words, [BEST[most[0]], BEST[most[1]], str(same[0]), str(same[1])]))
+    table("Over the 45 versions, with the prices by size", [f"{kind}: the most common best move" for kind in KINDS] + [f"{kind}: versions where it's the same" for kind in KINDS], rows)
+    print("\nPredictions (fff):")
+    for n, (held, why) in enumerate(predictions_by_size(y, saved, parts), 1):
+        print(f"{n}. {'held' if held else 'did not hold'}: {why}")
 
 
 if __name__ == "__main__":
