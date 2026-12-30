@@ -2831,12 +2831,12 @@ Two more outside readers went through ccc. One rebuilt the break-even numbers wi
 
 **What the price compares.** A family's price sets moving all that can go on the card against moving nothing. ccc read it as "the cash is worth keeping only if a dollar short costs more", which is too strong, because moving part can beat both. Of 40 evenly spaced amounts from nothing to all that can go:
 
-| The family in the middle of | Moving it all is the best only below | The price (all against nothing) | Keeping it all is the best only above |
+| The middle of each column, over | Moving it all is the best only below | The price (all against nothing) | Keeping it all is the best only above |
 |---|---:|---:|---:|
 | The ones who could clear the card | $2.41 | $3.54 | $6.36 |
 | The ones who'd use all of their extra cash | $0.44 | $0.66 | $0.87 |
 
-In between, moving part does best. So at 35 cents, "the cash isn't worth keeping for 96% and 85%" should have read "moving all of it beats keeping all of it". Moving all of it is the best amount on our list for 96% and 75%.
+Between a family's own two prices, moving part does best. So at 35 cents, "the cash isn't worth keeping for 96% and 85%" should have read "moving all of it beats keeping all of it". Moving all of it is the best amount on our list for 96% and 75%.
 
 **What "short" means.** A family counts as short while the month's income sits in the bank. ccc said so for the short years (61% and 68% of them). It holds for the dollars the price divides by too. Of the extra dollars short from moving what can go on the card, 57% fall in years when the month's income would have covered the gap: 52% for the families who could clear the card and 61% for the rest.
 

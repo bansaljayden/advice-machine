@@ -341,9 +341,18 @@ class ReadmeTests(unittest.TestCase):
                       f"{S.above(y, price, S.ADVANCE, clears):.0%} of the {int(clears.sum())} and {S.above(y, price, S.ADVANCE, ~clears):.0%} of the {int((~clears).sum())}, "
                       f"and moving all of it is the best amount on our list for {cheap['clears'][2]:.0%} and {cheap['uses all'][2]:.0%}.", words)
         self.assertLess(cheap["uses all"][2], S.above(y, price, S.ADVANCE, ~clears) - 0.05)   # a price above 35 cents isn't "move it all"
-        (all_1, all_2), (keep_1, keep_2) = (S.middle_of(y, x) for x in S.part_or_all(y))
-        self.assertIn(f"In the middle of the {int(clears.sum())}, moving it all is the best of {S.STEPS} amounts only if a dollar short costs less than ${all_1:.2f}, and keeping it all "
-                      f"only if it costs more than ${keep_1:.2f}. In the middle of the {int((~clears).sum())} it's ${all_2:.2f} and ${keep_2:.2f}.", words)
+        never = np.isinf(price) & (price > 0)
+        self.assertIn(f"{int(never.sum())} of the {int(clears.sum())} have no such price: moving all that can go never left them more short in any of the {S.YEARS:,} made-up years, "
+                      f"so it beats keeping all of it whatever a dollar short costs.", words)
+        self.assertFalse((never & ~clears).any())
+        below, over = S.part_or_all(y)
+        (all_1, all_2), (keep_1, keep_2) = (S.middle_of(y, x) for x in (below, over))
+        part = lambda at, kind: y.share((below < at) & (at < over), kind)
+        self.assertIn(f"Moving it all is the best of {S.STEPS} amounts only if a dollar short costs less than the first, and keeping it all only if it costs more than the second. "
+                      f"Between a family's own two, moving part is the best. For the {int(clears.sum())} the middle first price is ${all_1:.2f} and the middle second price is ${keep_1:.2f}, "
+                      f"and for the {int((~clears).sum())} they're ${all_2:.2f} and ${keep_2:.2f}. Each of those is the middle of all the families, so they aren't one family's rule: "
+                      f"at ${mid[0]:.2f}, moving part is the best for {part(mid[0], clears):.0%} of the {int(clears.sum())}, and at ${mid[1]:.2f} for {part(mid[1], ~clears):.0%} "
+                      f"of the {int((~clears).sum())}.", words)
         self.assertTrue(all_1 < mid[0] < keep_1 and all_2 < mid[1] < keep_2)
         draws, again = S.other_draws(), S.middle_drawn_again(y)
         ends = lambda i: f"${min(d[i] for d in draws):.2f} to ${max(d[i] for d in draws):.2f}"
