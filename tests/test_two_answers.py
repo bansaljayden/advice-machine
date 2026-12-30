@@ -58,11 +58,16 @@ class TwoAnswers(unittest.TestCase):
         said = W.side_by_side(4000, 2000, 1000)
         for where, texts in ((notes, ("1. Held, with 17 of 34, exactly half.", "2. Held, with 28 of 34.", "3. Held, with 26 of 34.", "4. Held, with 3 of 11.", "5. Held, with $161 against $182.",
                                       "22 of the 34 knew what it costs and would still have what they like to have", "17 of the 34 could save $50 a year", "6 of the 14 say that owing helps", said)),
-                             (readme, ("34 said that they keep it for emergencies, a shaky income or things a card can't pay for", "28 of the 34 would still have what they like to have", "26 of them already knew that it costs them",
+                             (readme, ("34 of those keep it for emergencies (28), a shaky income (4) or things a card can't pay for (2)", "28 of the 34 would still have what they like to have too, but for 14 of them that's no more than the least", "26 already knew that it costs them",
+                                       "8 of the 9 who were asked about a stranger with $4,000 who owes $2,000 said to use the savings", "that points to a mistake", "that points to a choice",
                                        "only 17 of the 34 could save $50", "For two answers side by side all five held.", said))):
             for t in texts:
                 self.assertTrue(t in where, t)
         self.assertEqual(sum(r["reason"] == "credit" for r in W.spare_people(K.PEOPLE)), 6)
+        covered = [r for r in W.spare_people(K.PEOPLE) if W.kind(r) == W.COVERED]
+        self.assertEqual([sum(r["reason"] == k for r in covered) for k in ("emergency", "income", "cash_only")], [28, 4, 2])
+        self.assertIn("82 of the 106 have more than the least they need, and 73 could also save $50 a year. 14 of the 34 like to have no more than their least, and of the other 20 14 would still have what they like. "
+                      "14 of the 73 like to have less than their least. 8 of the 9 asked about a stranger with $4,000 who owes $2,000 say to use the savings.", text)
 
 
 if __name__ == "__main__":

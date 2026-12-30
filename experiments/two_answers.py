@@ -72,6 +72,12 @@ def main():
     print(f"\nNot in the rules. Of the {len(covered)} whose least amount covers it, {both} knew the cost and would still have what they'd like. "
           f"{sum(r['reason_1a'] == r['reason_1b'] for r in covered)} have the same main reason from both readers.")
     print("Someone who has $4,000, owes $2,000 and needs $1,000 hears:", side_by_side(4000, 2000, 1000))
+    more = [r for r in covered if r["like"] > r["least"]]
+    told = [r["use"] for r in K.ADVICE if r["saved"] == "4000" and r["person"] in {p["person"] for p in covered}]
+    print(f"After an outside check (kkkk): {sum(r['has'] > r['least'] for r in K.PEOPLE)} of the {len(K.PEOPLE)} have more than the least they need, and {len(people)} could also save $50 a year. "
+          f"{len(covered) - len(more)} of the {len(covered)} like to have no more than their least, and of the other {len(more)} {sum(K.could_save(r, strict=True) for r in more)} would still have what they like. "
+          f"{sum(r['like'] < r['least'] for r in people)} of the {len(people)} like to have less than their least. "
+          f"{sum(t in ('all', 'part') for t in told)} of the {len(told)} asked about a stranger with $4,000 who owes $2,000 say to use the savings.")
 
 
 if __name__ == "__main__":
