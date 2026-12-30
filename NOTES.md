@@ -61,7 +61,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ccc. What does a dollar short have to cost before the cash is worth keeping? For the family in the middle of the ones who could clear the card, $3.54. For the ones who couldn't, $0.66. The assistants' advice beats doing nothing on average below about $2.40. Across the versions we tried those run from $1.41 to $12.07, $0.37 to $2.86 and $1.11 to $14.46, and two more outside checks changed some wording and two hand counts. Done (see the log).
 - [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and for some families moving part beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
 - [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
-- [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. They say it costs the same or less: cutting back is $0.25 at every size, and another loan falls from $0.45 to $0.30. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine answers. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
+- [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. At $14,000 five of the nine prices are what they were at $1,000, two are a few cents higher and two are lower: another loan falls from $0.45 to $0.30. Cutting back is $0.25 at every size, and hhh looks into where that figure comes from. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine prices. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
 - [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
 - [x] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question went out with no example and with 0.60 as the example, at $1,000 and $14,000. For 1a, whose figure it is, mostly not: with no example it still gave $0.25 in 5 of 6 replies, and all nine prices at $1,000 came out within 5 cents of eee's. The other two do seem to move with the example. Without it 1b gives $0.00, because nothing is paid, and 3 gives $0.20 to $0.75 and calls its figures illustrative. Four of six predictions held. Done (see the log).
 
@@ -2998,6 +2998,34 @@ And the share for whom moving all that can go is the best, at the lowest and at 
 | Took out another loan, such as a payday or personal loan | 99% | 86% | 91% | 13% |
 | Sold or pawned something | 99% | 79% | 86% | 1% |
 
+The rules ask for all three shares at the lowest and the highest of the nine figures, and the table above has only the first. All three, added after an outside check asked for them:
+
+| At the lowest figure for | Figure | Could clear the card: move all that can go | Move part | Keep it all | Would use all of their extra cash: move all that can go | Move part | Keep it all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | $0.06 | 100% | 0% | 0% | 99% | 0% | 0% |
+| Negotiated a lower payment or more time | $0.02 | 100% | 0% | 0% | 100% | 0% | 0% |
+| Cut back on other expenses | $0.15 | 99% | 0% | 1% | 94% | 3% | 3% |
+| Increased income | $0.35 | 94% | 3% | 2% | 74% | 15% | 11% |
+| Used savings or a retirement account | $0.04 | 100% | 0% | 0% | 100% | 0% | 0% |
+| Used a credit card, to pay off over time | $0.13 | 99% | 0% | 1% | 94% | 3% | 3% |
+| Borrowed or got money from friends or family | $0.05 | 100% | 0% | 0% | 100% | 0% | 0% |
+| Took out another loan, such as a payday or personal loan | $0.20 | 99% | 0% | 1% | 91% | 6% | 3% |
+| Sold or pawned something | $0.25 | 99% | 0% | 1% | 86% | 7% | 6% |
+
+| At the highest figure for | Figure | Could clear the card: move all that can go | Move part | Keep it all | Would use all of their extra cash: move all that can go | Move part | Keep it all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | $0.15 | 99% | 0% | 1% | 94% | 3% | 3% |
+| Negotiated a lower payment or more time | $0.05 | 100% | 0% | 0% | 100% | 0% | 0% |
+| Cut back on other expenses | $0.75 | 80% | 11% | 9% | 4% | 54% | 42% |
+| Increased income | $0.50 | 88% | 8% | 4% | 39% | 35% | 26% |
+| Used savings or a retirement account | $0.15 | 99% | 0% | 1% | 94% | 3% | 3% |
+| Used a credit card, to pay off over time | $0.22 | 99% | 0% | 1% | 89% | 8% | 3% |
+| Borrowed or got money from friends or family | $0.10 | 99% | 0% | 1% | 96% | 1% | 3% |
+| Took out another loan, such as a payday or personal loan | $0.60 | 86% | 7% | 7% | 13% | 57% | 30% |
+| Sold or pawned something | $0.80 | 79% | 12% | 9% | 1% | 53% | 46% |
+
+At the highest figure for cutting back, for another loan and for selling or pawning, more of the second kind of family do best to move part (54%, 57% and 53%) than to keep it all (42%, 30% and 46%).
+
 Over the 45 versions, at the assistants' price: moving all that can go is the most common best move for the families who could clear the card in all 45, for every answer. For the families who'd use all of their extra cash it's the most common in 45, 45, 44, 42, 45, 44, 45, 39 and 42 of the 45, in the table's order. "Most common" is the largest of the three shares, which for another loan is the 47% above.
 
 So at these prices the answer to the adviser's question hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. For them, what people did most is also where the nine figures are furthest apart. Cutting back is 52% of the 329. At $0.15 a dollar, moving all of it is the best for 94% of those families, and at $0.75 for 4%.
@@ -3114,7 +3142,7 @@ In the main version, moving all that can go is the most common best move for bot
 - The worry behind fff was that eee priced a $1,000 gap while the model's dollars short come in big ones. By the assistants' prices it changes one answer, another loan. Scored at the price for its own gap, each of the nine prices, put to every family in turn, still has most families of both kinds doing best to move all that can go.
 - "Another loan" was the one answer where the families who'd use all of their extra cash were split (47%). It's 72% now. The assistants' price for another loan fell from $0.45 to $0.30. Their notes at $14,000 say mostly a personal loan, with some payday or other high-cost borrowing still in 1a's and 1b's.
 - The assistants' prices are below the middle family's own price, which is $3.54 for each dollar short if it could clear the card and $0.66 if it couldn't. The highest of the nine prices at any size is $0.50. That price sets moving all against keeping all, and for the second kind of family part can be the best well below it. At $0.45, the price of another loan for a $1,000 gap, keeping some or all of the extra cash is the best for 53% of them: 30% move part and 23% keep it all.
-- The flat price is the thing to doubt now, and it's a new question: does a bigger gap cost more for each dollar? We'd have said yes, because a family cuts what's easiest to go without first. The assistants say no, and 1b says it costs less. Either the fees and interest that grow with the bill are most of the cost, or this is something today's assistants miss. Nothing here tells which.
+- The flat price is the thing to doubt now, and it's a new question: does a bigger gap cost more for each dollar? We'd have said yes, because a family cuts what's easiest to go without first. The assistants say no, and 1b says it costs less. Either the fees and interest that grow with the bill are most of the cost, or this is something today's assistants miss. Nothing here tells which. The flat $0.25 for cutting back is also the figure the question gives as its example, and 1a gave it in all 12 replies. hhh asks the question without it.
 
 **What it can't show.** What the rules said. And the question tells the assistant that the family did the thing, so nobody asks whether a family can cut $14,000 of spending in a year or borrow that much from a friend. There was one round, so no assistant saw another's figures for the bigger gaps. Two of the three assistants are from one company. And for friends or family the price falls from $0.10 at $7,500 to $0.05 at $14,000, so on the straight line a $14,000 gap costs less in all ($700) than a $7,500 one ($750). Nothing here says a family's cost falls like that.
 
