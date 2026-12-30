@@ -71,6 +71,22 @@ def side_by_side(has, owed, least):
             f"Would you do that, or is ${least:,.0f} too low?")
 
 
+IF_THEY_RAISE_IT = "What would the extra be for?"
+
+
+def what_happened(clears_the_card=True):
+    """What the adviser says when they raise the number and can't name anything. If it comes down after this, that points to a wrong
+    guess about the odds. If it stays, that points to a choice (NOTES.md, uuuu)."""
+    who = "first kind" if clears_the_card else "second kind"
+    with open(os.path.join(K.ROOT, "evidence", "asked_twice.csv"), encoding="utf-8", newline="") as f:
+        of_100 = {r["what"]: round(100 * float(r["figure"])) for r in csv.DictReader(f) if r["who"] == who}
+    back, thin, anyway = (of_100[k] for k in ("has to borrow some back", "below a month, if they'd paid", "below a month, as it went"))
+    had = ("had the money to clear their card in 2007, just before the crash. Say they'd paid it then." if clears_the_card else
+           "had some money to spare in 2007, just before the crash, and owed more than that on their card. Say they'd put it on the card then.")
+    return (f"Families like yours {had} Two years later {back} out of 100 would have had to put some of it back on the card, and the other {100 - back} wouldn't. "
+            f"{thin} would have been down to less than a month's income in the bank, and {anyway} were anyway. How much would you want to keep now?")
+
+
 def spare_people(people):
     return [r for r in people if K.could_save(r)]
 

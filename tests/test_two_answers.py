@@ -97,7 +97,7 @@ class TwoAnswers(unittest.TestCase):
         for where, texts in ((notes, ("1. Held, with 17 of 34, exactly half.", "2. Held, with 28 of 34.", "3. Held, with 26 of 34.", "4. Held, with 3 of 11.", "5. Held, with $161 against $182.",
                                       "22 of the 34 knew what it costs and would still have what they like to have", "17 of the 34 could save $50 a year", "6 of the 14 say that owing helps", said)),
                              (readme, ("34 of those keep it for emergencies (28), a shaky income (4) or things a card can't pay for (2)", "28 of the 34 would still have what they like to have too, but for 14 of them that's no more than the least", "26 already knew that it costs them",
-                                       "8 of the 9 who were asked about a stranger with $4,000 who owes $2,000 said to use the savings", "that points to a mistake", "that points to a choice",
+                                       "8 of the 9 who were asked about a stranger with $4,000 who owes $2,000 said to use the savings", "that points to a mistake", "If they raise the number, it could be a choice",
                                        "only 17 of the 34 could save $50", "For two answers side by side all five held.", said))):
             for t in texts:
                 self.assertTrue(t in where, t)
@@ -107,6 +107,14 @@ class TwoAnswers(unittest.TestCase):
         self.assertIn("82 of the 106 have more than the least they need, and 73 could also save $50 a year. 14 of the 34 like to have no more than their least, and of the other 20 14 would still have what they like. "
                       "14 of the 73 like to have less than their least. 8 of the 9 asked about a stranger with $4,000 who owes $2,000 say to use the savings.", text)
 
+
+class RaisingIt(unittest.TestCase):
+    def test_what_happened(self):
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+        self.assertTrue(f'"{W.what_happened()}"' in notes and f'"{W.IF_THEY_RAISE_IT}"' in notes)
+        others = W.what_happened(clears_the_card=False)
+        self.assertTrue("21 out of 100" in others and "the other 79" in others and "owed more than that on their card" in others)
 
 if __name__ == "__main__":
     unittest.main()
