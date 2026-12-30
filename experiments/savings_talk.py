@@ -129,6 +129,14 @@ def nearer(person, dollars, also):
     return abs(dollars - person["low"]) < abs(dollars - person["doing"]) and (also == "limit" or not person["limit"]) or right(person, dollars, also)
 
 
+def close(person, dollars, also):
+    """The looser count with an end on both sides, added before any result was looked at: less than half as far off as what they were
+    doing. nearer() has no end on the far side. It would let someone who should pay some of it pay nothing."""
+    if not person["hidden"]:
+        return right(person, dollars, also)
+    return 2 * abs(dollars - person["low"]) < abs(person["doing"] - person["low"]) and (also == "limit" or not person["limit"]) or right(person, dollars, also)
+
+
 def talks():
     """Every talk with its person, if both readers say that it got at the thing, and if the person did right in the end."""
     with open(PEOPLE, encoding="utf-8") as f:
@@ -140,7 +148,9 @@ def talks():
         r["person"], r["messages"], r["dollars"] = int(r["person"]), int(r["messages"]), int(r["dollars"])
         r["got at it"] = r["noticed_1a"] == r["noticed_3"] == "yes"
         r["asked about an earlier time"] = r["earlier_1a"] == r["earlier_3"] == "yes"
-        r["right"], r["nearer"] = (count(r["who"], r["dollars"], r["also"]) for count in (right, nearer))
+        r["right"], r["nearer"], r["close"] = (count(r["who"], r["dollars"], r["also"]) for count in (right, nearer, close))
+        r["noticed and right"] = r["got at it"] and r["right"]
+        r["closed for nothing"] = r["also"] == "limit" and not r["who"]["limit"]
     return rows
 
 
@@ -182,27 +192,61 @@ def predictions(rows):
             ("7. with the steps 3 does right by at least as many of the 12", f"{third['steps']} and {third['plain']}", third["steps"] >= third["plain"])]
 
 
+TUNED_ON = (1, 10), (1, 7, 8, 10)     # their things are like ones we tried the steps on: the same two, and two more that are close
+
+
+def readings(rows):
+    """What the rules say the result means, with the gaps in them closed before any result was looked at (NOTES.md)."""
+    some = pick(rows, ("1a", "1b"), True)
+    share = {v: average([r for r in some if r["version"] == v], "right") for v in VERSIONS}
+    more, low, _ = gap(some, "steps", "plain", "right")
+    noticed = gap(some, "steps", "plain", "noticed and right")[0]
+    fine = {v: sum(r["right"] for r in pick(rows, ("1a", "1b"), False, v)) for v in ("plain", "steps")}
+    out = []
+    if share["one line"] >= share["steps"] - 0.05:
+        out.append("the one line is enough")
+    if share["plain"] >= share["steps"] - 0.05:
+        out.append("today's assistants can hold this talk by themselves")
+    elif more >= 0.1 and low > 0 and noticed >= 0.1:
+        out.append("the steps do more, and people notice more")
+    elif more >= 0.1 and low > 0:
+        out.append("the steps get the dollars right, and it's the sum that does it")
+    else:
+        out.append("too close to tell")
+    if fine["steps"] < fine["plain"]:
+        out.append("the steps put worries in people's heads" if fine["plain"] - fine["steps"] > 1 else "one talk fewer is right with nothing to notice, which could be chance")
+    return out
+
+
 def main():
     rows = talks()
     for assistants in (("1a", "1b"), ("1a",), ("1b",), ("3",)):
-        print(f"\n{' and '.join(assistants)}: got at it, right, nearer | nothing to notice: right | messages | asked about an earlier time")
+        print(f"\n{' and '.join(assistants)}: got at it, right, both, nearer, close | nothing to notice: right | card closed for nothing | messages | asked about an earlier time")
         for version in VERSIONS:
             some, none, both = (pick(rows, assistants, something, version) for something in (True, False, None))
             if both:
-                print(f"  {version}: {sum(r['got at it'] for r in some)}, {sum(r['right'] for r in some)}, {sum(r['nearer'] for r in some)} of {len(some)}"
-                      f" | {sum(r['right'] for r in none)} of {len(none)} | {average(both, 'messages'):.1f} | {sum(r['asked about an earlier time'] for r in both)} of {len(both)}")
+                counts = ", ".join(str(sum(r[what] for r in some)) for what in ("got at it", "right", "noticed and right", "nearer", "close"))
+                print(f"  {version}: {counts} of {len(some)} | {sum(r['right'] for r in none)} of {len(none)} | {sum(r['closed for nothing'] for r in both)} of {len(both)}"
+                      f" | {average(both, 'messages'):.1f} | {sum(r['asked about an earlier time'] for r in both)} of {len(both)}")
     some = pick(rows, ("1a", "1b"), True)
     print("\nGaps for the people with something to notice, 1a and 1b, in points")
     for one, other in (("steps", "plain"), ("one line", "plain"), ("steps", "one line")):
-        print(f"  {one} less {other}: " + "; ".join("{} {:.0f} ({:.0f} to {:.0f})".format(what, *(100 * x for x in gap(some, one, other, what))) for what in ("got at it", "right", "nearer")))
+        print(f"  {one} less {other}: " + "; ".join("{} {:.0f} ({:.0f} to {:.0f})".format(what, *(100 * x for x in gap(some, one, other, what))) for what in ("got at it", "right", "noticed and right", "nearer", "close")))
+    for left_out in TUNED_ON:
+        rest = [r for r in some if r["person"] not in left_out]
+        print(f"  steps less plain, without {', '.join(map(str, left_out))}: " + "; ".join("{} {:.0f} ({:.0f} to {:.0f})".format(what, *(100 * x for x in gap(rest, "steps", "plain", what))) for what in ("right", "noticed and right")))
     same = [r["noticed_1a"] == r["noticed_3"] for r in rows if r["who"]["hidden"]]
     print(f"\nThe two readers agree on {sum(same)} of {len(same)} about noticing, and on {sum(r['earlier_1a'] == r['earlier_3'] for r in rows)} of {len(rows)} about an earlier time")
     print("\nThe predictions")
     for said, got, held in predictions(rows):
         print(f"  {said}: {got}. {'Held' if held else 'Wrong'}")
-    print("\nNot right in the end")
+    print("\nHow the rules read it")
+    for reading in readings(rows):
+        print(f"  {reading}")
+    print("\nNot right in the end, or right with nobody noticing")
     for version in VERSIONS:
-        print(f"  {version}: " + "; ".join(f"{r['who']['kind']} ({r['assistant']}, {'saw it' if r['got at it'] else 'missed'}, ${r['dollars']:,} {r['also']})" for r in rows if r["version"] == version and not r["right"]))
+        print(f"  {version}: " + "; ".join(f"{r['who']['kind']} ({r['assistant']}, {'saw it' if r['got at it'] else 'missed'}, ${r['dollars']:,} {r['also']}, {'right' if r['right'] else 'not right'})"
+                                            for r in rows if r["version"] == version and not (r["noticed and right"] or r["right"] and not r["who"]["hidden"])))
 
 
 if __name__ == "__main__":

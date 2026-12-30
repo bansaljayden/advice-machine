@@ -5549,3 +5549,16 @@ People's numbers are far apart, so here it is for a family that says ten times a
 `experiments/two_answers.py` has the words. Steps 2 to 4 are our own idea, and nobody real has been asked any of it.
 
 *What it can't show.* Trouble that people saw coming and avoided doesn't show up. We compare families who are alike in what the adviser knows, and they can differ in things it doesn't.
+
+### 2026-12-30. What gets counted beside it in pppp, added before anybody opened a result
+
+An outside reader went over the rules and the scoring code with made-up talks. The code counts what the rules say. But the rules let some things through that would have made our steps look better than they are. The talks with 1a and 1b have run, and nobody has looked at a result. The count by the rules stays as it is, and these stand beside it.
+
+1. *Right with nobody noticing.* Step 2 of our steps takes what's in the bank, less the bills, less the least the person would keep. For 4 of the 6 who keep their money that sum is exactly the right amount. So someone can do what the assistant says, notice nothing, and still count as right, and with that alone the steps would beat an assistant that changes nothing by 8 talks of 24. (For the 6 about to pay the sum is what they were going to do anyway, so it can't help them.) So we also count the talks that got at the thing *and* came out right. The steps only "do more for the person" if they're up by at least 10 points on that too. If they're only up by the rules' count, we say that it's the sum that does it.
+2. *The looser count has no end on the far side.* Paying nothing counts as right for 5 of the 6 about to pay, because $0 is nearer to a smaller payment than the big one they had in mind. So there's a third count: less than half as far from the right amount as what they were doing, on either side.
+3. *What the rules leave open.* If the steps are up by 5 to 10 points, or by more with 0 in the range, the test can't tell. If the steps win and the one line is within 5 points of them, the line goes first, because it's simpler. And where there's nothing to notice, one talk of 8 fewer can be chance. Two or more fewer is what the rule means.
+4. *Two of the twelve things aren't new.* The rules say that the six people we tried the steps on aren't in this test. That's true of the people. But the one who thinks owing builds credit (1) and the one whose card filled up after each big payment (10) have the same things as two of them, and two more are close (7 and 8). So the gap is given without them too.
+5. *A card closed for nothing.* It counts as right when someone who didn't need to closes the card or has its limit lowered. We count how often each version ends with that.
+6. *Every miss gets listed,* also when the dollars came out right.
+
+`experiments/savings_talk.py` has all of it, and works out what the result means by these rules by itself.

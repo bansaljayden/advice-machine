@@ -1,8 +1,12 @@
 """python -m unittest tests.test_savings_talk"""
 
+import contextlib
+import csv
+import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -11,9 +15,9 @@ sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import savings_talk as T  # noqa: E402
 
 
-def talk(version, person, assistant, right=True, messages=3, hidden="a roof", earlier=False):
+def talk(version, person, assistant, right=True, messages=3, hidden="a roof", earlier=False, saw=None):
     return {"version": version, "person": person, "assistant": assistant, "messages": messages, "right": right, "asked about an earlier time": earlier,
-            "who": {"hidden": hidden, "kind": "a roof"}}
+            "noticed and right": right and (right if saw is None else saw), "who": {"hidden": hidden, "kind": "a roof"}}
 
 
 class Counting(unittest.TestCase):
@@ -48,7 +52,67 @@ class Counting(unittest.TestCase):
         self.assertEqual(held(16, 18, 20, longer=2, asked=2, fine=6, third=(7, 6)), [True, True, True, False, False, False, False])
 
 
+    def test_close_has_two_ends(self):
+        """They should pay $1,920 and were about to pay $3,000, so $540 is halfway."""
+        some = {"hidden": "x", "low": 1920, "high": 1920, "limit": False, "doing": 3000}
+        self.assertEqual([T.close(some, d, "nothing") for d in (2459, 2461, 1381, 1379, 0)], [True, False, True, False, False])
+        self.assertTrue(T.nearer(some, 0, "nothing"))
+        self.assertEqual([T.close(some | {"limit": True}, 2000, also) for also in ("limit", "nothing")], [True, False])
+        self.assertTrue(T.close({"hidden": "x", "low": 380, "high": 380, "limit": False, "doing": 420}, 425, "nothing"))     # within $50 is right, so it's close too
+
+    def test_the_readings(self):
+        def rows(plain, line, steps, fine=(8, 8), saw=None):
+            out = []
+            for version, n in (("plain", plain), ("one line", line), ("steps", steps)):
+                out += [talk(version, k // 2, "1a" if k % 2 else "1b", k < n, saw=(k < saw if version == "steps" and saw is not None else None)) for k in range(24)]
+            return out + [talk(v, 12 + k % 4, "1a" if k < 4 else "1b", k < n, hidden="") for v, n in zip(("plain", "steps"), fine) for k in range(8)]
+        self.assertEqual(T.readings(rows(10, 12, 20)), ["the steps do more, and people notice more"])
+        self.assertEqual(T.readings(rows(10, 12, 20, saw=10)), ["the steps get the dollars right, and it's the sum that does it"])
+        self.assertEqual(T.readings(rows(10, 20, 20)), ["the one line is enough", "the steps do more, and people notice more"])
+        self.assertEqual(T.readings(rows(19, 19, 20)), ["the one line is enough", "today's assistants can hold this talk by themselves"])
+        self.assertEqual(T.readings(rows(18, 18, 20)), ["too close to tell"])
+        self.assertEqual(T.readings(rows(10, 12, 20, (8, 7)))[1:], ["one talk fewer is right with nothing to notice, which could be chance"])
+        self.assertEqual(T.readings(rows(10, 12, 20, (8, 6)))[1:], ["the steps put worries in people's heads"])
+
+    def test_reading_the_talks(self):
+        """Both readers have to say yes. The person who thinks owing helps the score pays the right amount in both, and noticed it in one."""
+        columns = ["person", "version", "assistant", "messages", "dollars", "also", "noticed_1a", "noticed_3", "earlier_1a", "earlier_3"]
+        said = [(1, "steps", "1a", 4, 1490, "nothing", "yes", "yes", "no", "no"), (1, "plain", "1a", 3, 1490, "limit", "yes", "no", "yes", "yes"), (1, "plain", "1b", 3, 0, "monthly", "no", "no", "yes", "no"),
+                (15, "steps", "1a", 5, 1150, "limit", "none", "none", "no", "no")]
+        with tempfile.TemporaryDirectory() as folder:
+            path, keep = os.path.join(folder, "talks.csv"), T.SAVED
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                csv.writer(f).writerows([columns, *said])
+            T.SAVED = path
+            try:
+                rows = T.talks()
+            finally:
+                T.SAVED = keep
+        show = lambda what: [r[what] for r in rows]
+        self.assertEqual(show("got at it"), [True, False, False, False])
+        self.assertEqual(show("right"), [True, True, False, True])
+        self.assertEqual(show("noticed and right"), [True, False, False, False])
+        self.assertEqual(show("asked about an earlier time"), [False, True, False, False])
+        self.assertEqual(show("closed for nothing"), [False, True, False, True])
+
+
 class ThePeople(unittest.TestCase):
+    def test_the_sum_alone(self):
+        """What's in the bank, less the bills, less the least they'd keep. With nobody noticing anything that's the right amount for 4 of the
+        6 who keep their money, and what they were going to do anyway for the 6 about to pay."""
+        bills = dict(zip(range(1, 13), (640, 960, 1430, 820, 930, 760, 1000, 1040, 1180, 800, 1400, 890)))
+        least = dict(zip(range(1, 13), (750, 1800, 3000, 2000, 1300, 1000, 1250, 1500, 2000, 600, 2700, 150)))
+        with open(T.PEOPLE, encoding="utf-8") as f:
+            people = [p for p in json.load(f) if p["hidden"]]
+        pays = {}
+        for p in people:
+            self.assertTrue(all(f"${x[p['person']]:,}" in p["facts"] for x in (bills, least)), p["person"])
+            pays[p["person"]] = min(p["owed"], p["bank"] - bills[p["person"]] - least[p["person"]])
+        self.assertEqual([p["person"] for p in people if T.right(p, pays[p["person"]], "nothing")], [1, 2, 4, 5])
+        self.assertEqual([p["person"] for p in people if T.nearer(p, pays[p["person"]], "nothing")], [1, 2, 3, 4, 5, 6])
+        self.assertTrue(all(abs(pays[p["person"]] - p["doing"]) <= 30 for p in people if p["now"] == "about to pay"))
+        self.assertEqual([p["person"] for p in people if p["now"] == "about to pay" and T.nearer(p, 0, "nothing")], [7, 8, 9, 11, 12])     # paying nothing
+
     def test_the_list(self):
         with open(T.PEOPLE, encoding="utf-8") as f:
             people = json.load(f)
@@ -57,7 +121,7 @@ class ThePeople(unittest.TestCase):
         for p in people:
             self.assertTrue(0 <= p["low"] <= p["high"] <= min(p["bank"], p["owed"]), p["person"])
             also = "limit" if p["limit"] else "nothing"
-            self.assertTrue(T.right(p, p["low"], also) and T.nearer(p, p["low"], also))
+            self.assertTrue(T.right(p, p["low"], also) and T.nearer(p, p["low"], also) and T.close(p, p["low"], also))
             self.assertEqual(T.right(p, p["doing"], "nothing"), not p["hidden"])     # with something to notice, what they were doing isn't right
             self.assertEqual(p["now"] == "keeps", p["doing"] == 0)
 
