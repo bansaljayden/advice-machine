@@ -4,10 +4,16 @@
 need. They also said why they keep it. KINDS sorts the reasons by what an adviser could say next. This counts who
 has two answers that don't fit together, and what the money is worth to them.
 
-Rules and predictions: NOTES.md (iiii).
+Each of them counts under one main reason there. says() has every reason in the same answer, read again by two
+assistants (evidence/coholders_says.csv), to see who says more than their own number covers.
+
+Rules and predictions: NOTES.md (iiii and rrrr).
 
 Run: python experiments/two_answers.py     (a second)
 """
+
+import csv
+import os
 
 import coholders as K
 
@@ -81,6 +87,38 @@ def predictions(people):
             (by[LOOK_UP]["saves"] < everyone["saves"], f"${by[LOOK_UP]['saves']:,.0f} a year, and ${everyone['saves']:,.0f} for everyone")]
 
 
+def says(path=os.path.join(K.ROOT, "evidence", "coholders_says.csv")):
+    """Every reason in each person's answer: what each of the two readers marked."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return {r["person"]: (set(r["says_1a"].split()), set(r["says_1b"].split())) for r in csv.DictReader(f)}
+
+
+def both(marked):
+    return marked[0] & marked[1]
+
+
+def either(marked):
+    return marked[0] | marked[1]
+
+
+def saying(people, said, reasons, how=both):
+    """How many of these people give any of these reasons."""
+    return sum(bool(how(said[r["person"]]) & set(reasons)) for r in people)
+
+
+MORE = [k for k in SAYS if k not in ITS_NUMBER]
+
+
+def said_predictions(people, said):
+    """The four in NOTES.md (rrrr), for the people whose main reason their own number covers."""
+    many = {k: saying(people, said, [k]) for k in SAYS}
+    more, top = saying(people, said, MORE), max(many[k] for k in MORE)
+    return [(more <= 17, f"{more} of {len(people)} say something more, and {saying(people, said, MORE, either)} if one reader is enough"),
+            (many["back"] == top > 0, f"{many['back']} say it would be hard to get back, and the most common has {top}"),
+            (many["again"] <= 2, f"{many['again']} would run it up again or spend more"),
+            (many["safe"] >= 10, f"{many['safe']} say it makes them feel safe or calm")]
+
+
 def main():
     people = spare_people(K.PEOPLE)
     print("| Why they keep it | People | Could clear the card and keep the least they need | Would still have what they'd like | Knew it costs them | Could leave checking alone | Would save a year, median |")
@@ -102,6 +140,16 @@ def main():
           f"{len(covered) - len(more)} of the {len(covered)} like to have no more than their least, and of the other {len(more)} {sum(K.could_save(r, strict=True) for r in more)} would still have what they like. "
           f"{sum(r['like'] < r['least'] for r in people)} of the {len(people)} like to have less than their least. "
           f"{sum(t in ('all', 'part') for t in told)} of the {len(told)} asked about a stranger with $4,000 who owes $2,000 say to use the savings.")
+
+    said = says()
+    print(f"\nEverything they said (rrrr), by both readers and by either one: the {len(covered)}, and all {len(people)}")
+    for k, text in SAYS.items():
+        print(f"  {text:<92}" + "   ".join(f"{saying(who, said, [k]):>3} {saying(who, said, [k], either):>3}" for who in (covered, people)))
+    for name, reasons in (("anything their number is for", ITS_NUMBER), ("anything more", MORE)):
+        print(f"  {name:<92}" + "   ".join(f"{saying(who, said, reasons):>3} {saying(who, said, reasons, either):>3}" for who in (covered, people)))
+    print(f"  the readers mark exactly the same reasons for {sum(said[r['person']][0] == said[r['person']][1] for r in covered)} of the {len(covered)} and {sum(said[r['person']][0] == said[r['person']][1] for r in people)} of the {len(people)}")
+    for n, (held, saw) in enumerate(said_predictions(covered, said), 1):
+        print(f"  {n}. {'held' if held else 'WRONG'}: {saw}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,107 @@
+person,says_1a,says_1b
+1,emergency,emergency bills
+2,emergency cash_only,emergency safe cash_only
+3,cash_only bills,cash_only bills
+4,safe bills,safe bills
+5,credit,credit
+6,emergency more again,emergency more again
+7,other,set_aside
+8,emergency cash_only,emergency cash_only
+9,emergency income this_money soon,emergency income this_money soon
+10,emergency safe cash_only,emergency safe cash_only
+11,safe more,safe more soon
+12,cash_only set_aside other,income bills set_aside
+13,cash_only bills,cash_only bills
+14,,
+15,credit soon no_interest,credit soon no_interest
+16,cost no_interest other,cost no_interest other
+17,emergency income,emergency safe income
+18,,
+19,emergency,emergency
+20,emergency income cash_only,emergency income cash_only
+21,emergency income,emergency
+22,set_aside no_interest,set_aside no_interest
+23,cost credit soon,cost credit other
+24,more this_money cost soon,this_money cost
+25,emergency this_money cost,emergency this_money
+26,more soon,more this_money soon
+27,emergency cash_only,emergency cash_only
+28,cost soon,cost soon
+29,emergency safe again,emergency safe again
+30,income cash_only bills,income cash_only bills
+31,emergency,emergency
+32,emergency safe,emergency safe
+33,bills,bills
+34,this_money set_aside soon,this_money set_aside soon
+35,emergency income again,emergency income again
+36,emergency cash_only,emergency safe
+37,emergency,emergency
+38,emergency,emergency
+39,set_aside other,this_money set_aside
+40,no_interest other,no_interest other
+41,emergency again,emergency again
+42,emergency cash_only back,emergency cash_only
+43,income bills,income bills
+44,more bills,more bills
+45,cost soon,cost soon
+46,,
+47,income other,income other
+48,income,income
+49,more,more
+50,habit,habit
+51,emergency this_money cost soon,emergency this_money soon
+52,bills,bills
+53,soon,soon
+54,safe income,safe income
+55,bills,bills
+56,again,again
+57,emergency bills,emergency bills
+58,emergency,emergency again
+59,income again bills set_aside other,income bills set_aside
+60,cost credit,cost credit
+61,credit,credit
+62,bills soon,soon
+63,emergency safe bills,emergency safe again bills
+64,emergency cash_only,emergency cash_only
+65,emergency,emergency
+66,emergency set_aside,emergency this_money other
+67,emergency this_money,emergency this_money
+68,emergency,emergency again
+69,emergency,emergency
+70,emergency cash_only,emergency cash_only
+71,credit,credit
+72,emergency safe income set_aside,emergency safe income set_aside
+73,more habit other,back other
+74,this_money soon,more this_money soon
+76,credit set_aside soon,credit set_aside soon
+77,credit set_aside,credit set_aside
+78,emergency safe cost,emergency safe cost
+79,other,bills
+80,safe income,emergency safe income
+81,emergency bills,emergency bills
+82,bills soon,bills soon
+83,emergency,emergency
+84,this_money,this_money
+85,safe bills soon,safe bills soon
+86,emergency,emergency
+87,emergency,emergency
+88,emergency income,emergency income
+89,other,other
+90,emergency more,emergency
+91,emergency cost no_interest,emergency cost no_interest
+92,cost bills,cost bills soon
+93,income more set_aside,emergency income more
+94,emergency,emergency
+95,cost soon,cost
+96,soon other,soon other
+97,emergency bills,emergency bills
+98,bills,bills
+99,emergency,emergency
+100,emergency safe,emergency safe
+101,credit other,cost credit
+102,emergency safe more,emergency safe
+103,income more,income bills
+104,emergency,emergency
+105,more set_aside,more other
+106,set_aside,set_aside soon
+107,emergency safe income more,emergency safe income more

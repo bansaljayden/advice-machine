@@ -15,6 +15,44 @@ def person(reason, checking=0, savings=0, cash=0, owed=1000, rate=20, least=0, l
             "least": least, "like": like, "knew": knew, "free": free}
 
 
+class Everything(unittest.TestCase):
+    def test_a_reason_counts_when_both_readers_mark_it(self):
+        people = [{"person": p} for p in "123"]
+        said = {"1": ({"emergency", "bills"}, {"emergency"}), "2": ({"safe", "back"}, {"back"}), "3": (set(), set())}
+        self.assertEqual([W.saying(people, said, ks) for ks in (["emergency"], ["bills"], W.MORE, W.ITS_NUMBER)], [1, 0, 1, 1])
+        self.assertEqual([W.saying(people, said, ks, W.either) for ks in (["bills"], W.MORE, W.ITS_NUMBER)], [1, 2, 2])
+
+    def test_the_predictions_can_fail(self):
+        people = [{"person": n} for n in range(20)]
+        good = {n: ({"safe", "back"}, {"safe", "back"}) if n < 12 else (set(), set()) for n in range(20)}
+        self.assertEqual([held for held, _ in W.said_predictions(people, good)], [True] * 4)
+        bad = {n: ({"again"}, {"again"}) for n in range(20)}
+        self.assertEqual([held for held, _ in W.said_predictions(people, bad)], [False] * 4)
+
+    def test_what_came_out(self):
+        said, people = W.says(), W.spare_people(K.PEOPLE)
+        covered = [r for r in people if W.kind(r) == W.COVERED]
+        self.assertEqual({r["person"] for r in K.PEOPLE}, set(said))
+        self.assertTrue(all(marked <= set(W.SAYS) for two in said.values() for marked in two))
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            entry = f.read().split("### 2026-12-30. rrrr: ")[1].split("\n### ")[0]
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        for name, reasons in (("*Anything their number is for*", W.ITS_NUMBER), ("*Anything more*", W.MORE), *((text, [k]) for k, text in W.SAYS.items())):
+            self.assertIn(f"| {name} | {W.saying(covered, said, reasons)} | {W.saying(covered, said, reasons, W.either)} |", entry)
+        self.assertEqual([held for held, _ in W.said_predictions(covered, said)], [True, False, True, False])
+        only = [r for r in covered if not W.both(said[r["person"]]) & set(W.MORE)]
+        feels = sum(W.both(said[r["person"]]) <= {"emergency", "safe"} for r in only)
+        knew, likes = [r for r in only if r["knew"] == "Yes"], [r for r in only if K.could_save(r, strict=True)]
+        self.assertTrue(entry.startswith(f"{len(only)} of the {len(covered)} say nothing that their own number doesn't cover"))
+        self.assertIn(f"{feels} of the {len(only)} give only an emergency or feeling safe. {len(knew)} of the {len(only)} knew what it costs, {len(likes)} would still have what they like to have, "
+                      f"and for {sum(r in likes for r in knew)} it's both. In the middle they'd save ${K.median([K.cost(r) for r in only]):.0f} a year. None of the {len(only)} calls it a mistake.", entry)
+        self.assertFalse(any(r["mistake"] == "True" for r in only))
+        self.assertIn(f"exactly the same reasons for {sum(said[r['person']][0] == said[r['person']][1] for r in covered)} of the {len(covered)}", entry)
+        for t in (f"{len(only)} of the {len(covered)} say nothing more, so the adviser has to ask", "For what else those people wrote two of four held.", "(nobody says it), and that at least 10 say it makes them feel safe (9)"):
+            self.assertIn(t, readme)
+
+
 class TwoAnswers(unittest.TestCase):
     def test_every_reason_has_one_kind(self):
         reasons = [r for kinds in W.KINDS.values() for r in kinds]

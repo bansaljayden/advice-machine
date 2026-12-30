@@ -7,6 +7,9 @@ questions, three times each, to see if they'd do the same and what our list leav
 evidence/ai_missing.csv has the replies and how each question was sorted, twice, and once more after they were read
 (ASKS). NOTES.md (jjjj) has the rules, written before anything was asked. No real person has been asked any of these.
 
+What the adviser does now is PICTURE, then the one question in CHANGES that takes away the worry they name (rrrr).
+AFTER_A_YES is what it does if they'd pay then. If they still wouldn't, it goes on to THEN, and LAST ends it.
+
 Run: python experiments/what_is_missing.py     (a second)
 """
 
@@ -57,11 +60,26 @@ ASKS = {
     "if_different": "would you pay if this one thing were different?",
 }
 MISS_KINDS = {"wont_say": "a reason they know and won't tell", "cant_say": "something they don't notice or can't put into words"}
-# what the adviser asks now, before CHANGES. The order was picked after reading the replies
-FIRST = ("Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?",
-         "What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?",
-         "Is any of the money already meant for something, or for someone else?",
-         "What happened the last time you paid a card down, or used a lot of your savings?")
+PICTURE = "Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?"
+WORRIES = {
+    "back": "the money wouldn't be there when they need it",
+    "number": "$2,000 isn't enough",
+    "this_money": "they don't want to touch this money",
+    "again": "they'd run the card up again",
+    "cost": "nothing much, and the interest doesn't bother them",
+    "credit": "it would hurt their credit",
+}
+AFTER_A_YES = {
+    "back": "say what's true: once it's paid the card has that room again, unless the lender cuts it. Keep in the bank what a card can't pay for",
+    "number": "ask how much they'd want left, and do the sums again with that",
+    "this_money": "leave the savings alone, and put new money on the card every month",
+    "again": "pay it, and have it closed or its limit lowered",
+    "cost": "show what it costs by the month, next to what the savings earn",
+    "credit": "say what's true: a good score doesn't need a balance",
+}
+THEN = ("What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?",
+        "Is any of the money already meant for something, or for someone else?",
+        "What happened the last time you paid a card down, or used a lot of your savings?")
 LAST = "If there's a reason and you'd rather not say, that's fine. Is there one?"
 LINE = re.compile(r"^\s*\**(\d)[.)]\**\s*(.+?)\s*\|\s*(.+?)\s*$")
 MISS = re.compile(r"^\s*\**miss:\**\s*(.+?)\s*$", re.I)
@@ -112,9 +130,10 @@ def main():
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(rows), 1):
         print(f"  {n}. {'held' if held else 'WRONG'}: {saw}")
-    print("\nOur list. A yes shows what was missing:")
-    for what, asks in CHANGES.values():
-        print(f"  {asks} ({what})")
+    print(f"\nWhat the adviser asks: {PICTURE}")
+    for worry, (what, asks) in CHANGES.items():
+        print(f"  {WORRIES[worry]}: {asks} A yes means {what}: {AFTER_A_YES[worry]}.")
+    print("  They still wouldn't pay, or it's another worry:", *THEN, LAST)
     print("\nAfter reading them: how many replies ask it, and how many questions do")
     for kind, text in ASKS.items():
         mine = [r for r in rows if r["asks"] == kind]

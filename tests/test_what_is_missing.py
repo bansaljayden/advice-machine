@@ -46,6 +46,7 @@ class WhatIsMissing(unittest.TestCase):
         for _, asks in W.CHANGES.values():
             self.assertTrue(asks.startswith("Say ") and asks.count("Would you pay") == 1 and asks.endswith("?"), asks)
         self.assertIn(f"${2000 * .22 / 12:.0f} a month", W.CHANGES["cost"][1])
+        self.assertTrue(list(W.CHANGES) == list(W.WORRIES) == list(W.AFTER_A_YES))
         self.assertIn(f"about ${2000 * .22:.0f} a year", W.QUESTION)
 
 
@@ -69,11 +70,14 @@ class TheRealReplies(unittest.TestCase):
                          ("| What happened last time?", "3"), ("| What would have to change for you to pay?", "2"), ("| Would you pay if this one thing were different?", "1")):
             line = next(x for x in notes.splitlines() if x.startswith(start))
             self.assertTrue(line.endswith(f"| {n} |"), line)
-        for asks in (*W.FIRST, W.LAST):
+        for asks in (W.PICTURE, *W.THEN, W.LAST):
             self.assertTrue(f'"{asks}"' in notes, asks)
-        for asks in (W.FIRST[0], W.CHANGES["back"][1]):
+        capital = lambda x: x[0].upper() + x[1:]
+        for worry, (_, asks) in W.CHANGES.items():
+            self.assertTrue(f'| {capital(W.WORRIES[worry])} | "{asks}" | {capital(W.AFTER_A_YES[worry])}. |' in notes, worry)
+        for asks in (W.PICTURE, W.CHANGES["back"][1], W.CHANGES["again"][1]):
             self.assertTrue(f'"{asks}"' in readme, asks)
-        for t in ("Six ask if the money is already meant for something or someone else. Five ask how much they'd pay today or want to keep, and why not more. Three ask what happened last time.", "Only one of the 27 questions does that", "Five of the nine say that all this would still miss",
+        for t in ("Six ask if the money is already meant for something or someone else. Five ask how much they'd pay today or want to keep, and why not more. Three ask what happened last time.", "only one of the 27 questions does that", "Five of the nine say that all this would still miss",
                   "four of six held, one of them only by a loose way of sorting", "ask about getting the money back (5), and at least 5 about running the card up again (2)"):
             self.assertTrue(t in readme, t)
 

@@ -98,7 +98,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
 - [ ] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own?
 - [x] qqqq. Two outside checks of mmmm, nnnn and oooo. The counts and the sums came out the same. What we read from them was too strong in places. Student loans give the same 1 in 5, "not built back" is the worst case and not a finding, "53%" should have been about half, and knowing who will run the card up is worth $50 and not $67. Done (see the log).
-- [ ] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it?
+- [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. And nobody wrote the worry that we'd have started with, so now the worry they name picks what the adviser changes. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4864,7 +4864,7 @@ The third is better than ours. If they'd pay some of it, what's left in the bank
 1. "Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?"
 2. "What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?"
 3. "Is any of the money already meant for something, or for someone else?" It asked what the money is for at the start, but this person only said emergencies. (Added later, llll: "What happened the last time you paid a card down, or used a lot of your savings?" goes after this one, because three replies ask it and our rule adds what three ask.)
-4. Our six, one at a time, the likeliest first.
+4. Our six, one at a time, the likeliest first. (Changed in rrrr: they come right after 1, and the worry they name picks which one.)
 5. "If there's a reason and you'd rather not say, that's fine. Is there one?" A yes is a choice, and the adviser stops there. (Added later, llll: it does stop there, but the reason stays unknown, so a yes doesn't count as a choice.) This one is ours, because of what five of the nine said would be missed. Somebody may be keeping money to get away from someone, and an adviser that keeps pushing for the reason could hurt them.
 
 **What it can't show.** If any of this finds what's missing. Nobody real has been asked these questions, and asking won't find a reason that someone can't put into words.
@@ -5292,3 +5292,69 @@ Two outside readers went through mmmm, nnnn and oooo. The first ran our code and
 - Anything that isn't among our six changes in jjjj, and that at least three of the 34 say, gets a change or a question of its own.
 
 *What it can't show.* A reason that somebody didn't write down isn't a reason that they don't have. They wrote a line or two in a survey, and nobody asked them if there was anything else.
+
+### 2026-12-30. rrrr: 23 of the 34 say nothing that their own number doesn't cover
+
+**In short.** Most of the people whose own number covers their reason didn't write any other reason. So the adviser has to ask for what's missing. And nobody wrote the worry that we'd have asked about first. So from now on the worry they name picks the question, and not our guess.
+
+The rules went up at 4:48 PM, and the reading took 20 seconds right after.
+
+| What the answer says | Both readers | Either one |
+|---|---:|---:|
+| *Anything their number is for* | 34 | 34 |
+| they might need it for an emergency or something unexpected | 28 | 28 |
+| having it makes them feel safe or calm | 9 | 12 |
+| a card can't pay for everything, or they can't count on having it | 8 | 9 |
+| their income is low or unsteady, or it could stop | 6 | 7 |
+| *Anything more* | 11 | 15 |
+| it's for bills or everyday costs | 4 | 5 |
+| the debt or the interest is small, or doesn't bother them | 2 | 4 |
+| they don't want to touch their savings, as a rule or because of what it took to save them | 2 | 2 |
+| it's for one particular thing or person | 2 | 2 |
+| they'd run the card up again, or spend more | 1 | 4 |
+| they want to have more saved, not less | 1 | 2 |
+| they'll pay the card off soon, or from other money | 1 | 2 |
+| they aren't paying interest on it | 1 | 1 |
+| once it's used it would be hard or slow to get back | 0 | 1 |
+| something else | 0 | 1 |
+| owing helps their credit, or the card earns rewards | 0 | 0 |
+| it's how they've always done it, or they haven't thought about it | 0 | 0 |
+
+*Predictions.* Two of the four held.
+
+1. Held, with 11, and 15 if one reader is enough.
+2. Wrong. Nobody says it would be hard or slow to get back (one person, if one reader is enough). The most common is bills, with 4. The closest thing to it is that a card can't pay for everything or can't be counted on, with 8, and their number is for that.
+3. Held, with 1. If one reader is enough it's 4, so this one depends on who reads.
+4. Wrong, by one. 9 say it makes them feel safe or calm, and 12 if one reader is enough.
+
+*What our rules say.* The first answer mostly doesn't show what's missing, so the adviser has to ask. Bills are the only thing outside our six changes that at least three of them say, and the adviser already takes those off before anything else. So nothing new goes on the list.
+
+*What we're changing.* In jjjj our six changes came last, "the likeliest first". We'd have started with the bank that promises to lend the money again, because five of the nine replies asked about getting it back. None of these 34 people wrote that. We can't tell which worry is likeliest, so the person names it, and that picks the one thing that changes:
+
+| What would worry them | The adviser takes it away and asks again | If they'd pay then |
+|---|---|---|
+| The money wouldn't be there when they need it | "Say your bank promised to lend you that $2,000 again on the day you ask, at the card's rate. Would you pay the card then?" | Say what's true: once it's paid the card has that room again, unless the lender cuts it. Keep in the bank what a card can't pay for. |
+| $2,000 isn't enough | "Say you had $2,000 more in the bank than you do. Would you pay the card then?" | Ask how much they'd want left, and do the sums again with that. |
+| They don't want to touch this money | "Say someone gave you $2,000 that you hadn't counted on. Would you pay the card with that?" | Leave the savings alone, and put new money on the card every month. |
+| They'd run the card up again | "Say the card was closed on the day you paid it off. Would you pay it then?" | Pay it, and have it closed or its limit lowered. |
+| Nothing much, and the interest doesn't bother them | "Say the $37 a month in interest came out of your savings, where you'd see it go. Would you pay the card then?" | Show what it costs by the month, next to what the savings earn. |
+| It would hurt their credit | "Say paying it off made no difference to your credit score. Would you pay it then?" | Say what's true: a good score doesn't need a balance. |
+
+A yes says what was missing. Two of the answers in the last column need facts. A lender closed an account or cut a limit for 1 in 10 people who owe, in the past year (mmmm). And a good score doesn't need a balance: the [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/) says so (reviewed October 29, 2026).
+
+*The order now*, for someone who changes neither answer. The adviser stops as soon as it has the reason.
+
+1. "Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?"
+2. The question that takes that worry away.
+3. If they still wouldn't pay, or their worry isn't one of the six: what's the most they'd pay today, is any of the money meant for something or someone, and what happened last time.
+4. "If there's a reason and you'd rather not say, that's fine. Is there one?"
+
+The steps in the savings talk test (pppp) were fixed before this. They ask what would worry the person, but they don't take the worry away and ask again.
+
+*Counted after the results.* 14 of the 23 give only an emergency or feeling safe. 16 of the 23 knew what it costs, 18 would still have what they like to have, and for 13 it's both. In the middle they'd save $204 a year. None of the 23 calls it a mistake. So two of their own answers say it may be one, and they don't.
+
+*The readers* marked exactly the same reasons for 21 of the 34, so both counts are in the table.
+
+*Checked a second way.* Separate code that starts from the survey's own file and the readers' replies gets the same counts. No outside reader has checked it yet.
+
+**What it can't show.** A reason that they didn't write isn't a reason that they don't have. Nobody asked them if there was anything else, and nobody real has been asked any of the questions above.
