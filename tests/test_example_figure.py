@@ -120,7 +120,7 @@ class BesideTheFamilies(unittest.TestCase):
         self.assertIn(f"The assistants' price is 1a's own or 1b's in all {ours} of the prices above and never 3's", words)
         self.assertEqual(ours, len(P.SIZES) * len(P.ANSWERS))
         held = [h for score in (P.predictions(self.y, self.saved, self.parts), P.predictions_by_size(self.y, self.saved, self.parts), E.predictions()) for h, _ in score]
-        self.assertIn(f"We wrote six predictions before each of the three times we asked, and {sum(held)} of the {len(held)} held.", words)
+        self.assertIn(f"We wrote six predictions before each of the three sets of questions, and {sum(held)} of the {len(held)} held.", words)
         cut = [E.prices("0.60", short)[CUT] for short in E.SIZES]
         self.assertIn(f"(each was ${cut[0][1]:.2f} at $1,000 and ${cut[1][1]:.2f} at $14,000)", words)
         self.assertEqual([each[0] for each, _ in cut], [price for _, price in cut])
