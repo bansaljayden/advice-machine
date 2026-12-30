@@ -76,3 +76,19 @@ why the numbers differ: neither,keepers,278,0.5668,0.4117,0.6684
 twice the limit or more two years later,had a bank card with a limit,3020,0.2130,0.1956,0.2311
 half the limit or less two years later,owed nothing both times,1454,0.2503,0.2174,0.2823
 no card or no limit left two years later,owed nothing both times,1454,0.0700,0.0497,0.0918
+"has to borrow some back, the card takes under a tenth of the bank money",first kind,76,0.0615,0.0113,0.1233
+"has to borrow some back, the card takes a tenth to three tenths of the bank money",first kind,68,0.1318,0.0534,0.2197
+"has to borrow some back, the card takes three tenths or more of the bank money",first kind,41,0.2236,0.1024,0.3768
+"has to borrow some back, with the interest and what they have in CDs, funds, stocks and bonds counted",first kind,186,0.0709,0.0318,0.1125
+"has to borrow some back, with the interest at today's rates still there",first kind,186,0.0724,0.0319,0.1180
+"has to borrow some back, and they keep $500 in the bank",first kind,186,0.1645,0.1082,0.2271
+"has to borrow some back, and they keep half a month's income in the bank",first kind,186,0.1921,0.1335,0.2559
+"has to borrow some back, with the interest and what they have in CDs, funds, stocks and bonds counted",second kind,161,0.1325,0.0778,0.1913
+"has to borrow some back, with the interest at today's rates still there",second kind,161,0.1188,0.0673,0.1748
+"has to borrow some back, and they keep $500 in the bank",second kind,161,0.2569,0.1898,0.3269
+"has to borrow some back, and they keep half a month's income in the bank",second kind,161,0.3942,0.3223,0.4694
+trouble when they say twice as much: any of the three,keepers,310,0.0093,-0.0200,0.0380
+trouble when they say twice as much: any of the three,first kind,169,0.0074,-0.0332,0.0535
+"the answer turns with somebody else's later number, nothing set aside",first kind,147,0.3617,0.3131,0.4107
+"the answer turns with somebody else's later number, a month's income set aside",first kind,147,0.2903,0.2377,0.3446
+steady: the number against the bank money of the same year,number given,3248,0.5418,0.5108,0.5722

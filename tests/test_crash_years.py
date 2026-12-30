@@ -41,6 +41,10 @@ class CrashYears(unittest.TestCase):
             notes = " ".join(f.read().split())
         self.assertIn("leave 29% with less than a month's income if they keep it all and 41% if they pay. The crash left 31% and would have left 44%.", notes)
         self.assertIn("our years are harder than the crash was: 70% and 94%, against 52% and 65%", notes)
+        for t in ("On borrowing some back ours are harder for both: 21% and 45%, against 12% and 21%.", "Two in a row have 21% of the first kind and 45% of the second borrowing some back, against 12% and 21% in the crash."):
+            self.assertIn(t, notes)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            self.assertIn("They also have more families borrowing some back (21 in 100 of the first kind and 45 of the others)", f.read())
 
 
 if __name__ == "__main__":

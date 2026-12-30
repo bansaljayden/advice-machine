@@ -311,6 +311,54 @@ home,after the third outside check,"cards they could clear against student loans
 home,after the third outside check,"cards they could clear against student loans, without December 2022 in the middle",if the loans only came back by wrong answers: share of the gap left for cards with half as many taken out,each the same,1618,0.6878,0.5863,0.7961
 home,after the third outside check,"could clear it, owes $1,000 or more, four Decembers",the others' part of the gap closing in the year after,weighted,368,0.9089,0.4473,2.3233
 home,after the third outside check,"could clear it, owes $1,000 or more, four Decembers",the others' part of the gap closing in the year after,each the same,368,0.9392,0.5516,2.1967
+home,after the fourth outside check,could clear it,"if they'd paid, the rest would be used up within two years",weighted,1283,0.0894,0.0727,0.1076
+home,after the fourth outside check,could clear it,"if they'd paid, the rest would be used up within two years",each the same,1283,0.0895,0.0753,0.1053
+home,after the fourth outside check,could clear it,"if they'd paid, the rest would be used up two years later",weighted,1283,0.0601,0.0462,0.0754
+home,after the fourth outside check,could clear it,"if they'd paid, the rest would be used up two years later",each the same,1283,0.0616,0.0491,0.0749
+home,after the fourth outside check,would use all of their extra cash,"if they'd paid, the rest would be used up within two years",weighted,692,0.2076,0.1751,0.2396
+home,after the fourth outside check,would use all of their extra cash,"if they'd paid, the rest would be used up within two years",each the same,692,0.2292,0.1982,0.2599
+home,after the fourth outside check,would use all of their extra cash,"if they'd paid, the rest would be used up two years later",weighted,692,0.1251,0.1001,0.1541
+home,after the fourth outside check,would use all of their extra cash,"if they'd paid, the rest would be used up two years later",each the same,692,0.1367,0.1125,0.1628
+home,after the fourth outside check,"could clear it, and it takes under a tenth of the bank money","if they'd paid, the rest would be used up within two years",weighted,755,0.0328,0.0191,0.0495
+home,after the fourth outside check,"could clear it, and it takes under a tenth of the bank money","if they'd paid, the rest would be used up within two years",each the same,755,0.0325,0.0207,0.0451
+home,after the fourth outside check,"could clear it, and it takes under a tenth of the bank money","if they'd paid, the rest would be used up two years later",weighted,755,0.0283,0.0156,0.0443
+home,after the fourth outside check,"could clear it, and it takes under a tenth of the bank money","if they'd paid, the rest would be used up two years later",each the same,755,0.0267,0.0162,0.0381
+home,after the fourth outside check,"could clear it, and it takes a tenth to three tenths of the bank money","if they'd paid, the rest would be used up within two years",weighted,418,0.1111,0.0779,0.1463
+home,after the fourth outside check,"could clear it, and it takes a tenth to three tenths of the bank money","if they'd paid, the rest would be used up within two years",each the same,418,0.1109,0.0822,0.14
+home,after the fourth outside check,"could clear it, and it takes a tenth to three tenths of the bank money","if they'd paid, the rest would be used up two years later",weighted,418,0.0679,0.0397,0.0973
+home,after the fourth outside check,"could clear it, and it takes a tenth to three tenths of the bank money","if they'd paid, the rest would be used up two years later",each the same,418,0.0665,0.0436,0.0913
+home,after the fourth outside check,"could clear it, and it takes three tenths or more of the bank money","if they'd paid, the rest would be used up within two years",weighted,191,0.2934,0.223,0.3695
+home,after the fourth outside check,"could clear it, and it takes three tenths or more of the bank money","if they'd paid, the rest would be used up within two years",each the same,191,0.2893,0.2296,0.3538
+home,after the fourth outside check,"could clear it, and it takes three tenths or more of the bank money","if they'd paid, the rest would be used up two years later",weighted,191,0.1848,0.1312,0.2427
+home,after the fourth outside check,"could clear it, and it takes three tenths or more of the bank money","if they'd paid, the rest would be used up two years later",each the same,191,0.203,0.1508,0.2613
+home,after the fourth outside check,could clear it,"if they'd paid, the rest would be used up within two years, with the interest saved still there",weighted,1283,0.0659,0.0521,0.0816
+home,after the fourth outside check,could clear it,"if they'd paid, the rest would be used up within two years, with the interest saved still there",each the same,1283,0.0676,0.0548,0.0809
+home,after the fourth outside check,would use all of their extra cash,"if they'd paid, the rest would be used up within two years, with the interest saved still there",weighted,692,0.157,0.1289,0.186
+home,after the fourth outside check,would use all of their extra cash,"if they'd paid, the rest would be used up within two years, with the interest saved still there",each the same,692,0.1745,0.1479,0.2029
+home,after the fourth outside check,"could clear it, owes $1,000 or more","left of a difference after a year, going by the year before",weighted,979,0.8693,0.6955,1.0881
+home,after the fourth outside check,"could clear it, owes $1,000 or more","left of a difference after a year, going by the year before",each the same,979,0.815,0.6589,1.0118
+home,after the fourth outside check,"owes $1,000 or more on cards","left of a difference after a year, going by the year before",weighted,3519,0.8412,0.7872,0.9008
+home,after the fourth outside check,"owes $1,000 or more on cards","left of a difference after a year, going by the year before",each the same,3519,0.8332,0.7835,0.8865
+home,after the fourth outside check,"owes $1,000 or more on student loans, all 30 or older and out of school","left of a difference after a year, going by the year before",weighted,797,0.92,0.845,0.9999
+home,after the fourth outside check,"owes $1,000 or more on student loans, all 30 or older and out of school","left of a difference after a year, going by the year before",each the same,797,0.9107,0.8409,0.9823
+home,after the fourth outside check,"could clear it, owes $1,000 or more","share of a real change left after a year, if nobody has a usual amount",weighted,979,0.7077,0.5889,0.8359
+home,after the fourth outside check,"could clear it, owes $1,000 or more","share of a real change left after a year, if nobody has a usual amount",each the same,979,0.6819,0.5684,0.801
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, as many wrong answers, all still there",weighted,1687,0.6098,0.4213,0.8646
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, as many wrong answers, all still there",weighted,1687,0.0888,0.029,0.1417
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, half as many, all still there",weighted,1687,0.3049,0.2107,0.4323
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, half as many, all still there",weighted,1687,0.1462,0.1054,0.187
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, as many wrong answers, like the others",weighted,1687,0.5796,0.3879,0.8383
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, as many wrong answers, like the others",weighted,1687,0.1025,0.0377,0.1575
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, half as many, like the others",weighted,1687,0.2664,0.1813,0.3779
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, half as many, like the others",weighted,1687,0.1585,0.1186,0.1981
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, as many wrong answers, all still there",each the same,1687,0.5707,0.4074,0.7849
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, as many wrong answers, all still there",each the same,1687,0.1029,0.0472,0.1513
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, half as many, all still there",each the same,1687,0.2853,0.2037,0.3924
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, half as many, all still there",each the same,1687,0.1584,0.1183,0.1969
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, as many wrong answers, like the others",each the same,1687,0.577,0.4048,0.8126
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, as many wrong answers, like the others",each the same,1687,0.1098,0.0449,0.1628
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: of the ones that came back, half as many, like the others",each the same,1687,0.2644,0.1886,0.3684
+home,after the fourth outside check,cards they could clear against everybody's student loans,"never paid: how many of the rest came back, half as many, like the others",each the same,1687,0.1682,0.1289,0.207
 credit,by the rules,"owes $1,000 or more",still owes half as much four months later,weighted,3718,0.7404,0.7204,0.7578
 credit,by the rules,"owes $1,000 or more",still owes half as much four months later,each the same,3718,0.7474,0.7332,0.7612
 credit,by the rules,"owes $1,000 or more and paid it down",card: back,weighted,1043,0.1909,0.0882,0.4359

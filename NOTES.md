@@ -93,7 +93,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" ends the questions, and the reason stays unknown (llll). No real person has been asked. (`experiments/what_is_missing.py`)
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 - [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
-- [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Part of that 1 in 5 is likely wrong answers, and the survey can't say if their savings came back (qqqq). Done (see the log). (`evidence/comeback.py`)
+- [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. 3 to 6 in 10 of those were likely never paid down, and the survey can't say if their savings came back (qqqq and xxxx). Done (see the log). (`evidence/comeback.py`)
 - [x] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
 - [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
 - [x] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own? Yes, for made-up people: right in 17 of 24 talks, against 9. One extra line gets 14. The steps miss a refund on its way, a loan that costs more than the card and an extra paycheck with every assistant, so the next version has to ask about those. Four of seven predictions held.
@@ -101,9 +101,10 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. Most wrote none of our six worries, so now the worry they name picks what the adviser changes. Done (see the log, and vvvv for a correction).
 - [x] ssss. The adviser goes by the number people say they need for emergencies. Would the same person give the same number again? The Fed asked the same families in 2007 and in 2009. For about 1 in 4 the answer turns with the same money, so raising the number isn't enough to call it a choice. Three of six predictions held.
 - [x] tttt. What if the families in the cash model had paid their card just before the crash of 2008? 12 in 100 of the ones who could clear it would have had to put some of it back on the card two years later, and 21 in 100 of the others. Our made-up years aren't too mild. Three of six predictions held.
-- [x] uuuu. Does the number people say they need know something about what's coming? No: a family that says twice as much was under 1 point more likely to run into trouble. So the adviser says what the odds were and asks for the number again. All three predictions held.
+- [x] uuuu. Does the number people say they need know something about what's coming? Not for all families together: one that says twice as much was under 1 point more likely to run into trouble. For the ones who keep savings next to a card we can't tell. All three predictions held. (See xxxx for what the adviser does with it.)
 - [x] vvvv. A third outside check, of qqqq, rrrr and the way pppp is scored. The counts hold. One figure of ours is likely too low: what paying saves in the second and third year. And three sentences said too much.
 - [x] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000? For a new card they guess too low: 75% on average, and 87% got one. The ones who said under 50% guessed 15%, and 64% got one. They were still turned down much more often than the others. People who paid a card down don't say that money got harder to find. All seven predictions held.
+- [x] xxxx. A fourth outside check, of ssss, tttt, uuuu and vvvv. Every figure held. A number that comes down after the adviser gives the odds isn't a mistake yet, so it asks for their own guess first. And one count for everybody wasn't fair to one family: of 100 who could clear the card, 9 would use up the rest within two years, but it's 3, 11 or 29 depending on how much of the bank money the card takes.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5002,7 +5003,7 @@ If 2 or 3 has fewer than 100 families, it's counted for everybody who owes at le
 
 ### 2026-12-30. mmmm: does the debt come back?
 
-**In short.** Some of it does. Of the families who paid a card down, 7 in 10 still had it down a year later. For 1 in 5 nearly all of it was back. In dollars about a third came back. And where it came back, the savings mostly didn't. (Corrected in qqqq: part of the 1 in 5 is likely wrong answers, and those savings did what similar families' did.)
+**In short.** Some of it does. Of the families who paid a card down, 7 in 10 still had it down a year later. For 1 in 5 nearly all of it was back. In dollars about a third came back. And where it came back, the savings mostly didn't. (Corrected in qqqq and xxxx: 3 to 6 in 10 of those were likely never paid down, and those savings did what similar families' did.)
 
 `evidence/comeback.py` did the counting. With 95% ranges:
 
@@ -5454,7 +5455,7 @@ The steps in the savings talk test (pppp) were fixed before this. They ask what 
 
 ### 2026-12-30. ssss: for about 1 in 4 the answer turns when the same person is asked again
 
-**In short.** The number people say they need isn't steady. Give the families of 2007 the number they gave two years later, with the money they had in 2007, and for about 1 in 4 the answer to "would you still have what you need?" turns. The number hardly follows what's in the bank, so it isn't just what they happen to have. But raising it isn't enough to call it a choice.
+**In short.** The number people say they need isn't steady. Give the families of 2007 the number they gave two years later, with the money they had in 2007, and for about 1 in 4 the answer to "would you still have what you need?" turns. When what's in the bank changes, the number hardly changes with it, so it isn't just what they happen to have. But raising it isn't enough to call it a choice.
 
 The rules went up at 5:02 PM and the count ran at 5:04.
 
@@ -5494,7 +5495,7 @@ The rules went up at 5:02 PM and the count ran at 5:04.
 | The person: the same both times, with the situation taken out | 22% | 23% (10% to 33%) |
 | Neither: the day they were asked, or something that changed | 41% | 57% (41% to 67%) |
 
-So there's a third case between a mistake and a choice. Some people haven't settled on a number. It also says what a test of the adviser needs: some people who are only asked for their number again, with nothing said in between. Without them, a number that moves by itself looks like the adviser's doing.
+So there may be a third case between a mistake and a choice: some people haven't settled on a number. It also says what a test of the adviser needs: some people who are only asked for their number again, with nothing said in between. Without them, a number that moves by itself looks like the adviser's doing.
 
 *What it can't show.* Two years and a crash lie between the answers, so "neither" has real changes in it too. It's the most that could be down to the day. In one talk people remember what they just said.
 
@@ -5520,13 +5521,13 @@ So there's a third case between a mistake and a choice. Some people haven't sett
 - *That last count is kind to the card.* Families who still owe something in 2009 nearly always have a limit that covers it. A card with nothing on it might have been cut sooner. Among the people who owed nothing both times 7% had no card or no limit left. If the limits had gone the way of theirs, 2.6% of the first kind (1.3% to 4.2%) and 4.9% of the second would have been stuck.
 - *The 27% isn't how many were cut.* 21% had twice the limit or more. People don't know their limits well, and the second survey counts store cards in the total too, so part of both is noise.
 - *The amounts are small.* The middle family of the first kind that has to borrow some back needs $700 of it (25 families, so roughly). Paying right away would have saved the first kind $699 in interest over the two years on average, and $280 in the middle.
-- *The made-up years do about the same to the first kind* (`experiments/crash_years.py`). Two of them in a row, with nothing saved in between, leave 29% with less than a month's income if they keep it all and 41% if they pay. The crash left 31% and would have left 44%. For the second kind our years are harder than the crash was: 70% and 94%, against 52% and 65%. The real count has two years of pay and spending in it as well, so this only says that the made-up years aren't too easy.
+- *The made-up years do about the same to the first kind* (`experiments/crash_years.py`). Two of them in a row, with nothing saved in between, leave 29% with less than a month's income if they keep it all and 41% if they pay. The crash left 31% and would have left 44%. For the second kind our years are harder than the crash was: 70% and 94%, against 52% and 65%. The real count has two years of pay and spending in it as well, so this only says that the made-up years aren't too easy. On borrowing some back ours are harder for both: 21% and 45%, against 12% and 21%.
 
 *What it can't show.* We see the families twice and nothing in between, so someone could have been short in 2008 and fine by the interview. 12% comes from 25 families. And if they'd paid, they might have lived differently.
 
 ### 2026-12-30. uuuu: the number isn't a forecast
 
-**In short.** Families who said a higher number in 2007 hardly ran into more trouble in the crash than families like them who said a lower one. So a high number doesn't tell the adviser that something is coming. It's about how they like to feel, or it's a guess about the odds, and the adviser can tell those two apart by saying what the odds were.
+**In short.** Families who said a higher number in 2007 hardly ran into more trouble in the crash than families like them who said a lower one. So for all families together a high number doesn't say that something is coming. For the ones who keep savings next to a card we can't tell (xxxx). It may be about how they like to feel, how much a bad year would cost them, or a wrong guess about the odds.
 
 The rules went up at 5:07 PM and it ran at 5:09. 3,248 families gave a number.
 
@@ -5541,14 +5542,7 @@ People's numbers are far apart, so here it is for a family that says ten times a
 
 *Predictions.* All three held. Of the first kind, 15% of the 62 whose number said keep would have had to borrow some back, and 10% of the 107 whose number said pay. That's 5 points more, and it could be anything from 7 points less to 17 more, so it says little.
 
-*What changes in the adviser.* When someone raises their number, it goes in this order:
-
-1. "What would the extra be for?" If they can name something, it's a choice, and the sums are done again with the new number.
-2. If they can't, it says what happened to families like theirs, with both sides of it: "Families like yours had the money to clear their card in 2007, just before the crash. Say they'd paid it then. Two years later 12 out of 100 would have had to put some of it back on the card, and the other 88 wouldn't. 44 would have been down to less than a month's income in the bank, and 31 were anyway. How much would you want to keep now?"
-3. If the number comes down, that points to a wrong guess about the odds, and that's a mistake by our definition. If it stays, that points to a choice.
-4. It asks for the number once more on another day before it leans on it, because for 1 in 4 the answer turns by itself.
-
-`experiments/two_answers.py` has the words. Steps 2 to 4 are our own idea, and nobody real has been asked any of it.
+*What changes in the adviser.* When someone raises their number, it asks what the extra would be for. If they can't name anything, it tells them what happened to families like theirs and asks for the number again. The steps that were here read too much into a number that comes down, and gave everybody the figure from the crash. The corrected ones are in xxxx.
 
 *Checked.* A second program that shares no code with `evidence/asked_twice.py` gets every figure in ssss, tttt and uuuu. It doesn't redo the ranges.
 
@@ -5765,3 +5759,54 @@ In the four months before, the ones who paid hadn't felt better than the others 
 *Checked.* A second count, written separately, gives the same people and the same figures. It didn't redo the ranges.
 
 *What it can't show.* Only people who might ask give a guess, and only the ones who ask find out. A new card isn't the same as borrowing again on the one they have, and nobody was asked how likely it is that a lender cuts that. Nobody told the ones in part 2 to pay, and we can't see if the money came from savings. No real person has heard any of this from the adviser.
+
+### 2026-12-30. xxxx: a fourth outside check, and what it changes
+
+**In short.** The fourth outside reader counted everything in ssss, tttt, uuuu and vvvv again from the raw files, and every figure came out the same. But eight of our sentences said more than the figures do. One of them was a rule for the adviser: if someone's number comes down after it tells them the odds, we'd have called the first number a mistake. It can come down for other reasons, so now the adviser asks for their own guess first. We checked every point ourselves before changing anything, and the new counts are in `evidence/asked_twice.csv` and `evidence/comeback.csv`.
+
+1. *A number that comes down isn't a mistake yet.* People change it when they're only asked again, and they go along with whoever just told them something. If it stays up, they may know something that the adviser doesn't. And two things had no rule: a number that goes up after the count, and "emergencies" as the answer to "What would the extra be for?" That's the likeliest one (28 of the 34 gave it as their reason), and their first number was for emergencies already. So it goes like this now, for someone who'd said $5,000, has $25,000 and owes $1,500 at 18%:
+
+   - "What would the extra be for?" If they name something new, it could be a choice, and the sums are done again. If it's emergencies or nothing: "What could happen that $5,000 wouldn't cover?"
+   - If they can't name anything, it asks for their guess before it gives a count: "Say 100 families like yours paid off their card today. Within two years, how many of them would use up the money they have left and borrow on the card again?"
+   - Then it says: "Here's what surveys show for 100 families like yours. In ordinary years about 3 of them would have used up the money they had left within two years and borrowed on the card again. In a crash like the one in 2008 it could be twice as many. They'd have owed no more than if they'd never paid. And if yours stays paid you save about $540 in interest over two years. How much would you want to keep now?"
+   - If the number goes up, the count worries them, and the sums are done again. If it stays, it could be a choice, and the adviser asks if anything makes their family likelier to need the money.
+   - If it comes down, that only counts as a wrong guess about the odds if their guess was too high and the number is still down on another day. Too high is our own line: more than 10 over twice the count, because a crash makes it about twice as many. If they pay then, keeping the money was a mistake.
+   - A test of this needs people who are only asked again, with nothing said in between.
+
+   `experiments/two_answers.py` has the words and the rule. Nobody real has been asked any of it.
+
+2. *One count for everybody wasn't fair to one family.* It depends on how much of the bank money the card takes. The ordinary years are the Decembers of 2017 to 2024 in the Census survey:
+
+| Would have used up the rest and borrowed on the card again, of 100 | Ordinary years, within two years | Ordinary years, two years later | The crash, two years later |
+|---|---:|---:|---:|
+| Could clear the card (first kind) | 9 (7 to 11) | 6 (5 to 8) | 12 (7 to 18) |
+| and it takes under a tenth of the bank money | 3 (2 to 5) | 3 (2 to 4) | 6 (1 to 12) |
+| and it takes a tenth to three tenths | 11 (8 to 15) | 7 (4 to 10) | 13 (5 to 22) |
+| and it takes three tenths or more | 29 (22 to 37) | 18 (13 to 24) | 22 (10 to 38) |
+| Would use all of their extra cash (second kind) | 21 (18 to 24) | 13 (10 to 15) | 21 (14 to 28) |
+
+   The old words gave everybody the 12, from the worst crash in decades, and left out that they'd owe no more than they did anyway and what paying saves. They also said that the 12 "would have had to" borrow. The count only sees that there's less in the bank than they'd have paid, and somebody may have bought a house with it.
+
+3. *How it's counted matters as much as which families were drawn.*
+
+| Has to borrow some back, in the crash | First kind | Second kind |
+|---|---:|---:|
+| As counted | 12.2% | 20.9% |
+| With the interest they'd have saved, and their CDs, funds, stocks and bonds | 7.1% | 13.2% |
+| With the interest at today's rates | 7.2% | 11.9% |
+| And they keep $500 in the bank | 16.4% | 25.7% |
+| And they keep half a month's income | 19.2% | 39.4% |
+
+   In ordinary years 9 and 21 of 100 within two years become 7 and 16 with the interest at today's rates.
+
+4. *"The number isn't a forecast" is for all families together.* For the ones who keep savings next to a card, a number twice as high goes with anything from 2 points less trouble to 4 more (310 families). For the first kind it's 3 less to 5 more (169). We can't tell for them.
+5. *"For about 1 in 4 the answer turns" needs something beside it.* Give each family another one's later number and it turns for 36% (31% to 41%) with nothing set aside, and 29% (24% to 34%) with a month's income. With their own it was 26% and 23%. So their own later number is only a bit closer to their first answer than a stranger's.
+6. *More of the cards that filled up again were never paid down than "part of the 1 in 5" sounds like.* Say wrong answers explain every student loan that came back. Then 61% of those cards were never paid down (42% to 86%), and about 1 in 11 of the rest came back. With half as many wrong answers it's 30%, and about 1 in 7. That's if a debt that only looked paid is all still there a year later. If it goes on like the ones that didn't look paid, it's 58% and 27%. We first got 41%. That was our mistake: we'd taken the share of wrong answers from the first way and used it in the second.
+
+   There's also a count that wrong answers hardly touch. Let the December before stand in for the middle one, and 87% of a difference in card debt is left a year later for the ones who could clear the card (70% to 109%). For student loans it's 92% (84% to 100%). The way mmmm did it gives 71% for the same families (59% to 84%), and 64% for the broader group it was used on. The new way suits families who are picked by what they owe in the first December. If families drift back to a usual amount, both are too high. All of it fits vvvv: the 65% we use is likely too low.
+7. *The number does go with what's in the bank, across families.* By rank it's 0.54 (0.51 to 0.57) in the same year. It's when one family's bank money changes that its number hardly does.
+8. *The made-up years were only compared on the row that agrees.* Two in a row have 21% of the first kind and 45% of the second borrowing some back, against 12% and 21% in the crash. So they're harder than the crash was, and "not too easy" stands.
+
+"There's a third case between a mistake and a choice" was a guess, and says "may be" now. In the entries above we changed the short versions of ssss, uuuu and mmmm, the list of steps in uuuu and the comparison of the years in tttt.
+
+*Not checked by anybody else yet:* the new steps in 1, the ordinary years in 2 with their interest, and the 58% and 27%.

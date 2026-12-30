@@ -3,6 +3,7 @@ for emergencies a steady one? What if they had paid their card just before the c
 said a higher number run into more trouble?
 
 NOTES.md (ssss, tttt and uuuu) has the rules, and what was counted after the results is in after_the_results().
+fourth_check() has what an outside reader asked for.
 Writes asked_twice.csv: each figure, who it's for, how many families that is, and the range from drawing the
 families again. Every family is in the file five times, with missing answers filled in differently, so each
 figure is the average of five.
@@ -28,6 +29,8 @@ NO_LIMIT = -1          # the survey's code. No card at all, or no bank card, is 
 FELL = 0.8             # income at least a fifth lower
 INVESTED = ["CDS09", "NMMF09", "STOCKS09", "BOND09", "SAVBND09"]     # outside retirement plans
 ASIDE = ("nothing set aside", "a month's income set aside")
+TODAY = 0.22 * 2       # the same at about what cards charge now
+TAKES = {"under a tenth": (0, 0.1), "a tenth to three tenths": (0.1, 0.3), "three tenths or more": (0.3, np.inf)}     # of what's in the bank
 SAID = ((500, 1500), (1500, 3500), (3500, 7500), (7500, 15000), (15000, 35000), (35000, np.inf))     # 2009 dollars
 
 
@@ -183,10 +186,15 @@ def no_room(p, w):
     return below[:, np.searchsorted(kept[order], needs, side="left")]
 
 
+def alike(p, who):
+    """Their number first, and then what the adviser knows about them."""
+    return [x[who] for x in (logs(p["number"]), logs(p["month"] * 12), logs(p["cash"]), *p["known"])]
+
+
 def knows(p, w):
     """uuuu. How much more likely each kind of trouble is for a family that says twice as much, with what the adviser knows held fixed."""
     who = p["given"]
-    xs = [x[who] for x in (logs(p["number"]), logs(p["month"] * 12), logs(p["cash"]), *p["known"])]
+    xs = alike(p, who)
     trouble = {**p["trouble"], "any of the three": np.any(list(p["trouble"].values()), axis=0)}
     out = []
     for name, flag in trouble.items():
@@ -228,7 +236,41 @@ def after_the_results(p, w):
     return out
 
 
-PARTS = steady, crash, knows, after_the_results
+def somebody_elses(says, later, w):
+    """How often the answer turns when each family gets the later number of another one, picked by weight. later: would this family (row) still have
+    what that one (column) needs?"""
+    turned = (says[:, None] != later).astype(float)
+    np.fill_diagonal(turned, 0)
+    return ((w @ turned) * w).sum(1) / (w.sum(1) ** 2 - (w * w).sum(1))
+
+
+def fourth_check(p, w):
+    kinds, gone, asked = groups(p), still_owed(p), p["same_person"] & p["given"] & p["given_later"]
+    takes = p["owed"] / np.maximum(p["cash"], 1)
+    out = []
+    for name, (low, high) in TAKES.items():
+        among = kinds["first kind"] & (takes >= low) & (takes < high)
+        out.append((f"has to borrow some back, the card takes {name} of the bank money", "first kind", among.sum(), share(gone > p["cash_later"], among, w)))
+    for who in ("first kind", "second kind"):
+        among = kinds[who]
+        for name, there in (("with the interest and what they have in CDs, funds, stocks and bonds counted", p["cash_later"] + INTEREST * gone + p["invested_later"]),
+                            ("with the interest at today's rates still there", p["cash_later"] + TODAY * gone), ("and they keep $500 in the bank", p["cash_later"] - 500),
+                            ("and they keep half a month's income in the bank", p["cash_later"] - p["month"] / 2)):
+            out.append((f"has to borrow some back, {name}", who, among.sum(), share((gone > 0) & (gone > there), among, w)))
+    trouble = np.any(list(p["trouble"].values()), axis=0).astype(float)
+    for who in ("keepers", "first kind"):
+        among = kinds[who] & p["given"]
+        out.append(("trouble when they say twice as much: any of the three", who, among.sum(), np.log(2) * slope(trouble[among], alike(p, among), w[:, among])))
+    among = asked & kinds["first kind"]
+    for aside, bills in zip(ASIDE, (0, p["month"])):
+        after = (p["cash"] - p["owed"] - bills)[among]
+        out.append((f"the answer turns with somebody else's later number, {aside}", "first kind", among.sum(),
+                    somebody_elses(after >= p["number"][among], after[:, None] >= p["number_later"][among] / p["then"], w[:, among])))
+    out.append(("steady: the number against the bank money of the same year", "number given", p["given"].sum(), together(p["number"][p["given"]], p["cash"][p["given"]], w[:, p["given"]])))
+    return out
+
+
+PARTS = steady, crash, knows, after_the_results, fourth_check
 
 
 def figures(copies, draws=DRAWS, seed=SEED, step=250):

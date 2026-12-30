@@ -113,6 +113,29 @@ class ByHand(unittest.TestCase):
         self.assertEqual(A.no_room(p, np.ones((1, 6)))[0, 0], 0)
 
 
+    def test_other_ways_to_count(self):
+        """The four families, beside many made-up ones that hardly weigh anything (the slopes need them)."""
+        rng, n = np.random.default_rng(3), 60
+        p = four()
+        more = dict(cash=rng.uniform(1e4, 3e4, n), owed=rng.uniform(500, 5000, n), month=rng.uniform(1e3, 3e3, n), number=rng.uniform(500, 9e3, n), given_later=np.zeros(n, bool), given=np.ones(n, bool))
+        p = {k: v if np.isscalar(v) else np.concatenate([v, more.get(k, np.zeros(n, v.dtype))]) for k, v in p.items()}
+        p |= {"known": list(rng.normal(size=(5, n + 4))), "trouble": {"any": rng.random(n + 4) < 0.5}}
+        got = named(A.fourth_check(p, np.concatenate([np.ones(4), np.full(n, 1e-9)])[None]))
+        back = "has to borrow some back, "
+        value = lambda what, who="first kind": round(got[back + what, who][1], 5)
+        self.assertEqual(value("the card takes a tenth to three tenths of the bank money"), 0.33333)
+        self.assertEqual([value("with the interest and what they have in CDs, funds, stocks and bonds counted", w) for w in ("first kind", "second kind")], [0, 1])
+        self.assertEqual([value("with the interest at today's rates still there", w) for w in ("first kind", "second kind")], [0, 0])
+        self.assertEqual([value("and they keep $500 in the bank", w) for w in ("first kind", "second kind")], [0.33333, 1])
+        self.assertEqual([value("and they keep half a month's income in the bank", w) for w in ("first kind", "second kind")], [0.33333, 1])
+        self.assertEqual(got["the answer turns with somebody else's later number, nothing set aside", "first kind"], (3, 0.5))
+        self.assertAlmostEqual(got["the answer turns with somebody else's later number, a month's income set aside", "first kind"][1], 2 / 3)
+
+    def test_somebody_elses_number_counts_by_weight(self):
+        """The first would turn with the second's number and not the other way round. The pair counts 2 x 3 both ways."""
+        self.assertAlmostEqual(A.somebody_elses(np.array([True, True]), np.array([[True, False], [True, True]]), np.array([[2.0, 3]]))[0], 0.5)
+
+
 def share(what, who, wide=True):
     r = ROWS[what, who]
     return f"{float(r['figure']):.0%}" + (f" ({float(r['low']):.0%} to {float(r['high']):.0%})" if wide else "")
@@ -134,7 +157,7 @@ class WhatItSays(unittest.TestCase):
     def setUpClass(cls):
         notes, cls.readme = read("NOTES.md"), read("README.md")
         part = lambda letter: notes.split(f"### 2026-12-30. {letter}: ")[1].split(" ### ")[0]
-        cls.steady, cls.crash, cls.knows = (part(x) for x in ("ssss", "tttt", "uuuu"))
+        cls.steady, cls.crash, cls.knows, cls.fourth = (part(x) for x in ("ssss", "tttt", "uuuu", "xxxx"))
 
     def has(self, where, *texts):
         for t in texts:
@@ -213,12 +236,35 @@ class WhatItSays(unittest.TestCase):
         self.has(self.knows, f"{share(keep, FIRST, False)} of the {ROWS[keep, FIRST]['families']} whose number said keep would have had to borrow some back, and {share(pay, FIRST, False)} of the {ROWS[pay, FIRST]['families']} whose number said pay",
                  f"That's {number(more, FIRST, 100, 0)} points more, and it could be anything from {-100 * float(ROWS[more, FIRST]['low']):.0f} points less to {100 * float(ROWS[more, FIRST]['high']):.0f} more")
 
+    def test_the_fourth_check(self):
+        back = "has to borrow some back"
+        of_100 = lambda what, who: "{:.0f} ({:.0f} to {:.0f})".format(*(100 * float(ROWS[what, who][k]) for k in ("figure", "low", "high")))
+        for row, what, who in (("Could clear the card (first kind)", back, FIRST), ("and it takes under a tenth of the bank money", f"{back}, the card takes under a tenth of the bank money", FIRST),
+                               ("and it takes a tenth to three tenths", f"{back}, the card takes a tenth to three tenths of the bank money", FIRST),
+                               ("and it takes three tenths or more", f"{back}, the card takes three tenths or more of the bank money", FIRST), ("Would use all of their extra cash (second kind)", back, SECOND)):
+            line = self.fourth.split(f"| {row} |")[1]
+            self.assertTrue(line.split("|")[2].strip() == of_100(what, who), (row, of_100(what, who)))
+        for row, what in (("As counted", back), ("With the interest they'd have saved, and their CDs, funds, stocks and bonds", f"{back}, with the interest and what they have in CDs, funds, stocks and bonds counted"),
+                          ("With the interest at today's rates", f"{back}, with the interest at today's rates still there"), ("And they keep $500 in the bank", f"{back}, and they keep $500 in the bank"),
+                          ("And they keep half a month's income", f"{back}, and they keep half a month's income in the bank")):
+            self.has(self.fourth, f"| {row} | {float(ROWS[what, FIRST]['figure']):.1%} | {float(ROWS[what, SECOND]['figure']):.1%} |")
+        more, other = "trouble when they say twice as much: any of the three", "the answer turns with somebody else's later number, "
+        less, up = (abs(100 * float(ROWS[more, KEEP][k])) for k in ("low", "high"))
+        self.has(self.fourth, f"from {less:.0f} points less trouble to {up:.0f} more ({ROWS[more, KEEP]['families']} families)",
+                 f"it's {-100 * float(ROWS[more, FIRST]['low']):.0f} less to {100 * float(ROWS[more, FIRST]['high']):.0f} more ({ROWS[more, FIRST]['families']})",
+                 f"it turns for {share(other + A.ASIDE[0], FIRST)} with nothing set aside, and {share(other + A.ASIDE[1], FIRST)} with a month's income",
+                 f"With their own it was {share('the answer turns either way, ' + A.ASIDE[0], FIRST, False)} and {share('the answer turns either way, ' + A.ASIDE[1], FIRST, False)}",
+                 "it's {} {} in the same year".format(*(f("steady: the number against the bank money of the same year", GAVE, digits=2) for f in (number, ends))))
+        self.has(self.readme, f"we can't tell ({less:.0f} points less to {up:.0f} more)", "With another family's number it turns for about 1 in 3",
+                 f"at most {100 * float(ROWS[more, GAVE]['high']):.1f} points more likely")
+        self.assertTrue(all(0.28 < FIGURE[other + a, FIRST] < 0.37 for a in A.ASIDE))
+
     def test_the_readme(self):
         s, back = "steady: the number", "has to borrow some back"
         self.has(self.readme,
                  f"so {int(ROWS[s, ALL]['families']):,} people gave their number twice. Only {share('within a quarter of the first number', ALL, False)} were within a quarter of their first one, and "
                  f"{share('more than three times as high, or less than a third', ALL, False)} were more than three times as high or less than a third",
-                 "Take the 147 who could clear the card", "For about 1 in 4 the answer turns", "families who said twice as much were under 1 point more likely",
+                 "Take the 147 who could clear the card", "For about 1 in 4 the answer turns",
                  "Two years later 28 owed nothing on their cards, and 60 still owed some of it and still had the money for it. The other 12 (7 to 18 with the families drawn again)",
                  "it would be 3 in 100 if their limits had changed", "44 in 100 would have had less than a month's income, where 31 did anyway", "21 in 100 would have had to borrow some back",
                  "For whether the number is steady three of six held.", "For the crash three of six held.", "For whether the number knows what's coming all three held.")

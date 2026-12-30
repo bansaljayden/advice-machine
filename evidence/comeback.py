@@ -4,7 +4,8 @@ Two surveys ask the same people again. The Census Bureau's Survey of Income and 
 they have in the bank and what they owe on cards every December, up to four years in a row. The New York Fed's
 credit survey asks what they owe on cards up to three times, four months apart. The rules are in NOTES.md
 ("Rules for mmmm"). Rows marked "after" were added once the first results were in, and the ones marked "after the
-outside checks" compare them with student loans and with similar families. The third one took wrong answers out.
+outside checks" compare them with student loans and with similar families. The third one took wrong answers out. The
+fourth one asks how often families would have used up the rest of the money if they'd paid, in ordinary years.
 Writes comeback.csv.
 
 Neither survey file is in this repo. Put pu2018_csv.zip to pu2025_csv.zip from
@@ -39,6 +40,8 @@ LOANS = ["TJSEDDEBTVAL", "TOEDDEBTVAL"]
 LOAN_FLAGS = ["A" + c[1:] for c in LOANS] + ["AJSEDDEBT", "AOEDDEBT", "ADEBT_ED"]
 IDS = ["SSUID", "PNUM", "ERESIDENCEID", "MONTHCODE", "ERELRPE", "WPFINWGT", "TPTOTINC", "TAGE", "EEDENROLL"]
 ALIKE = 20                 # how many similar families each one is held against
+RATE = 0.22                # about what cards charge now
+TAKES = {"under a tenth": (0, 0.1), "a tenth to three tenths": (0.1, 0.3), "three tenths or more": (0.3, np.inf)}     # of what's in the bank
 
 
 def one_file(path):
@@ -312,6 +315,80 @@ def third_check(f):
     return out
 
 
+def used_up(three):
+    """Everyone with more than a month's income in the bank who owes on a card. If they'd paid all that can go that December, would the rest have
+    been gone by the next one or the one after? What they'd have paid and still owe then has to come out of what's in the bank then."""
+    month = three["month"].clip(lower=0)
+    spare = three["bank1"] - month
+    r = three[(three["card1"] > 0) & (spare > 0)]
+    paid = np.minimum(r["card1"], spare[r.index])
+    still = [np.minimum(paid, r[f"card{k}"]) for k in (2, 3)]
+    gone = [s > r[f"bank{k}"] for s, k in zip(still, (2, 3))]
+    saved = [s * (1 - RATE * years) > r[f"bank{years + 1}"] for s, years in zip(still, (1, 2))]
+    return r.assign(clears=spare[r.index] >= r["card1"], takes=r["card1"] / r["bank1"], two_years=gone[1], either=gone[0] | gone[1], saved=saved[0] | saved[1])
+
+
+def first_stands_in(rows, weight=None):
+    """The share of a difference in debt that's left a year later, with the December before standing in for the middle one. A $0 by mistake makes
+    the top and the bottom smaller by the same share, so it drops out if those are as common every year. If families drift back to a usual
+    amount it's too high. Unlike left_if_no_usual_amount it fits families who are picked by what they owe in the first December."""
+    w = rows["weight"].to_numpy() if weight is None else weight
+    one, two, three = (np.minimum(rows[f"card{k}"].to_numpy(float), CAP) for k in (1, 2, 3))
+    code, picked = draws(rows["family"])
+    sums = [np.concatenate([[x.sum()], picked @ np.bincount(code, x, picked.shape[1])]) for x in (w, w * one, w * two, w * three, w * one * two, w * one * three)]
+    s, a, b, c, ab, ac = sums
+    return spread((ac / s - a * c / s ** 2) / (ab / s - a * b / s ** 2))
+
+
+def never_paid(cards, loans, weight=None):
+    """Of the card debts that were paid down and came back, how many were never paid, if wrong answers explain every student loan that came back,
+    and with half as many. What does a debt do next that only looked paid? By the rule in without_wrong_answers it's all still there, unless they
+    say $0 again. Or it goes on like the ones that didn't look paid."""
+    both = pd.concat([cards.assign(loan=False), loans.assign(loan=True)], ignore_index=True)
+    w = both["weight"].to_numpy() if weight is None else np.ones(len(both))
+    code, picked = draws(both["family"])
+    sums = lambda x: np.concatenate([[x.sum()], picked @ np.bincount(code, x, picked.shape[1])])
+    average = lambda x, among: sums(w * x * among) / sums(w * among)
+    one, two, three = (both[f"card{k}"].to_numpy(float) for k in (1, 2, 3))
+    fell, out = two <= one / 2, {}
+    for how in ("all still there", "like the others"):
+        parts = {}
+        for name, kind in (("cards", ~both["loan"].to_numpy()), ("loans", both["loan"].to_numpy())):
+            down = average(fell, kind)
+            parts[name] = down, average(three - two >= 0.75 * (one - two), kind & fell) * down, average(three >= 0.75 * one, kind & ~fell)
+        down, back, there = parts["loans"]
+        odds = back / (1 - down) / (there if how == "like the others" else 1)
+        wrong = odds / (1 + odds) if how == "like the others" else odds
+        for name, share in (("as many wrong answers", wrong), ("half as many", wrong / 2)):
+            down, back, there = parts["cards"]
+            unpaid = share / (1 - share) * (1 - down)
+            false = unpaid * (there if how == "like the others" else 1 - share)
+            out[f"of the ones that came back, {name}, {how}"] = spread(false / back)
+            out[f"how many of the rest came back, {name}, {how}"] = spread((back - false) / (down - unpaid))
+    return out
+
+
+def fourth_check(f):
+    out = []
+    add = adder("home", out)
+    cards, loans = in_a_row(f, 3), in_a_row(f.assign(card=f["loans"], theirs=f["theirs"] & f["settled"]), 3)
+    r = used_up(cards)
+    groups = {"could clear it": r["clears"], "would use all of their extra cash": ~r["clears"],
+              **{f"could clear it, and it takes {name} of the bank money": r["clears"] & (r["takes"] >= low) & (r["takes"] < high) for name, (low, high) in TAKES.items()}}
+    for who, m in groups.items():
+        for what, k in (("within two years", "either"), ("two years later", "two_years")):
+            add(who, r[m], f"if they'd paid, the rest would be used up {what}", lambda w, q=r[m], k=k: ratio(q, q[k], np.ones(len(q)), w), "after the fourth outside check")
+    for who, m in list(groups.items())[:2]:
+        add(who, r[m], "if they'd paid, the rest would be used up within two years, with the interest saved still there", lambda w, q=r[m]: ratio(q, q["saved"], np.ones(len(q)), w), "after the fourth outside check")
+    cards, loans = cards[cards["card1"] >= 1000], loans[loans["card1"] >= 1000]
+    for who, q in (("could clear it, owes $1,000 or more", cards[cards["bank1"] - cards["card1"] >= cards["month"]]), ("owes $1,000 or more on cards", cards), ("owes $1,000 or more on student loans, all 30 or older and out of school", loans)):
+        add(who, q, "left of a difference after a year, going by the year before", lambda w, q=q: first_stands_in(q, w), "after the fourth outside check")
+    q = cards[cards["bank1"] - cards["card1"] >= cards["month"]]
+    add("could clear it, owes $1,000 or more", q, "share of a real change left after a year, if nobody has a usual amount", lambda w: left_if_no_usual_amount(q, 3, w), "after the fourth outside check")
+    add("cards they could clear against everybody's student loans", pd.concat([q, loans]), "never paid", lambda w: never_paid(q, loans, w), "after the fourth outside check")
+    return out
+
+
 def home_survey(f):
     two, three, four = (in_a_row(f, n) for n in (2, 3, 4))
     out = []
@@ -412,7 +489,7 @@ def credit(d):
 
 def main(folder, path):
     f = families(people(folder))
-    table = home_survey(f) + last_time(in_a_row(f, 4)) + compared(f) + third_check(f) + credit(credit_survey(path))
+    table = home_survey(f) + last_time(in_a_row(f, 4)) + compared(f) + third_check(f) + fourth_check(f) + credit(credit_survey(path))
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         out = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
         out.writeheader()

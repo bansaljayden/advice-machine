@@ -117,12 +117,28 @@ class TwoAnswers(unittest.TestCase):
 
 
 class RaisingIt(unittest.TestCase):
-    def test_what_happened(self):
+    def test_who_is_like_them(self):
+        """A card that takes 6%, 17% and 50% of what's in the bank, and one that would take all of the extra."""
+        self.assertEqual([W.like_theirs(*x) for x in ((25000, 1500, 3370), (12000, 2000, 4000), (4000, 2000, 1500), (6000, 5000, 4000))], [3, 11, 29, 21])
+
+    def test_what_it_says(self):
+        said = W.what_happened(6000, 5000, 4000, 0.24)
+        self.assertIn("about 21 of them", said)
+        self.assertIn("you save about $960 in interest", said)      # two years at 24% on the $2,000 that can go
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
-            notes = f.read()
-        self.assertTrue(f'"{W.what_happened()}"' in notes and f'"{W.IF_THEY_RAISE_IT}"' in notes)
-        others = W.what_happened(clears_the_card=False)
-        self.assertTrue("21 out of 100" in others and "the other 79" in others and "owed more than that on their card" in others)
+            entry = f.read().split("### 2026-12-30. xxxx: ")[1].split("\n### ")[0]
+        for words in (W.IF_THEY_RAISE_IT, W.which_one(5000), W.their_odds(), W.what_happened(25000, 1500, 3370, 0.18)):
+            self.assertIn(f'"{words}"', entry)
+
+    def test_how_to_read_it(self):
+        """They raised it to $9,000. The count is 11 in 100, so a guess has to be over 32 to be too high."""
+        read = lambda guess, after, another_day: W.how_to_read(guess, 11, 9000, after, another_day).split(":")[0]
+        self.assertEqual(read(50, 5000, 5000), "a wrong guess about the odds")
+        self.assertEqual(read(32, 5000, 5000), "they may be going along with the adviser")
+        self.assertEqual(read(50, 5000, 9000), "it didn't last")
+        self.assertEqual(read(50, 9000, 9000), "it could be a choice")
+        self.assertEqual(read(50, 12000, 12000), "the count worries them")
+
 
 if __name__ == "__main__":
     unittest.main()
