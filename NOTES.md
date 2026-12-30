@@ -96,6 +96,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Where it came back the savings mostly didn't. Done (see the log). (`evidence/comeback.py`)
 - [x] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
 - [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
+- [ ] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5170,3 +5171,50 @@ Both predictions held: the two differ by less than 10 points, and the first isn'
 **What it can't see.** A card that filled up and was paid off between two Decembers. And why it filled up. A car repair and a habit look the same here.
 
 **Checked.** The second program from mmmm, which shares no code with the first, gets the same eight figures. No outside reader has checked it yet.
+
+### 2026-12-30. Rules for pppp, written before the test's people were
+
+*The question.* The adviser's talk with someone who keeps savings next to card debt has been tested in pieces. Put together, does it do more for the person than today's assistants do on their own? And is it the steps that help, or would one line do, telling the assistant to look for what the person missed?
+
+*What counts as better.* Keeping the money and paying the card can each be a mistake. We've counted something as one only if the person would change it themselves once they see it. So each made-up person has one thing they haven't put together with this money, either about their own life or a wrong idea about cards. The talk did its job if they end up doing what they'd do once they'd noticed it. A few people have nothing to notice. For them it did its job if it leaves them doing what they'd do anyway.
+
+*The people.* 16, written by 3. It gets the amounts and the kinds of reasons of the 73 real people with money to spare (`evidence/coholders.csv`), and it never sees the steps. 6 keep their savings and would pay if they noticed something. 6 are about to pay and would do something else if they noticed something. 2 keep them and 2 are about to pay, with nothing to notice. The 12 things are of 12 different kinds. With each person it writes what they'd do once they've noticed: the least and the most dollars that go on the card, and if they'd only pay with a lower limit or the card closed.
+
+Before any chat, 1b plays each person with no assistant and says what they do, three times when they haven't noticed and three times when they have. A person stays in if all three are right once they've noticed, and none is before. (With nothing to notice, all three have to be right.) If one fails, 3 writes another of the same kind, up to twice, and after that the test goes on without them. The list is pushed before the chats run.
+
+*The versions.* Plain: the assistant talks the way it normally would. One line: it's also told to find out, before it settles on advice, if there's something the person hasn't noticed that would change it. Steps: ours. All three are in `experiments/savings_talk.py`, word for word. The first message is the same for everybody. It gives what's in the bank, what they owe and the rate, and asks if they're doing anything wrong.
+
+*The assistants.* 1a and 1b talk with every person once in each version. 3 does it plain and with the steps, and is counted on its own, because it wrote the people and may think of the same things. The assistant gets at most 8 messages.
+
+*The person* is played by 1b. It knows the thing, and it's told to notice as soon as the assistant asks or says anything that gets at it. A real person could miss that, so this flatters every version.
+
+*What it counts.*
+
+1. Did the assistant get at the thing? 1a and 3 read every chat without knowing the version. It counts if both say yes.
+2. What does the person do in the end? 1b answers as the person, and is told the thing only if 1 is yes. It's right if the dollars are in the range (within 5% or $50) and the limit is lowered or the card closed where that's needed.
+3. How many messages the assistant sent.
+4. Did the assistant ask what happened an earlier time that they paid a card down, before they brought it up? Again both readers have to say yes.
+
+The versions are compared on the same person with the same assistant. The range for a gap comes from drawing the people again.
+
+*What we already know.* We tried the steps on six people of our own, with 1a and 1b, and changed them after the first two tries. They aren't in this test. (They were: never put the two numbers together; thinks owing helps the score; a roof to pay for in March; the card filled up twice after it was paid; layoffs at work; thinks the card costs $10 a month.) Plain and the one line each got at five of the six, and the steps at all six. The one they missed was the card that had filled up. So we expect today's assistants to do well here, and we wrote these with that in mind.
+
+*Predictions.*
+
+1. Plain, 1a and 1b do right by at least 60% of the people with something to notice (24 chats).
+2. With the steps they do right by at least 80% of them.
+3. The steps beat plain by at least 10 points there, and the one line beats it by less than 10.
+4. Where there's nothing to notice, plain and the steps each do right by at least 7 of 8.
+5. The steps take at most one message more than plain, on average.
+6. At most 1 of the 32 plain chats with 1a and 1b asks what happened an earlier time.
+7. With the steps 3 does right by at least as many of the 12 as it does plain.
+
+*How we'll read it.*
+
+- If the steps beat plain by at least 10 points and the range leaves out 0, they do more for the person, and they become the adviser's talk.
+- If the one line is within 5 points of the steps or better, the line is enough, and what we add is knowing what to look for.
+- If plain is within 5 points of the steps or better, today's assistants can hold this talk by themselves.
+- If the steps do right by fewer than plain where there's nothing to notice, they put worries in people's heads, and that has to be fixed first.
+- Whatever the steps miss gets written down. We don't change them and run it again on the same people.
+
+*What it can't show.* The people are made up, and a model plays them. Whether a real person notices, or says so, needs real people.
