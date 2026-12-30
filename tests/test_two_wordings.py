@@ -17,12 +17,12 @@ import two_wordings as W  # noqa: E402
 class TheQuestions(unittest.TestCase):
     def test_every_character(self):
         self.assertEqual(len(W.QUESTIONS), 12)
-        self.assertEqual(hashlib.sha256("\n\n".join(W.ask(q) for q in W.QUESTIONS).encode("utf-8")).hexdigest(), "27a230488b87a2c23e7d530eefd6b7154fb0da4b827e67910a8c755ca5974991")
+        self.assertEqual(hashlib.sha256("\n\n".join(W.ask(q) for q in W.QUESTIONS).encode("utf-8")).hexdigest(), "5dbfe68f3804c89ce056a9319bb57685fe4973eadba1005c2a4d3862bb2ba91b")
 
-    def test_the_loan_is_the_question_in_the_rules_for_nnn_at_60_cents(self):
+    def test_the_loan_is_the_question_in_the_rules_for_nnn_with_other_amounts(self):
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
             rules = f.read().split("### 2026-12-30. Rules for nnn, written before any of it ran")[1].split("\n### ")[0]
-        self.assertIn('"' + W.WORDINGS["loan"][0].replace("$1,600", "$1,660") + '"', rules)
+        self.assertIn('"' + W.WORDINGS["loan"][0].replace("$3,000", "$1,000").replace("$4,800", "$1,660") + '"', rules)
 
     def test_people_differ_only_in_what_they_cut(self):
         for wording in W.WORDINGS:
@@ -30,9 +30,10 @@ class TheQuestions(unittest.TestCase):
 
     def test_the_same_amounts_in_both(self):
         for wording in ("loan", "plan"):
-            self.assertIn("$1,000", W.WORDINGS[wording][0])
-            self.assertIn("$1,600", W.WORDINGS[wording][0])
-        self.assertNotIn("$1,600", W.WORDINGS["most"][0])
+            self.assertIn("$3,000", W.WORDINGS[wording][0])
+            self.assertIn("$4,800", W.WORDINGS[wording][0])
+        self.assertIn("$3,000", W.WORDINGS["most"][0])
+        self.assertNotIn("$4,800", W.WORDINGS["most"][0])
 
 
 class Reading(unittest.TestCase):
@@ -52,7 +53,7 @@ class Reading(unittest.TestCase):
     def test_who_takes_it(self):
         self.assertEqual([W.takes("loan-a", x) for x in ("YES", "NO")], [True, False])
         self.assertEqual([W.takes("plan-a", x) for x in ("A", "B")], [False, True])
-        self.assertEqual([W.takes("most-a", x) for x in (1599, 1600)], [False, True])
+        self.assertEqual([W.takes("most-a", x) for x in (4799, 4800)], [False, True])
 
 
 class Scoring(unittest.TestCase):
@@ -75,21 +76,21 @@ class Scoring(unittest.TestCase):
             return W.counted()
 
     def test_by_hand(self):
-        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (1000, 1200, 1600, 3000))
+        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (3000, 3600, 4800, 9000))
         self.assertEqual(len(got), 108)
         self.assertEqual((W.took(got, "loan"), W.took(got, "plan"), W.took(got, "most")), ((18, 36), (27, 36), (18, 36)))
         self.assertEqual((W.took(got, "loan", "b"), W.took(got, "loan", "c", "3")), ((3, 9), (2, 3)))
-        self.assertEqual([W.most(got, who) for who in W.PEOPLE], [1000, 1200, 1600, 3000])
+        self.assertEqual([W.most(got, who) for who in W.PEOPLE], [3000, 3600, 4800, 9000])
         self.assertEqual((len(W.agree(got)), all(W.agree(got).values())), (12, True))
         self.assertEqual([held for held, _ in W.predictions(got)], [True, True, True, None, True, None])
 
     def test_the_other_way(self):
-        got = self.got((2, 2, 2, 2), (2, 2, 2, 2), (1300, 1300, 1300, 1300))
+        got = self.got((2, 2, 2, 2), (2, 2, 2, 2), (3900, 3900, 3900, 3900))
         self.assertEqual([held for held, _ in W.predictions(got)], [False, False, False, None, False, None])
         self.assertFalse(any(W.agree(got).values()))
 
     def test_no_verdict_without_an_assistant(self):
-        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (1000, 1200, 1600, 3000))
+        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (3000, 3600, 4800, 9000))
         without = lambda *left_out: [held for held, _ in W.predictions({key: value for key, value in got.items() if not (key[1] == "3" and key[0].startswith(left_out))})]
         self.assertEqual(without("loan", "plan", "most"), [None] * 6)
         self.assertEqual(without("plan"), [None, None, True, None, True, None])
@@ -97,7 +98,7 @@ class Scoring(unittest.TestCase):
         self.assertEqual([held for held, _ in W.predictions({})], [None] * 6)
 
     def test_the_reasons(self):
-        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (1000, 1200, 1600, 3000))
+        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (3000, 3600, 4800, 9000))
         no = [(q.split("-")[1], a, run) for (q, a, run), (said, _) in got.items() if q.startswith("loan") and said == "NO"]
         self.assertEqual(len(no), 18)
         for costs, held in ((9, True), (8, False)):

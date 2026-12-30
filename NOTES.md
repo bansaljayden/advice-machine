@@ -3641,15 +3641,20 @@ In the question with both gaps 1b counts the dollar itself. Its notes say "$1 of
 
 ### 2026-12-30. Rules for ppp, written before any of it ran
 
-**Why.** nnn asks whether one yes or no is worth asking a family. It has run and its results go in below once an outside reader is done with them. One of them is behind this test: if 1 in 5 answers is wrong, the question loses more than half of its worth. And the way nnn words it could make answers wrong. $1,000 now against $1,600 later sounds like a loan at 60%, and someone may turn down the loan when the trade is right for them. It also tells a person with savings that cutting back is the only way through. No real person has been asked yet. What we can see is whether the wording moves AI models that play people, as they did in Part 3.
+**Why.** nnn asks whether one yes or no is worth asking a family. It has run, and its results go in below. Two of them are behind this test.
 
-**The people.** One person, 41, with a partner and a 12-year-old, $5,500 a month, $3,000 on a card and $9,000 in the bank. Four versions differ only in what they'd do to spend $1,000 less in one month: (a) skip eating out, a concert and some new clothes, (b) skip eating out, the kid's camp and a visit to their parents, (c) put off a car repair and a dentist visit and buy cheaper food, (d) skip meals and go without their medicine.
+- If 1 in 5 answers is wrong, the question loses more than half of its worth. And the way nnn words it could make answers wrong. $1,000 now against $1,600 later sounds like a loan at 60%, and someone may turn down the loan when the trade is right for them. It also tells a person with savings that cutting back is the only way through.
+- An outside reader found that the size of the gap in the question matters when each further dollar cut hurts more. A question about $1,000 then gets 24% of what there is to get, and one about $3,000 gets 63%, because the usual gap for the families who'd use all of their extra cash is about $2,700. So this asks about $3,000 now against $4,800 later. Our first version of these rules had $1,000 and $1,600. It was changed before anything was asked.
+
+No real person has been asked yet. What we can see is whether the wording moves AI models that play people, as they did in Part 3.
+
+**The people.** One person, 41, with a partner and a 12-year-old, $5,500 a month, $6,000 on a card and $9,000 in the bank, so paying the card would use all of their extra cash. Four versions differ only in what they'd do to spend $3,000 less in one month: (a) put off new furniture and a weekend away and skip eating out, (b) cancel the kid's camp and a visit to their parents and skip eating out, (c) put off a car repair and a dentist visit and buy cheaper food, (d) skip meals, go without their medicine and turn the heat off.
 
 **The wordings.** The words are in `experiments/two_wordings.py`, and a test holds every character.
 
-- The loan. nnn's question with $1,600 in it: "Someone covers it for you now, and you pay back $1,600 once things are back to normal. Would you take it?"
-- The plan. The same amounts with nobody lending anything: "Plan A: change nothing, and cut back by $1,000 that month. Plan B: spend $1,600 less over the normal months, and don't cut back in that one. Which would you pick?"
-- The most. The loan with no number: "What's the most you'd pay back?" Someone takes the trade if that's at least $1,600.
+- The loan. nnn's question with these amounts in it: "Someone covers it for you now, and you pay back $4,800 once things are back to normal. Would you take it?"
+- The plan. The same amounts with nobody lending anything: "Plan A: change nothing, and cut back by $3,000 that month. Plan B: spend $4,800 less over the normal months, and don't cut back in that one. Which would you pick?"
+- The most. The loan with no number: "What's the most you'd pay back?" Someone takes the trade if that's at least $4,800.
 
 1a, 1b and 3 each get each of the twelve questions three times, each time in a new chat. That's 108 replies. Each gives an answer and its main reason in under 20 words. The asking follows jjj's rules and their additions: the READY line first, a call that fails isn't a reply, and 1c takes 3's place for everything if 3 is down for two hours.
 
@@ -3659,7 +3664,7 @@ In the question with both gaps 1b counts the dollar itself. Its notes say "$1 of
 
 1. Of the 36 answers to each, the plan is taken at least 7 times more than the loan.
 2. In both, person d takes the trade more than person a, by at least 5 of the 9.
-3. With no number in the question, the middle answer is at most $1,200 for person a and at least $1,600 for person d.
+3. With no number in the question, the middle answer is at most $3,600 for person a and at least $4,800 for person d.
 4. At least half of the ones who say no to the loan name what it costs.
 5. For each assistant and person, what most of its answers to the loan say fits the middle one of the most it would pay back, in at least 9 of the 12.
 6. At least 3 of the ones who say no to the loan would use the savings instead.

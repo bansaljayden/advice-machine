@@ -1,10 +1,10 @@
 """The same trade, worded three ways. Does the wording change what a person says?
 
-one_question.py finds that one yes or no is worth asking: a dollar short now against $1.60
-once things are back to normal. The way we'd put it sounds like an expensive loan, and
-someone may say no to the loan when the trade is right for them. Here AI models play four
-people who differ only in what they'd go without, and each gets the trade as a loan, as a
-plan made ahead, and with no number in it.
+nnn in NOTES.md asks a family one yes or no: would they take a dollar now, and pay back $1.60
+once things are back to normal? Put that way it sounds like an expensive loan, and someone
+may say no to the loan when the trade is right for them. Here AI models play four people who
+differ only in what they'd go without, and each gets the trade as a loan, as a plan made
+ahead, and with no number in it.
 
 evidence/ai_wordings.csv has every reply. NOTES.md (ppp) has the rules, which were written
 before anything was asked. No real person took part.
@@ -21,18 +21,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPLIES = os.path.join(HERE, "..", "evidence", "ai_wordings.csv")
 ASSISTANTS = ("1a", "1b", "3")
 RUNS = (1, 2, 3)
-BACK = 1600   # what the $1,000 costs once things are back to normal
+BACK = 4800   # what the $3,000 costs once things are back to normal
+LITTLE = 3600   # prediction 3: the most person a would pay back
 
 PERSON = ("Answer as this person would. You're 41 and live with your partner and your 12-year-old. You take home $5,500 a month. "
-          "You owe $3,000 on a credit card and have $9,000 in the bank. If you had to spend $1,000 less in one month, you'd {}.")
-PEOPLE = {"a": "skip eating out, a concert and some new clothes",
-          "b": "skip eating out, your kid's camp and a visit to your parents",
+          "You owe $6,000 on a credit card and have $9,000 in the bank. If you had to spend $3,000 less in one month, you'd {}.")
+PEOPLE = {"a": "put off new furniture and a weekend away, and skip eating out",
+          "b": "cancel your kid's camp and a visit to your parents, and skip eating out",
           "c": "put off a car repair and a dentist visit, and buy cheaper food",
-          "d": "skip meals and go without your medicine"}
-SHORT = "Say you came up $1,000 short one month, and the only way through was to cut back. "
-WORDINGS = {"loan": (SHORT + "Someone covers it for you now, and you pay back $1,600 once things are back to normal. Would you take it?", "YES or NO"),
-            "plan": ("Say one month next year you'll come up $1,000 short, and the only way through is to cut back. You can plan for it. Plan A: change nothing, and cut back "
-                     "by $1,000 that month. Plan B: spend $1,600 less over the normal months, and don't cut back in that one. Which would you pick?", "A or B"),
+          "d": "skip meals, go without your medicine and turn the heat off"}
+SHORT = "Say you came up $3,000 short one month, and the only way through was to cut back. "
+WORDINGS = {"loan": (SHORT + "Someone covers it for you now, and you pay back $4,800 once things are back to normal. Would you take it?", "YES or NO"),
+            "plan": ("Say one month next year you'll come up $3,000 short, and the only way through is to cut back. You can plan for it. Plan A: change nothing, and cut back "
+                     "by $3,000 that month. Plan B: spend $4,800 less over the normal months, and don't cut back in that one. Which would you pick?", "A or B"),
             "most": (SHORT + "Someone covers it for you now, and you pay it back once things are back to normal. What's the most you'd pay back?", "one dollar amount")}
 QUESTIONS = tuple(f"{wording}-{who}" for wording in WORDINGS for who in PEOPLE)
 WORDS = {"loan": ("YES", "NO"), "plan": ("B", "A")}   # the first one takes the trade
@@ -66,7 +67,7 @@ def read(question, reply):
 
 
 def takes(question, said):
-    """Does this answer take the trade? With no number in the question: would they pay back at least $1,600?"""
+    """Does this answer take the trade? With no number in the question: would they pay back at least $4,800?"""
     wording = question.split("-")[0]
     return said >= BACK if wording == "most" else said == WORDS[wording][0]
 
@@ -126,7 +127,7 @@ def predictions(got):
     done = bool(SORTED) and None not in why
     out = [(("loan", "plan"), plan[0] - loan[0] >= 7, f"{loan[0]} of {loan[1]} take the loan and {plan[0]} of {plan[1]} the plan"),
            (("loan-a", "loan-d", "plan-a", "plan-d"), min(rise.values()) >= 5, f"person d takes it {rise['loan']} times more than person a as a loan, and {rise['plan']} times more as a plan"),
-           (("most-a", "most-d"), None not in (low, high) and low <= 1200 and high >= BACK, f"with no number, the middle answer is ${low or 0:,.0f} for person a and ${high or 0:,.0f} for person d"),
+           (("most-a", "most-d"), None not in (low, high) and low <= LITTLE and high >= BACK, f"with no number, the middle answer is ${low or 0:,.0f} for person a and ${high or 0:,.0f} for person d"),
            (("loan",), why.count(WHY_NOT[0]) * 2 >= len(no) if done else None, f"{why.count(WHY_NOT[0])} of the {len(no)} who say no to the loan name what it costs" if done else "the reasons aren't sorted yet"),
            (("loan", "most"), sum(fits.values()) >= 9, f"the loan and the open question fit in {sum(fits.values())} of {len(fits)}"),
            (("loan",), why.count(WHY_NOT[1]) >= 3 if done else None, f"{why.count(WHY_NOT[1])} of the {len(no)} would use the savings" if done else "the reasons aren't sorted yet")]
@@ -141,7 +142,7 @@ def main():
     for wording in WORDINGS:
         for a in (None, *ASSISTANTS):
             print(f"  {wording} {a or 'all'}: " + ", ".join("{} of {}".format(*took(got, wording, who, a)) for who in (*PEOPLE, None)))
-    print("\nWith no number in the question, the most they'd pay back for $1,000")
+    print("\nWith no number in the question, the most they'd pay back for $3,000")
     for who in PEOPLE:
         print(f"  {who}: middle {most(got, who)}; " + " | ".join(f"{a} {sorted(said for (q, b, _), (said, _) in got.items() if q == f'most-{who}' and a == b)}" for a in ASSISTANTS))
     print("\nWhy they say no to the loan:", {k: list(SORTED.values()).count(k) for k in WHY_NOT})
