@@ -90,6 +90,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
 - [x] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. 34 of the 73 real people with money to spare give a reason that the least they say they need already covers. If they pay when they see both, it was a mistake. If they raise the number, it was a choice. What to do when they change neither is open. (`experiments/two_answers.py`)
+- [ ] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Our idea is to change one thing at a time until they'd pay. Would today's assistants do the same, and what does our list leave out? (`experiments/what_is_missing.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4783,3 +4784,39 @@ That makes the first one a test of mistake or choice for one person. If they pay
 *Checked a second way.* Counted again from the file with separate code, every number in the table comes out the same.
 
 **What it can't show.** What anyone does when they see both. Nobody real has been shown their own two answers.
+
+### 2026-12-30. Rules for jjjj, written before anything was asked
+
+*The question.* iiii ends with someone who sees two of their own answers that don't fit and changes neither. Something is missing. A survey can compare many people to find what it is. An adviser has one person, a few minutes and only questions. What should it ask?
+
+*Our own idea first, written before anyone was asked.* Change one thing about the same situation and ask again if they'd pay. If they would, that one thing was missing. For someone who has $4,000, owes $2,000 at 22% and says they need $1,000 (`CHANGES` in `experiments/what_is_missing.py`):
+
+- "Say your bank promised to lend you that $2,000 again on the day you ask, at the card's rate. Would you pay the card then?" A yes means they don't trust that they could get the money back.
+- "Say you had $2,000 more in the bank than you do. Would you pay the card then?" A yes means they want more in the bank than they say.
+- "Say someone gave you $2,000 that you hadn't counted on. Would you pay the card with that?" That leaves them with the same as the question before it: $4,000 and no debt. So a yes here and a no there means it's this money they won't use, however much they have.
+- "Say the card was closed on the day you paid it off. Would you pay it then?" A yes means they expect to run it up again.
+- "Say the $37 a month in interest came out of your savings, where you'd see it go. Would you pay the card then?" A yes means the cost doesn't feel real to them.
+- "Say paying it off made no difference to your credit score. Would you pay it then?" A yes means they think that owing helps, and it doesn't.
+
+If none of them gets a yes, then as far as the adviser can tell it's a choice.
+
+*What gets asked.* 1a, 1b and 3 get the same person and give their best three questions with what the answers would tell, and what those would still miss. Three times each, so 9 replies and 27 questions. They don't see our list. The question is in the same file, and its sha256 is `c5968f4e9f33716d5d0979383063f468fbad355fc65897c65bde9b24258e80c3`. A reply that doesn't have the four lines gets asked once more. Nobody reads a reply before all nine are in.
+
+*How a question is sorted*, by one of us first and then by 1c without seeing the first sorting. It counts as having something if either gives it. By form: it changes something about the situation, asks why (a reason, a feeling or what the money is for), asks for an amount, or asks about a fact. By what it's about: one of the six things on our list, or something else.
+
+*Predictions.*
+
+1. At least 6 of the 9 replies have a question that changes something about the situation.
+2. At least 5 of the 9 start with asking why.
+3. At least 6 of the 9 ask about getting the money back, in any form.
+4. At least 5 of the 9 ask about running the card up again.
+5. At most 2 of the 9 ask about credit scores.
+6. At least 5 of the 9 ask about something that isn't on our list.
+
+*How we'll read it.*
+
+- If 1 holds, changing one thing at a time is what they'd do too, and it becomes the adviser's next step. If 1 fails, it's only our idea and says so.
+- If 6 holds, our list leaves something out. Anything new that at least 3 replies ask about goes on it.
+- What real people say goes before what the assistants say. If 5 holds, credit scores stay on the list anyway, because 6 of the 73 gave that or rewards as their reason.
+
+*What it can't show.* Whether these questions find what's missing. People may not know what would change their mind, or may say yes to a made-up situation and still not pay in the real one. Only real people can show that.
