@@ -199,27 +199,34 @@ class ThePredictions(unittest.TestCase):
         self.assertEqual((cheap, dear, max(p, key=lambda k: p[k][3] - p[k][2])), ("b", "h", "c"))
         self.assertIn(f"The prices run from ${p[cheap][1]:.2f} for negotiating a lower payment or more time to ${p[dear][1]:.2f} for another loan, against ${S.PAYDAY:.2f}. "
                       f"Cutting back on other spending, which {did['both', 'did', P.ANSWERS['c'].lower()][0]:.0%} of the people with trouble did, is ${p['c'][1]:.2f}, "
-                      f"and the nine replies for it run from ${p['c'][2]:.2f} to ${p['c'][3]:.2f}, the widest of any answer.", words)
+                      f"and the nine replies for it run from ${p['c'][2]:.2f} to ${p['c'][3]:.2f}.", words)
         at_price = {k: best(P.flat(p[k][1])) for k in P.ANSWERS}
         first, second = ([at_price[k][i][0] for k in P.ANSWERS] for i in (0, 1))
-        self.assertIn(f"moving all that can go is the best of {S.STEPS} amounts for {min(first):.0%} to {max(first):.0%}, whichever of the nine they'd do. For the ones who'd use all of "
-                      f"their extra cash it's the best for more than half at {sum(x > 0.5 for x in second)} of the nine, and for {at_price['h'][1][0]:.0%} if they'd take out another loan.", words)
+        loan = at_price["h"][1]
+        self.assertIn(f"Each price is put to every family in turn. For the families who could clear the card, moving all that can go is the best of {S.STEPS} amounts for {min(first):.0%} to "
+                      f"{max(first):.0%} at each of the nine prices. For the ones who'd use all of their extra cash it's the best for more than half at {sum(x > 0.5 for x in second)} of the nine, "
+                      f"and for {loan[0]:.0%} at the price of another loan, where {loan[1]:.0%} do best to move part and {loan[2]:.0%} to keep it all.", words)
         self.assertEqual([k for k in P.ANSWERS if at_price[k][1][0] <= 0.5], ["h"])
         top = {k: best(P.flat(p[k][3])) for k in P.ANSWERS}
         first = [top[k][0][0] for k in P.ANSWERS]
         self.assertIn(f"With the highest of the nine replies in place of the assistants' price, moving it all is still the best for {min(first):.0%} to {max(first):.0%} of the first kind. "
-                      f"For the second kind it's the best for {top['c'][1][0]:.0%} if they'd cut back and {top['i'][1][0]:.0%} if they'd sell or pawn something.", words)
+                      f"For the second kind it's the best for {top['c'][1][0]:.0%} at the highest reply for cutting back, against {best(P.flat(p['c'][2]))[1][0]:.0%} at the lowest, "
+                      f"and for {top['i'][1][0]:.0%} at the highest for selling or pawning.", words)
         small, (_, half, _) = P.gaps(y)
         self.assertIn(f"Of the extra dollars short that a family's price counts, {small:.0%} come in years when the family is short by ${P.SIZES[0]:,} or less, and half in years when it's "
                       f"short by more than ${half:,.0f}. So the assistants priced the same nine answers for families short by ${P.SIZES[1]:,}, ${P.SIZES[2]:,} and ${P.SIZES[3]:,}. "
-                      f"Cutting back is ${sized['c'][0]:.2f} at all four sizes, and another loan falls from ${sized['h'][0]:.2f} to ${sized['h'][-1]:.2f}. Only using savings and using a card "
-                      f"cost more at ${P.SIZES[-1]:,}, by {round(100 * (sized['e'][-1] - sized['e'][0]))} and {round(100 * (sized['f'][-1] - sized['f'][0]))} cents.", words)
+                      f"At ${P.SIZES[-1]:,} five of the nine prices are what they were at ${P.SIZES[0]:,}. Using savings and using a card cost more, by "
+                      f"{round(100 * (sized['e'][-1] - sized['e'][0]))} and {round(100 * (sized['f'][-1] - sized['f'][0]))} cents, and two cost less: friends or family, and another loan, "
+                      f"which falls from ${sized['h'][0]:.2f} to ${sized['h'][-1]:.2f}.", words)
+        moved = [round(100 * (sized[k][-1] - sized[k][0])) for k in P.ANSWERS]
+        self.assertEqual(([k for k, x in zip(P.ANSWERS, moved) if x > 0], [k for k, x in zip(P.ANSWERS, moved) if x < 0], moved.count(0)), (["e", "f"], ["g", "h"], 5))
         self.assertEqual(len(set(sized["c"])), 1)
         own = {k: best(sized[k]) for k in P.ANSWERS}
         second = {k: own[k][1][0] for k in P.ANSWERS}
         self.assertTrue(all(own[k][i][0] > 0.5 for k in P.ANSWERS for i in (0, 1)))
-        self.assertIn(f"With each year scored at the price for its own gap, moving it all is the best for more than half of both kinds of family at all nine. For the second kind it runs "
-                      f"from {min(second.values()):.0%} if they'd sell or pawn something to {max(second.values()):.0%}.", words)
+        self.assertIn(f"With each year scored at the price for its own gap, moving it all is the best for more than half of both kinds of family at all nine prices. For the second kind it "
+                      f"runs from {min(second.values()):.0%} at the price of selling or pawning to {max(second.values()):.0%}, and at the price of another loan it's {second['h']:.0%} "
+                      f"where the one price for every gap gave {loan[0]:.0%}.", words)
         self.assertEqual(min(second, key=second.get), "i")
         held = [h for h, _ in P.predictions(y, self.saved, self.parts)] + [h for h, _ in P.predictions_by_size(y, self.saved, self.parts)]
         self.assertIn(f"We wrote six predictions before each of the two rounds of asking, and {sum(held)} of the {len(held)} held.", words)
