@@ -86,7 +86,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, neither their number nor their plans explain keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
 - [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, their plans and the new money all say pay for one in ten. (`experiments/new_money.py`)
 - [x] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? No: 46% of the ones who could clear the card put money aside every month, and it's no more common among those. But it's a fix for people who want to keep their cash: send that money to the card until it's paid. (`experiments/new_money.py`)
-- [ ] ffff. Why would families with more than they need add to it? We don't know, so today's assistants give their reasons and the survey checks the ones it can. (`experiments/ask_why.py`)
+- [x] ffff. Why would families with more than they need add to it? Today's assistants gave 45 reasons, and none of the 13 that the survey can check explains it. In 687 other families the gap is small enough to be chance. So only the person can say, and the adviser asks with no list of answers. (`experiments/ask_why.py`)
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
 
@@ -4419,7 +4419,7 @@ By our own rules it's mixed, and the adviser has to ask each family. And "a mist
 
 *Counted after the results*, for the ones who could clear the card:
 
-- *The ones with more than enough are the ones who'd add to it.* Of the 111 that would still have their number after paying, 30% would put the bank first. Of the other 140 it's 12%. That's a gap of 18 points (5 to 31 with the families drawn again). With the same income, cash, card debt and age, and the same answers about a mortgage, other debts and a big expense, it's still 18 (1 to 34). (With the survey's other four copies of each family the gap is 12 to 17 points, see gggg.) It could be a habit, or money for something the survey doesn't ask about.
+- *The ones with more than enough are the ones who'd add to it.* Of the 111 that would still have their number after paying, 30% would put the bank first. Of the other 140 it's 12%. That's a gap of 18 points (5 to 31 with the families drawn again). With the same income, cash, card debt and age, and the same answers about a mortgage, other debts and a big expense, it's still 18 (1 to 34). (With the survey's other four copies of each family the gap is 12 to 17 points, see gggg. Added later: in the 687 other families who owe on a card it's 4 points, which could be chance, see ffff.) It could be a habit, or money for something the survey doesn't ask about.
 - *Few are clear on everything.* The number, their plans and the new money all say pay for 10% (26 families, 6% to 14%). For 14% (41 families, 9% to 19%) there's a reason to keep the cash, because paying would take them under their number or they're saving for something big, and they'd put new money in the bank first too. For the other 77% the answers don't all point the same way.
 - *"Debts" isn't only the card.* 36 of the 251 owe on nothing but cards. 39% of those would put the card first and 29% the bank first.
 - *Even splits are common.* 7% said a third each and 19% half and half. A question that asks people to split something can get answers that are just even. The split in qqq would suffer from that. If one in four say half of the $3,000 whatever they think, it gets 61% of what knowing the person is worth, down from 84%, and the yes or no gets 63% (for the ones who'd use all of their extra cash). So when real people try it, both have to be tried, and answers of exactly half need a second look.
@@ -4670,3 +4670,36 @@ Under zero means worse than asking nothing. With a month's income never touched 
 - ppp worked out what the question is worth if the plan's answers are the right ones. The plan's price was easy to miss, so they can't be taken as that.
 
 **What it can't show.** What real people would say, or whether they'd mind owing a card company more than they mind cutting back.
+
+### 2026-12-30. ffff: the assistants list what might be missing, and the survey can't say which it is
+
+The rules went up before anything was asked. Both matchings were saved before the families' answers were opened, and the script first ran at 7:22 AM. Six of the eight held (1, 2, 3, 4, 5 and 8), and 6 and 7 were wrong.
+
+1. Held. All 9 replies say that the card is small or cheap, or gets paid from their income anyway.
+2. Held, with 7 of the 9.
+3. Held, with nothing to spare: 15 of the 45. The second matching leaves only 5 without a check, so this depends on how loosely a reason gets matched. The two give the same letter to 30 of the 45.
+4. Held. The gap is 18.0 points. With one named reason held fixed it's 17.0 to 18.7, and with all 13 of them at once it's 17.4.
+5. Held. The closest link is with thinking that it's a bad idea to buy on credit: 56% of those 21 families would put the bank first, and 26% of the other 90. Shuffled answers give a link as close 40% of the time.
+6. Wrong. In the other 687 families it's 4 points more often (14% of the 98 with their number in the bank, 10% of the rest), and the range is -4 to +13. With the survey's other four copies of each family it's 2 or 3 points.
+7. Wrong. A cushion for emergencies is one of the first two reasons in 5 of the 9. By the first matching alone it's 3.
+8. Held. None of them says that owing helps their credit or earns rewards.
+
+By our own rules, 4 and 5 mean that the survey can't say which reason it is, so only the person can. And 6 means that dddd's gap may be chance, or something about those 251 families only.
+
+*The reason they all give fits few of these families.* All 9 replies say that the card must be cheap, for example at 0%. 15% of the 111 pay under 12% on the card, and they'd put the bank first about as often as the others (29% and 31%).
+
+*Counted after the results:*
+
+- *Held back by their number.* 1a's first or second reason, all three times, is about the other group. Those families are holding cash back to keep their cushion, so an extra month's income would free them to pay. The ones with more than enough could have paid already and haven't. We can count that. 64 of the 140 would still have their number after paying the whole card if they got that month's income. 58% of them would put the card first and 7% the bank first. For the other 76 it's 44% and 17%. That's the way it would go if 1a is right, but both ranges include zero (13 points more, -8 to +33, and 9 points fewer, -21 to +2).
+- *A closer look at the 687.* The rule goes by who has their number in the bank now, before paying. Few of those families could pay off the whole card. 31 could and would still have their number. 23% of those would put the bank first and 10% of the rest, 12 points more (-6 to +32). So that doesn't settle it either. Over all 1,073 families it's 13 points (5 to 21), but the 251 we found it in are part of that.
+- *What doesn't depend on the gap.* We'd expected the ones with more than enough to be the readiest to put new money on the card. Neither set shows that. For the 251 it's 43% of the ones with enough and 50% of the rest (8 points fewer, -23 to +8). For the 687 it's 58% and 56% (2 points more, -11 to +15).
+
+*What it changes.*
+
+- dddd and the README now give the 687 next to the gap. What we go by is the last count: having more than their number says little about what a family would do with new money.
+- When someone could pay and still have what they say they need, the adviser asks one open question with no list: "You could pay off your card today and still have more than you say you need for emergencies. What's the main reason you haven't?" All nine replies ask one open question, and six of them start from that fact.
+- It has to know these reasons when it hears one, and also the ones that real people give and the assistants leave out.
+
+*Checked a second way.* With separate code the gap, all 19 gaps with a reason held fixed and the count for the 687 come out the same, and shuffling gives 43% in place of 40%.
+
+**What it can't show.** Why any of these families keeps the money. Nobody asked them.

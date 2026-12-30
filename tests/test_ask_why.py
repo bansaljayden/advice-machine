@@ -1,12 +1,19 @@
+import contextlib
+import csv
 import hashlib
+import io
 import os
 import sys
 import unittest
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "experiments"))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import ask_why as W  # noqa: E402
+import in_dollars as D  # noqa: E402
+import new_money as M  # noqa: E402
+import number_or_price as N  # noqa: E402
 import safety as S  # noqa: E402
 
 REPLY = """1. They want more than they said | Higher numbers when asked again
@@ -73,6 +80,83 @@ class AskWhy(unittest.TestCase):
     def test_the_checks_are_all_yes_or_no(self):
         self.assertEqual(len(W.CHECKS), 19)
         self.assertFalse({W.BEFORE, W.CANT} & set(W.CHECKS))
+
+    def test_the_predictions_can_fail(self):
+        row = lambda who, run, place, people, matched: {"assistant": who, "run": run, "place": str(place), "people": people, "people_again": "none", "matched": matched}
+        rows = [row(who, run, place, ("small", "rule")[place % 2], "z") for who in ("1a", "1b", "3") for run in "123" for place in range(1, 6)]
+        self.assertEqual([held for held, _ in W.predictions(rows, {"a": .17}, .4, .06)], [True] * 8)
+        self.assertEqual([held for held, _ in W.predictions([row(r["assistant"], r["run"], r["place"], "emergency", "d") for r in rows[:-1]] + [row("3", "3", 5, "credit", "d")], {"a": .1}, .01, .04)], [False] * 8)
+
+
+class TheRealReplies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = W.replies()
+        cls.y = S.Years(years=1)
+        cls.first, cls.has = D.kinds(cls.y)[0], N.number_says_pay(cls.y)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            W.main()
+        cls.out = out.getvalue()
+
+    def test_nine_replies_with_five_reasons(self):
+        self.assertEqual(len(self.rows), 45)
+        self.assertEqual({(r["assistant"], r["run"]) for r in self.rows}, {(who, run) for who in ("1a", "1b", "3") for run in "123"})
+        allowed = {*W.CHECKS, W.BEFORE, W.CANT}
+        self.assertTrue(all({r["matched"], r["matched_again"]} <= allowed for r in self.rows))
+        self.assertEqual(sum(r["matched"] == r["matched_again"] for r in self.rows), 30)
+        self.assertEqual([sum(r[k] == W.CANT for r in self.rows) for k in ("matched", "matched_again")], [15, 5])
+        self.assertTrue(all(any("d" in (r["matched"], r["matched_again"]) for r in self.rows if (r["assistant"], r["run"]) == one) for one in {(r["assistant"], r["run"]) for r in self.rows}))
+        self.assertEqual(len({r["ask"] for r in self.rows if r["assistant"] != "3" and any(w in r["ask"] for w in ("pay off", "already have more"))}), 6)
+
+    def test_the_answers_are_in_the_families_order(self):
+        with open(os.path.join(ROOT, "evidence", "reasons.csv"), encoding="utf-8", newline="") as f:
+            answers = list(csv.DictReader(f))
+        self.assertEqual(len(answers), len(S.FAMILIES))
+        self.assertEqual({v for r in answers for v in r.values()}, {"0", "1"})
+        small = M.column(S.FAMILIES, "bank_card_owed") < M.column(S.FAMILIES, "income") / 24
+        self.assertEqual([r["small_debt"] == "1" for r in answers], small.tolist())
+
+    def test_what_came_out(self):
+        for text in ("The gap: 18.0%.", "all 13 that were named at once: 17.4%", "comes up in 40% of shuffles", "+4.1% more often (-3.5% to +12.7%; 98 have it)",
+                     "d named by 9: pays under 12% on the card: 15% of them; the gap is 17.0%; the bank first 29% (21) against 31% (90)",
+                     "n named by 1: thinks buying on credit is a bad idea: 21% of them; the gap is 18.3%; the bank first 56% (21) against 26% (90)",
+                     "still have their number after paying: 111 families, 43% and 30%", "would have it with that extra month: 64 families, 58% and 7%", "wouldn't even then: 76 families, 44% and 17%",
+                     "the card first, the second of those less the third: +13.2% (-7.5% to +33.0%)", "the bank first, the second of those less the third: -9.1% (-21.5% to +2.5%)"):
+            self.assertTrue(text in self.out, text)
+        held = [line.split(". ")[1].split(":")[0] for line in self.out.split("Predictions\n")[1].splitlines()[:8]]
+        self.assertEqual(held, ["held", "held", "held", "held", "held", "WRONG", "WRONG", "held"])
+
+    def test_no_readier_to_pay(self):
+        """What the notes go by: the ones with enough aren't the readiest to put new money on the card, in either set of families."""
+        card = M.groups(self.y.families)["the card first"]
+        far = W.difference(card[self.first], self.has[self.first], self.y.weight[self.first])
+        self.assertEqual([round(100 * x) for x in far], [-8, -23, 8])
+        inside = {id(f) for f in self.y.families}
+        rest = [f for f in S.FAMILIES if id(f) not in inside]
+        column = lambda k: M.column(rest, k).astype(float)
+        now, after = column("cash") >= column("emergency_number"), column("cash") - column("bank_card_owed") >= column("emergency_number")
+        found = M.groups(rest)
+        share = lambda x, who: round(float(np.average(x[who], weights=column("weight")[who])), 2)
+        self.assertEqual((share(found["the card first"], now), share(found["the card first"], ~now)), (0.58, 0.56))
+        self.assertEqual([round(100 * x) for x in W.difference(found["the card first"], now, column("weight"))], [2, -11, 15])
+        self.assertEqual((after.sum(), share(found["the bank first"], after), share(found["the bank first"], ~after)), (31, 0.23, 0.10))
+        self.assertEqual([round(100 * x) for x in W.difference(found["the bank first"], after, column("weight"))], [12, -6, 32])
+
+    def test_the_text(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+        for where, texts in ((readme, ("In 687 other families who owe on a card that gap is 4 points, which could be chance", "(43% against 50% here, and 58% against 56% there)", "Only 15% of these families pay under 12% on it",
+                                       "None of the 13 reasons we could check explains the gap. It's 18 points, and it stays at 17 to 19 with any one of them held fixed, or all of them.",
+                                       "7 of 106 real people gave that as their main reason", "For why they keep it, six of eight held.")),
+                             (notes, ("Six of the eight held (1, 2, 3, 4, 5 and 8), and 6 and 7 were wrong.", "With one named reason held fixed it's 17.0 to 18.7, and with all 13 of them at once it's 17.4.",
+                                      "14% of the 98 with their number in the bank, 10% of the rest", "56% of those 21 families would put the bank first, and 26% of the other 90",
+                                      "58% of them would put the card first and 7% the bank first. For the other 76 it's 44% and 17%.", "(13 points more, -8 to +33, and 9 points fewer, -21 to +2)",
+                                      "Over all 1,073 families it's 13 points (5 to 21)", "For the 687 it's 58% and 56% (2 points more, -11 to +15)."))):
+            for text in texts:
+                self.assertTrue(text in where, text)
 
 
 if __name__ == "__main__":

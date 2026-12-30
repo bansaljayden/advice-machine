@@ -22,6 +22,7 @@ import in_dollars as D
 import new_money as M
 import number_or_price as N
 import safety as S
+import spoken_for as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPLIES = os.path.join(HERE, "..", "evidence", "ai_reasons.csv")
@@ -156,6 +157,43 @@ def difference(bank, has, weight, draws=5000, seed=6):
     return far(weight), *np.quantile([far(weight * np.bincount(rng.integers(0, n, n), minlength=n)) for _ in range(draws)], (0.025, 0.975))
 
 
+def early(rows):
+    """How many replies have a cushion for emergencies as one of their first two reasons, by either matching."""
+    return len({(r["assistant"], r["run"]) for r in rows if int(r["place"]) <= 2 and "emergency" in (r["people"], r["people_again"])})
+
+
+def predictions(rows, alone, luck, more):
+    """The eight in NOTES.md (ffff): did each hold, and what was seen. alone: the gap with each named reason held fixed.
+    luck: how often shuffles give a link as close. more: how much more often the bank comes first in the other families."""
+    says = lambda *kinds: len({(r["assistant"], r["run"]) for r in rows if r["people"] in kinds})
+    cant, credit = sum(r["matched"] == CANT for r in rows), sum("credit" in (r["people"], r["people_again"]) for r in rows)
+    return [(says("small", "soon", "no_interest") >= 6, f"{says('small', 'soon', 'no_interest')} of the 9 say that the card is small or cheap, or gets paid anyway"),
+            (says("rule") >= 6, f"{says('rule')} of the 9 say that people keep savings and debts apart"),
+            (cant >= 15, f"the survey doesn't ask about {cant} of the {len(rows)}"),
+            (min(alone.values()) > 0.12, f"the smallest gap with one of them held fixed is {min(alone.values()):.1%}"),
+            (luck > 0.05, f"shuffles give a link as close {luck:.0%} of the time"),
+            (more >= 0.05, f"in the other families it's {more:+.1%}"),
+            (early(rows) <= 4, f"a cushion is one of the first two in {early(rows)}"),
+            (credit == 0, f"{credit} say that owing helps their credit or earns rewards")]
+
+
+def freed(y):
+    """Who has less than its number after paying, but could pay the whole card and still have it with one more month's income."""
+    left = y.cash - y.most() - F.spoken_for(y)[F.SPOKEN_FOR[1]]
+    return (left < y.says) & (left + M.column(y.families, "normal_income") / 12 >= y.says)
+
+
+def after_the_results(y, first, has):
+    """Not in the rules: the reason 1a gives three times, and what the ones with more than they need would do."""
+    found, frees = M.groups(y.families), freed(y)
+    print("\nNot in the rules, where they'd put an extra month's income: the card first and the bank first")
+    for name, who in (("still have their number after paying", has), ("would have it with that extra month", ~has & frees), ("wouldn't even then", ~has & ~frees)):
+        print(f"  {name}: {(first & who).sum()} families, " + " and ".join(f"{y.share(found[k].astype(float), first & who):.0%}" for k in ("the card first", "the bank first")))
+    rest = first & ~has
+    for k in ("the card first", "the bank first"):
+        print(f"  {k}, the second of those less the third: " + "{:+.1%} ({:+.1%} to {:+.1%})".format(*difference(found[k][rest], frees[rest], y.weight[rest])))
+
+
 def main():
     rows = replies()
     counts = named(rows)
@@ -163,8 +201,7 @@ def main():
     for title, code in (("the survey can't check", CANT), ("held fixed already", BEFORE)):
         print(f"  {title}: {sum(r['matched'] == code for r in rows)}, or {sum(r['matched_again'] == code for r in rows)} by the second matching")
 
-    early = {(r["assistant"], r["run"]) for r in rows if int(r["place"]) <= 2 and "emergency" in (r["people"], r["people_again"])}
-    print(f"  a cushion for emergencies is one of the first two in {len(early)} of the replies")
+    print(f"  a cushion for emergencies is one of the first two in {early(rows)} of the replies")
     print("What real people said, for all 106 and for the 73 with money to spare, and how many replies have it:")
     for k, (all_of_them, spare, in_replies) in like_people(rows).items():
         print(f"  {PEOPLES[k]}: {all_of_them}, {spare} | {in_replies}")
@@ -182,11 +219,16 @@ def main():
         print(f"  {letter} {'named by ' + str(counts[letter]) if letter in counts else 'not named'}: {text}: {y.share(yes.astype(float), first):.0%} of them; "
               f"the gap is {gap(b, h, in_first(yes), w):.1%}; the bank first {share[0]:.0%} ({(enough & yes).sum()}) against {share[1]:.0%} ({(enough & ~yes).sum()}), link {found[letter]:+.2f}")
     those = [asked[k] for k in counts]
+    luck = by_luck(bank[enough], [x[enough] for x in those], y.weight[enough])
     print(f"  all {len(those)} that were named at once: {gap(b, h, in_first(*those), w):.1%}")
-    print(f"  a link as close as the closest of them comes up in {by_luck(bank[enough], [x[enough] for x in those], y.weight[enough]):.0%} of shuffles")
+    print(f"  a link as close as the closest of them comes up in {luck:.0%} of shuffles")
     has_now, bank_first, weight = everyone_else(S.FAMILIES)
     more, low, high = difference(bank_first, has_now, weight)
     print(f"\nThe {len(weight)} other families who owe on a card: with their number in the bank they'd put the bank first {more:+.1%} more often ({low:+.1%} to {high:+.1%}; {has_now.sum()} have it)")
+    print("\nPredictions")
+    for n, (held, saw) in enumerate(predictions(rows, {k: gap(b, h, in_first(asked[k]), w) for k in counts}, luck, more), 1):
+        print(f"  {n}. {'held' if held else 'WRONG'}: {saw}")
+    after_the_results(y, first, has)
 
 
 if __name__ == "__main__":
