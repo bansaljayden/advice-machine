@@ -84,6 +84,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] bbbb. A fourth outside check, of uuu, www, xxx, yyy and the rules for ttt and vvv. Every main number came out the same. The yes or no about bills was coded wrong, 63% is 44% once this month's bills are set aside, their own numbers don't back up the model, and what the bills are is worth about half of what the price is. Done (see the log).
 - [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, so the adviser asks that first and shows what its advice does afterwards. Four of the seven predictions held. Done (see the log).
 - [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, nothing they told the survey explains keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
+- [ ] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. (`experiments/new_money.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4341,3 +4342,35 @@ The Consumer Financial Protection Bureau has asked real people the question that
 - *Some people misread it.* Of the 730 who started, 56 seem to have taken it for a subtraction problem, and 30 typed an amount that he couldn't pay. So a question that asks for an amount needs a check that people have understood.
 
 It says nothing about Mr. Green's income, his bills or how safe his job is. So it shows how people lean, and not what's right for him.
+
+### 2026-12-30. Rules for dddd, written before its answers were opened
+
+*The question.* These families keep old savings next to card debt. Would they do the same with new money? The 2025 survey asks everybody, for the first time: "Imagine you unexpectedly receive a sum of money equal to one month of your (family's) normal annual income." Then it asks what percent of it they'd save, spend and use to pay down debts over the next 12 months. So we can set what a family does with old money beside what it says about new money.
+
+*Why it could tell a mistake from a choice.* If the family wants the money in the bank more than it wants the card gone, it should say so about new money too. If the old money is just sitting there, new money would go on the card. There's a catch. A family that has exactly the cushion it wants would also put new money on the card. So putting the card first only speaks against keeping the old money when the family has more than it says it needs, and cccc has those.
+
+*What we know already.* Over everybody in the survey 22% would be spent, 47% saved and 30% used on debts. The Fed has published that, and we get the same from the file, so we're reading the columns right. We haven't looked at the answers of families with card debt, and the Fed's note doesn't say what families with both savings and card debt would do.
+
+*What it counts* (`experiments/new_money.py`), by survey weight, for the two kinds of family. The new money is a month of the family's normal income, and clearing the card means the balance on its bank cards.
+
+- *The card first:* some goes to debts, and either nothing is saved or it's enough to clear the card.
+- *The bank first:* some is saved and nothing goes to debts.
+- *Some of each:* both, and it wouldn't clear the card.
+- *Spent:* all of it.
+
+*Predictions.*
+
+1. Fewer than half of the ones who could clear the card would put the card first.
+2. At least a quarter of them would put the bank first.
+3. What a family says it needs guides new money. Of two families with the same income, cash and card debt, the one whose number is twice as big would save more of it. This is over all 1,073 families in the file who have a number and a normal income above zero, by weight, on the logarithms of the number, the income, the cash (at least $100) and the card debt. It holds if the middle 95% is above zero when the families are drawn again 2,000 times.
+4. The families that cccc calls a mistake by their own words would put the card first more often than the others who could clear the card, by at least 10 points.
+5. Of the ones who could clear the card, those saving for a big expense would save at least 5 points more of the new money than the ones who aren't.
+
+*How we'll read it.*
+
+- If at least half of the ones who could clear the card put it first, old money and new money are treated differently. Then the adviser has a question with no made-up trade in it: what would you do with an extra month's pay? If they'd pay the card with it, it can say that the savings they don't need are the same money.
+- If at least half put the bank first, they'd keep new money too. Then keeping it is something they'd do again on purpose, or a mistake they'd make twice, and pointing at it won't move them.
+- If neither, it's mixed, and the adviser has to ask each family.
+- If 3 fails, the number doesn't show in what people say they'd do with money. Then "a mistake by its own number" is weaker than cccc makes it, and we'll say so in the README next to that count.
+
+*What it can't show.* It's made-up money. "Debts" can be any debt, and saving can be more than money in the bank. A family may want its old savings for something and still think of new money as free to use.
