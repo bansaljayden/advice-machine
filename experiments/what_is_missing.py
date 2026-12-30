@@ -7,7 +7,8 @@ questions, three times each, to see if they'd do the same and what our list leav
 evidence/ai_missing.csv has the replies and how each question was sorted, twice, and once more after they were read
 (ASKS). NOTES.md (jjjj) has the rules, written before anything was asked. No real person has been asked any of these.
 
-What the adviser does now is PICTURE, then the one question in CHANGES that takes away the worry they name (rrrr).
+What the adviser does now is PICTURE, then the one question in CHANGES that takes away the worry they name (rrrr), or
+the first one if they can't name any (vvvv).
 AFTER_A_YES is what it does if they'd pay then. If they still wouldn't, it goes on to THEN, and LAST ends it.
 
 Run: python experiments/what_is_missing.py     (a second)

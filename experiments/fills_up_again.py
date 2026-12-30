@@ -32,6 +32,7 @@ STUDY = (0.34, 0.47)                  # what the credit bureau study's two figur
 KINDS = {"stays down": (0.71, STAYS), "half back": (0.09, HALF), "right back": (0.20, RIGHT_BACK)}
 BUILDS = 0.36                         # of the last two, the share who build the savings back. A guess: similar families' banks went up as often
 OTHERS = 0.41                         # evidence/comeback.csv: the part of the gap closing that's the ones who kept the debt paying it down
+WITHOUT_WRONG = (0.74, 0.85)             # evidence/comeback.csv: what's left with wrong answers taken out, if they're half as common as student loans make them look, or as common
 WRONG = 0.2
 BEFORE, THERE = (99, 0.166), (75, 0.240)     # evidence/comeback.csv, the rules for oooo: families, and how many have three quarters back
 
@@ -187,6 +188,16 @@ def after_the_results(y, groups, row, kept, each):
         told = np.array([*table[:2], cost(mine)])
         for builds in (0, BUILDS, 1):
             print(f"    knowing exactly who, if {builds:.0%} build the savings back:", row(if_it_tells(told, exactly, builds), "${:.0f}"))
+
+    print("\nAfter the third outside check")
+    for left in WITHOUT_WRONG:
+        plan = [pay(y, aside, left, built) for built in (True, OTHERS, False)]
+        for k in range(YEARS):
+            print(f"  {left:.0%} left, year {k + 1} saves, built back:", row(plan[0][2, k] - kept[2, k], "${:,.0f}"))
+        for way, p in zip(("built back", "only what comes back on their own card is spent", "not built back"), plan):
+            print(f"  paying is right at ${PRICE}, {left:.0%} left, {way}:", row(cost(p) < cost(kept), "{:.0%}"))
+    print(f"  three quarters is back after a year and so are the savings: best at ${PRICE} to keep, pay, pay with a lower limit:",
+          " || ".join(" ".join(f"{y.share((best_of(cost(slower[0])) == i).astype(float), g):.0%}" for i in range(3)) for g in groups.values()))
 
 
 def main():

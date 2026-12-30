@@ -151,7 +151,7 @@ class TheWords(unittest.TestCase):
                       "is worth $67.34 | $67.25 | $29.43 a year; the answer with 20% wrong $32.76 | $32.16 | $13.60", "two Decembers do: $0.55 | $0.13 | $0.47", "$0.58, 65% is left after a year, not built back: 85% | 44% | 97%", "$0.58, 40% is left, not built back: 70% | 12% | 92%",
                       "right back, built back: $253 | $189 | $199"):
             self.assertIn(words, self.out)
-        checks = self.out.split("After the outside checks")[1]
+        checks, third = self.out.split("After the outside checks")[1].split("After the third outside check")
         for words in ("34% left, not built back: 47% | 5% | 74%", "47% left, not built back: 56% | 5% | 82%", "65% left, if only what comes back on their own card is spent: 76% | 30% | 95%",
                       "34% left, if only what comes back on their own card is spent: 63% | 7% | 85%", "47% left, if only what comes back on their own card is spent: 70% | 14% | 91%"):
             self.assertIn(words, checks)
@@ -166,7 +166,19 @@ class TheWords(unittest.TestCase):
         for words in ("$0.58 to keep, pay, pay with a lower limit: 33% 7% 60% ||", "$1.13 to keep, pay, pay with a lower limit: 49% 4% 47% ||", "$2.13 to keep, pay, pay with a lower limit: 57% 4% 38% ||", "is best for half: $0.35 |",
                       "the first year's interest saved, built back: $601 |", "knowing exactly who, if 36% build the savings back: $37 |", "knowing exactly who, if 100% build the savings back: $22 |"):
             self.assertIn(words, slow)
+        entry = self.files["NOTES.md"].split("### 2026-12-30. vvvv: ")[1].split("\n### ")[0]
+        for left, name, built, own, never in (("74%", "half as many wrong answers", (961, 713, 529), (91, 60, 83), (73, 24)), ("85%", "as many", (1027, 874, 744), (91, 60, 86), (82, 42))):
+            printed = [f"{left} left, year {k + 1} saves, built back: ${saved:,} |" for k, saved in enumerate(built)]
+            printed += [f"{left} left, built back: {own[0]}% | {own[1]}% |", f"{left} left, only what comes back on their own card is spent: {own[2]}% |", f"{left} left, not built back: {never[0]}% | {never[1]}% |"]
+            for words in printed:
+                self.assertIn(words, third)
+            self.assertIn(f"| {left}, {name} | {', '.join(f'${x:,}' for x in built)} | {own[0]}% | {own[2]}% | {never[0]}% |", entry)
+        self.assertIn("to keep, pay, pay with a lower limit: 9% 47% 44% ||", third)
+        for words in ("| 65%, as the survey has it | $905, $590, $384 | 91% | 76% | 70% |", "and 14%, 24% and 42% if they never are", "just paying is best for 47% of the first kind, a lower limit for 44% and keeping it all for 9%"):
+            self.assertIn(words, entry)
         readme = self.files["README.md"]
+        for words in ("it's about $1,030, $870 and $740, and with half as many $960, $710 and $530.", "If they do build the savings back, just paying is best for 47%, a lower limit for 44% and keeping it for 9%."):
+            self.assertIn(words, readme)
         self.assertIn(M.what_they_hear(S.Years(), N.middle_family(S.Years())), readme)
         for words in ("about $900 in the first year, $590 in the second and $380 in the third.", "for 91% of them if they build their savings back, and for 70% if they never do.",
                       "(If only what comes back on their own card is new spending, it's 76%.)", "it's about half of them (47% to 56%).", "it's 60% if they build the savings back, 14% if they never do, and 30% in between.",

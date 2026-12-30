@@ -35,7 +35,8 @@ class Everything(unittest.TestCase):
         self.assertEqual({r["person"] for r in K.PEOPLE}, set(said))
         self.assertTrue(all(marked <= set(W.SAYS) for two in said.values() for marked in two))
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
-            entry = f.read().split("### 2026-12-30. rrrr: ")[1].split("\n### ")[0]
+            notes = f.read()
+        entry = notes.split("### 2026-12-30. rrrr: ")[1].split("\n### ")[0]
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = f.read()
         for name, reasons in (("*Anything their number is for*", W.ITS_NUMBER), ("*Anything more*", W.MORE), *((text, [k]) for k, text in W.SAYS.items())):
@@ -49,7 +50,14 @@ class Everything(unittest.TestCase):
                       f"and for {sum(r in likes for r in knew)} it's both. In the middle they'd save ${K.median([K.cost(r) for r in only]):.0f} a year. None of the {len(only)} calls it a mistake.", entry)
         self.assertFalse(any(r["mistake"] == "True" for r in only))
         self.assertIn(f"exactly the same reasons for {sum(said[r['person']][0] == said[r['person']][1] for r in covered)} of the {len(covered)}", entry)
-        for t in (f"{len(only)} of the {len(covered)} say nothing more, so the adviser has to ask", "For what else those people wrote two of four held.", "(nobody says it), and that at least 10 say it makes them feel safe (9)"):
+        any_way = sum(not W.either(said[r["person"]]) & set(W.MORE) for r in covered)
+        six = ("cash_only", "back", "more", "this_money", "again", "cost", "credit")      # what our six changes are for, in the words of the reading
+        many = {k: W.saying(covered, said, [k]) for k in six}
+        self.assertEqual((W.saying(covered, said, ["cash_only", "back"]), max(v for k, v in many.items() if k not in ("cash_only", "back"))), (8, 2))
+        self.assertIn(f"{len(covered) - W.saying(covered, said, six)} of the 34 wrote none of the six", notes)
+        self.assertIn("Of the 34 people above, 8 wrote the worry that we'd have started with", readme)
+        self.assertIn(f"(It's {any_way} if one reader is enough.)", readme)
+        for t in (f"{len(only)} of the {len(covered)} say nothing more, so the adviser has to ask", "For what else those people wrote two of four held.", "(nobody says that), and that at least 10 say it makes them feel safe (9)"):
             self.assertIn(t, readme)
 
 

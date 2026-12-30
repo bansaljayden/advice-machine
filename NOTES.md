@@ -98,10 +98,11 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
 - [ ] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own?
 - [x] qqqq. Two outside checks of mmmm, nnnn and oooo. The counts and the sums came out the same. What we read from them was too strong in places. Student loans give the same 1 in 5, "not built back" is the worst case and not a finding, "53%" should have been about half, and knowing who will run the card up is worth $50 and not $67. Done (see the log).
-- [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. And nobody wrote the worry that we'd have started with, so now the worry they name picks what the adviser changes. Done (see the log).
+- [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. Most wrote none of our six worries, so now the worry they name picks what the adviser changes. Done (see the log, and vvvv for a correction).
 - [x] ssss. The adviser goes by the number people say they need for emergencies. Would the same person give the same number again? The Fed asked the same families in 2007 and in 2009. For about 1 in 4 the answer turns with the same money, so raising the number isn't enough to call it a choice. Three of six predictions held.
 - [x] tttt. What if the families in the cash model had paid their card just before the crash of 2008? 12 in 100 of the ones who could clear it would have had to put some of it back on the card two years later, and 21 in 100 of the others. Our made-up years aren't too mild. Three of six predictions held.
 - [x] uuuu. Does the number people say they need know something about what's coming? No: a family that says twice as much was under 1 point more likely to run into trouble. So the adviser says what the odds were and asks for the number again. All three predictions held.
+- [x] vvvv. A third outside check, of qqqq, rrrr and the way pppp is scored. The counts hold. One figure of ours is likely too low: what paying saves in the second and third year. And three sentences said too much.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5239,7 +5240,7 @@ Two outside readers went through mmmm, nnnn and oooo. The first ran our code and
 **Whether it comes back.**
 
 1. *Part of the 1 in 5 is likely wrong answers.* If someone who owes $4,000 says $0 one December, that looks like a card that was paid and filled up again. So we did the same count on student loans, where nobody can run it back up in a year (everybody 30 or older, and nobody in school). Three quarters or more was back for 20% of those (16% to 25%, 360 families), and for 22% of the cards (20% to 24%, 1,759). The gap closes about as much too: 56% of it is left after a year, and 54% for cards. It likely isn't all wrong answers. In the 62 payoffs by people who had the money to clear their student loans it's 10% (2% to 19%), and it's 20% for cards.
-2. *Their savings did what other families' did.* We said that where most of the debt came back, most of the savings didn't. For 36% of those families the bank went up by at least half of what came back. Give the same amounts to the 20 most similar families who never paid a card down, and it's 40% (37% to 43%). Only 14% of them had paid from savings by our own rule, so most had none to come back. "Not built back" is the worst case, and we didn't find it in the survey.
+2. *Their savings did what other families' did.* We said that where most of the debt came back, most of the savings didn't. For 36% of those families the bank went up by at least half of what came back. Give the same amounts to the 20 most similar families who never paid a card down, and it's 40% (34% to 46%). Only 14% of them had paid from savings by our own rule, so most had none to come back. "Not built back" is the worst case, and we didn't find it in the survey. (That last sentence reads it the wrong way round, see vvvv.)
 3. *"Paid from savings" is no better than chance.* The bank went down by half to twice what they'd paid for 16% of the families who paid a card down (13% to 19%), and for 20% of similar families who didn't. So rows 3 and 4 of mmmm's table are about families whose bank money happened to fall.
 4. *Not all of the fading is cards filling up.* A year later the gap between the ones who paid and the others is a third smaller, and 41% of that is the others paying theirs down (21% to 54%). In the year after, it's nearly all of it. The ones who paid have that money free. So the model now also has a case in between, where only what comes back on their own card is new spending.
 
@@ -5298,7 +5299,7 @@ Two outside readers went through mmmm, nnnn and oooo. The first ran our code and
 
 ### 2026-12-30. rrrr: 23 of the 34 say nothing that their own number doesn't cover
 
-**In short.** Most of the people whose own number covers their reason didn't write any other reason. So the adviser has to ask for what's missing. And nobody wrote the worry that we'd have asked about first. So from now on the worry they name picks the question, and not our guess.
+**In short.** Most of the people whose own number covers their reason didn't write any other reason. So the adviser has to ask for what's missing. And most wrote none of the six worries we'd ask about. So from now on the worry they name picks the question, and not our guess. (This said that nobody wrote the worry we'd have asked about first. That was wrong, see vvvv.)
 
 The rules went up at 4:48 PM, and the reading took 20 seconds right after.
 
@@ -5332,7 +5333,7 @@ The rules went up at 4:48 PM, and the reading took 20 seconds right after.
 
 *What our rules say.* The first answer mostly doesn't show what's missing, so the adviser has to ask. Bills are the only thing outside our six changes that at least three of them say, and the adviser already takes those off before anything else. So nothing new goes on the list.
 
-*What we're changing.* In jjjj our six changes came last, "the likeliest first". We'd have started with the bank that promises to lend the money again, because five of the nine replies asked about getting it back. None of these 34 people wrote that. We can't tell which worry is likeliest, so the person names it, and that picks the one thing that changes:
+*What we're changing.* In jjjj our six changes came last, "the likeliest first". We'd have started with the bank that promises to lend the money again, because five of the nine replies asked about getting it back. (This said that none of the 34 wrote that. By our own table 8 of them did, in other words: a card can't pay for everything, or can't be counted on. See vvvv.) 20 of the 34 wrote none of the six, so the person names the worry, and that picks the one thing that changes. If they can't name one, the adviser starts with the first:
 
 | What would worry them | The adviser takes it away and asks again | If they'd pay then |
 |---|---|---|
@@ -5548,6 +5549,8 @@ People's numbers are far apart, so here it is for a family that says ten times a
 
 `experiments/two_answers.py` has the words. Steps 2 to 4 are our own idea, and nobody real has been asked any of it.
 
+*Checked.* A second program that shares no code with `evidence/asked_twice.py` gets every figure in ssss, tttt and uuuu. It doesn't redo the ranges.
+
 *What it can't show.* Trouble that people saw coming and avoided doesn't show up. We compare families who are alike in what the adviser knows, and they can differ in things it doesn't.
 
 ### 2026-12-30. What gets counted beside it in pppp, added before anybody opened a result
@@ -5562,3 +5565,28 @@ An outside reader went over the rules and the scoring code with made-up talks. T
 6. *Every miss gets listed,* also when the dollars came out right.
 
 `experiments/savings_talk.py` has all of it, and works out what the result means by these rules by itself.
+
+### 2026-12-30. vvvv: a third outside check, and what it changes
+
+**In short.** The third outside reader went through qqqq, rrrr and the code that will score pppp. The counts matched. But what paying saves in the second and third year is likely too low, one of our reasons was the wrong way round, and one sentence said that nobody wrote something that 8 people wrote. We checked every point ourselves before changing anything. What it found in pppp is in the entry before this one.
+
+1. *What paying saves fades more slowly than we said.* In qqqq we wrote that part of what looks like cards filling up again is wrong answers, and then went on using a share that has them in it. A year after a payoff 65% of the gap in card debt was left. But for student loans, which people who are 30 or older and out of school have little reason to run back up, it's 56%. So we worked out how many people would have to say "$0" by mistake in any one December for student loans to come back as often as they seem to: 11% (8% to 14%). When nothing really comes back, the gap closes by that share over the share of debts that fell by half or more. Take as many wrong answers out of the cards and 85% of the gap is really left (70% to 100%). With half as many it's 74% (62% to 85%).
+
+| What's left after a year | Saved in years 1, 2 and 3 | Better paying, built back | Only what comes back on their own card is spent | Not built back |
+|---|---:|---:|---:|---:|
+| 65%, as the survey has it | $905, $590, $384 | 91% | 76% | 70% |
+| 74%, half as many wrong answers | $961, $713, $529 | 91% | 83% | 73% |
+| 85%, as many | $1,027, $874, $744 | 91% | 86% | 82% |
+
+   That's for the ones who could clear the card. For the others it's 60% in all three rows with the savings built back, and 14%, 24% and 42% if they never are. This is a rough way to do it. It takes every comeback of a student loan for a mistake, so it may take out too much. (With only the student loans that people could have cleared it's 90% and 76%, but that rests on 62 payoffs.) 65% stays the main figure, because our rules named it.
+
+2. *We had the reason the wrong way round.* Where most of the card debt came back, the bank went up by at least half of that for 36% of the families, and for 40% of similar families who never paid a card down. We took that as a sign that the savings were built back. But if everybody had paid from savings and built nothing back, it would look just like that. The survey can't tell for another reason: only 14% of them had paid from savings, so the two stories are about 4 points apart. There was a second comparison in `comeback.csv` that we hadn't written down. For similar families who paid their card down and kept it down it's 48% (41% to 55%). So the ones whose card filled up again did a bit worse in the bank too.
+3. *The student loans weren't like for like.* The README set cards that people could have cleared beside everybody's student loans, 20% and 20%. For student loans that people could have cleared it's 10% (2% to 19%, 62 payoffs). Without December 2022, when many people expected their loans to be cancelled, it's 8%, and 19% for everybody's.
+4. *"Nobody wrote the worry that we'd have started with" was wrong.* The first of our six changes is for someone who's afraid that the money wouldn't be there when they need it. In the reading for rrrr that's two reasons on the list. Nobody by both readers says that it would be hard to get back once it's used. But 8 of the 34 say that a card can't pay for everything or can't be counted on, and that's the same worry. No other one of the six has more than 2. The change stays, because 20 of the 34 wrote none of the six. But if someone can't name a worry, the adviser starts with this one. And tttt has a count that speaks to this one. In the crash 0.1% of the first kind would have needed the money back and had no room left on the card, or 3% if their limits had gone the way of cards that nobody owed on.
+5. *"True by definition" needs an "if".* Someone whose card comes right back shouldn't just pay it if they don't build the savings back too. If they do, just paying is best for 47% of the first kind, a lower limit for 44% and keeping it all for 9%.
+6. *The ranges for similar families were too narrow.* They drew the families again and not the ones they're held against. Now they do both: 34% to 46%, where it was 37% to 43%.
+7. *Smaller things.* 19 of the 34 say nothing more if one reader is enough, and the README now says so. In the year after, the others' part of the closing gap is 91%, from 368 families, and it could be almost anything (45% to over 100%). The 0.16% in qqqq was counted on the side and isn't in the code.
+
+One point we changed: the reader's own correction gave 76% to 93%. It took the share of cards that fell by half as 54%, families over families. By answers it's 48%.
+
+`evidence/comeback.py` has the new counts, and `experiments/fills_up_again.py` the new rows.

@@ -4,7 +4,8 @@ Two surveys ask the same people again. The Census Bureau's Survey of Income and 
 they have in the bank and what they owe on cards every December, up to four years in a row. The New York Fed's
 credit survey asks what they owe on cards up to three times, four months apart. The rules are in NOTES.md
 ("Rules for mmmm"). Rows marked "after" were added once the first results were in, and the ones marked "after the
-outside checks" compare them with student loans and with similar families. Writes comeback.csv.
+outside checks" compare them with student loans and with similar families. The third one took wrong answers out.
+Writes comeback.csv.
 
 Neither survey file is in this repo. Put pu2018_csv.zip to pu2025_csv.zip from
 https://www.census.gov/programs-surveys/sipp/data/datasets.html in one folder. next_month.py says where to get
@@ -178,6 +179,41 @@ def most_alike(pool, rows, by):
     return np.array([np.argsort((((a - x) / size) ** 2).sum(axis=1), kind="stable")[:ALIKE] for x in b])
 
 
+def like_them(rows, pool, alike, did, weight=None):
+    """How often each row's 20 similar families did something, with the rows and the similar families drawn again."""
+    w = rows["weight"].to_numpy() if weight is None else weight
+    code, picked = draws(pd.concat([rows["family"], pool["family"]], ignore_index=True))
+    mine, theirs = code[:len(rows)], code[len(rows):][alike]
+    many = []
+    for some in np.array_split(np.vstack([np.ones(picked.shape[1]), picked]), 40):
+        near = some[:, theirs]
+        got = near.sum(axis=2)
+        each = np.divide((near * did).sum(axis=2), got, out=np.zeros_like(got), where=got > 0)
+        here = some[:, mine] * w * (got > 0)
+        many.append((here * each).sum(axis=1) / here.sum(axis=1))
+    return spread(np.concatenate(many))
+
+
+def without_wrong_answers(cards, loans, weight=None):
+    """Someone who says $0 by mistake looks like a debt that was paid and then came back. First, how many of the answers would have to be that
+    for student loans to come back as often as they seem to. Then what's left of the gap for cards with as many of those taken out, or half
+    as many. When nothing really comes back the gap closes by their share over the share of debts that fell by half or more."""
+    both = pd.concat([cards.assign(loan=False), loans.assign(loan=True)], ignore_index=True)
+    w = both["weight"].to_numpy() if weight is None else np.ones(len(both))
+    code, picked = draws(both["family"])
+    sums = lambda x: np.concatenate([[x.sum()], picked @ np.bincount(code, x, picked.shape[1])])
+    average = lambda x, among: sums(w * x * among) / sums(w * among)
+    one, two, three = (both[f"card{k}"].to_numpy(float) for k in (1, 2, 3))
+    loan, fell = both["loan"].to_numpy(), two <= one / 2
+    down, came = average(fell, loan), average(three - two >= 0.75 * (one - two), loan & fell)
+    by_mistake = came * down * (1 - down) / (1 - down - came * down)
+    wrong = by_mistake / (1 - down + by_mistake)
+    gap = [average(np.minimum(y, CAP), ~loan & ~fell) - average(np.minimum(y, CAP), ~loan & fell) for y in (two, three)]
+    left = lambda s: spread(gap[1] / gap[0] / (1 - s / average(fell, ~loan)))
+    return {"how many answers that is": spread(wrong), "share of the gap left for cards with as many taken out": left(wrong),
+            "share of the gap left for cards with half as many taken out": left(wrong / 2)}
+
+
 def adder(survey, out):
     def add(who, rows, what, count, counted="by the rules"):
         for how, weight in (("weighted", None), ("each the same", np.ones(len(rows)))):
@@ -237,17 +273,42 @@ def compared(f):
     who = "could clear it and paid it down, and three quarters or more is back"
     add(who, most, "their bank had gone down by half to twice what they paid", lambda w: ratio(most, (used >= went / 2) & (used <= 2 * went), np.ones(len(most)), w), "after the outside checks")
     for name, pool in (("never paid it down", kept), ("paid it down, with a quarter or less back", few)):
-        up = (pool["bank3"] - pool["bank2"]).to_numpy()[most_alike(pool, most, ["bank2", "month2"])] >= came[:, None] / 2
-        add(who, most, f"the bank of similar families who {name} went up by that much", lambda w, up=up: ratio(most, up.mean(axis=1), np.ones(len(most)), w), "after the outside checks")
+        alike = most_alike(pool, most, ["bank2", "month2"])
+        up = (pool["bank3"] - pool["bank2"]).to_numpy()[alike] >= came[:, None] / 2
+        add(who, most, f"the bank of similar families who {name} went up by that much", lambda w, up=up, pool=pool, alike=alike: like_them(most, pool, alike, up, w), "after the outside checks")
 
     r = owes[owes["bank1"] >= owes["card1"]]
     paid, kept = r[r["card2"] <= r["card1"] / 2], r[r["card2"] > r["card1"] / 2]
     went, used = (paid["card1"] - paid["card2"]).to_numpy(), (paid["bank1"] - paid["bank2"]).to_numpy()
-    theirs = (kept["bank1"] - kept["bank2"]).to_numpy()[most_alike(kept, paid, ["bank1", "card1", "month"])]
+    alike = most_alike(kept, paid, ["bank1", "card1", "month"])
+    theirs = (kept["bank1"] - kept["bank2"]).to_numpy()[alike]
     who = "has that much in the bank and paid it down, owes $1,000 or more, all years"
     add(who, paid, "their bank went down by half to twice what they paid", lambda w: ratio(paid, (used >= went / 2) & (used <= 2 * went), np.ones(len(paid)), w), "after the outside checks")
     add(who, paid, "the bank of similar families who didn't pay it down went down by that much",
-        lambda w: ratio(paid, ((theirs >= went[:, None] / 2) & (theirs <= 2 * went[:, None])).mean(axis=1), np.ones(len(paid)), w), "after the outside checks")
+        lambda w: like_them(paid, kept, alike, (theirs >= went[:, None] / 2) & (theirs <= 2 * went[:, None]), w), "after the outside checks")
+    return out
+
+
+def third_check(f):
+    """Student loans that people could have cleared, what's left for cards once wrong answers are taken out, and the year after."""
+    out = []
+    add = adder("home", out)
+    clears = lambda rows: rows[rows["bank1"] - rows["card1"] >= rows["month"]]
+    cards, loans = (rows[rows["card1"] >= 1000] for rows in (in_a_row(f, 3), in_a_row(f.assign(card=f["loans"], theirs=f["theirs"] & f["settled"]), 3)))
+    not_2022 = lambda rows: rows[rows["december"] + 1 != 2022]     # in late 2022 many people expected their student loans to be cancelled
+    for who, r in (("student loans they could clear", clears(loans)), ("student loans they could clear, without December 2022 in the middle", clears(not_2022(loans))),
+                   ("student loans, without December 2022 in the middle", not_2022(loans))):
+        paid, kept = r[r["card2"] <= r["card1"] / 2], r[r["card2"] > r["card1"] / 2]
+        rose, fell = paid["card3"] - paid["card2"], paid["card1"] - paid["card2"]
+        add(f"{who}, and it fell by half or more", paid, "three quarters is back", lambda w, r=paid, x=rose >= 0.75 * fell: ratio(r, x, np.ones(len(r)), w), "after the third outside check")
+        add(who, r, "share of the gap left after a year", lambda w, kept=kept, paid=paid: gap_left(kept, paid, w), "after the third outside check")
+    for who, r in (("everybody's student loans", loans), ("student loans they could clear", clears(loans)), ("student loans, without December 2022 in the middle", not_2022(loans))):
+        add(f"cards they could clear against {who}", pd.concat([clears(cards), r]), "if the loans only came back by wrong answers", lambda w, r=r: without_wrong_answers(clears(cards), r, w), "after the third outside check")
+    four = in_a_row(f, 4)
+    four = clears(four[four["card1"] >= 1000])
+    later = four.assign(card2=four["card3"], card3=four["card4"])
+    was_paid = four["card2"] <= four["card1"] / 2
+    add("could clear it, owes $1,000 or more, four Decembers", four, "the others' part of the gap closing in the year after", lambda w: others_part(later[~was_paid], later[was_paid], w), "after the third outside check")
     return out
 
 
@@ -351,7 +412,7 @@ def credit(d):
 
 def main(folder, path):
     f = families(people(folder))
-    table = home_survey(f) + last_time(in_a_row(f, 4)) + compared(f) + credit(credit_survey(path))
+    table = home_survey(f) + last_time(in_a_row(f, 4)) + compared(f) + third_check(f) + credit(credit_survey(path))
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         out = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
         out.writeheader()

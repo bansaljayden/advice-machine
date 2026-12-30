@@ -104,6 +104,27 @@ class Counts(unittest.TestCase):
         self.assertEqual([sorted(x) for x in got.tolist()], [list(range(20)), list(range(40, 60))])
 
 
+    def test_similar_families_are_drawn_again_too(self):
+        """Ten families are all held against the same 20, and half of those did it. Drawing only the ten again would give no range at all."""
+        rows, pool = (pd.DataFrame({"family": [f"{name}{k}" for k in range(n)], "weight": 1.0}) for name, n in (("a", 10), ("b", 20)))
+        alike = np.tile(np.arange(20), (10, 1))
+        value, low, high = c.like_them(rows, pool, alike, alike < 10)
+        self.assertAlmostEqual(value, 0.5)
+        self.assertTrue(0.2 < low < 0.35 and 0.65 < high < 0.8)
+
+    def test_wrong_answers_taken_out(self):
+        """Half of 100 families pay it all and none of it comes back, but one answer in five is a $0 by mistake. So 60 seem to have paid, 8 of
+        them seem to owe it all again, and the gap seems to close by a third."""
+        after = [(0, 0)] * 50 + [(0, 5000)] * 8 + [(0, 0)] * 2 + [(5000, 5000)] * 32 + [(5000, 0)] * 8
+        one = lambda name: pd.DataFrame([(f"{name}{k}", 1.0, 5000, *x) for k, x in enumerate(after)], columns=["family", "weight", "card1", "card2", "card3"])
+        cards = one("card")
+        self.assertAlmostEqual(c.gap_left(cards[cards["card2"] > 0], cards[cards["card2"] == 0])[0], 2 / 3)
+        got = c.without_wrong_answers(cards, one("loan"))
+        self.assertAlmostEqual(got["how many answers that is"][0], 0.2)
+        self.assertAlmostEqual(got["share of the gap left for cards with as many taken out"][0], 1)
+        self.assertAlmostEqual(got["share of the gap left for cards with half as many taken out"][0], 0.8)
+
+
 class WholeThing(unittest.TestCase):
     def test_against_student_loans_and_similar_families(self):
         """Ten families pay $4,000 from savings, and it's all back a year later. The bank goes up by $2,000 for two of them, and for half of
@@ -128,6 +149,26 @@ class WholeThing(unittest.TestCase):
         self.assertEqual(value(who, "the bank of similar families who never paid it down went up by that much"), (10, 0.5))
         who = "has that much in the bank and paid it down, owes $1,000 or more, all years"
         self.assertEqual(value(who, "the bank of similar families who didn't pay it down went down by that much"), (10, 0.2))
+
+    def test_the_third_check(self):
+        """20 of 40 families with the money for it pay two thirds of their student loans, and 5 of those owe it all again. 10 more look the same
+        around December 2022, and 10 don't have the money. On the cards, half pay, and the year after both halves move $1,000 closer."""
+        d = []
+        for k in range(40):
+            d += [row | {"TOEDDEBTVAL": owed} for row, owed in zip(alone(f"loan{k}", [0] * 3, [20000] * 3), [9000, 3000, 9000 if k < 5 else 3000] if k < 20 else [9000] * 3)]
+        for name, bank, start in (("late", 20000, 2021), ("thin", 5000, 2017)):
+            for k in range(10):
+                d += [row | {"TOEDDEBTVAL": owed} for row, owed in zip(alone(f"{name}{k}", [0] * 3, [bank] * 3, start), [9000, 0, 9000])]
+        for k in range(20):
+            d += alone(f"card{k}", [4000, 0, 0, 1000] if k < 10 else [4000, 4000, 4000, 3000], [20000] * 4)
+        got = {(r["who"], r["what"]): r for r in c.third_check(c.families(pd.DataFrame(d))) if r["how"] == "weighted"}
+        value = lambda who, what: (got[who, what]["families"], round(got[who, what]["value"], 4))
+        fell, most, not_2022 = ", and it fell by half or more", "three quarters is back", ", without December 2022 in the middle"
+        self.assertEqual(value("student loans they could clear" + fell, most), (30, 0.5))
+        self.assertEqual(value("student loans they could clear" + not_2022 + fell, most), (20, 0.25))
+        self.assertEqual(value("student loans" + not_2022 + fell, most), (30, 0.5))
+        self.assertEqual(value("student loans they could clear" + not_2022, "share of the gap left after a year"), (40, 0.75))
+        self.assertEqual(value("could clear it, owes $1,000 or more, four Decembers", "the others' part of the gap closing in the year after"), (20, 0.5))
 
     def test_the_home_survey_from_start_to_end(self):
         """Ten families pay $4,000 from savings and get half of the debt and a quarter of the savings back. Ten keep both."""
@@ -207,7 +248,9 @@ class Texts(unittest.TestCase):
         self.assertTrue(0.65 < value("a quarter or less is back") < 0.75 and 0.15 < value("three quarters or more is back") < 0.25)
         self.assertIn("A year later 7 in 10 of them still had it down, and 1 in 5 had nearly all of it back.", readme)
         loans = float(rows["owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more", "owed: three quarters is back"]["value"])
-        self.assertTrue(0.15 < loans < 0.25 and "it's 1 in 5 for student loans too, for people 30 or older and out of school" in readme)
+        could = rows["student loans they could clear, and it fell by half or more", "three quarters is back"]
+        self.assertTrue(0.15 < loans < 0.25 and 0.09 < float(could["value"]) < 0.11)
+        self.assertIn("the same count gives 1 in 5 for those too. (It's 1 in 10 for the ones who had the money to clear their student loans, but that's only 62 payoffs.)", readme)
 
     def test_the_outside_checks_in_the_notes(self):
         with open(os.path.join(ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
@@ -234,6 +277,36 @@ class Texts(unittest.TestCase):
         dollars = lambda who: "{:,.0f} {:,.0f} {:,.0f}".format(*(abs(float(rows[f"could clear it and {who}, owes $1,000 or more, all years", "middle change in bank less card, the year after"][k])) for k in ("value", "low", "high"))).split()
         used, kept = dollars("paid from savings"), dollars("didn't pay it down")
         self.assertIn(f"up ${used[0]} (-${used[1]} to ${used[2]}) against ${kept[0]} (-${kept[1]} to ${kept[2]})", entry)
+
+    def test_the_third_check_in_the_notes(self):
+        with open(os.path.join(ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
+            rows = {(r["who"], r["what"]): r for r in csv.DictReader(f) if r["how"] == "weighted"}
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            entry = f.read().split("### 2026-12-30. vvvv: ")[1].split("\n### ")[0]
+        one = lambda who, what: "{:.0%}".format(float(rows[who, what]["value"]))
+        ends = lambda who, what: "{:.0%} to {:.0%}".format(float(rows[who, what]["low"]), float(rows[who, what]["high"]))
+        against, could = "cards they could clear against everybody's student loans", "cards they could clear against student loans they could clear"
+        start = "if the loans only came back by wrong answers: "
+        wrong, full, half = start + "how many answers that is", start + "share of the gap left for cards with as many taken out", start + "share of the gap left for cards with half as many taken out"
+        left = "share of the gap left after a year"
+        self.assertIn(f"{one('could clear it, owes $1,000 or more, all years', 'share of the gap in card debt left after a year')} of the gap in card debt was left", entry)
+        self.assertIn(f"it's {one('owes $1,000 or more on student loans, all 30 or older and out of school', left)}.", entry)
+        self.assertIn(f"{one(against, wrong)} ({ends(against, wrong)})", entry)
+        self.assertIn(f"{one(against, full)} of the gap is really left ({ends(against, full)}). With half as many it's {one(against, half)} ({ends(against, half)}).", entry)
+        self.assertIn(f"it's {one(could, full)} and {one(could, half)}, but that rests on 62 payoffs", entry)
+        back = "could clear it and paid it down, and three quarters or more is back"
+        never, stayed = (f"the bank of similar families who {who} went up by that much" for who in ("never paid it down", "paid it down, with a quarter or less back"))
+        self.assertIn(f"for {one(back, 'the bank went up by at least half of what came back')} of the families, and for {one(back, never)} of similar families who never paid a card down", entry)
+        self.assertIn(f"only {one(back, 'their bank had gone down by half to twice what they paid')} of them had paid from savings", entry)
+        self.assertIn(f"it's {one(back, stayed)} ({ends(back, stayed)})", entry)
+        self.assertIn(f"Now they do both: {ends(back, never)}, where", entry)
+        fell, most, not_2022 = ", and it fell by half or more", "three quarters is back", ", without December 2022 in the middle"
+        loans = "student loans they could clear"
+        self.assertIn(f"it's {one(loans + fell, most)} ({ends(loans + fell, most)}, 62 payoffs)", entry)
+        self.assertIn(f"it's {one(loans + not_2022 + fell, most)}, and {one('student loans' + not_2022 + fell, most)} for everybody's", entry)
+        four, later = "could clear it, owes $1,000 or more, four Decembers", "the others' part of the gap closing in the year after"
+        self.assertIn(f"is {one(four, later)}, from {rows[four, later]['families']} families", entry)
+        self.assertTrue(float(rows[four, later]["low"]) < 0.455 and float(rows[four, later]["high"]) > 1)
 
     def test_the_notes(self):
         with open(os.path.join(ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
