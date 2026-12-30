@@ -85,6 +85,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, so the adviser asks that first and shows what its advice does afterwards. Four of the seven predictions held. Done (see the log).
 - [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, neither their number nor their plans explain keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
 - [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, their plans and the new money all say pay for one in ten. (`experiments/new_money.py`)
+- [ ] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? The survey asks how people save. If many put money aside every month, they could send that to the card and keep every dollar they have. (`experiments/new_money.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4411,3 +4412,33 @@ By our own rules it's mixed, and the adviser has to ask each family. And "a mist
 - An extra month's pay is an easy thing to ask about, but it doesn't settle anything on its own. A family that has just the cushion it wants would put new money on the card and be right to keep the old.
 
 *Checked a second way.* Counted again from the survey's raw file with none of our own functions, every share in the table and the 1.5 points come out the same.
+
+### 2026-12-30. Rules for eeee, written before it ran
+
+*The question.* In dddd the families that already have more than they need were the ones who'd add to it. Is that a habit? The survey asks which statement is closest to how a family saves, and one of them is "Save regularly by putting money aside each month." If the habit is common, there's advice that doesn't take a dollar out of the bank: keep what you have, and send the monthly saving to the card until it's paid.
+
+*What we know already.* 44% of the ones who could clear the card would still have their number after paying. 30% of those would put new money in the bank first, and 12% of the rest. We've never looked at the answers about saving habits.
+
+*What it counts* (`experiments/new_money.py` again), by survey weight, for the families who could clear the card:
+
+1. How many put money aside every month.
+2. The same for the ones who'd still have their number after paying, and for the rest.
+3. How many would put the bank first, among the ones who put money aside every month and among the others.
+4. The gap in dddd with the habit held fixed: "the bank first" on still having the number after paying and on putting money aside every month, by weight.
+5. What $100 a month does if it goes to the card and not to the bank, with all of today's savings left alone: the months until the card is clear and the interest saved in the first year. This is arithmetic, so it has no prediction.
+
+*Predictions.*
+
+1. At least 40% of them put money aside every month while they owe on a card.
+2. It's at least 10 points more common among the ones who'd still have their number after paying than among the rest.
+3. The ones who put money aside every month would put the bank first at least 5 points more often than the others.
+4. With the habit held fixed the gap in dddd is still at least 12 points, so habit isn't what's behind it.
+5. At least 20% of all who could clear the card have more than they need by their own number and still put money aside every month.
+
+*How we'll read it.*
+
+- If 1 holds, the adviser gets one more easy question, "do you put money aside every month?", and one more fix, for people who want to keep the cash they have.
+- If 3 holds and 4 fails, habit explains some of the gap in dddd.
+- If 3 fails, habit isn't it, and we don't know what is. Then the adviser can only ask what the rest of the money is for.
+
+*What it can't show.* The survey doesn't say how much they put aside or where. It counts investing as saving, so some of it goes to a retirement plan that an employer adds to, and that part shouldn't go to the card.
