@@ -3490,3 +3490,13 @@ A reader who hadn't seen the work went through the commit kkk ended on: the seve
 **What it couldn't check.** The Fed's source files, and that the files in `evidence/` are what they give. That each question sent was the script's and the reply files hold what came back, and the clock times. The model in `safety.py` itself. Sentences changed before the commit the third reader had, the four the third reader didn't get to among them. eee's second and third rounds. jjj beyond three points. The line that keeps rising over the 45 versions with the repo's code. The other test files.
 
 **What nobody outside has checked.** The fixes in this entry and in lll, the four things the third reader didn't get to, the new asking script, and jjj's replies when they come.
+
+### 2026-12-30. Added again to the rules for jjj, before anything was asked
+
+Two more things about the asking, written down while no reply exists. No word of the rules for jjj or of the four questions is changed.
+
+**The tool's own message about a limit.** The addition above says a call fails when the tool gives back its own usage-limit message. The helper looked only for the words "usage limit". The tools word it other ways too, and one of those could have come back looking like an answer. It would have been kept as a reply that doesn't count, and it would have used up a try. So the asking script now takes a reply to be the tool's message, and the call to have failed, when the reply doesn't count and holds one of these, in capitals or not: "limit reached", "usage limit", "rate limit", "hit your limit" (with or without one word before "limit"), "out of usage", "out of extra usage", or "API error" at its start. A reply that counts is never set aside. A reply set aside this way is kept in a file of its own, and we show its words.
+
+**The READY line.** An answer to it counts when it's under 200 characters, has READY as a word of its own, and isn't one of the messages above. The script had looked for the letters anywhere, and "already" has them.
+
+**One READY line has been sent.** At 12:48 AM the READY line went once to 1a and once to 1b, by hand, to check that the tool still answered. Both said READY. Nothing else has been sent to any assistant.
