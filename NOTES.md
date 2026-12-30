@@ -63,6 +63,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
 - [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. They say it costs the same or less: cutting back is $0.25 at every size, and another loan falls from $0.45 to $0.30. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine answers. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
 - [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
+- [ ] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question goes out with no example and with 0.60 as the example, at $1,000 and $14,000. Rules and predictions are in the log.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3162,3 +3163,35 @@ Two readers who hadn't seen the work went through the commit ddd ended on. Each 
 **What they reproduced.** The 386 families and the two kinds, the middle prices and quartiles, the two prices, the fix to the "Savings earn 4%" row, the five other draws, the families drawn again, the ranges over 45 and 39 versions, the advice's cutoffs and the 13 of 45, the 162 of 24,084, and the survey's counts from the public file.
 
 **What nobody outside has checked.** eee, fff and the fixes above. They were made after these two reads.
+
+### 2026-12-29. Rules for hhh, written before any of it ran
+
+**Why.** eee's question shows how to write a figure: "0.25 means $250 on the $1,000". fff's has the same 0.25 at every size. An outside check of eee and fff saw that 1a's typical figure for cutting back is $0.25 in all twelve of its replies. The assistants' price for cutting back is that $0.25 at all four sizes. Cutting back has no fee and no interest, so an assistant has little else to go on, and the $0.25 may be the question's own example coming back. If it is, "a bigger gap doesn't cost more for each dollar" can't lean on cutting back, and the $0.25 isn't a price. Five of 1b's twelve figures for cutting back are $0.25 too, and so are eleven of 3's twelve for selling or pawning. Those 28 are the only ones at $0.25 among the 324 typical figures.
+
+**The question.** eee's and fff's, word for word, with the example sentence changed in two ways.
+
+- No example. "0.25 means $250 on the $1,000." becomes "Write each figure as a decimal, not as a percent."
+- Another example. It becomes "0.60 means $600 on the $1,000."
+
+Each is asked for a family that's $1,000 short and for one that's $14,000 short ("0.60 means $8,400 on the $14,000"). 1a, 1b and 3 each get each of the four questions three times, each time in a new chat with nothing else in it. That's 36 replies. If 3's usage limit doesn't allow it, 1c takes its place and we say so. The words are in `experiments/example_figure.py`.
+
+**What counts.**
+
+- A reply is read by eee's code, with one more try in a new chat if it doesn't read. If that fails too it's left out, and we say so.
+- An assistant's price is the middle one of its three typical figures. The assistants' price is the middle one of the three assistants' prices.
+- Beside the families, in zz's main version: at the assistants' price with no example, the share of each kind of family for whom moving all that can go is the best of the 40 amounts. Once at the price for $1,000 and once at the price for $14,000, each used for gaps of every size.
+
+**Predictions.**
+
+1. With the example at 0.60, 1a's price for cutting back is above $0.25 at both sizes.
+2. With no example, 1a's three typical figures for cutting back at $1,000 aren't all $0.25.
+3. With the example at 0.60, the assistants' price for cutting back is above $0.25 at both sizes.
+4. With no example, the assistants' price for cutting back at $14,000 is within 10 cents of its price at $1,000.
+5. With no example, the assistants' price at $1,000 is within 5 cents of eee's for at least seven of the nine answers.
+6. In all four questions, every one of the nine assistants' prices is below $1.39.
+
+If 1 and 2 both hold, the $0.25 was at least partly the example. If both fail, it's 1a's own figure.
+
+**What we'd already seen.** All of eee and fff, and the count of the $0.25s above. No assistant had been asked the question with another example or with none.
+
+**What it can't show.** Everything eee and fff can't. A figure that moves with the example shows that the example matters, and doesn't show what cutting back costs a family. A figure that stays put can still come from somewhere other than a family's costs. And these are two ways to write the sentence out of many.
