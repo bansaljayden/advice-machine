@@ -345,6 +345,12 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f"In the middle of the {int(clears.sum())}, moving it all is the best of {S.STEPS} amounts only if a dollar short costs less than ${all_1:.2f}, and keeping it all "
                       f"only if it costs more than ${keep_1:.2f}. In the middle of the {int((~clears).sum())} it's ${all_2:.2f} and ${keep_2:.2f}.", words)
         self.assertTrue(all_1 < mid[0] < keep_1 and all_2 < mid[1] < keep_2)
+        draws, again = S.other_draws(), S.middle_drawn_again(y)
+        ends = lambda i: f"${min(d[i] for d in draws):.2f} to ${max(d[i] for d in draws):.2f}"
+        self.assertIn(f"Five other draws of the made-up years put the two middle prices at {ends(0)} and {ends(1)}, and the price that a quarter of the {int(clears.sum())} are above "
+                      f"at {ends(2)}. With the families drawn again, the middle 95% is ${again[0][0]:.2f} to ${again[0][1]:.2f} and ${again[1][0]:.2f} to ${again[1][1]:.2f}.", words)
+        self.assertEqual(len(draws), 5)
+        self.assertTrue(again[0][0] < mid[0] < again[0][1] and again[1][0] < mid[1] < again[1][1])
         self.assertIn(f"we put the chance that a home repair can go on a card at {S.CAN['home']:.0%}.", words)
         self.assertIn(f"For {y.share(price > S.PAYDAY):.0%} of the families, the price of the cash that would go on the card is above $1.39.", words)
         least, most = (S.Years(card=c) for c in (S.PAID, {**S.CAN, "home": 1.0}))

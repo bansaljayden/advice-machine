@@ -212,6 +212,23 @@ def dollars_what_stays_would_cover(y, among=None):
     return float((w * ((after > 0.5) & (after <= y.locked[:, None]))).sum() / w.sum())
 
 
+def other_draws(seeds=(1, 2, 3, 4, 5)):
+    """Other draws of the made-up years: the two middle prices, and the price a quarter of the ones who could clear the card are above."""
+    return [(*middle_price(y), middle_price(y, q=0.75)[0]) for y in (Years(seed=seed) for seed in seeds)]
+
+
+def middle_drawn_again(y, draws=2000, seed=3):
+    """The two middle prices with the families drawn again, with replacement: the middle 95% of each."""
+    rng = np.random.default_rng(seed)
+    price, clears, w = y.price()[0], y.owed < y.extra, y.weight
+    has, found = ~np.isnan(price), ([], [])
+    for pick in rng.integers(0, len(w), (draws, len(w))):
+        for kind, out in zip((clears, ~clears), found):
+            m = (kind & has)[pick]
+            out.append(middle(price[pick][m], w[pick][m]))
+    return tuple(tuple(float(x) for x in np.quantile(out, (0.025, 0.975))) for out in found)
+
+
 def middle(x, w, q=0.5):
     order = np.argsort(x)
     return float(x[order][np.searchsorted(np.cumsum(w[order]), q * w.sum())])
@@ -449,6 +466,9 @@ def main():
     (all_1, all_2), (keep_1, keep_2) = (middle_of(y, x) for x in part_or_all(y))
     print(f"Of {STEPS} amounts from nothing to all that can go: for the middle family that could clear the card, moving it all is the best only below ${all_1:.2f} "
           f"and keeping it all only above ${keep_1:.2f}. For the rest it's ${all_2:.2f} and ${keep_2:.2f}.")
+    print("Five other draws of the made-up years. The two middle prices, and the price a quarter of the ones who could clear are above: "
+          + "; ".join(f"${a:.2f}, ${b:.2f}, ${c:.2f}" for a, b, c in other_draws()))
+    print("The families drawn again, the middle 95% of the two middle prices: " + " and ".join(f"${a:.2f} to ${b:.2f}" for a, b in middle_drawn_again(y)))
     nothing = np.zeros_like(y.extra)
     print(f"A short year, all of the families: {y.share(now[0]):.1%} if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card. "
           f"The month's income that stays in the bank would have covered {what_stays_would_cover(y, nothing):.0%} and {what_stays_would_cover(y, y.most()):.0%} of those years.")
