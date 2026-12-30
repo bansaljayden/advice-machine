@@ -283,6 +283,9 @@ def main():
     for at, i in (("lowest", 2), ("highest", 3)):
         table(f"At the {at} of the nine figures for", ["Figure", *kinds],
               [(words, [f"${p[k][i]:.2f}", *pct(x for shares in best_at(y, saved, parts, flat(p[k][i])) for x in shares)]) for k, words in ANSWERS.items()])
+    own = [best_at(y, saved, parts, flat(x)) for x in p["c"][0]]
+    print("\nAt each assistant's own price for cutting back, moving all that can go is the best for: "
+          + "; ".join(f"{a} (${x:.2f}) {s[0][0]:.0%} and {s[1][0]:.0%}" for a, x, s in zip(ASSISTANTS, p["c"][0], own)) + " of the two kinds of family.")
     draws = other_draws()
     print("\nIn five other draws of the made-up years, the lowest of the nine shares for the families who could clear the card: " + ", ".join(f"{low:.1%}" for low, _ in draws)
           + ". More than half of the other kind for " + ", ".join(str(n) for _, n in draws) + " of the nine.")

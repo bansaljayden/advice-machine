@@ -238,6 +238,8 @@ class ThePredictions(unittest.TestCase):
         self.assertIn(f"With the highest of the nine replies in place of the assistants' price, moving it all is still the best for {min(first):.0%} to {max(first):.0%} of the first kind. "
                       f"For the second kind it's the best for {top['c'][1][0]:.0%} at the highest reply for cutting back, against {best(P.flat(p['c'][2]))[1][0]:.0%} at the lowest, "
                       f"and for {top['i'][1][0]:.0%} at the highest for selling or pawning.", words)
+        each = [best(P.flat(x))[1][0] for x in p["c"][0]]
+        self.assertIn(f"At 1a's, 1b's and 3's own prices for cutting back (${p['c'][0][0]:.2f}, ${p['c'][0][1]:.2f} and ${p['c'][0][2]:.2f}) it's {each[0]:.0%}, {each[1]:.0%} and {each[2]:.0%}.", words)
         small, (_, half, _) = P.gaps(y)
         self.assertIn(f"Of the extra dollars short that a family's price counts, {small:.0%} come in years when the family is short by ${P.SIZES[0]:,} or less, and half in years when it's "
                       f"short by more than ${half:,.0f}. So the assistants priced the same nine answers for families short by ${P.SIZES[1]:,}, ${P.SIZES[2]:,} and ${P.SIZES[3]:,}. "
