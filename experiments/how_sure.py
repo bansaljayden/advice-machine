@@ -14,6 +14,7 @@ Run: python experiments/how_sure.py   (about two minutes, needs numpy)
 """
 
 import csv
+import math
 import os
 
 import numpy as np
@@ -69,6 +70,54 @@ def with_their_number(y):
     The share of years it needs more, and the interest it saves in a year."""
     chance, _, interest = y.plan(np.minimum(y.owed, np.maximum(0, y.cash - y.says)), cash=y.says)
     return chance, interest
+
+
+def dealt_out(y, draws=150, seed=4):
+    """The middle chance of needing more, for each kind of family, when the numbers they gave are dealt out among them at random.
+    If that's about the same, the middle chance can't show that a family's number fits its own risk."""
+    kinds, says, rng, out = D.kinds(y), y.says, np.random.default_rng(seed), []
+    who = np.flatnonzero(kinds[0] | kinds[1])
+    for _ in range(draws):
+        y.says = says.copy()
+        y.says[who] = says[rng.permutation(who)]
+        chance, _ = with_their_number(y)
+        out.append([D.middle(y, chance, kind) for kind in kinds])
+    y.says = says
+    return np.array(out)
+
+
+def as_often(extra=0.0, parts=30000, seed=8):
+    """Our survey's adults, with each kind of bill as common as in the study. An adult who didn't have one gets it with the
+    chance that brings everybody up to the study's rate, of a size drawn from people like them who did. extra: the chance
+    of one more cost of the "other" kind. parts: about how many pieces of equal weight the adults are cut into first."""
+    rng, sizes, rows = np.random.default_rng(seed), {}, []
+    weight = np.array([r["weight"] for r in S.SHOCKS])
+    had = {k: weight[np.array([r[k] for r in S.SHOCKS]) > 0].sum() / weight.sum() for k in S.KINDS}
+    gets = {k: max(0, (STUDY[k]["had_one"] - had[k]) / (1 - had[k])) for k in S.KINDS}
+    gets["other"] = 1 - (1 - gets["other"]) * (1 - extra)
+    for r in S.SHOCKS:
+        for k in S.KINDS:
+            if r[k]:
+                sizes.setdefault((r["income"], r["owns_home"], k), []).append((r[k], r["weight"]))
+    for r in S.SHOCKS:
+        copies = math.ceil(parts * r["weight"] / weight.sum())
+        for _ in range(copies):
+            new = dict(r, weight=r["weight"] / copies)
+            for k in S.KINDS:
+                if not new[k] and rng.random() < gets[k]:
+                    codes, w = zip(*sizes[r["income"], r["owns_home"], k])
+                    new[k] = int(rng.choice(codes, p=np.array(w) / sum(w)))
+            rows.append(new)
+    return rows
+
+
+def with_these_bills(rows, **settings):
+    """The made-up years when the bills are drawn from these adults."""
+    ours, S.SHOCKS = S.SHOCKS, rows
+    try:
+        return S.Years(**settings)
+    finally:
+        S.SHOCKS = ours
 
 
 def with_the_card_paid(y):
@@ -174,6 +223,10 @@ def main():
         for who, among in ((f"the {first.sum()} who could clear the card", first), (f"the {under.sum()} of them who'd go under their number", under), (f"the {second.sum()} who'd use all of it", second)):
             print(f"  with their own number in the bank, the middle one of {who} needs more in {D.middle(y, number[0], among):.1%} of years ({one_in(D.middle(y, number[0], among))}), "
                   f"and on average {y.share(number[0], among):.1%}. More than 1 year in 20: {y.share((number[0] > 0.05).astype(float), among):.0%}")
+        dealt = dealt_out(y)
+        low, high = np.quantile(dealt, [0.05, 0.95], axis=0)
+        print("  with the numbers dealt out among them at random it's " + " | ".join(f"{dealt[:, i].mean():.1%} ({low[i]:.1%} to {high[i]:.1%})" for i in (0, 1))
+              + f". Of the ones who could clear the card, {y.share((number[0] < 0.01).astype(float), first):.0%} need more than their own number in under 1% of years and {y.share((number[0] > 0.1).astype(float), first):.0%} in over 10%")
         costs = paid[1] - number[1]
         print(f"  the {under.sum()} with the card paid: {D.middle(y, paid[0], under):.1%} ({one_in(D.middle(y, paid[0], under))}), on average {y.share(paid[0], under):.1%}. "
               f"The number costs the middle one ${D.middle(y, costs, under):,.0f} a year in interest, on average ${y.share(costs, under):,.0f}")
@@ -186,11 +239,23 @@ def main():
         for who, among in ((f"the {first.sum()} who could clear the card", first), (f"the {second.sum()} who'd use all of it", second)):
             print(f"  with this month's bills set aside, the middle one of {who} comes up short in {D.middle(y, keep, among):.1%} of years if it keeps it all and {D.middle(y, pay, among):.1%} "
                   f"if it moves all that can go, and that saves it ${D.middle(y, saves, among):,.0f} a year")
+            print(f"    on average {y.share(keep, among):.1%} and {y.share(pay, among):.1%}, and it saves ${y.share(saves, among):,.0f}. The middle change is {D.middle(y, pay - keep, among) * 100:.1f} points")
         for which in F.SPOKEN_FOR[:2]:
             saved, short = ends(y, spoken[which])
             at = O.break_even(saved, short)
             print(f"  bills take {which}: the middle prices ${D.middle(y, at, first):.2f} | ${D.middle(y, at, second):.2f}; do better moving all that can go "
                   + "; ".join(f"at ${price:.2f} {y.share(O.moving_wins(saved, short, price).astype(float), first):.0%} | {y.share(O.moving_wins(saved, short, price).astype(float), second):.0%}" for price in AT))
+
+    print("\nBy their own bills, the middle prices and the share who do better moving all that can go at $1.13:")
+    gifts = 1 - (1 - STUDY["gift or loan"]["had_one"]) * (1 - STUDY["moving"]["had_one"])
+    for name, rows in (("bills as big and as common as in the study", as_often()), ("with its gifts, loans to family and moving costs too", as_often(gifts))):
+        found = []
+        for seed in range(5):
+            y = with_these_bills(rows, top=tops, seed=seed)
+            saved, short = ends(y, F.spoken_for(y)[F.SPOKEN_FOR[1]])
+            found.append([[D.middle(y, O.break_even(saved, short), kind), y.share(O.moving_wins(saved, short, AT[1]).astype(float), kind)] for kind in D.kinds(y)])
+        middle, low, high = np.mean(found, 0), np.min(found, 0), np.max(found, 0)
+        print(f"  {name}: " + " | ".join(f"${middle[i, 0]:.2f}, {middle[i, 1]:.0%} ({low[i, 1]:.0%} to {high[i, 1]:.0%})" for i in (0, 1)) + ", on average over five sets of made-up years")
 
     print("\nIf every year had the bad luck of this many years: the share who do better moving all that can go, could clear | would use all of it")
     for k, y in enumerate(years_added_up(TIMES), 1):

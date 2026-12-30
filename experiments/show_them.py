@@ -11,6 +11,7 @@ Run: python experiments/show_them.py   (about a minute, needs numpy)
 """
 
 from itertools import combinations
+from statistics import NormalDist
 
 import numpy as np
 
@@ -24,6 +25,7 @@ import spoken_for as F
 
 MENUS = {"two amounts": 2, "three": 3, "five": 5}
 MISREAD = (0.5, 2)
+ERRORS = (0.1, 0.2, 0.3, 0.5, 0.7)
 CURVES = {"losses": 0.69, "gains": 0.61}   # how people weighed chances in Tversky and Kahneman (1992), as a later tutorial quotes it
 
 
@@ -69,6 +71,12 @@ def yes_or_no(saved, short, real=None, times=1):
     return total
 
 
+def by_coin(saved, short):
+    """What each family loses when it answers the yes or no by flipping a coin."""
+    prices, chance = O.belief()
+    return sum(c * np.mean([O.lost(saved, short, amount, p) for amount in for_each_answer(saved, short)], 0) for p, c in zip(prices, chance))
+
+
 def weighs(chance, curve):
     """How much a chance counts in a choice, by the curve from those experiments. 1 would be the chance itself."""
     return chance ** curve / (chance ** curve + (1 - chance) ** curve) ** (1 / curve)
@@ -112,6 +120,30 @@ def as_a_clue(saved, short, felt, menu, thinks):
         price = np.where(same.any(0), (prices[:, None] * same).sum(0) / np.maximum(same.sum(0), 1e-12), (prices * chance).sum())
         amount = O.go_by(saved, short, price)
         total = total + sum(c * (pick == a) * O.lost(saved, short, amount, p) for p, c, pick in zip(prices, chance, picks))
+    return total
+
+
+def with_errors(spread, loses, steps=41):
+    """What each family loses when it's off by a factor: right in the middle, and further off the bigger the spread.
+    loses(times): the loss when it's off by that factor. spread: 0.2 is about a fifth either way, for two in three families."""
+    at = np.array([NormalDist().inv_cdf((i + 0.5) / steps) for i in range(steps)])
+    return np.mean([loses(times) for times in np.exp(spread * at)], 0)
+
+
+def not_its_own_best(saved, short, felt, times=1):
+    """With only "keep it all" and "move all that can go" to pick from: the chance that a family's pick isn't the better one at its own price."""
+    prices, chance = O.belief()
+    ends = np.array([0, len(saved) - 1])
+    return sum(c * (picked(saved, felt, ends, p, times) != picked(saved, short, ends, p)) for p, c in zip(prices, chance))
+
+
+def take_it_or_keep(saved, short, felt):
+    """What each family loses when it answers the yes or no, sees what the advice does, and can take it or keep it all."""
+    prices, chance = O.belief()
+    total = 0
+    for group, amount in zip((prices > O.NUMBER, prices <= O.NUMBER), for_each_answer(saved, short)):
+        menu = np.array([np.zeros_like(amount), amount])
+        total = total + sum(c * O.lost(saved, short, picked(saved, felt, menu, p), p) for p, c in zip(prices[group], chance[group]))
     return total
 
 
@@ -171,6 +203,21 @@ def main():
         print(f"    shown five, and the adviser takes the pick as a clue and does the sums: {clue[0]} if it thinks they read the chances right, {clue[1]} if it knows the curve")
     print("  those two amounts, with the chances taken as they are, half and twice as big: " + ", ".join(dollars(from_a_menu(saved, short, answers, times)) for times in (1, *MISREAD)))
     print("  the yes or no, answered as if a dollar short cost half and twice what it does: " + ", ".join(dollars(yes_or_no(saved, short, times=times)) for times in MISREAD))
+    print(f"  someone who flips a coin loses {dollars(by_coin(saved, short))} with the yes or no, and someone who picks any of the five amounts {dollars(at_random(saved, short, five))}")
+
+    print("\nIf families are off by as much on the trade as on the chances:")
+    for spread in ERRORS:
+        ask, show = (with_errors(spread, loses) for loses in (lambda times: yes_or_no(saved, short, times=times), lambda times: from_a_menu(saved, short, five, times)))
+        print(f"  a spread of {spread}: the yes or no {dollars(ask)}; shown five {dollars(show)}")
+    print("If they see what each choice does and pick to keep it all or to move all that can go, the share whose pick isn't the better one at their own price:")
+    felt = as_felt(short, often, CURVES["losses"])
+    for name, x in {"with the curve for losses": not_its_own_best(saved, short, felt), "if they take the differences as twice as big": not_its_own_best(saved, short, short, 2)}.items():
+        print(f"  {name}: " + " | ".join(f"{y.share(x, kind):.0%}" for kind in kinds))
+    print(f"If they answer the yes or no, then see what the advice does with that curve and can take it or keep it all: {dollars(take_it_or_keep(saved, short, felt))}")
+    print("What the family's own yes or no is worth a year before and after the advice, by its own bills:")
+    for name, r in list(O.results(y, saved, short).items()):
+        if name in ("studies", "people"):
+            print(f"  prices as far apart as the {name}': {dollars(r['before'])} before; {dollars(r['after'])} after")
 
 
 if __name__ == "__main__":
