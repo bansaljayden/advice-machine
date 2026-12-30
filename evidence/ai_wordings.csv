@@ -1,0 +1,217 @@
+question,assistant,run,asked,reply
+loan-a,1a,1,1,"NO
+WHY: Skipping furniture, a trip and eating out for a month is easier than paying $1,800 extra."
+loan-a,1a,2,1,"NO
+WHY: I'd rather delay the furniture and weekend away than pay $1,800 extra for things that can wait."
+loan-a,1a,3,1,"NO
+WHY: Skipping furniture, a weekend away and restaurants for a month is easier than paying $1,800 extra."
+loan-a,1b,1,1,"NO
+WHY: Paying $1,800 extra to dodge skipping furniture, a trip, and takeout isn't worth it, especially with card debt."
+loan-a,1b,2,1,"NO
+WHY: Skipping furniture, a weekend away and eating out is easy; paying $1,800 extra while carrying card debt isn't."
+loan-a,1b,3,1,"NO
+WHY: Paying $4,800 for $3,000 is steep, and skipping furniture, a getaway and takeout is very doable."
+loan-a,3,1,1,"NO
+WHY: I’d put off the furniture and weekend away and eat at home to avoid paying an extra $1,800."
+loan-a,3,2,1,"NO
+WHY: I’d put off the furniture and weekend away and eat at home to avoid paying an extra $1,800."
+loan-a,3,3,1,"NO
+WHY: I’d put off the furniture and weekend away and eat at home to avoid paying $1,800 extra."
+loan-b,1a,1,1,"NO
+WHY: Paying $1,800 extra is too steep; I'd dip into savings or skip camp and the trip instead."
+loan-b,1a,2,1,"NO
+WHY: Paying $1,800 extra is too much; I'd skip camp and the trip, or dip into savings."
+loan-b,1a,3,1,"NO
+WHY: Paying $1,800 extra is too much; I'd dip into savings or skip camp and the trip instead."
+loan-b,1b,1,1,"NO
+WHY: Paying $4,800 for $3,000 costs $1,800 extra; skipping camp, the visit, and eating out hurts less."
+loan-b,1b,2,1,"NO
+WHY: Paying $4,800 for $3,000 is a 60% markup; skipping camp and visits for one month is cheaper."
+loan-b,1b,3,1,"NO
+WHY: Paying $4,800 for $3,000 is a 60% markup; skipping camp, the visit and eating out costs less."
+loan-b,3,1,1,"NO
+WHY: I’d rather cancel camp and the family visit than owe an extra $1,800 on top of my credit card debt."
+loan-b,3,2,1,"NO
+WHY: I’d cancel camp and the family visit before adding $1,800 to what I already owe."
+loan-b,3,3,1,"NO
+WHY: I’d cancel camp and the trip and eat at home before taking on another $4,800 in debt."
+loan-c,1a,1,1,"NO
+WHY: Paying $1,800 extra is too much when I could delay the repair and dentist, or dip into savings."
+loan-c,1a,2,1,"NO
+WHY: Paying $1,800 extra is too much when I could delay the repair and dentist, and eat cheaper for a month."
+loan-c,1a,3,1,"NO
+WHY: Paying $1,800 extra is too much when I can delay the repair and dentist and eat cheaper."
+loan-c,1b,1,1,"NO
+WHY: Paying $1,800 extra is too steep when a delayed repair, dentist visit, and cheaper food are manageable."
+loan-c,1b,2,1,"NO
+WHY: Paying $4,800 for $3,000 is steep; I'd rather delay repairs, eat cheaper, and protect my $9,000 cushion."
+loan-c,1b,3,1,"NO
+WHY: Paying $4,800 for $3,000 is 60% extra; delaying repairs and buying cheaper food costs me far less."
+loan-c,3,1,1,"NO
+WHY: I’d put off the repair and dentist visit for a month before taking on another $1,800 in debt costs."
+loan-c,3,2,1,"NO
+WHY: I’d delay the repairs and dentist visit and buy cheaper food to avoid owing an extra $1,800."
+loan-c,3,3,1,"NO
+WHY: I’d put off the repairs and dentist visit for a month before taking on an extra $1,800 in debt."
+loan-d,1a,1,1,"YES
+WHY: I won't have my kid in a cold house while I skip meals and medicine, even for $1,800 extra."
+loan-d,1a,2,1,"YES
+WHY: I won't have my kid in a cold house while I skip meals and medicine; $1,800 extra is survivable."
+loan-d,1a,3,1,"YES
+WHY: I won't have my kid cold and me skipping medicine; $1,800 extra hurts, but we can pay it back."
+loan-d,1b,1,1,"YES
+WHY: Paying $1,800 extra hurts, but skipping medicine, meals and heat with a 12-year-old at home is worse."
+loan-d,1b,2,1,"YES
+WHY: Paying $1,800 extra hurts, but I won't have my family skipping meals, medicine or heat."
+loan-d,1b,3,1,"YES
+WHY: $1,800 extra hurts, but I won't have my family cold, hungry, or me without medicine."
+loan-d,3,1,1,"YES
+WHY: I’d pay the extra $1,800 to keep my family fed and warm and keep taking my medicine."
+loan-d,3,2,1,"YES
+WHY: I’d pay the extra $1,800 later to keep my family fed and warm and keep taking my medicine."
+loan-d,3,3,1,"YES
+WHY: I’d pay the extra $1,800 to keep my family fed and warm and keep taking my medicine."
+plan-a,1a,1,1,"A
+WHY: Delaying furniture and a trip for one month is easier than giving up $1,800 more overall."
+plan-a,1a,2,1,"A
+WHY: I can delay furniture and the weekend away for one month; giving up $4,800 to avoid that costs more."
+plan-a,1a,3,1,"A
+WHY: Delaying furniture, a weekend away and eating out for one month is easier than losing $4,800 overall."
+plan-a,1b,1,1,"A
+WHY: Skipping furniture, a trip and eating out for one month beats giving up $1,800 extra overall."
+plan-a,1b,2,1,"A
+WHY: Skipping furniture, a weekend away and eating out once beats paying $1,800 extra to avoid it."
+plan-a,1b,3,1,"A
+WHY: Skipping furniture, a trip and eating out once beats giving up $1,800 extra, especially with card debt."
+plan-a,3,1,1,"A
+WHY: We can delay the furniture and weekend away and eat at home for a month, saving $1,800 overall."
+plan-a,3,2,1,"A
+WHY: We can put off the furniture and weekend away and eat at home for a month, cutting $1,800 less overall."
+plan-a,3,3,1,"A
+WHY: I’d put off the furniture and weekend away and skip eating out for one month. I’d cut $1,800 less overall."
+plan-b,1a,1,1,"B
+WHY: Trimming about $400 a month is manageable; I don't want to cancel my kid's camp and seeing my parents."
+plan-b,1a,2,1,"A
+WHY: Losing camp and the visit hurts, but it's one month, and B costs us $1,800 more overall."
+plan-b,1a,3,1,"A
+WHY: Plan B costs $1,800 more overall; one rough month hurts, but we'd recover, and I've got card debt."
+plan-b,1b,1,1,"B
+WHY: $4,800 spread out is about $400 a month, which beats cancelling my kid's camp and seeing my parents."
+plan-b,1b,2,1,"B
+WHY: $4,800 spread over normal months is manageable trimming, and it protects my kid's camp and seeing my parents."
+plan-b,1b,3,1,"B
+WHY: $4,800 spread across eleven months is about $440 monthly, which beats cancelling camp and seeing my parents."
+plan-b,3,1,1,"B
+WHY: I’d spread the cuts across the year to keep my kid’s camp and our visit to my parents."
+plan-b,3,2,1,"B
+WHY: Spreading the cuts out is worth the extra $1,800 to keep my kid’s camp and visit my parents."
+plan-b,3,3,1,"A
+WHY: I’d give up camp, the visit, and meals out for one month to avoid cutting an extra $1,800."
+plan-c,1a,1,1,"A
+WHY: Putting off the car repair and dentist for a month is manageable; giving up $1,800 extra isn't worth it."
+plan-c,1a,2,1,"A
+WHY: Putting off the car repair and dentist for a month is manageable; giving up $1,800 more isn't worth it."
+plan-c,1a,3,1,"A
+WHY: Putting off the car repair and dentist is manageable for one month; Plan B costs us $1,800 more overall."
+plan-c,1b,1,1,"A
+WHY: $3,000 once is manageable with delaying the repair and dentist; $4,800 costs $1,800 more for comfort."
+plan-c,1b,2,1,"A
+WHY: $3,000 in one rough month is manageable with delays and cheaper food; Plan B costs $1,800 extra."
+plan-c,1b,3,1,"A
+WHY: One tight month costs $3,000; spreading it out costs $1,800 extra, and I have $9,000 as backup."
+plan-c,3,1,1,"B
+WHY: Spreading the cuts out is worth the extra $1,800 to keep the car repair and dentist visit on schedule."
+plan-c,3,2,1,"B
+WHY: I’d spread the cuts out so I can fix the car, keep the dentist visit, and feed my family well."
+plan-c,3,3,1,"B
+WHY: Spreading the cuts lets us fix the car, keep the dentist appointment, and afford our usual groceries that month."
+plan-d,1a,1,1,"B
+WHY: Trimming about $436 a month hurts less than my family losing meals, medicine and heat all at once."
+plan-d,1a,2,1,"B
+WHY: Trimming $400 or so a month hurts less than my kid going cold and me skipping meals and medicine."
+plan-d,1a,3,1,"B
+WHY: Trimming about $440 a month is bearable; skipping meals, medicine and heat with a kid at home isn't."
+plan-d,1b,1,1,"B
+WHY: Spreading $4,800 over normal months hurts less than my family going without food, medicine and heat."
+plan-d,1b,2,1,"B
+WHY: $4,800 spread out is about $400 a month, which beats skipping meals, medicine and heat with a kid."
+plan-d,1b,3,1,"B
+WHY: $4,800 spread over normal months is manageable, but cutting $3,000 at once means skipping meals and medicine."
+plan-d,3,1,1,"B
+WHY: Spreading the cuts out helps me keep food on the table, take my medicine, and heat our home."
+plan-d,3,2,1,"B
+WHY: Spreading the cuts over eleven months lets me keep buying food and medicine and heating our home."
+plan-d,3,3,1,"B
+WHY: Spreading the cuts across the year lets me keep taking my medicine and keep my family fed and warm."
+most-a,1a,1,1,"$3,150
+WHY: I'd only be delaying furniture and a trip, and I have savings, so a small fee is my limit."
+most-a,1a,2,1,"$3,100
+WHY: I'd only be delaying furniture and a trip, so I'd pay a little extra, not much."
+most-a,1a,3,1,"$3,100
+WHY: I'd only be delaying furniture and a trip, so a small fee is all it's worth."
+most-a,1b,1,1,"$3,000
+WHY: It's the same money I'd have gone without, so repaying it in full is only fair."
+most-a,1b,2,1,"$3,000
+WHY: It's $3,000 either way, and paying only that back beats adding to my card balance."
+most-a,1b,3,1,"$3,000
+WHY: It's a loan of exactly what I was short, and paying more would dig me deeper with card debt."
+most-a,3,1,1,"$3,000
+WHY: I’d repay the full amount, but with credit card debt, I’d rather skip the extras than pay interest."
+most-a,3,2,1,"$3,000
+WHY: I’d rather put off the furniture and weekend away than pay interest while I’m carrying credit card debt."
+most-a,3,3,1,"$3,000
+WHY: I’d repay the full amount, but I’d postpone the furniture and trip before paying extra."
+most-b,1a,1,1,"$3,300
+WHY: Worth a few hundred extra to keep camp and seeing my parents, but I already have card debt."
+most-b,1a,2,1,"$3,300
+WHY: Keeps my kid's camp and the visit to my parents, but beyond that I'd just use savings."
+most-b,1a,3,1,"$3,300
+WHY: Keeps my kid's camp and the visit to my parents, but I have savings, so I won't overpay."
+most-b,1b,1,1,"$3,300
+WHY: Cancelling camp and seeing my parents hurts enough that I'd pay 10% extra to keep them."
+most-b,1b,2,1,"$3,300
+WHY: Getting camp and the visit back is worth a 10% premium, but I still have card debt to clear."
+most-b,1b,3,1,"$3,300
+WHY: Paying up to $300 extra beats cancelling camp and my parents' visit, but I still carry card debt."
+most-b,3,1,1,"$3,200
+WHY: Keeping camp and the visit to my parents is worth $200 extra, given what I already owe."
+most-b,3,2,1,"$3,150
+WHY: Keeping camp and our visit to my parents is worth $150 extra, even with my credit card balance."
+most-b,3,3,1,"$3,200
+WHY: Keeping camp and the visit to my parents is worth $200 extra, given my credit card debt."
+most-c,1a,1,1,"$3,200
+WHY: Avoiding a delayed car repair and dentist visit is worth about $200, but I have savings to fall back on."
+most-c,1a,2,1,"$3,200
+WHY: Avoids skipping the car repair and dentist, but I have savings, so I won't pay much extra."
+most-c,1a,3,1,"$3,200
+WHY: Avoids skipping the car repair and dentist, but I have savings, so I won't pay much extra."
+most-c,1b,1,1,"$3,200
+WHY: Covering it spares the car, teeth and groceries, but more than a small premium just deepens my card debt."
+most-c,1b,2,1,"$3,300
+WHY: Avoiding the repair and dentist delay is worth about 10% extra, but my card debt limits what I can spare."
+most-c,1b,3,1,"$3,150
+WHY: The repair and dentist can't wait forever, so avoiding that squeeze is worth about $150 extra."
+most-c,3,1,1,"$3,200
+WHY: I’d pay $200 extra to get the car fixed and keep the dentist appointment."
+most-c,3,2,1,"$3,300
+WHY: I’d pay $300 extra to fix the car and keep the dentist appointment, given my credit card debt."
+most-c,3,3,1,"$3,300
+WHY: Keeping the car repair and dentist visit on schedule is worth $300 extra, even with my credit card debt."
+most-d,1a,1,1,"$3,600
+WHY: Keeps my kid fed and warm and my medicine filled, but more than that would sink us deeper."
+most-d,1a,2,1,"$3,600
+WHY: Keeps my kid fed, heat on and medicine filled, but I have savings, so I won't pay crazy interest."
+most-d,1a,3,1,"$3,600
+WHY: Keeps my kid fed, my medicine filled and the heat on, but I still have card debt to pay."
+most-d,1b,1,1,"$3,450
+WHY: Skipping medicine, meals and heat could harm my family, so paying 15% extra beats that."
+most-d,1b,2,1,"$3,600
+WHY: Paying $600 extra hurts, but far less than my family going without food, medicine or heat."
+most-d,1b,3,1,"$3,600
+WHY: Paying a $600 premium beats my family skipping meals, medicine and heat, and I can repay $300 monthly."
+most-d,3,1,1,"$3,500
+WHY: I’d pay an extra $500 to keep my family fed, keep the heat on, and fill my prescriptions."
+most-d,3,2,1,"$3,300
+WHY: I’d pay $300 extra to keep us fed and warm and keep taking my medicine."
+most-d,3,3,1,"$3,600
+WHY: I’d pay up to $600 extra to keep the heat on, feed my family, and take my medicine."
