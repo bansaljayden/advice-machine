@@ -72,12 +72,12 @@ def for_each_dollar(saved, short, same=0.0):
 
 
 class Years:
-    """The same made-up years for every plan, so plans can be compared."""
+    """The same made-up years for every plan, so plans can be compared.
+    top: the most a cost of "$5,000 or higher" can be, one number or one for each kind."""
 
     def __init__(self, years=YEARS, seed=2026, lose=LOSE, card=None, work=WORK, still=STILL_COMES_IN, top=20000,
                  savings=SAVINGS_RATE, lock="income"):
         rng, self.years, self.savings = np.random.default_rng(seed), years, savings
-        sizes = {**SIZES, 5: (5000, top)}
         self.families = [f for f in FAMILIES if f["cash"] > f["income"] / 12]
         n = len(self.families)
         self.cash_costs, self.card_costs, self.has_card = (np.zeros((n, years)) for _ in range(3))
@@ -88,14 +88,15 @@ class Years:
             for owns in (0, 1):
                 rows = [s for s in SHOCKS if (s["income"], s["owns_home"], s["carries_a_balance"]) == (i, owns, 1)]
                 donors[i, owns] = np.array([[s[k] for k in KINDS] for s in rows]), np.array([s["weight"] for s in rows])
-        low = np.array([sizes.get(k, (1, 1))[0] for k in range(10)], float)
-        high = np.array([sizes.get(k, (1, 1))[1] for k in range(10)], float)
+        low, high = (np.array([SIZES.get(k, (1, 1))[end] for k in range(10)], float) for end in (0, 1))
+        tops = np.array([top[k] if isinstance(top, dict) else top for k in KINDS], float)
         chance = np.array([(card or CAN)[k] for k in KINDS])
         for j, f in enumerate(self.families):
             i = group(f["income"])
             kinds, w = donors[i, int(f["owns_home"])]
             drawn = kinds[rng.choice(len(w), years, p=w / w.sum())].astype(int)
-            cost = np.where(drawn > 0, low[drawn] * (high[drawn] / low[drawn]) ** rng.random(drawn.shape), 0)
+            most = np.where(drawn == 5, tops, high[drawn])
+            cost = np.where(drawn > 0, low[drawn] * (most / low[drawn]) ** rng.random(drawn.shape), 0)
             can = rng.random(drawn.shape) < chance
             weeks, w = workers[i]
             weeks = weeks[rng.choice(len(w), years, p=w / w.sum())]
@@ -125,12 +126,13 @@ class Years:
         self.room = np.maximum(0, self.limit - self.owed)
         self.says = col("emergency_number")
 
-    def year_by_year(self, move, advance=None):
+    def year_by_year(self, move, advance=None, cash=None):
         """Every family moves this much from the bank to the card. Returns, for each family in each year,
         the dollars short, the dollars put on the card, and the cash taken from it.
         advance: a working card also lends cash for costs that need it, up to
-        this share of its limit, at ADVANCE for each dollar."""
-        cash = (self.extra - move)[:, None]
+        this share of its limit, at ADVANCE for each dollar.
+        cash: what's in the bank for all this. Left out, it's the extra cash less what moves."""
+        cash = (self.extra - move if cash is None else cash)[:, None]
         room = np.maximum(0, self.limit - self.owed + move)[:, None] * self.has_card   # a family over its limit gets back under it first
         gap = np.maximum(0, self.cash_costs - cash)
         left = np.maximum(0, cash - self.cash_costs)
@@ -140,9 +142,9 @@ class Years:
             lent = np.minimum(gap, np.minimum(room - on_card, advance * self.limit[:, None] * self.has_card))
         return gap - lent + np.maximum(0, self.card_costs - left - room), on_card, lent
 
-    def plan(self, move, advance=None):
+    def plan(self, move, advance=None, cash=None):
         """The chance of coming up short, the dollars short, and the interest saved, for each family."""
-        short, on_card, lent = self.year_by_year(move, advance)
+        short, on_card, lent = self.year_by_year(move, advance, cash)
         # what goes on the card is owed for half of the year, on average
         interest = self.rate * (move - on_card.mean(1) / 2) - self.savings * move - ADVANCE * lent.mean(1)
         return (short > 0.5).mean(1), short.mean(1), interest
