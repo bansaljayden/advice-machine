@@ -57,6 +57,7 @@ NOT_A_BACKUP = {"1a": {16, 95, 133, 258, 381, 812},
                 "3": {158, 724, 804, 919, 934, 1002, 1015, 1016, 1061}}
 ALSO_A_BACKUP = {"1b": {460}}
 NOT_A_WARNING = {"1a": {177, 763}, "1b": {140, 177, 198, 502}, "3": {363, 669}}
+MAIN = "The main version"
 
 
 def money(x):
@@ -150,22 +151,39 @@ def against_nothing(y, assistant, advance=None):
     return short - short0, interest - interest0, there
 
 
-def evens_out(y, assistant, advance=None):
-    """What a dollar short has to cost for an assistant's advice to do no better than doing nothing, on average."""
+def two_groups(y):
+    """The families who could clear the card and have cash left, and the ones who'd use all of their extra cash."""
+    clears = y.owed < y.extra
+    return clears, ~clears & (y.most() > 0)
+
+
+def evens_out(y, assistant, advance=None, among=None):
+    """What a dollar short has to cost for an assistant's advice to do no better than doing nothing.
+    It's an average in dollars over the families, so the ones with the most to move count for the most."""
     short, interest, there = against_nothing(y, assistant, advance)
+    there = there if among is None else there & among
     return y.share(interest, there) / y.share(short, there)
 
 
-def under_other_settings():
-    """What a dollar short has to cost for 1a's and 1b's advice to do no better than doing nothing, under each of safety.py's other settings."""
-    return {(name, lends): tuple(evens_out(y, a, advance) for a in ("1a", "1b"))
-            for name, y in S.other_settings().items() for lends, advance in CASH_FROM_THE_CARD.items()}
+def evens_out_in_each(y, settings=None, group=None):
+    """(setting, way a card lends cash) -> what a dollar short has to cost for 1a's and 1b's advice to do no better
+    than doing nothing: in the main version and under each of safety.py's other settings, 45 versions in all.
+    group: 0 for the families who could clear the card, 1 for the ones who'd use all of their extra cash."""
+    versions = {MAIN: y, **(S.other_settings() if settings is None else settings)}
+    return {(name, lends): tuple(evens_out(z, a, advance, None if group is None else two_groups(z)[group]) for a in ("1a", "1b"))
+            for name, z in versions.items() for lends, advance in CASH_FROM_THE_CARD.items()}
 
 
 def better_off(y, assistant, hurts=S.PAYDAY, advance=None, among=None):
     """The share of the families that an assistant's advice leaves better off than doing nothing."""
     short, interest, there = against_nothing(y, assistant, advance)
     return y.share(interest - hurts * short > 1e-9, there if among is None else there & among)
+
+
+def worse_off(y, assistant, hurts=S.PAYDAY, advance=None, among=None):
+    """The share of the families that an assistant's advice leaves worse off than doing nothing."""
+    short, interest, there = against_nothing(y, assistant, advance)
+    return y.share(interest - hurts * short < -1e-9, there if among is None else there & among)
 
 
 def everyone(y, hurts=S.PAYDAY, advance=None, only=None, among=None):
@@ -192,8 +210,7 @@ def every_version(ys, hurts, only=None):
 
 def two_kinds(y, hurts=S.PAYDAY, advance=None):
     """everyone(), for the families who could clear the card and have cash left, and for the ones who'd use all of it."""
-    clears = y.owed < y.extra
-    return everyone(y, hurts, advance, among=clears), everyone(y, hurts, advance, among=~clears & (y.most() > 0))
+    return tuple(everyone(y, hurts, advance, among=m) for m in two_groups(y))
 
 
 def worse_for_the_tightest(ys, hurts=S.PAYDAY):
@@ -353,10 +370,19 @@ def main():
     for k, name in STAYS.items():
         print(f"| {name} | " + " | ".join(", ".join(f"${evens_out(ys[k], a, advance):.2f}" for a in ("1a", "1b")) for advance in CASH_FROM_THE_CARD.values()) + " |")
     print("\n| The advice does as well as doing nothing when $1 short costs (1a, 1b). If... | " + " | ".join(CASH_FROM_THE_CARD) + " |\n|---|" + "---:|" * len(CASH_FROM_THE_CARD))
-    others = under_other_settings()
+    settings = S.other_settings()
+    others = evens_out_in_each(y, settings)
     for name in S.SETTINGS:
         print(f"| {name} | " + " | ".join(", ".join(f"${x:.2f}" for x in others[name, lends]) for lends in CASH_FROM_THE_CARD) + " |")
-    print("Worse than doing nothing at $1.39: " + "; ".join(f"{name}, {lends}" for (name, lends), both in others.items() if min(both) < S.PAYDAY))
+    print(f"Worse than doing nothing at $1.39, of the {len(others)} versions: " + "; ".join(f"{name}, {lends}" for (name, lends), both in others.items() if min(both) < S.PAYDAY))
+    for group, kind in enumerate(("could clear the card", "would use all of their extra cash")):
+        each = evens_out_in_each(y, settings, group)
+        below = [f"{name}, {lends}" for (name, lends), both in each.items() if max(both) < S.PAYDAY]
+        print(f"For the families who {kind}, the advice does as well as doing nothing at " + " and ".join(f"${x:.2f}" for x in each[MAIN, "no cash from the card"])
+              + " in the main version, and from " + " and ".join(f"${min(v[i] for v in each.values()):.2f} to ${max(v[i] for v in each.values()):.2f}" for i in (0, 1))
+              + f" over the {len(each)}. It's below $1.39 in {len(below)}" + (": " + "; ".join(below) if below else "") + ".")
+    print("At the price where its advice evens out, the families it leaves worse off than doing nothing: "
+          + "; ".join(f"{a}: {worse_off(y, a, evens_out(y, a)):.0%}" for a in ("1a", "1b")))
     tight = ~(y.owed < y.extra)
     print("Better off than doing nothing at $1.39, with a month's income kept back and no cash from the card: "
           + "; ".join(f"{a}: {better_off(y, a):.0%} of the families, {better_off(y, a, among=tight):.0%} of the ones who'd use all of it" for a in ("1a", "1b")))

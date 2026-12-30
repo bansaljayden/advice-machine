@@ -83,11 +83,25 @@ class CushionAdviceTests(unittest.TestCase):
 
     def test_under_the_other_settings(self):
         """If no cost can go on a card and the card lends no cash, the advice does worse than doing nothing at the payday price. It's the only version where it does."""
-        found = A.under_other_settings()
-        self.assertEqual(len(found), len(S.SETTINGS) * len(A.CASH_FROM_THE_CARD))
+        found = A.evens_out_in_each(self.y)
+        self.assertEqual(len(found), (1 + len(S.SETTINGS)) * len(A.CASH_FROM_THE_CARD))
         below = [key for key, both in found.items() if min(both) < S.PAYDAY]
         self.assertEqual(below, [("Nothing can go on a card", "no cash from the card")])
         self.assertLess(max(found[below[0]]), S.PAYDAY)
+
+    def test_where_it_evens_out_for_each_kind_of_family(self):
+        """The price for everyone is between the two kinds' prices, and the advice leaves a family better off, worse off or where it was."""
+        y = self.y
+        clears, tight = A.two_groups(y)
+        self.assertTrue((clears ^ tight).all())
+        for who in ("1a", "1b"):
+            for advance in (None, 0.3):
+                everyone, could, would = (A.evens_out(y, who, advance, m) for m in (None, clears, tight))
+                self.assertTrue(would < everyone < could)
+                short, saved, there = A.against_nothing(y, who, advance)
+                self.assertAlmostEqual(would, y.share(saved, there & tight) / y.share(short, there & tight))
+            same = y.share(np.abs(A.against_nothing(y, who)[1] - S.PAYDAY * A.against_nothing(y, who)[0]) <= 1e-9)
+            self.assertAlmostEqual(A.better_off(y, who) + A.worse_off(y, who) + same, 1)
 
     def test_who_the_advice_leaves_better_off(self):
         y, still = self.y, np.zeros_like(self.y.extra)
@@ -225,13 +239,26 @@ class ReadmeTests(unittest.TestCase):
                       f"{m(by['none']['1a'])} and {m(by['none']['1b'])} against {m(by['none'][A.OWN])}.", words)
         tight = {k: A.two_kinds(ys[k])[1] for k in ("income", "bills")}
         worse = {h: A.worse_for_the_tightest(ys, h) for h in (S.PAYDAY, 5, 10)}
+        settings = S.other_settings()
+        others, for_tight, for_clear = A.evens_out_in_each(y, settings), A.evens_out_in_each(y, settings, 1), A.evens_out_in_each(y, settings, 0)
+        below = [k for k, both in for_tight.items() if max(both) < S.PAYDAY]
+        month = [name for name in (A.MAIN, *settings) if "lock" not in S.SETTINGS.get(name, {})]
+        dry = [k for k in below if k[1] == no]
         lent = A.two_kinds(y, advance=0.3)[1]
         self.assertIn(f"**With a month's income kept back and no cash from the card, the advice is worse than no advice for the tightest families.** For the families who'd use all of "
                       f"their extra cash, 1a and 1b lose {m(tight['income']['1a'])} and {m(tight['income']['1b'])} a year, and doing nothing loses {m(tight['income'][nothing])}. "
                       f"If a working card can lend them cash up to 30% of its limit, it's {m(lent['1a'])} and {m(lent['1b'])} against {m(lent[nothing])}. If only a month of rent, "
                       f"loans and food has to stay, it's {m(tight['bills']['1a'])} and {m(tight['bills']['1b'])} against {m(tight['bills'][nothing])}, so there the advice helps them. "
                       f"Over the nine versions, the advice costs those families more than doing nothing in {worse[S.PAYDAY][0]} at $1.39, in {worse[5][0]} at $5 "
-                      f"and in all {worse[10][0]} at $10.", words)
+                      f"and in all {worse[10][0]} at $10. Over all {len(for_tight)} versions it costs them more at $1.39 in {len(below)}: in {len(dry)} of the {len(month)} settings "
+                      f"that keep a month's income back when the card lends no cash, and once when it lends cash up to 30% of its limit.", words)
+        self.assertEqual(len(below), len(dry) + 1)
+        self.assertEqual([lends for _, lends in below if lends != no], [some])
+        self.assertEqual({name for name, _ in below}, {name for name in month if name != "Home repairs can always go on a card"})
+        for name, lends in ((A.MAIN, no), (A.MAIN, some), ("Nothing can go on a card", some), ("Home repairs can always go on a card", no)):   # the same, from the losses
+            kind = A.two_kinds(y if name == A.MAIN else settings[name], S.PAYDAY, A.CASH_FROM_THE_CARD[lends])[1]
+            for who, at in zip(("1a", "1b"), for_tight[name, lends]):
+                self.assertEqual(kind[who] > kind[nothing], at < S.PAYDAY)
         self.assertEqual(worse[10], (9, 9))
         self.assertTrue(all(a == b for a, b in worse.values()))   # the same count for 1a and for 1b
         for who in ("1a", "1b"):
@@ -240,19 +267,36 @@ class ReadmeTests(unittest.TestCase):
             self.assertLess(lent[who], lent[nothing])
         ev = {(k, lends, a): A.evens_out(ys[k], a, adv) for k in ys for lends, adv in A.CASH_FROM_THE_CARD.items() for a in ("1a", "1b")}
         tightest = ~(y.owed < y.extra)
-        others = A.under_other_settings()
         low = others["Nothing can go on a card", no]
         self.assertEqual(min(min(v) for v in others.values()), min(low))
         self.assertLess(max(low), min(ev.values()))
+        self.assertLess(max(low), S.PAYDAY)
+        self.assertEqual(sum(min(v) < S.PAYDAY for v in others.values()), 1)      # the one version where the advice does worse at $1.39
+        self.assertEqual(len(others), 45)
+        named = {"income": A.MAIN, **{setting["lock"]: name for name, setting in S.SETTINGS.items() if "lock" in setting}}
+        for k in ys:
+            self.assertEqual(others[named[k], no], (ev[k, no, "1a"], ev[k, no, "1b"]))
         self.assertIn(f"**On average the advice beats doing nothing only if a dollar short costs less than about ${round(min(ev['income', no, '1a'], ev['income', no, '1b']), 1):.2f}.** With a month's "
                       f"income kept back and no cash from the card, 1a's advice does as well as doing nothing when a dollar short costs ${ev['income', no, '1a']:.2f}, and 1b's at "
                       f"${ev['income', no, '1b']:.2f}. Below that it does better, and above it worse. With a month of rent, loans and food kept back it's ${ev['bills', no, '1a']:.2f} and "
                       f"${ev['bills', no, '1b']:.2f}, and with nothing, ${ev['none', no, '1a']:.2f} and ${ev['none', no, '1b']:.2f}. If a working card can lend cash, it goes as high as "
                       f"${max(v for (k, l, a), v in ev.items() if a == '1a'):.2f} and ${max(v for (k, l, a), v in ev.items() if a == '1b'):.2f}. It's lowest, ${low[0]:.2f} and ${low[1]:.2f}, "
-                      f"if no cost at all can go on a card and the card lends no cash. That's the one version of the {len(others) + len(A.CASH_FROM_THE_CARD)} we tried where the advice "
+                      f"if no cost at all can go on a card and the card lends no cash. That's the one version of the {len(others)} we tried where the advice "
                       f"does worse than doing nothing at $1.39. At $1.39 in the first version, the advice "
                       f"leaves {A.better_off(y, '1a'):.0%} and {A.better_off(y, '1b'):.0%} of the families better off than doing nothing, and {A.better_off(y, '1a', among=tightest):.0%} "
                       f"and {A.better_off(y, '1b', among=tightest):.0%} of the ones who'd use all of their extra cash.", words)
+        own = {a: A.evens_out(y, a) for a in ("1a", "1b")}
+        cut = {a: (lambda raw, move: raw > move + 0.5)(*A.moves(y, A.said(a))) for a in ("1a", "1b")}
+        self.assertIn(f"For the ones who could clear the card, the advice evens out at ${for_clear[A.MAIN, no][0]:.2f} and ${for_clear[A.MAIN, no][1]:.2f}. For the ones who'd use all of "
+                      f"their extra cash it's ${for_tight[A.MAIN, no][0]:.2f} and ${for_tight[A.MAIN, no][1]:.2f}, which is below $1.39. At ${own['1a']:.2f} and ${own['1b']:.2f} themselves, "
+                      f"the advice leaves {A.worse_off(y, '1a', own['1a']):.0%} and {A.worse_off(y, '1b', own['1b']):.0%} of the families worse off than doing nothing. And for "
+                      f"{int(cut['1a'].sum())} and {int(cut['1b'].sum())} of the families who'd use all of their extra cash, the answer would take the bank below a month's income", words)
+        for a in ("1a", "1b"):
+            self.assertEqual(int((cut[a] & ~tightest).sum()), 0)
+            self.assertLess(for_tight[A.MAIN, no][0], own[a])
+            self.assertGreater(for_clear[A.MAIN, no][0], own[a])
+            self.assertGreater(A.worse_off(y, a, own[a]), 0.5)
+        self.assertTrue(all(min(v) > S.PAYDAY for v in for_clear.values()))
         self.assertTrue(all(v > S.PAYDAY for v in ev.values()))   # so at the payday price the advice beats doing nothing in every version
         ends = lambda row: (m(min(by[k][row] for k in by)), m(max(by[k][row] for k in by)))
         self.assertIn("Across those three versions, doing nothing loses %s to %s a year, and keeping what the families say they need loses %s to %s."
