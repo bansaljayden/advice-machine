@@ -8,7 +8,7 @@ short and for one that's $14,000 short.
 evidence/ai_prices_example.csv has every reply. NOTES.md (hhh) has the rules, which
 were written before anything was asked.
 
-Run: python experiments/example_figure.py   (about a minute, needs numpy)
+Run: python experiments/example_figure.py   (about ten seconds, needs numpy)
 """
 
 import csv
