@@ -89,7 +89,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ffff. Why would families with more than they need add to it? Today's assistants gave 45 reasons, and none of the 13 that the survey can check explains it. In 687 other families the gap is small enough to be chance. So only the person can say, and the adviser asks with no list of answers. (`experiments/ask_why.py`)
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
-- [ ] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. How often don't the two fit? (`experiments/two_answers.py`)
+- [x] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. 34 of the 73 real people with money to spare give a reason that the least they say they need already covers. If they pay when they see both, it was a mistake. If they raise the number, it was a choice. What to do when they change neither is open. (`experiments/two_answers.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4743,3 +4743,43 @@ Nielsen and Rehbeck (2022) did this with 110 people, mostly students, who picked
 - If 4 holds, the adviser takes the bills off before it says anything about money to spare.
 
 *What it can't show.* What anyone would do when they see both. We did the sorting, and each person counts under one main reason only.
+
+### 2026-12-30. iiii: 34 of the 73 give a reason that their own number already covers
+
+The rules went up at 7:45 AM and the script ran right after. All five held, three of them with little or nothing to spare.
+
+| Why they keep it | People | Could clear the card and keep the least they need | Would still have what they'd like | Knew it costs them | Could leave checking alone | Would save a year, median |
+|---|---:|---:|---:|---:|---:|---:|
+| their least amount covers it already | 34 | 17 | 28 | 26 | 17 | $171 |
+| it can be looked up | 14 | 11 | 13 | 13 | 9 | $161 |
+| the money is spoken for | 14 | 7 | 13 | 12 | 6 | $191 |
+| it's a rule | 3 | 1 | 2 | 3 | 3 | $214 |
+| no reason, or another one | 8 | 4 | 8 | 4 | 6 | $254 |
+| everyone | 73 | 40 | 64 | 58 | 41 | $182 |
+
+1. Held, with 17 of 34, exactly half.
+2. Held, with 28 of 34.
+3. Held, with 26 of 34.
+4. Held, with 3 of 11.
+5. Held, with $161 against $182.
+
+By our own rules: for most of the 34 the two answers don't fit even by the bigger of their two amounts. Saying what it costs isn't enough, because most of them know. (In the Australian bank's trial, messages about the cost barely changed what people repaid.) And bills come off before the adviser says anything about money to spare.
+
+*Counted after the results:*
+
+- 22 of the 34 knew what it costs and would still have what they like to have.
+- With the money in checking left alone, 17 of the 34 could save $50 a year. Money in checking may be for bills whatever reason someone gives, so the adviser asks everybody about bills first.
+- 1a and 1b had picked the same main reason for 30 of the 34.
+
+*What it changes.* When someone could pay and says why they don't, the adviser's next line goes by the reason:
+
+- Their number covers it. To someone who has $4,000 and owes $2,000: "You said you need at least $1,000. If you put $2,000 on the card you still have $2,000. Would you do that, or is $1,000 too low?"
+- It can be looked up: what's true, and what it costs them in a year. 6 of the 14 say that owing helps their credit or earns rewards.
+- The money is spoken for: how much of it? Then the sums again without that part.
+- It's a rule not to touch savings: leave them alone, and send the monthly saving to the card (eeee).
+
+That makes the first one a test of mistake or choice for one person. If they pay, it was a mistake. If they raise the number, it was a choice. If they change neither, something is missing, and the adviser has only that one person to find it out from. We don't have a way to do that.
+
+*Checked a second way.* Counted again from the file with separate code, every number in the table comes out the same.
+
+**What it can't show.** What anyone does when they see both. Nobody real has been shown their own two answers.

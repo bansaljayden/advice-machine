@@ -34,6 +34,13 @@ def counts(people):
             "saves": K.median([K.cost(r) for r in people])}
 
 
+def side_by_side(has, owed, least):
+    """What the adviser says to someone whose reason their own least amount covers. Bills come off before this."""
+    pay = max(0, min(owed, has - least))
+    return (f"You said you need at least ${least:,.0f}. If you put ${pay:,.0f} on the card you still have ${has - pay:,.0f}. "
+            f"Would you do that, or is ${least:,.0f} too low?")
+
+
 def spare_people(people):
     return [r for r in people if K.could_save(r)]
 
@@ -60,6 +67,11 @@ def main():
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(people), 1):
         print(f"  {n}. {'held' if held else 'WRONG'}: {saw}")
+    covered = [r for r in people if kind(r) == COVERED]
+    both = sum(r["knew"] == "Yes" and K.could_save(r, strict=True) for r in covered)
+    print(f"\nNot in the rules. Of the {len(covered)} whose least amount covers it, {both} knew the cost and would still have what they'd like. "
+          f"{sum(r['reason_1a'] == r['reason_1b'] for r in covered)} have the same main reason from both readers.")
+    print("Someone who has $4,000, owes $2,000 and needs $1,000 hears:", side_by_side(4000, 2000, 1000))
 
 
 if __name__ == "__main__":

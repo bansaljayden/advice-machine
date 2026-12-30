@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import unittest
@@ -30,6 +32,37 @@ class TwoAnswers(unittest.TestCase):
         self.assertEqual([held for held, _ in W.predictions(good)], [True] * 5)
         bad = [person("emergency", checking=500, like=500, knew="No"), person("small", savings=1000)] + [person("bills", savings=500)] * 6
         self.assertEqual([held for held, _ in W.predictions(bad)], [False] * 5)
+
+    def test_the_two_answers_leave_what_they_need(self):
+        self.assertEqual(W.side_by_side(4000, 2000, 1000), "You said you need at least $1,000. If you put $2,000 on the card you still have $2,000. Would you do that, or is $1,000 too low?")
+        for r in W.spare_people(K.PEOPLE):
+            pay = min(r["owed"], r["has"] - r["least"])
+            self.assertGreater(pay, 0)
+            self.assertIn(f"you still have ${r['has'] - pay:,.0f}.", W.side_by_side(r["has"], r["owed"], r["least"]))
+            self.assertGreaterEqual(r["has"] - pay, r["least"] - 1e-9)
+
+    def test_what_came_out(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            W.main()
+        text = out.getvalue()
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        rows = [line for line in text.splitlines() if line.startswith("| ")]
+        self.assertEqual(len(rows), 7)
+        self.assertTrue("\n".join([rows[0], "|---|---:|---:|---:|---:|---:|---:|", *rows[1:]]) in notes)
+        self.assertEqual([held for held, _ in W.predictions(W.spare_people(K.PEOPLE))], [True] * 5)
+        self.assertIn("Of the 34 whose least amount covers it, 22 knew the cost and would still have what they'd like. 30 have the same main reason", text)
+        said = W.side_by_side(4000, 2000, 1000)
+        for where, texts in ((notes, ("1. Held, with 17 of 34, exactly half.", "2. Held, with 28 of 34.", "3. Held, with 26 of 34.", "4. Held, with 3 of 11.", "5. Held, with $161 against $182.",
+                                      "22 of the 34 knew what it costs and would still have what they like to have", "17 of the 34 could save $50 a year", "6 of the 14 say that owing helps", said)),
+                             (readme, ("34 said that they keep it for emergencies, a shaky income or things a card can't pay for", "28 of the 34 would still have what they like to have", "26 of them already knew that it costs them",
+                                       "only 17 of the 34 could save $50", "For two answers side by side all five held.", said))):
+            for t in texts:
+                self.assertTrue(t in where, t)
+        self.assertEqual(sum(r["reason"] == "credit" for r in W.spare_people(K.PEOPLE)), 6)
 
 
 if __name__ == "__main__":
