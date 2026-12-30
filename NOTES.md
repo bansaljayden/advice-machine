@@ -81,6 +81,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] xxx. Every number so far leaves a month's income in the bank and never lets a family use it, not even once they're short. What if they use the part that isn't for bills? Paying the card then beats keeping the cash at $1.13 for 91% and 57% of the two kinds of family, where it was 80% and 19%, and knowing what the bills are is worth about as much to the adviser as knowing the price. Worked out after the rest, so there are no predictions. Done (see the log, and yyy, which has each family's own spending in place of an average).
 - [x] yyy. What did the same families tell the survey? Asked what they'd do if they couldn't pay all their bills, using savings is their most common answer, so letting them use that month's money fits them better than never touching it. By their own spending, paying the card beats keeping the cash at $1.13 for 89% and 53%. And with no price for a dollar short at all, 63% of the first kind and 12% of the second could pay off the card and still have what they say they need for emergencies. Worked out after the rest, so there are no predictions. Done (see the log).
 - [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? The numbers fit the risks better than we'd guessed: with its own number in the bank the typical family would still run out in 5 to 10 years out of 100. So the adviser takes the number as it is, shows what paying does to the chance of running out and what it saves, and asks. Three of the seven predictions held. Done (see the log).
+- [ ] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? How many choices does it have to show, and what if people misread the chances or our count of bad years is off? (`experiments/show_them.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4158,3 +4159,31 @@ The rules went up at 5:00 AM and the script first ran at 5:02. Three of the seve
 - If it wouldn't, the adviser shows what each choice does, in years out of 100 and in dollars, and asks. Someone who'd pay once they've seen it had made a mistake, and someone who'd still keep the cash has made a choice. That's a question about their own money, with no loan in it and no plan to picture.
 - yyy said that these families "may think bad years are more common or cost more than our data says". This gives no reason to think that most of them do, and that sentence now points here.
 - What this leaves out: one year at a time is a short view, and somebody who has to save the money up again may want it to last through more than one bad year. The bills are drawn for people like the family and not for the family itself. And the numbers go with income and with these risks on average, which doesn't say that any one family worked its own out.
+
+### 2026-12-30. Rules for aaaa, written before it ran
+
+**Why.** zzz ends with an adviser that shows a family what each choice does, in years out of 100 and in dollars, and lets it pick. The yes or no and the split ask about a made-up trade, and then the adviser does the sums. Showing asks about their own money, and they do the weighing. Which one gets them closer to their best amount?
+
+**What's counted**, in `experiments/show_them.py`, for the 386 families, with their own spending for the bills and our bill sizes. Each family picks the amount that costs it least among the ones it's shown, at its own price for a dollar short, and moves that. The prices are the studies', as in nnn, and what it loses is against the best of the 40 amounts.
+
+1. It's shown two amounts: nothing, and all that can go.
+2. It's shown three or five, evenly spaced from nothing to all.
+3. It's shown three that were picked for it: the three that lose the least on average at the studies' prices.
+4. For comparison: no question, and the yes or no at 60 cents.
+5. The same with a price that rises as the cuts get deeper, for the 15 kinds of people in qqq, where the split was counted too.
+6. People who misread it, and take the difference between two chances as half or twice as big as it is. And a share who pick any of the amounts, each as likely.
+7. The adviser's own count is wrong: the years have the bigger bills of zzz, or the bad luck of two years, and what the family is shown has neither.
+
+**Predictions.** "Second kind" means the families who'd use all of their extra cash.
+
+1. For the second kind, being shown two amounts is worse than no question at all.
+2. Five amounts are better than the yes or no for both kinds.
+3. Three picked for the family are better than five evenly spaced, for the second kind.
+4. For the families who could clear the card, two amounts lose at most $5 a year more than five.
+5. With the price that rises, five amounts get the second kind at least as much as the split does (84% of what knowing the person would be worth).
+6. If they take the differences as half or twice as big, five amounts still beat the yes or no for the second kind.
+7. If the years have the bad luck of two, five amounts still beat the yes or no for the second kind, with both going by the wrong count.
+
+**How it's read.** If 2, 5 and 6 hold, the adviser should show the choices and leave the made-up trade out. If 5 fails, the split still has a use for the families it isn't clear for. If 1 holds, showing only "keep it" and "pay it" isn't enough for them, and there has to be something in between.
+
+This takes for granted that people can weigh a chance against dollars at all, and that they'd do what they pick. Only real people can show that.
