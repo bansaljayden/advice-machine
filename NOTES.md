@@ -4187,3 +4187,21 @@ The rules went up at 5:00 AM and the script first ran at 5:02. Three of the seve
 **How it's read.** If 2, 5 and 6 hold, the adviser should show the choices and leave the made-up trade out. If 5 fails, the split still has a use for the families it isn't clear for. If 1 holds, showing only "keep it" and "pay it" isn't enough for them, and there has to be something in between.
 
 This takes for granted that people can weigh a chance against dollars at all, and that they'd do what they pick. Only real people can show that.
+
+### 2026-12-30. ttt and vvv: a narrower reading, written before anybody opened a reply
+
+1a and 1b have answered both sets and nobody has read what they said. 3 hasn't been asked yet. An outside reader went through the two sets of rules and found that they'd let us say more than the counts can show. The rules above stay as they are, the scripts will print what they say, and the predictions are scored by them. This is what we'll conclude.
+
+- *ttt can't show on its own that owing matters.* Both of its pairs say "pay back $4,800", and so do rrr's three wordings that got 9 of 36. A low count in ttt can come from the price alone. So it counts as owing someone only if vvv, where nobody is owed and the price is named, comes out high.
+- *A low count in vvv shows that naming the price is enough.* It doesn't show that owing does nothing.
+- *12 to 16 of 36 is in between and gets no verdict.* If the truth were halfway, with person d always taking it and person a never, the rules would still give a verdict 4 times in 5. With this it's 1 in 5.
+- *If ttt's two pairs disagree there's no verdict.* The rules let "left on the card" decide, but that one changes Plan A too.
+
+| vvv, the price named | ttt, both pairs | What we'll say |
+|---|---|---|
+| 11 or fewer | anything | Naming the price is enough to explain rrr. We correct rrr and the README, and whether owing matters stays open |
+| 17 or more | 11 or fewer | Owing someone puts them off, and the card they already owe on counts |
+| 17 or more | 17 or more | Owing a new lender puts them off, and the card doesn't count as one |
+| Anything else | | No verdict |
+
+The question for real people names the price in every case.
