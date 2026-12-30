@@ -60,7 +60,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] bbb. The Fed's household survey asked real people how they'd pay for a $400 emergency, and what they did when they had trouble with a bill last month. What do people with both savings and card debt say, and do they use the savings (`experiments/when_short.py`)? 65% of the people with both would use the bank or cash for $400, and 20% would put it on a card and pay it off over time. 36% couldn't handle $2,000 from savings. 19% had trouble with a bill last month, and as many of them used savings as used a card. Hardly anyone turns to a payday loan. Three of our five predictions held. Done (see the log).
 - [x] ccc. What does a dollar short have to cost before the cash is worth keeping? For the family in the middle of the ones who could clear the card, $3.54. For the ones who couldn't, $0.66. The assistants' advice beats doing nothing on average below about $2.40. Across the versions we tried those run from $1.41 to $12.07, $0.37 to $2.86 and $1.11 to $14.46, and two more outside checks changed some wording and two hand counts. Done (see the log).
 - [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and moving part often beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
-- [ ] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants are asked, and their prices go beside each family's own.
+- [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2935,3 +2935,90 @@ So ccc was wrong that at the payday price the risk shows up for those families "
 **What we'd already seen.** The assistants' replies in aaa, which say what to move and not what being short costs, and yy's three rounds. No assistant had been asked for these prices. The middle of the families' first prices and of their second prices from ddd ($2.41 and $6.36 for one kind, $0.44 and $0.87 for the other) were known when the predictions were written, and 4 and 5 lean on them.
 
 **What it can't show.** These are estimates by assistants, and nobody measured them. Where there's a market price we can compare. For cutting back, or money from a friend, there's nothing here to check them against. In the second round they read each other's, so agreeing isn't evidence. The survey's list is for trouble with a bill, and one of its answers covers both savings and a retirement account. A family that has already moved its extra savings to the card can't use them again, and zz already puts on the card what a card can take, so those two prices carry over least. The price is for one year and for $1,000. What a family should do with it comes from zz, with everything ddd said about what "short" means there. And no real person has been asked.
+
+### 2026-12-29. eee: what each way of coming up short costs, as today's assistants see it
+
+The rules and the question were pushed before anything was asked. 1a, 1b and 3 each priced the nine answers three times, each time in a new chat. 3's usage limit allowed it, so 1c wasn't needed. `evidence/ai_prices.csv` has all 16 replies, and `experiments/short_prices.py` reads them.
+
+One of 3's first replies didn't read. For negotiating it gave a low figure below zero, because a lender that forgives part of a bill leaves the family ahead, and the rule takes only figures of zero or more. It was asked once more, as the rule says, and that reply counts. With the first one in its place, none of the assistants' prices below changes. 3's own price for cutting back would be $0.30 where it's $0.60, and the highest of the nine figures for cutting back would be $0.60 where it's $0.75.
+
+**The prices, in dollars for each dollar short.**
+
+| What they did | Of the 329 with trouble paying a bill | 1a | 1b | 3 | The assistants' price | Lowest and highest of the nine figures |
+|---|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | 27% | $0.12 | $0.12 | $0.06 | $0.12 | $0.06 to $0.15 |
+| Negotiated a lower payment or more time | 11% | $0.04 | $0.05 | $0.02 | $0.04 | $0.02 to $0.05 |
+| Cut back on other expenses | 52% | $0.25 | $0.15 | $0.60 | $0.25 | $0.15 to $0.75 |
+| Increased income | 13% | $0.35 | $0.35 | $0.45 | $0.35 | $0.35 to $0.50 |
+| Used savings or a retirement account | 37% | $0.10 | $0.10 | $0.04 | $0.10 | $0.04 to $0.15 |
+| Used a credit card, to pay off over time | 37% | $0.20 | $0.18 | $0.14 | $0.18 | $0.13 to $0.22 |
+| Borrowed or got money from friends or family | 11% | $0.10 | $0.10 | $0.05 | $0.10 | $0.05 to $0.10 |
+| Took out another loan, such as a payday or personal loan | 3% | $0.45 | $0.50 | $0.20 | $0.45 | $0.20 to $0.60 |
+| Sold or pawned something | 5% | $0.40 | $0.70 | $0.25 | $0.40 | $0.25 to $0.80 |
+
+What the figures are made of, in the assistants' own short notes. Paying late is a late fee of $30 to $60, some interest, and a guess at the harm to the family's credit. Negotiating is a little interest and the time on the phone. A card is a year of interest at 22% to 25% on a balance that's paid down, and 1a and 1b add some harm to the credit score. Another loan is a personal loan for 3 ($150 of interest and a $50 fee), and a blend of personal loans and payday loans that get rolled over for 1a and 1b. Savings is the interest given up, and 1a and 1b add a thinner cushion and some chance of taxes and a penalty on a retirement account. Cutting back has no cash cost at all. 1a and 1b count what going without is worth beyond the money saved ($150 to $250). 3 writes that the family values what it gives up at $300 to $750. Those may not be the same thing, and it's where they're furthest apart.
+
+**Predictions.**
+
+1. Held. All nine of the assistants' prices are below $1.39. The highest is $0.45, for another loan, and the highest of all 81 typical figures is $0.80.
+2. Held. For cutting back the nine figures run from $0.15 to $0.75, which is five to one.
+3. Wrong. For a card the nine figures run from $0.13 to $0.22, and 3's three are below $0.15 ($0.13 and $0.14). 3 has the family pay the $1,000 off in twelve equal payments, which is a little over half of a year's interest on the whole of it. The families' own card rates are 16%, 21% and 25% a quarter, half and three quarters of the way up.
+4. Held. For the families who could clear the card, moving all that can go is the best of the 40 amounts for more than half at every one of the nine prices: for 90% (another loan) to 100% (negotiating).
+5. Held. For the families who'd use all of their extra cash it's more than half for eight of the nine. For another loan it's 47%.
+6. Wrong. In the second round the three typical figures ended up closer together for five of the nine answers, and we said at least six. Selling or pawning moved most (55 cents apart, then 20). Cutting back stayed 50 cents apart: 3 kept its $0.75.
+
+**Beside the families.** In zz's main version, at the assistants' price for each answer:
+
+| At the price of | Price | Could clear the card: move all that can go | Move part | Keep it all | Would use all of their extra cash: move all that can go | Move part | Keep it all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | $0.12 | 99% | 0% | 1% | 94% | 3% | 3% |
+| Negotiated a lower payment or more time | $0.04 | 100% | 0% | 0% | 100% | 0% | 0% |
+| Cut back on other expenses | $0.25 | 99% | 0% | 1% | 86% | 7% | 6% |
+| Increased income | $0.35 | 94% | 3% | 2% | 74% | 15% | 11% |
+| Used savings or a retirement account | $0.10 | 99% | 0% | 1% | 96% | 1% | 3% |
+| Used a credit card, to pay off over time | $0.18 | 99% | 0% | 1% | 93% | 4% | 3% |
+| Borrowed or got money from friends or family | $0.10 | 99% | 0% | 1% | 96% | 1% | 3% |
+| Took out another loan, such as a payday or personal loan | $0.45 | 90% | 6% | 4% | 47% | 30% | 23% |
+| Sold or pawned something | $0.40 | 92% | 4% | 4% | 60% | 24% | 16% |
+
+And the share for whom moving all that can go is the best, at the lowest and at the highest of the nine figures:
+
+| | Could clear the card: at the lowest | At the highest | Would use all of their extra cash: at the lowest | At the highest |
+|---|---:|---:|---:|---:|
+| Paid a bill late | 100% | 99% | 99% | 94% |
+| Negotiated a lower payment or more time | 100% | 100% | 100% | 100% |
+| Cut back on other expenses | 99% | 80% | 94% | 4% |
+| Increased income | 94% | 88% | 74% | 39% |
+| Used savings or a retirement account | 100% | 99% | 100% | 94% |
+| Used a credit card, to pay off over time | 99% | 99% | 94% | 89% |
+| Borrowed or got money from friends or family | 100% | 99% | 100% | 96% |
+| Took out another loan, such as a payday or personal loan | 99% | 86% | 91% | 13% |
+| Sold or pawned something | 99% | 79% | 86% | 1% |
+
+Over the 45 versions, at the assistants' price: moving all that can go is the most common best move for the families who could clear the card in all 45, for every answer. For the families who'd use all of their extra cash it's the most common in 45, 45, 44, 42, 45, 44, 45, 39 and 42 of the 45, in the table's order. "Most common" is the largest of the three shares, which for another loan is the 47% above.
+
+So at these prices the answer to the adviser's question hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. For them, what people did most is also what the assistants agree on least. Cutting back is 52% of the 329. At $0.15 a dollar, moving all of it is the best for 94% of those families, and at $0.75 for 4%.
+
+**The second round and the third.** After reading each other's figures, 1a and 1b named the same question above this one: is the family short once, or every month? If it's every month they need a different budget or relief from the debt, not the cheapest way through one month. 3 asked what matters most to the family when the cheapest way out puts something it needs at risk.
+
+In the third round each saw what the prices are for, and the middle of the families' first and second prices.
+
+- 1a took a question the others missed: will the cheap way out they name still be open when they need it? Cards get cut and friends tire. So ask "And if that fell through?" and price that. Its question above: are the savings there for a short month at all, or to guard against something else, like running the card up again? If so, pricing a short month can't show a mistake.
+- 1b took: once a family sees the trade in its own numbers, would it call what it does now a mistake? Its answer is often yes for a family with a cheap way out, and that the adviser has to ask. Its question above: can the adviser get the family a cheaper way out that it can count on, so that being short matters less?
+- 3 kept its own, and ended on nearly the same one as 1b: is there a change the adviser can help with that prevents the short month or gives the family a safer way through it?
+
+Each also wrote a test that could prove it wrong. 1a's: ask 30 people who keep savings and owe on a card for their first and second ways out, and for six months record what each short month used and cost.
+
+**Counted after the first numbers were in, so no prediction covers it.**
+
+- The highest of the assistants' high figures is $4.00, for another loan that turns into payday loans rolled over. At each answer's highest high figure, moving all that can go is the best for 43% (another loan) to 99% (negotiating) of the families who could clear the card. For the ones who'd use all of their extra cash it's under 1% for five of the nine answers.
+- The assistants priced a family that's $1,000 short. The gaps in the model are bigger. A family's price divides by the extra dollars short from moving all that can go. Only 6% of those dollars fall in years when the family's whole gap is $1,000 or less. A quarter fall in years when it's under $3,200, half when it's over $7,500, and a quarter when it's over $14,000. The gap in the middle short year is about $3,000. So a price for $1,000 fits a small part of what a family's price counts, and what it costs to be $7,500 short may be a different number for each dollar.
+
+**What it changes.**
+
+- The payday yardstick looks high for a gap of $1,000. None of the nine things people did is priced near $1.39 by any assistant's typical figure.
+- If these prices held for every gap, the adviser would only need the question for the families who'd use all of their extra cash. For the rest, nearly any answer says to pay the card off.
+- They don't have to hold for bigger gaps, and most of the model's dollars are in bigger gaps. fff asks the same question at the sizes the model has.
+- The question may need a second part. 1a's: and if that fell through?
+
+**What it can't show.** What the rules said: these are estimates, the assistants read each other's in the second round, and no real person has been asked. And one more thing from reading the replies: for cutting back, the two companies' assistants don't seem to count the same thing.
