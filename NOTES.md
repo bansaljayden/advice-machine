@@ -2851,7 +2851,7 @@ For the first group, ours is the lowest of the six. With 20,000 or 40,000 years 
 
 The best amount for the lowest third of card rates isn't firm either. $10,000 beats $7,500 by 27 cents a year, and $7,500 is the best under three of the five other draws. Renters' $2,000, owners' $5,000 and the single amounts ($4,000, $15,000 and $20,000) are the same under all six.
 
-**The ranges.** "Over all 45 versions, $1.41 to $12.07 and $0.37 to $2.86" is right. But both top ends are with nothing kept back, where the two groups are 334 and 52 families and not 251 and 135. Over the 39 versions that keep a month's income back, it's $1.41 to $9.88 and $0.37 to $1.77. And each version changes one thing. Two changes together can land outside: if nothing can go on a card and savings earn 4%, the two middle prices are $1.08 and $0.30.
+**The ranges.** "Over all 45 versions, $1.41 to $12.07 and $0.37 to $2.86" is right. But both top ends are with nothing kept back, where the two groups are 334 and 52 families and not 251 and 135. Over the 39 versions that keep a month's income back, it's $1.41 to $9.88 and $0.37 to $1.77. The 45 are 15 settings, each with the three ways a card lends cash, so 28 of them change two things at once. Two of the settings together can land outside: if nothing can go on a card and savings earn 4%, the two middle prices are $1.08 and $0.30.
 
 **The advice's average.** ccc said the advice "is right" below about $2.40. The number shows less than that, in two ways. The advice only beats doing nothing there: at $1.39 it still loses $185 and $183 a year against the best amounts. And it's an average in dollars, so the families with the most to move count for the most:
 

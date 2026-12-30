@@ -370,12 +370,17 @@ class ReadmeTests(unittest.TestCase):
         self.assertEqual(len(kept) + 2 * len(S.LENDS), 45)
         together = S.middle_price(S.Years(savings=0.04, **S.SETTINGS["Nothing can go on a card"]))
         self.assertTrue(together[0] < lowest[0] and together[1] < lowest[1])   # two changes together land outside the versions
+        near = [S.middle_price(z) for z in others.values()] + [mids["income", lends] for lends in S.LENDS]
         self.assertIn(f"The two middle prices are ${mids['bills', 'none'][0]:.2f} and ${mids['bills', 'none'][1]:.2f} with a month of rent, loans and food, and "
                       f"${mids['none', 'none'][0]:.2f} and ${mids['none', 'none'][1]:.2f} with nothing. If a working card can also lend cash, they go as high as "
                       f"${max(v[0] for v in every):.2f} and ${max(v[1] for v in every):.2f}. Those two are with nothing kept back, where the groups are "
                       f"{int((nothing.owed < nothing.extra).sum())} and {int((~(nothing.owed < nothing.extra)).sum())} families. Over the {len(kept)} versions that keep a month's income back, "
                       f"they go as high as ${max(v[0] for v in kept):.2f} and ${max(v[1] for v in kept):.2f}. The lowest we found are ${lowest[0]:.2f} and ${lowest[1]:.2f}, "
-                      f"if no cost at all can go on a card. Each of the 45 versions changes one thing, and two changes together can land outside them.", words)
+                      f"if no cost at all can go on a card. The {(len(others) + 1) * len(S.LENDS)} versions are the main one and {len(others)} that each change one thing, "
+                      f"each with the three ways a card can lend cash, so {len(others) * (len(S.LENDS) - 1)} of them change two things at once. Over the {len(near)} that are "
+                      f"no more than one change from the main version, the two middle prices run from ${min(v[0] for v in near):.2f} to ${max(v[0] for v in near):.2f} and from "
+                      f"${min(v[1] for v in near):.2f} to ${max(v[1] for v in near):.2f}. Two of the {len(others)} changes together can land outside all "
+                      f"{(len(others) + 1) * len(S.LENDS)}.", words)
         self.assertEqual((max(v[0] for v in every), max(v[1] for v in every)), mids["none", "all of its unused room"])
         self.assertIn(f"With a month's income kept back, these families come up short in "
                       f"{y.share(now[0]):.1%} of the years if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card, and that month's income would have "
