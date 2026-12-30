@@ -2853,7 +2853,7 @@ The best amount for the lowest third of card rates isn't firm either. $10,000 be
 
 **The ranges.** "Over all 45 versions, $1.41 to $12.07 and $0.37 to $2.86" is right. But both top ends are with nothing kept back, where the two groups are 334 and 52 families and not 251 and 135. Over the 39 versions that keep a month's income back, it's $1.41 to $9.88 and $0.37 to $1.77. The 45 are 15 settings, each with the three ways a card lends cash, so 28 of them change two things at once. Two of the settings together can land outside: if nothing can go on a card and savings earn 4%, the two middle prices are $1.08 and $0.30.
 
-**The advice's average.** ccc said the advice "is right" below about $2.40. The number shows less than that, in two ways. The advice only beats doing nothing there: at $1.39 it still loses $185 and $183 a year against the best amounts. And it's an average in dollars, so the families with the most to move count for the most:
+**The advice's average.** ccc said the advice "is right" below about $2.40. The number shows less than that, in two ways. The advice only beats doing nothing there: at $1.39 it still loses $185 and $183 a year against the best amounts. And it's the interest saved over the extra dollars short, both totalled over the families, so the families where the advice brings the most dollars short count for the most. The ones who'd use all of their extra cash have 60% of those dollars and 27% and 26% of the interest saved:
 
 | The advice does as well as doing nothing when $1 short costs (1a, 1b) | Main version | Over the 45 versions | Versions where it's below $1.39 |
 |---|---:|---:|---:|

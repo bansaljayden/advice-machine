@@ -286,6 +286,14 @@ class ReadmeTests(unittest.TestCase):
                       f"leaves {A.better_off(y, '1a'):.0%} and {A.better_off(y, '1b'):.0%} of the families better off than doing nothing, and {A.better_off(y, '1a', among=tightest):.0%} "
                       f"and {A.better_off(y, '1b', among=tightest):.0%} of the ones who'd use all of their extra cash.", words)
         own = {a: A.evens_out(y, a) for a in ("1a", "1b")}
+        on = {a: A.falls_on(y, a, A.two_groups(y)[1]) for a in ("1a", "1b")}
+        self.assertIn(f"It's the interest the advice saves over the extra dollars short it brings, both totalled over the families. The ones who'd use all of their extra cash have "
+                      f"{on['1a'][0]:.0%} and {on['1b'][0]:.0%} of those extra dollars short and {on['1a'][1]:.0%} and {on['1b'][1]:.0%} of the interest saved.", words)
+        for a in ("1a", "1b"):
+            rest = A.falls_on(y, a, A.two_groups(y)[0])
+            self.assertAlmostEqual(on[a][0] + rest[0], 1)
+            self.assertAlmostEqual(on[a][1] + rest[1], 1)
+            self.assertAlmostEqual(for_tight[A.MAIN, no][("1a", "1b").index(a)], own[a] * on[a][1] / on[a][0])   # a group's own cutoff, from its two shares
         cut = {a: (lambda raw, move: raw > move + 0.5)(*A.moves(y, A.said(a))) for a in ("1a", "1b")}
         self.assertIn(f"For the ones who could clear the card, the advice evens out at ${for_clear[A.MAIN, no][0]:.2f} and ${for_clear[A.MAIN, no][1]:.2f}. For the ones who'd use all of "
                       f"their extra cash it's ${for_tight[A.MAIN, no][0]:.2f} and ${for_tight[A.MAIN, no][1]:.2f}, which is below $1.39. At ${own['1a']:.2f} and ${own['1b']:.2f} themselves, "

@@ -159,10 +159,17 @@ def two_groups(y):
 
 def evens_out(y, assistant, advance=None, among=None):
     """What a dollar short has to cost for an assistant's advice to do no better than doing nothing.
-    It's an average in dollars over the families, so the ones with the most to move count for the most."""
+    It's the interest the advice saves over the extra dollars short it brings, both totalled over the families."""
     short, interest, there = against_nothing(y, assistant, advance)
     there = there if among is None else there & among
     return y.share(interest, there) / y.share(short, there)
+
+
+def falls_on(y, assistant, among, advance=None):
+    """Of the extra dollars short an assistant's advice brings, and of the interest it saves, the share that falls on these families."""
+    short, interest, there = against_nothing(y, assistant, advance)
+    w = np.where(there, y.weight, 0)
+    return float((w * short)[among].sum() / (w * short).sum()), float((w * interest)[among].sum() / (w * interest).sum())
 
 
 def evens_out_in_each(y, settings=None, group=None):
