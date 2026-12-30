@@ -93,6 +93,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" ends the questions, and the reason stays unknown (llll). No real person has been asked. (`experiments/what_is_missing.py`)
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 - [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
+- [ ] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? And when it does, do the savings come back too? Two surveys ask the same people again.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4943,3 +4944,48 @@ An outside reader went through kkkk, jjjj and the corrected code at commit aff4b
 - *What a loss is here.* All of these are measured against the best amount if every year counts the same. Someone who wants bad years to count for more isn't wrong to pick a different one.
 
 It also said that no study measures what a big shortfall costs these families, that the 13 reasons were checked against saving new money and not against keeping old savings, and that saying you'd pay isn't paying. The README has the first already. The other two are for the test with real people.
+
+### 2026-12-30. Rules for mmmm, written before any of it was opened
+
+*The question.* Everything so far takes it that a card someone pays off stays paid. If it fills up again, the savings are gone and they still owe. So does the debt come back? And when it does, do the savings come back too?
+
+*What's known.* Fulford and Schuh ("Consumer revolving credit and debt over the life cycle and business cycle", draft of March 2016) followed people's card limits and balances at a credit bureau from 1999 to 2015. People go back to their own usual share of their limit. For the ones who carry a balance, 77% of a change is left after a quarter by their Table 1 and 83% by their text, so 53% to 66% of it is gone after a year. TransUnion (2023) looked at people who paid their cards down with a loan. In the middle they used 59% of their limit before, 14% right after and 42% a year and a half later. Neither says what happened to anybody's savings, and neither is about people who paid from savings.
+
+*The data.* Two surveys that ask the same people again. We've read their codebooks and nobody has opened the answers to these questions over time.
+
+- The Census Bureau's Survey of Income and Program Participation, files 2018 to 2025. The same people say what they have in the bank and what they owe on cards on the last day of December, up to four years in a row.
+- The New York Fed's credit survey, which we've used for one question about $2,000. The same people say what they owe on cards up to three times, four months apart. It doesn't ask about savings.
+
+*Who counts as a family* in the first one. The person the home is listed under and the spouse or partner who lives there, as long as it's the same one or two people each December. What's in the bank is their checking, savings and money market accounts. A month's income is what they made that year over 12, before taxes. What they owe on cards and what's in the bank have to be their own answers. If the survey filled in any of it in place of a missing one, the family is left out for those years (only status 0, 1 or 3 counts as an answer). Income adds up dozens of amounts, so some of those may be filled in. It only decides who could clear the card.
+
+*What it counts*, by the survey's weight for the first of the years, and again with every family counting the same:
+
+1. *Does it go away by itself?* The families who could clear the card owe at least $1,000, and what's in the bank less what they owe is at least a month's income. How many of them still owe at least half as much a year later, and two years later?
+2. *Does it come back?* The ones who owe at most half as much by the next December paid it down. A year after that, how much of what they'd paid is back, in dollars over all of them? That's what they owe more by then, over what they'd paid. It's also counted with each family kept between none of it and all of it, so that nobody's new debt counts as old debt coming back. And for how many families is at least three quarters of it back?
+3. *Do the savings come back?* The same for the money that left the bank, for the families whose bank money fell by between half and twice what they paid on the card. They used savings.
+4. *Where does that leave them?* What's in the bank less what's owed on cards, in the year after they paid from savings. The middle change, next to the middle change for the families who could clear the card and didn't pay it down.
+5. *How much of it is people getting an amount wrong?* Someone who gets one December wrong looks like a payoff that came back. Four Decembers can tell the two apart, because a slip is gone the next year and a real change fades. The share of a real change that's left after a year is the covariance two years apart less the one three years apart, over the one a year apart less the one two years apart. Debts are capped at $25,000. This is for the families who owed at least $1,000 in one of the four Decembers and had more in the bank than they owed on average.
+6. In the New York Fed's survey, the same as 2 at four months each, for people who owe at least $1,000.
+7. *Does the backup go away?* Of the people in that survey who owe at least $1,000 on cards, how many say that a lender closed an account or cut a limit in the past 12 months? And of the ones who asked for a card or a higher limit, how many got at least part of it?
+
+If 2 or 3 has fewer than 100 families, it's counted for everybody who owes at least $1,000 and has at least that much in the bank. 1 to 3 are also counted for the ones who owe at least $3,000, because a smaller amount may be this month's shopping, and without December 2020 and 2021, when many people got checks from the government. Ranges come from drawing the families again 2,000 times.
+
+*Predictions.*
+
+1. Between half and two thirds of the families who could clear the card still owe at least half as much a year later.
+2. Of the dollars they paid, between a third and three quarters are back a year later.
+3. At least half of the savings they used is back a year later.
+4. In the middle, the ones who paid from savings do at least as well in the year after as the ones who kept both.
+5. Between 0.2 and 0.6 of a real change is left after a year. (Fulford and Schuh's two figures give 0.34 and 0.47.)
+6. At least a third of what people paid is back four months later.
+7. Fewer than 10% had an account closed or a limit cut, and at least 60% of the ones who asked got at least part.
+
+*How we'll read it.*
+
+- If less than a quarter is back after a year by 2, and 5 says at least three quarters is left, the card mostly stays paid and our numbers for paying stand.
+- If not, the cash model gets a card that fills up again, at the rate measured here and at the rates measured by the others, before the adviser says anything more about what paying saves.
+- If the debt comes back and less than half of the savings do, then telling someone to use their savings can leave them with less in the bank and the same debt. The adviser then asks what happened last time before it gives the advice, and gives it with something that keeps the card down.
+- If both come back, the advice wears off and they're back where they began, with the interest that they saved in between.
+- If fewer than half still owe half as much a year later, paying saves less than we say, because many would have stopped owing anyway.
+
+*What it can't show.* Nobody told these families to pay. The ones who did chose to, and they may be better than others at keeping it paid. Some of what people call card debt gets paid in full the next month. And couples who split up aren't in it.
