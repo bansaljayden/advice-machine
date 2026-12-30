@@ -196,6 +196,11 @@ class BesideTheFamilies(unittest.TestCase):
         same, dearer = (P.best_at(self.y, self.saved, self.parts, at) for at in (P.flat(0.25), up))
         self.assertTrue(all(dearer[i][0] <= same[i][0] + 1e-12 for i in (0, 1)))
 
+    def test_more_than_half_counts_the_versions(self):
+        v = self.y, self.saved, self.parts
+        self.assertEqual(P.more_than_half({1: v, 2: v}, P.flat(0.0)), [2, 2])
+        self.assertEqual(P.more_than_half({1: v, 2: v}, P.flat(50.0)), [0, 0])
+
     def test_the_most_common_best_move(self):
         v = self.y, self.saved, self.parts
         self.assertEqual(P.the_same_by_size({(P.MAIN, "none"): v, ("other", "none"): v}, P.flat(0.04)), ([0, 0], [2, 2]))

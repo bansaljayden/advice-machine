@@ -220,6 +220,11 @@ def rising(price, times):
     return [price * (1 + (times - 1) * (short - SIZES[0]) / (SIZES[-1] - SIZES[0])) for short in SIZES]
 
 
+def more_than_half(vs, at):
+    """For each kind of family: in how many of the versions moving all that can go is the best for more than half."""
+    return [sum(best_at(*v, at)[i][0] > 0.5 for v in vs.values()) for i in (0, 1)]
+
+
 def other_draws(seeds=(1, 2, 3, 4, 5)):
     """Other draws of the made-up years, at the assistants' nine prices. For each draw: the lowest of the nine shares of the families
     who could clear the card that do best to move all that can go, and for how many of the nine it's more than half of the other kind."""
@@ -303,6 +308,8 @@ def main():
         most, same = the_same_by_size(vs, flat(p[k][1]))
         rows.append((words, [BEST[most[0]], BEST[most[1]], str(same[0]), str(same[1])]))
     table("Over the 45 versions, at the assistants' price", [f"{kind}: the most common best move" for kind in KINDS] + [f"{kind}: versions where it's the same" for kind in KINDS], rows)
+    halves = [more_than_half(vs, flat(p[k][1])) for k in ANSWERS]
+    print("\nVersions of the 45 where moving all that can go is the best for more than half, in the table's order. " + " ".join(f"{kind}: {', '.join(str(h[i]) for h in halves)}." for i, kind in enumerate(KINDS)))
     print("\nPredictions (eee):")
     for n, (held, why) in enumerate(predictions(y, saved, parts), 1):
         print(f"{n}. {'held' if held else 'did not hold'}: {why}")
@@ -324,6 +331,8 @@ def main():
         most, same = the_same_by_size(vs, sized[k])
         rows.append((words, [BEST[most[0]], BEST[most[1]], str(same[0]), str(same[1])]))
     table("Over the 45 versions, with the prices by size", [f"{kind}: the most common best move" for kind in KINDS] + [f"{kind}: versions where it's the same" for kind in KINDS], rows)
+    halves = [more_than_half(vs, sized[k]) for k in ANSWERS]
+    print("\nVersions of the 45 where moving all that can go is the best for more than half, in the table's order. " + " ".join(f"{kind}: {', '.join(str(h[i]) for h in halves)}." for i, kind in enumerate(KINDS)))
     print("\nPredictions (fff):")
     for n, (held, why) in enumerate(predictions_by_size(y, saved, parts), 1):
         print(f"{n}. {'held' if held else 'did not hold'}: {why}")

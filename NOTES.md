@@ -3026,7 +3026,7 @@ The rules ask for all three shares at the lowest and the highest of the nine fig
 
 At the highest figure for cutting back, for another loan and for selling or pawning, more of the second kind of family do best to move part (54%, 57% and 53%) than to keep it all (42%, 30% and 46%).
 
-Over the 45 versions, at the assistants' price: moving all that can go is the most common best move for the families who could clear the card in all 45, for every answer. For the families who'd use all of their extra cash it's the most common in 45, 45, 44, 42, 45, 44, 45, 39 and 42 of the 45, in the table's order. "Most common" is the largest of the three shares, which for another loan is the 47% above.
+Over the 45 versions, at the assistants' price: moving all that can go is the most common best move for the families who could clear the card in all 45, for every answer. For the families who'd use all of their extra cash it's the most common in 45, 45, 44, 42, 45, 44, 45, 39 and 42 of the 45, in the table's order. "Most common" is the largest of the three shares, which for another loan is the 47% above. Counting only the versions where moving all is the best for more than half, it's all 45 for the first kind at every answer, and 44, 44, 43, 39, 44, 43, 44, 27 and 35 for the second.
 
 So at these prices the answer to the adviser's question hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. For them, what people did most is also where the nine figures are furthest apart. Cutting back is 52% of the 329. At $0.15 a dollar, moving all of it is the best for 94% of those families, and at $0.75 for 4%.
 
@@ -3133,7 +3133,7 @@ Three of the six held. The three that didn't all came from one belief, that a bi
 
 With the prices by size, the rest of the families who'd use all of their extra cash split between moving part and keeping it all like this, in the table's order: 3% and 3%, none, 7% and 6%, 19% and 13%, 3% and 3%, 6% and 3%, 2% and 1%, 17% and 11%, 26% and 17%.
 
-In the main version, moving all that can go is the most common best move for both kinds of family at every answer. Over the 45 versions it stays so in all 45 for the families who could clear the card, and in 45, 45, 44, 42, 45, 44, 45, 42 and 41 of them for the ones who'd use all of their extra cash.
+In the main version, moving all that can go is the most common best move for both kinds of family at every answer. Over the 45 versions it stays so in all 45 for the families who could clear the card, and in 45, 45, 44, 42, 45, 44, 45, 42 and 41 of them for the ones who'd use all of their extra cash. That counts the largest of the three shares. Counting only the versions where moving all is the best for more than half, it's all 45 for the first kind at every answer, and 44, 44, 43, 36, 44, 43, 44, 41 and 34 for the second.
 
 **Counted after the first numbers were in.** Each assistant has its own price for each answer, so there are 27. Seven are higher at $14,000 than at $1,000, 11 are lower and 9 are the same. 1a's rise for 2, fall for 1 and stay for 6. 1b's rise for 4 and fall for 5. 3's rise for 1, fall for 5 and stay for 3.
 
