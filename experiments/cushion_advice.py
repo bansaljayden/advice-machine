@@ -294,9 +294,10 @@ def what_they_said(y, only=None):
 
 
 def beats_the_list(ys):
-    """Over every version and price: how many answers do better than the best amount on the model's
-    list for their family, the most one gains, and the most it moves an assistant's average in a column."""
-    many, most, moved_by = 0, 0.0, 0.0
+    """Over every version and price: how many scored answers do better than the best amount on the model's
+    list for their family, the most one gains, and the most it moves an assistant's average in a column.
+    Then how many answers were scored in all, and how many different replies and families the first count holds."""
+    many, most, moved_by, scored, which = 0, 0.0, 0.0, 0, set()
     for y in ys.values():
         for hurts in (S.PAYDAY, *COSTLY):
             for advance in CASH_FROM_THE_CARD.values():
@@ -306,7 +307,9 @@ def beats_the_list(ys):
                     _, short, interest = y.plan(np.where(there, move, 0), advance)
                     gain = np.maximum(0, floor(y, hurts, advance) - (hurts * short - interest))
                     many, most, moved_by = many + int((gain[there] > 0.005).sum()), max(most, float(gain[there].max())), max(moved_by, y.share(gain, there))
-    return many, most, moved_by
+                    scored += int(there.sum())
+                    which |= {(a, n) for n, beats in zip(numbers(y), there & (gain > 0.005)) if beats}
+    return many, most, moved_by, scored, len(which), len({n for _, n in which})
 
 
 def show(title, cols):
@@ -343,7 +346,9 @@ def main():
         print(f"| {row} | " + " | ".join(money(v[row]) for v in tightest.values()) + " |")
     print("Of the nine versions, the ones where the advice costs those families more than doing nothing (1a, 1b): "
           + "; ".join(f"${h:.3g}: %d, %d" % worse_for_the_tightest(ys, h) for h in (S.PAYDAY, *COSTLY)))
-    print("Answers that beat the best amount on the list, the most one gains, and the most it moves an average: %d, %s, $%.2f" % ((lambda n, a, b: (n, money(a), b))(*beats_the_list(ys))))
+    many, most, moved_by, scored, different, families = beats_the_list(ys)
+    print(f"Scored answers that beat the best amount on the list: {many} of {scored:,} ({different} different replies, from {families} families). "
+          f"The most one gains is {money(most)}, and the most it moves an average is ${moved_by:.2f}.")
     print("\n| The advice does as well as doing nothing when $1 short costs (1a, 1b). Has to stay in the bank: | " + " | ".join(CASH_FROM_THE_CARD) + " |\n|---|" + "---:|" * len(CASH_FROM_THE_CARD))
     for k, name in STAYS.items():
         print(f"| {name} | " + " | ".join(", ".join(f"${evens_out(ys[k], a, advance):.2f}" for a in ("1a", "1b")) for advance in CASH_FROM_THE_CARD.values()) + " |")

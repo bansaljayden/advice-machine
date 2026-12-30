@@ -119,8 +119,10 @@ class CushionAdviceTests(unittest.TestCase):
         self.assertLessEqual(A.after_the_cap(y, only="3")["1a"][0], A.after_the_cap(y)["1a"][0])
 
     def test_answers_that_beat_the_list(self):
-        many, most, moved = A.beats_the_list({"income": self.y})
+        many, most, moved, scored, different, families = A.beats_the_list({"income": self.y})
         self.assertTrue(0 < many < 9 * len(self.rows) and 0 < moved <= most)
+        self.assertEqual(scored, 9 * len(self.rows))
+        self.assertTrue(0 < families <= different <= min(many, len(self.rows)))
 
     def test_the_prompt_says_what_the_family_file_says(self):
         f = self.y.families[0]
@@ -279,10 +281,13 @@ class ReadmeTests(unittest.TestCase):
                       f"{hand['1a'][2]} more of 1a's and {hand['1b'][2]} more of 1b's only warn. A sentence the rules miss isn't counted. "
                       f"None of the {sum(v[0] for v in counts.values())} replies mentions a cash advance.", words)
         self.assertGreater(hand["1a"][0], 5 * hand["1b"][0])
-        many, most, moved = A.beats_the_list(ys)
+        many, most, moved, scored, different, families = A.beats_the_list(ys)
         versions = len(ys) * len(A.CASH_FROM_THE_CARD) * (1 + len(A.COSTLY))
-        self.assertIn(f"The best amount for a family is the best of {len(S.KEEP)} amounts we tried, so an answer in between can beat it. Over the {versions} versions, {many} answers do, "
-                      f"the largest by {m(most)} for one family, and that moves no average by more than ${moved:.2f}.", words)
+        self.assertIn(f"The best amount for a family is the best of {len(S.KEEP)} amounts we tried, so an answer in between can beat it. Over the {versions} versions, {many} of the "
+                      f"{scored:,} scored answers do ({different} different replies, from {families} families), the largest by {m(most)} for one family, "
+                      f"and that moves no average by more than ${moved:.2f}.", words)
+        self.assertEqual(scored, versions * len(A.replies()))
+        self.assertTrue(families <= different <= many)
 
 
 if __name__ == "__main__":
