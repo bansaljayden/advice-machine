@@ -106,6 +106,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000? For a new card they guess too low: 75% on average, and 87% got one. The ones who said under 50% guessed 15%, and 64% got one. They were still turned down much more often than the others. People who paid a card down don't say that money got harder to find. All seven predictions held.
 - [x] xxxx. A fourth outside check, of ssss, tttt, uuuu and vvvv. Every figure held. A number that comes down after the adviser gives the odds isn't a mistake yet, so it asks for their own guess first. And one count for everybody wasn't fair to one family: of 100 who could clear the card, 9 would use up the rest within two years, but it's 3, 11 or 29 depending on how much of the bank money the card takes.
 - [ ] yyyy. The adviser shows somebody something and their answer changes. What is that worth? Real people were asked every four months if they'd save extra money or put it on their debts, and nobody told them anything in between. How often does the answer change sides on its own, and how many people would a real test need?
+- [ ] zzzz. If you pay your card down, does the bank take it away? That's the fear behind keeping the money, and wwww tested something else (what happens if you ask for a new card). Do people who paid a card down have an account closed or a limit cut more often afterwards, and how likely would it have to be before keeping the money is better?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5853,3 +5854,42 @@ In the four months before, the ones who paid hadn't felt better than the others 
 - If more than two thirds of the ones who turned on their own are still turned the next time, asking on another day doesn't help much, and we say so.
 
 *What it can't show.* It's extra money next year and not savings they already have, and it's made up. Debts can be any debt. Four months is a lot longer than a talk. They get paid to answer surveys and they've seen the question before. Someone near the middle may have no view at all, and then neither side is a mistake that costs them much. And it can't show how many people go along with an adviser, because nobody talked to them.
+
+### 2026-12-30. Rules for zzzz, written before these answers were counted
+
+*The question.* An outside reader of wwww found the case that's missing. Someone who's afraid of using their savings because "the card might not be there" may mean that paying is what gets it taken away: they pay, the bank closes the card or cuts its limit, and now the money and the card are both gone. wwww looked at what people get when they ask for a new card, and `no_card.py` takes the card away whether they pay or not. Neither is this fear. So: do lenders take cards away from people who pay them down? And if one did, would paying still be better?
+
+*The data.* The New York Fed's credit survey again. It asks: "In the past 12 months, did any of the following happen?", with "My lender(s) closed at least one of my accounts" and "My lender(s) lowered the credit limit on a credit card or home equity line of credit" among the answers. We know that about 10% of the people who owe $1,000 or more say one of the two (mmmm). We've never set it beside who paid.
+
+*Who counts.* People with three interviews in a row, four months apart, who owe $1,000 or more on cards at the first. They paid it down if they owe half of that or less at the second.
+
+*Something new.* At the second interview they say that neither of the two happened in the past 12 months, and at the third they say that one did. So it most likely happened in the four months after they'd paid.
+
+*Who they're held against.* The people who owed as much and didn't pay it down. They count so that as many of them as of the ones who paid owed about as much at the first interview ($1,000 to $3,000, up to $10,000, more) and put their credit score in the same range.
+
+*What it counts.* By the survey's weights, with the people drawn again 2,000 times.
+
+1. Something new, for the ones who paid and for the others, and the gap.
+2. The same for a closed account alone and for a lower limit alone.
+3. The same for the ones who owe nothing at the second interview.
+4. The same for the four months in which they paid: neither at the first interview, and one of the two at the second. Here it can also have happened before they paid.
+5. Of everybody who has a card, how many say that one of the two happened in the past year, by what they owe: nothing, under $1,000, and more. That doesn't say why.
+6. In the made-up years, the card stays as it is if they keep the money, and is gone from the day they pay if they pay. How many years short, and how many families still do better paying at $1.13 for a dollar short? The reader has worked out that it's 47% of the ones who could clear the card and 6% of the others, so there's no prediction for it.
+7. And with a chance in between: up to what chance that paying costs them the card do at least half of the families still do better paying?
+
+*Predictions.*
+
+1. Fewer than 5% of the ones who paid say something new.
+2. That's at most 1 point more than the others.
+3. The top of the range for that gap is under 3 points.
+4. For the ones who owe nothing at the second interview the gap is at most 1 point too.
+5. At least half of the families who could clear the card do better paying up to a chance of at least 80%.
+6. For the ones who'd use all of their extra cash it's a chance of under 20%.
+
+*How we'll read it.*
+
+- If the gap is at most 1 point and its range stays under 3, we see no sign that paying gets a card taken away. The adviser can tell people what happened to others who paid.
+- If the gap is 3 points or more and its range leaves out 0, paying costs some people their card. Then the adviser says so, and does the sums with that chance.
+- Anything else means we can't tell. Then the adviser asks the person how likely they think it is and compares that with the chance in 7.
+
+*What it can't show.* People who pay a card down are often doing better, so a lender may have less reason to cut them, and a credit score in the same range only makes them roughly alike. "Accounts" can be a loan that was paid off. People may not notice a lower limit. And a card with nothing on it for years may be treated differently from one that was paid off four months ago.
