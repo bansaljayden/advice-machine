@@ -65,7 +65,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
 - [x] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question went out with no example and with 0.60 as the example, at $1,000 and $14,000. For 1a, whose figure it is, mostly not: with no example it still gave $0.25 in 5 of 6 replies, and all nine prices at $1,000 came out within 5 cents of eee's. 1b's figure does change with the example sentence: without the 0.25 it gives $0.00 in 7 of 12 replies, because nothing is paid. 3 gives $0.20 to $0.75 and calls its figures illustrative, and its replies can't tell whether the example moves it. Four of six predictions held, and the rule written beforehand gave no verdict. Done (see the log).
 - [x] iii. Two outside checks of eee and fff. Neither found a bug, and both got our numbers their own way. The sentences that said more than the numbers show are fixed: the nine prices are nine cases put to every family, not what a family would do; five of the nine prices are the same for a bigger gap, and another loan gets cheaper; and the 90% for the families who could clear the card is 89% to 91% over other draws of the years. Three things the rules promised are added. The assistants' price is 1a's or 1b's in every one of eee's and fff's 36 prices (33 of hhh's 36), and at 3's own price for cutting back, moving it all is the best for 13% of the families who'd use all of their extra cash, where the assistants' price gives 86%. A price that rises with the gap would change their answer too: 71% at twice as much by $14,000 and 37% at three times with the line held flat after that, and 57% and 23% if it kept rising. Done (see the log).
-- [ ] jjj. Does a bigger gap cost more for each dollar when an assistant sees both gaps? In fff and hhh each question was for one gap, and cutting back came out at $0.25 for $1,000 and for $14,000. So the assistants price cutting back alone: one gap in a question, both gaps in one question, and in words with no figures. Rules and predictions are in the log. Not asked yet: 3's usage limit ran out, and all three get asked together when it's back.
+- [x] jjj. Does a bigger gap cost more for each dollar when an assistant sees both gaps? Asked in words, all 8 replies that count say yes. Asked for a figure about one gap at a time, the assistants' price is $0.25 for $1,000 and $0.35 for $14,000. With both gaps in one question 1a goes from $0.20 to $0.65 and 1b from $1.10 to $1.60. 1b counts the dollar itself there, and without it that's $0.10 to $0.60. 3 gave no figure in 7 of 9, because the cost depends on what the family goes without and what that's worth to them. Three of the six predictions held, one was wrong and two get no verdict. Done (see the log).
 - [x] kkk. A third outside check: hhh, the fixes after iii, the new functions and the README's new sentences. It found no bug, and every number came out the same its own way. The wording it found is fixed. The rising price for cutting back was held flat past $14,000, where a quarter of the extra dollars short are: if it keeps rising, the 71% is 57% and the 37% is 23%. With the families drawn again the 90% is 85% to 94% and the 47% is 36% to 58%. For 3 the replies can't tell whether the example moves its figure, and by the rule written beforehand hhh gave no verdict. Done (see the log).
 - [x] lll. An outside check of jjj before anything was asked. The asking script would have asked two assistants while the third was down, and could have counted a failed call as a try. Both are fixed before the run. Four things the rules left open are written down with their date, and no word of the rules or the questions is changed. A test now holds every character of the four questions. Done (see the log).
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
@@ -3588,3 +3588,51 @@ What the question is worth is the first less the second.
 If 2, 3 and 4 hold, one question at the family's own number is worth asking the second kind. If 10 holds, it comes after the advice.
 
 **What this can't say.** Whether people would do what they answer. The studies are of people who lost their work, and our families also come up short for repairs, medical bills and lost cards. And nobody real has been asked.
+
+### 2026-12-30. jjj: side by side, a bigger gap costs more for each dollar, and 3 mostly gives no figure
+
+The rules and the four additions were pushed before anything was asked. All three assistants answered the READY line at 2:10 AM, and all of the questions went out in the next minute and a half, so no reply came later than the rest. No call failed and none was set aside as the tool's own message. 1a and 1b gave 12 replies each, and all 24 count. 3 gave 21 for its 12: 4 count, one of them on the second try, and 8 are left out. None of the 17 that don't count is a message from the tool. 14 say "unknown" or "undetermined" where a figure should be, 2 say "CANNOT DETERMINE" in words, and 1 copies the line "HIGHER, LOWER or SAME". `evidence/ai_prices_two_gaps.csv` has all 45.
+
+**A change to the scorer.** 3 has no reply that counts to the question with both gaps. `two_gaps.py` stopped there with an error, as the third addition said it would, and no score was kept. We pushed the replies as they were and the smallest change that prints "no verdict", and then kept the first score. On six made-up sets of replies where everyone has a price, the changed script prints what the old one does. The sorting by hand below was added after that. It changes nothing the first score printed, apart from filling in the empty sort of the questions.
+
+**The typical figures, in dollars for each dollar short.**
+
+| The question | Gap | 1a | 1b | 3 | The assistants' price |
+|---|---:|---:|---:|---:|---:|
+| One gap | $1,000 | $0.25, $0.25, $0.25 | $0.50, $0.25, $0.05 | $1.00 | $0.25 |
+| One gap | $14,000 | $0.35, $0.35, $0.40 | $0.15, $0.15, $0.15 | $1.00 | $0.35 |
+| Both gaps | $1,000 | $0.20, $0.20, $0.15 | $1.00, $1.15, $1.10 | none | none |
+| Both gaps | $14,000 | $0.90, $0.65, $0.60 | $1.50, $1.60, $1.60 | none | none |
+
+**The six predictions: three held, one was wrong and two get no verdict.**
+
+1. Held. 8 of the 9 replies in words count, and all 8 say HIGHER.
+2. Held, with nothing to spare. The two prices are 10 cents apart, and we'd said within 10.
+3. No verdict. 3 has no price from the question with both gaps.
+4. Wrong. We'd said at least 7 of the 9 replies would give a higher figure for $14,000. All 6 that count do, and 3's three are left out.
+5. Held. It's $0.25, the same as in hhh.
+6. No verdict, for the same reason as 3.
+
+So the rule for what 2 and 3 would mean together can't be used. For the two assistants that gave figures, 1a's price for $14,000 is 3.25 times its price for $1,000 when it sees both, and 1b's is 1.45 times.
+
+**What each figure counts, sorted by hand after the replies were in.** There are 26 notes, one under each figure that counts.
+
+| | On top of the money kept | The things gone without, with no mention of the money kept | Neither |
+|---|---:|---:|---:|
+| 1a | 9 | 0 | 3 |
+| 1b | 1 | 11 | 0 |
+| 3 | 0 | 2 | 0 |
+
+1a's three in the last column are its $14,000 lines in the question with both gaps, and each sits under a $1,000 line that does say it. Without the middle column 1a's prices don't change. 1b keeps $0.25 for $1,000 asked about alone and has none for the other three, and 3 has none at all.
+
+In the question with both gaps 1b counts the dollar itself. Its notes say "$1 of forgone spending, plus $0.10 hardship from concentrated cuts" and "$1 forgone spending, $0.45 deprivation, $0.15 penalties, deferral damage, strain". Asked about one gap at a time it doesn't, and says $0.25 and $0.15. So one assistant counts two different things, and which one depends on what else is in the question. With that dollar taken off, 1b's prices are $0.10 and $0.60, and 1a's are $0.20 and $0.65. 3's two figures are both $1.00, and its notes make them the dollar itself with nothing on top.
+
+**Other things in the replies.** These were counted after they were in too.
+
+- 3 gives no figure for most of them because it says it can't know. "Typical cost depends on fees, added interest, and how the family values forgone spending." In eee, fff and hhh it gave figures for cutting back in all but two tries, when cutting back was one of nine answers in a table.
+- The question each would ask the family: 1a and 1b, all six times, ask what the family would cut or did cut, and 1b adds what each of those would cost them. 3 asks for a dollar value both times, and one of its two is "What would avoiding each shortfall be worth to you in dollars, counting everything it would cost your family over the next twelve months?" That's close to the question in nnn, which was pushed before any of them answered.
+- Beside the families, at 1a's two prices side by side ($0.20 to $0.65 on a straight line), moving all that can go is the best for 90% of the families who could clear the card and 58% of the ones who'd use all of their extra cash. At 1b's two less the dollar ($0.10 to $0.60) it's 94% and 77%. At 1b's as written ($1.10 to $1.60) it's 63% and none.
+
+**What it changes.** The flat price in eee, fff and hhh came from asking about one gap at a time. Side by side, the two assistants that give a figure price a dollar of the bigger gap at three to six times a dollar of the smaller one, once the dollar itself is taken off. And the questions never said whether to count the money kept, so the figures mix two things. We wouldn't hand a family the assistants' $0.25. 3 says why: what cutting back costs depends on what that family would go without and what that's worth to them. The README says so now.
+
+**What it can't show.** What cutting back costs a real family. The two assistants that gave figures are from one company. The question with both gaps names the smaller one first, and an assistant may only be making its two lines differ.
