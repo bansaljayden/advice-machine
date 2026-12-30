@@ -229,7 +229,7 @@ class ThePredictions(unittest.TestCase):
                       f"where the one price for every gap gave {loan[0]:.0%}.", words)
         self.assertEqual(min(second, key=second.get), "i")
         held = [h for h, _ in P.predictions(y, self.saved, self.parts)] + [h for h, _ in P.predictions_by_size(y, self.saved, self.parts)]
-        self.assertIn(f"We wrote six predictions before each of the two rounds of asking, and {sum(held)} of the {len(held)} held.", words)
+        self.assertEqual((sum(held), len(held)), (7, 12))
         third = {r["assistant"]: r["reply"] for r in P.replies() if r["round"] == "3"}
         self.assertIn("cheaper, dependable fallback", third["1b"])
         self.assertIn("safer way through", third["3"])

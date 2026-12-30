@@ -100,6 +100,31 @@ class BesideTheFamilies(unittest.TestCase):
             for three in shares:
                 self.assertAlmostEqual(sum(three), 1.0, places=9)
 
+    def test_readme(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read()
+        at = lambda figure, example: E.how_many(figure, [E.figures(example, short) for short in E.SIZES]).get(("1b", CUT), 0)
+        first = E.how_many(E.FIRST, [E.earlier(short) for short in P.SIZES])
+        self.assertIn(f'with "{E.WAS[:-1]}", and 1a gave exactly $0.25 for cutting back in all {first["1a", CUT]} of its replies.', words)
+        self.assertIn(f"With no example 1a still gave $0.25 in {E.how_many(E.FIRST, [E.figures('none', short) for short in E.SIZES])['1a', CUT]} of 6 replies, and the assistants' price for "
+                      f"cutting back stayed ${E.prices('none', 1000)[CUT][1]:.2f} at both sizes.", words)
+        self.assertEqual(sum(at(E.FIRST, example) for example in E.EXAMPLES), 0)
+        self.assertIn(f"1b gave $0.25 in {first['1b', CUT]} of its 12 replies when the example was 0.25 and in none of 12 without it, and in "
+                      f"{sum(at(0.0, example) for example in E.EXAMPLES)} of those it gave $0.00", words)
+        three = [E.counted(example, short)["3", run][CUT] for example in E.EXAMPLES for short in E.SIZES for run in (1, 2, 3)]
+        self.assertGreater(sum("llustrative" in made for _, _, _, made in three), 9)
+        self.assertIn(f"3 calls its figures for cutting back illustrative and gave ${min(x[1] for x in three):.2f} to ${max(x[1] for x in three):.2f}.", words)
+        tables = [P.prices(short) for short in P.SIZES]
+        ours = sum(min(abs(own - price) for own in each[:2]) < 1e-9 for table in tables for each, price, *_ in table.values())
+        self.assertEqual((P.ASSISTANTS[:2], E.whose(tables)["3"]), (("1a", "1b"), 0))
+        self.assertIn(f"The assistants' price is 1a's own or 1b's in all {ours} of the prices above and never 3's", words)
+        self.assertEqual(ours, len(P.SIZES) * len(P.ANSWERS))
+        held = [h for score in (P.predictions(self.y, self.saved, self.parts), P.predictions_by_size(self.y, self.saved, self.parts), E.predictions()) for h, _ in score]
+        self.assertIn(f"We wrote six predictions before each of the three times we asked, and {sum(held)} of the {len(held)} held.", words)
+        cut = [E.prices("0.60", short)[CUT] for short in E.SIZES]
+        self.assertIn(f"(each was ${cut[0][1]:.2f} at $1,000 and ${cut[1][1]:.2f} at $14,000)", words)
+        self.assertEqual([each[0] for each, _ in cut], [price for _, price in cut])
+
     def test_the_same_price_gives_the_same_shares_as_before(self):
         first = P.best_at(self.y, self.saved, self.parts, P.flat(P.prices()[CUT][1]))
         self.assertEqual(self.at[1000, CUT], first)
