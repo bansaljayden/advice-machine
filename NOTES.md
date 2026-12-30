@@ -98,6 +98,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] oooo. Does how it went last time say anything about next time? The question about last time rests on it.
 - [ ] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own?
 - [x] qqqq. Two outside checks of mmmm, nnnn and oooo. The counts and the sums came out the same. What we read from them was too strong in places. Student loans give the same 1 in 5, "not built back" is the worst case and not a finding, "53%" should have been about half, and knowing who will run the card up is worth $50 and not $67. Done (see the log).
+- [ ] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5268,3 +5269,26 @@ Two outside readers went through mmmm, nnnn and oooo. The first ran our code and
 - For 0.16% of the answers that we count as people's own, the Census had filled in the yes or no. Without them one figure moves, from 64% to 63% (what's left after a year with three Decembers).
 
 **Checked.** The student loans, the similar families and the split of the gap are in `evidence/comeback.py`, and the rest is in `after_the_results()`. The first outside reader checked the model's part and the second one both. These corrections haven't had a check of their own yet.
+
+### 2026-12-30. Rules for rrrr, written before anybody read the answers again
+
+*The question.* In iiii, 34 of the 73 real people with money to spare gave a reason that their own number already covers: they could pay, and still have the least they say they need. Each person counted under one main reason only. So what else did they write? If the same answer has a second reason that the number doesn't cover, their two answers may fit after all, and the adviser could pick that up without another question. If it doesn't, the adviser has to ask.
+
+*The reading.* 1a and 1b each read all 106 answers in mixed order, nine at a time, and mark every reason an answer gives from a list of 16 (`SAYS` in `experiments/two_answers.py`, with the exact words they get). They don't see any amounts, the first reading's labels, or who the 34 are. One of us read these answers for vv two days ago and hasn't looked at them since.
+
+*What counts.* A reason counts when both readers mark it. Beside that we give how many it is when either one does. Four of the 16 are what the least amount is for: an emergency, feeling safe, income that could stop, and what a card can't pay for. The survey asked for the least they need "to avoid feeling uncomfortable", so feeling safe is one of them. Anything else is something more.
+
+*Predictions.*
+
+1. At most 17 of the 34 say something more.
+2. The most common of those is that the money would be hard or slow to get back.
+3. At most 2 of the 34 say they'd run the card up again or spend more.
+4. At least 10 of the 34 say that having it makes them feel safe or calm.
+
+*How we'll read it.*
+
+- If 1 holds, what's missing mostly doesn't show in the first answer. So the adviser has to ask what would worry them once it's paid.
+- If it doesn't, the adviser takes up what the number doesn't cover right away, and puts the two answers side by side only for the rest.
+- Anything that isn't among our six changes in jjjj, and that at least three of the 34 say, gets a change or a question of its own.
+
+*What it can't show.* A reason that somebody didn't write down isn't a reason that they don't have. They wrote a line or two in a survey, and nobody asked them if there was anything else.

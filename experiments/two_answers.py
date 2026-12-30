@@ -18,6 +18,30 @@ KINDS = {COVERED: ("emergency", "income", "cash_only"),
          "it's a rule": ("rule",),
          "no reason, or another one": ("no_reason", "other")}
 
+# everything an answer can say, for a second reading of all 106 (rrrr). The first four are what their least amount is for
+SAYS = {"emergency": "they might need it for an emergency or something unexpected",
+        "safe": "having it makes them feel safe or calm",
+        "income": "their income is low or unsteady, or it could stop",
+        "cash_only": "a card can't pay for everything, or they can't count on having it",
+        "back": "once it's used it would be hard or slow to get back",
+        "more": "they want to have more saved, not less",
+        "this_money": "they don't want to touch their savings, as a rule or because of what it took to save them",
+        "again": "they'd run the card up again, or spend more",
+        "cost": "the debt or the interest is small, or doesn't bother them",
+        "credit": "owing helps their credit, or the card earns rewards",
+        "bills": "it's for bills or everyday costs",
+        "set_aside": "it's for one particular thing or person",
+        "soon": "they'll pay the card off soon, or from other money",
+        "no_interest": "they aren't paying interest on it",
+        "habit": "it's how they've always done it, or they haven't thought about it",
+        "other": "something else"}
+ITS_NUMBER = ("emergency", "safe", "income", "cash_only")
+ALL_REASONS = ("People who keep money in the bank while they owe on a credit card were asked why they do it. Read each answer, and mark EVERY reason it gives, "
+               "not only the main one. Mark a reason only if the answer says it or clearly means it, and not because it would be a likely one.\n\nThe reasons:\n"
+               + "\n".join(f"  {k}: {v}" for k, v in SAYS.items())
+               + "\n\nReply with one JSON list only, one object per answer, in this order: [{\"n\": 1, \"says\": [\"emergency\", \"bills\"]}, ...]. "
+                 "An answer that gives no reason gets an empty list.\n\n")
+
 
 def kind(person):
     return next(k for k, reasons in KINDS.items() if person["reason"] in reasons)
