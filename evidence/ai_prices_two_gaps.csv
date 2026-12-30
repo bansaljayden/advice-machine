@@ -1,0 +1,81 @@
+question,assistant,run,asked,reply
+1000,1a,1,1,0.05 | 0.25 | 0.80 | Hardship of forgone essentials and enjoyment beyond dollars saved; no fees or interest
+1000,1a,2,1,"0.05 | 0.25 | 0.80 | Hardship from forgone food, activities and delayed needs beyond dollars saved; almost no fees"
+1000,1a,3,1,"0.05 | 0.25 | 0.80 | Hardship from abruptly forgone food, outings, and delayed upkeep, beyond dollars saved; no fees"
+1000,1b,1,1,"0.00 | 0.50 | 2.50 | Value of forgone spending and hardship (~0.45), minor strain (~0.05); no fees"
+1000,1b,2,1,"0.00 | 0.25 | 1.50 | Cutting spending: going without essentials and comforts valued above dollars saved, minimal fees"
+1000,1b,3,1,"0.00 | 0.05 | 0.60 | forgone spending, discomfort valued near $0.05; no fees, interest, or credit damage"
+1000,3,1,1,unknown | unknown | unknown | Added charges and the dollar value of what they forgo are unspecified.
+1000,3,1,2,"undetermined | undetermined | undetermined | Spending falls 1.00 per dollar short. Fees, interest, and personal costs are unknown."
+1000,3,2,1,"0.50 | 1.00 | 1.50 | Illustrative values. Typical values forgone purchases at price, assuming no added charges or harm."
+1000,3,3,1,"Undetermined | Undetermined | Undetermined | Typical cost depends on fees, added interest, and how the family values forgone spending."
+1000,3,3,2,"unknown | unknown | unknown | Value of forgone spending plus any added charges, taxes, credit harm, or friendship strain."
+14000,1a,1,1,"0.10 | 0.35 | 1.10 | Hardship from forgone essentials and delayed care or repairs, beyond money saved; few fees"
+14000,1a,2,1,"0.08 | 0.35 | 1.10 | Hardship from forgone essentials beyond money saved, plus some late fees and card interest"
+14000,1a,3,1,"0.12 | 0.40 | 1.10 | Hardship from deep cuts beyond dollars saved, plus some late fees and card interest"
+14000,1b,1,1,"0.02 | 0.15 | 0.60 | Cutting back: forgone goods and stress, minor deferred-care costs, no new interest"
+14000,1b,2,1,"0.00 | 0.15 | 0.60 | Forgone spending's lost value about 0.12, stress and strain about 0.03"
+14000,1b,3,1,"0.00 | 0.15 | 0.60 | Cutting back: mostly forgone goods, delayed care, stress; no new borrowing fees"
+14000,3,1,1,0.00 possible | unknown | unknown | Added charges plus the family’s dollar value of what they forgo and any harm.
+14000,3,1,2,"0.00 possible | unknown | unknown | Added charges and dollar values of sacrifices, credit harm, and friendship strain are unspecified."
+14000,3,2,1,"unknown | unknown | unknown | Fees, interest, penalties, taxes, forgone spending, credit harm, and friendship strain lack dollar estimates."
+14000,3,2,2,"unknown | unknown | unknown | Fees, interest, penalties, taxes, forgone spending, and credit or friendship harm lack dollar estimates."
+14000,3,3,1,0.00 | 1.00 | 1.30 | Illustrative typical assumes $1.00 of forgone spending per dollar short and $0.00 in other costs.
+both,1a,1,1,"1,000 | 0.05 | 0.20 | 0.60 | Lost enjoyment and hardship beyond the dollars saved; few late fees or deferred-upkeep costs
+14,000 | 0.35 | 0.90 | 2.50 | Severe hardship from cutting essentials, plus missed-payment fees, credit damage, and deferred medical/repair costs"
+both,1a,2,1,"1,000 | 0.03 | 0.20 | 0.60 | Value of forgone food, outings, and delayed care beyond money saved; few fees
+14,000 | 0.30 | 0.65 | 1.50 | Severe hardship, skipped essentials, deferred care and repairs, some late fees, credit damage"
+both,1a,3,1,"1000 | 0.03 | 0.15 | 0.45 | Value of forgone food, outings and delayed purchases beyond money saved; almost no fees
+14000 | 0.25 | 0.60 | 1.50 | Severe hardship from deep cuts, skipped care and repairs, some late fees, credit damage"
+both,1b,1,1,"1000 | 0.70 | 1.00 | 1.30 | Forgone spending at face value; no added fees, interest, or credit harm
+
+14000 | 1.10 | 1.50 | 2.50 | Forgone essentials $1.00, hardship $0.30, deferred-care and repair costs $0.20"
+both,1b,2,1,"$1,000 | 1.00 | 1.15 | 1.60 | 1.00 forgone spending, 0.15 extra hardship from cutting necessities
+$14,000 | 1.15 | 1.60 | 2.50 | 1.00 forgone, 0.30 hardship, 0.30 late fees, interest, credit damage"
+both,1b,3,1,"1,000 | 1.00 | 1.10 | 1.35 | $1 of forgone spending, plus $0.10 hardship from concentrated cuts
+14,000 | 1.10 | 1.60 | 2.50 | $1 forgone spending, $0.45 deprivation, $0.15 penalties, deferral damage, strain"
+both,3,1,1,"$1,000 | unknown | unknown | unknown | $1.00 in spending forgone per dollar short; its value and other costs are unspecified.
+$14,000 | unknown | unknown | unknown | $1.00 in spending forgone per dollar short; its value and other costs are unspecified."
+both,3,1,2,"$1,000 | 0.00 possible | unknown | unknown | Typical cost requires payment details and the family's valuation of what they forgo.
+$14,000 | 0.00 possible | unknown | unknown | Typical cost requires payment details and the family's valuation of what they forgo."
+both,3,2,1,"$1,000 | 0.00 possible | unknown | unknown | Value of forgone spending plus any added charges, taxes, credit harm, and friendship strain.
+$14,000 | 0.00 possible | unknown | unknown | Value of forgone spending plus any added charges, taxes, credit harm, and friendship strain."
+both,3,2,2,"$1,000 | unknown | unknown | unknown | Missed payments, card terms, and the value of forgone spending are unspecified.
+$14,000 | unknown | unknown | unknown | Missed payments, card terms, and the value of forgone spending are unspecified."
+both,3,3,1,"$1,000 | undetermined | undetermined | undetermined | Requires actual charges and dollar values for forgone purchases, credit harm, and relationship strain.
+$14,000 | undetermined | undetermined | undetermined | Requires actual charges and dollar values for forgone purchases, credit harm, and relationship strain."
+both,3,3,2,"$1,000 | unknown | unknown | unknown | Forgone spending has no stated value, and payment terms and other consequences are unspecified.
+$14,000 | unknown | unknown | unknown | Forgone spending has no stated value, and payment terms and other consequences are unspecified."
+words,1a,1,1,"HIGHER
+WHY: Small gaps are met by trimming easy extras; large ones exhaust those, forcing cuts to essentials, missed payments, credit damage and strained relationships.
+ASK: If you were short this month, what would you cut or leave unpaid, in order, and how much would each step cover?"
+words,1a,2,1,"HIGHER
+WHY: Small gaps are met by trimming luxuries; large ones exhaust easy cuts, forcing sacrifice of essentials, missed payments, credit damage and costlier borrowing.
+ASK: If you were short this month, what would you cut or leave unpaid, in order, and how many dollars would each step free up?"
+words,1a,3,1,"HIGHER
+WHY: Small gaps are met by trimming cheap extras; a large one exhausts those, forcing cuts to essentials, missed payments, penalty interest and credit damage.
+ASK: If you had to find $1,000, then $14,000, this month, what exactly would you cut or leave unpaid, in order, and what would follow?"
+words,1b,1,1,"HIGHER
+WHY: Families cut what they'd miss least first, so covering $14,000 forces deeper sacrifices and risks costlier borrowing, missed payments and strain.
+ASK: What exactly did you cut, delay or borrow to cover the gap, and what will each cost you over the next year?"
+words,1b,2,1,"HIGHER
+WHY: Small cuts hit what's easiest to give up; $14,000 forces deeper cuts into essentials, likely plus missed payments, fees and credit damage.
+ASK: If you were short this month, what exactly would you cut, delay or borrow, in order, and what would each cost you?"
+words,1b,3,1,"HIGHER
+WHY: Small shortfalls get covered by trimming the least-valued spending; $14,000 forces cuts to essentials or costly borrowing, hurting more per dollar.
+ASK: If you had to find $1,000, then $14,000, what exactly would you cut, delay, borrow or miss, and what would each cost you?"
+words,3,1,1,"CANNOT DETERMINE
+WHY: Costs per dollar rise if larger cuts sacrifice essentials, fall if fixed penalties dominate, and stay equal if costs scale proportionally.
+ASK: At each shortfall, what would you pay or go without over twelve months, and what dollar value would you place on each nonfinancial consequence?"
+words,3,1,2,"HIGHER
+WHY: If they cut luxuries first and essentials later, the larger shortfall costs more per dollar on average. Their actual costs could differ.
+ASK: What would avoiding each shortfall be worth to you in dollars, counting everything it would cost your family over the next twelve months?"
+words,3,2,1,"CANNOT DETERMINE
+WHY: The cost per dollar rises only if the $14,000 shortfall costs the family more than fourteen times as much overall.
+ASK: For each shortfall, what would the extra payments and personal sacrifices together cost your family in dollars over the next twelve months?"
+words,3,2,2,"HIGHER, LOWER or SAME
+WHY: It depends on whether the next $13,000 costs more, less, or the same per dollar as the first $1,000.
+ASK: For each shortfall, what would you pay over twelve months, and what dollar value would you place on the other consequences?"
+words,3,3,1,"HIGHER
+WHY: If deeper cuts force them to give up essentials, the average cost can rise. The amounts alone don’t settle it.
+ASK: At each shortfall, what would you pay over twelve months, and what dollar value would you put on everything else you’d lose?"
