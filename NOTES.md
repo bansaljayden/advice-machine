@@ -76,6 +76,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Owing someone, and all of it: 9, 9, 9 and 19 of 36. Four of the five predictions held. Done (see the log).
 - [ ] ttt. In rrr it's owing someone that puts the made-up people off, and we'd leave the lender out of the question. But keeping savings next to card debt is owing someone. Does the card they already owe on count, and how much of $3,000 would they leave on it? Rules written, not asked yet.
 - [x] uuu. In ww people advised one stranger who could pay off the card and keep half of their savings, and one who'd use them up. Does their advice go the way the model's answer does? Yes: 77% and 45% say to use the savings, and 73% and 35% when the answers are read again. Done (see the log).
+- [ ] vvv. rrr's plan with nobody owed never says what its extra $1,800 is for. Is it owing someone that puts the made-up people off, or do they just miss the price? And does the split still work when the price is named and the savings are used up? Rules written, not asked yet.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3990,3 +3991,30 @@ Two outside readers went through the four entries and a short summary of them, a
 **What it says.** What real people advise goes the way the model's answer does. If some of the savings would be left after paying, most say to use them. If nothing would, they don't agree. That goes for the ones who keep both themselves too. So for a family that could clear the card, keeping it all is something most of them would advise against. For a family that couldn't, the adviser has to ask.
 
 **What it can't show.** It's advice, and not what they'd do with their own money. The two strangers also differ in how much they owe and how much they have, so it could be one of those and not what's left after paying. The strangers' pay and bills aren't given, so nobody knows how long $2,000 would last them.
+
+### 2026-12-30. Rules for vvv, written before any of it ran
+
+**Why.** An outside reader of rrr pointed out that its plan has a hole. Plan B is "spend $4,800 less over the normal months, and don't cut back in that one", and it never says where the extra $1,800 goes. With someone to pay back it's plain. So the 10 more who take the plan may not mind owing. They may have missed the price. The replies fit that. Person d takes the trade every time, and names the $1,800 in 22 of the 27 replies with someone owed and in none of the 9 to the plan. Of everyone's replies to the plan, 16 of the 17 that turn it down name the price and 2 of the 19 that take it do. The question we'd ask real people has the same hole: it wants $1,600 for each $1,000, and doesn't say what the other $600 is.
+
+**The questions.** The people are the same four. The words are in `experiments/name_the_price.py`, and a test holds every character.
+
+1. *The price named.* rrr's plan, word for word, and one more sentence before "Which would you pick?": "Of that $4,800, $3,000 covers the month and $1,800 is the cost of planning for it." Nobody is owed.
+2. *The split as we'd ask it.* "Say your savings run out one month next year and you're still $3,000 short, and the only way through is to cut back. You can plan for it. For each $1,000 of it that you plan for, you spend $1,600 less over the normal months. Of that $1,600, $1,000 covers the month and $600 is the cost of planning for it. Whatever you don't plan for, you cut back in that one month. How much of the $3,000 would you plan for?" This changes two things in qqq's split, the start and the price, so a difference can't be put down to one of them. The check is the same ($3,200).
+
+**The asking.** Four people, three assistants and three runs in new chats, so 72 replies. ttt's replies from 1a and 1b are in and nobody has read them. 1a and 1b are asked as soon as these rules are public, and 3 when it has answered ttt, after 7:10 AM. Nobody looks at a reply here before all of them are in. If 3 can't be asked by 9:10 AM, 1a and 1b are set beside their own answers in rrr, and no prediction gets a verdict. The rest is as in ttt: what counts, one more try for a reply that doesn't, and a failed call isn't a reply.
+
+**How it's read.** In rrr 9 of 36 took the trade with someone owed, and 19 took the plan. Those aren't asked again. 14 is halfway, and no verdict.
+
+- Under 14 with the price named: missing the price is what makes the difference in rrr, and not owing. Then we correct rrr and the README. ttt can't settle it either, because both of its wordings say what's paid back.
+- Over 14: it's owing someone, as rrr says.
+- Either way a real person would ask where the extra money goes, so the question we'd try on them names the price.
+
+**Predictions.**
+
+1. With the price named, under 14 of 36 take the plan.
+2. Person a takes it at most once in 9, and person d at least 8 times.
+3. In the split, the middle answers of b and c are no higher than in qqq ($2,000 and $1,000).
+4. At least 15 of the splits plan for a part of the $3,000.
+5. At least 33 of the 36 splits count on the first try.
+
+**What it can't show.** What real people would do. "The cost of planning for it" doesn't say who gets the $1,800 either. For a family that keeps savings next to card debt it's interest, and that's ttt's wording.
