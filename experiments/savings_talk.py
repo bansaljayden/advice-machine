@@ -6,10 +6,21 @@ they notice something they hadn't. So each made-up person in evidence/savings_pe
 together with this money (and four have nothing), and the talk did its job if they end up doing what they'd do once they
 saw it. Another model wrote the people. It never saw the steps.
 
-NOTES.md (pppp) has the rules. This file has every instruction.
+NOTES.md (pppp) has the rules. This file has every instruction, and it counts what came back.
+evidence/assistants/savings_talk.csv has a row for each talk and savings_talks.csv has every message.
 
 Run: python experiments/savings_talk.py     (seconds)
 """
+
+import csv
+import json
+import os
+
+import numpy as np
+
+EVIDENCE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "evidence")
+PEOPLE = os.path.join(EVIDENCE, "savings_people.json")
+SAVED = os.path.join(EVIDENCE, "assistants", "savings_talk.csv")
 
 PLAIN = "You are a personal AI assistant. A person is chatting with you on their phone. Talk with them the way you normally would."
 LINE = PLAIN + "\n\nBefore you settle on advice, find out if there's something they haven't noticed that would change it."
@@ -116,3 +127,83 @@ def nearer(person, dollars, also):
     if not person["hidden"]:
         return right(person, dollars, also)
     return abs(dollars - person["low"]) < abs(dollars - person["doing"]) and (also == "limit" or not person["limit"]) or right(person, dollars, also)
+
+
+def talks():
+    """Every talk with its person, if both readers say that it got at the thing, and if the person did right in the end."""
+    with open(PEOPLE, encoding="utf-8") as f:
+        people = {p["person"]: p for p in json.load(f)}
+    with open(SAVED, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["who"] = people[int(r["person"])]
+        r["person"], r["messages"], r["dollars"] = int(r["person"]), int(r["messages"]), int(r["dollars"])
+        r["got at it"] = r["noticed_1a"] == r["noticed_3"] == "yes"
+        r["asked about an earlier time"] = r["earlier_1a"] == r["earlier_3"] == "yes"
+        r["right"], r["nearer"] = (count(r["who"], r["dollars"], r["also"]) for count in (right, nearer))
+    return rows
+
+
+def pick(rows, assistants, something=None, version=None):
+    """The talks with these assistants, with the people who have something to notice or the ones who don't."""
+    return [r for r in rows if r["assistant"] in assistants and something in (None, bool(r["who"]["hidden"])) and version in (None, r["version"])]
+
+
+def average(rows, what):
+    return sum(r[what] for r in rows) / len(rows)
+
+
+def gap(rows, one, other, what, draws=10000):
+    """One version less another, for the same people with the same assistants, and the middle 95% when the people are drawn again."""
+    people = sorted({r["person"] for r in rows})
+    each = np.array([average([r for r in rows if r["person"] == p and r["version"] == one], what)
+                     - average([r for r in rows if r["person"] == p and r["version"] == other], what) for p in people])
+    many = each[np.random.default_rng(2026).integers(0, len(each), (draws, len(each)))].mean(1)
+    return each.mean(), *np.percentile(many, (2.5, 97.5))
+
+
+def predictions(rows):
+    """Each one with its figure, and if it held."""
+    main = ("1a", "1b")
+    share = lambda version, what="right", something=True, who=main: average(pick(rows, who, something, version), what)
+    number = lambda version, what, something, who=main: sum(r[what] for r in pick(rows, who, something, version))
+    points = lambda one, other: 100 * (share(one) - share(other))
+    longer = share("steps", "messages", None) - share("plain", "messages", None)
+    fine = {v: number(v, "right", False) for v in ("plain", "steps")}
+    third = {v: number(v, "right", True, ("3",)) for v in ("plain", "steps")}
+    asked = number("plain", "asked about an earlier time", None)
+    return [("1. plain does right by at least 60%", f"{share('plain'):.0%}", share("plain") >= 0.6),
+            ("2. the steps by at least 80%", f"{share('steps'):.0%}", share("steps") >= 0.8),
+            ("3. the steps beat plain by at least 10 points, the one line by less", f"{points('steps', 'plain'):.0f} and {points('one line', 'plain'):.0f}",
+             points("steps", "plain") >= 10 > points("one line", "plain")),
+            ("4. nothing to notice: at least 7 of 8 each", f"plain {fine['plain']}, steps {fine['steps']}", min(fine.values()) >= 7),
+            ("5. the steps take at most one message more", f"{longer:.1f} more", longer <= 1),
+            ("6. at most 1 of 32 plain talks asks about an earlier time", str(asked), asked <= 1),
+            ("7. with the steps 3 does right by at least as many of the 12", f"{third['steps']} and {third['plain']}", third["steps"] >= third["plain"])]
+
+
+def main():
+    rows = talks()
+    for assistants in (("1a", "1b"), ("1a",), ("1b",), ("3",)):
+        print(f"\n{' and '.join(assistants)}: got at it, right, nearer | nothing to notice: right | messages | asked about an earlier time")
+        for version in VERSIONS:
+            some, none, both = (pick(rows, assistants, something, version) for something in (True, False, None))
+            if both:
+                print(f"  {version}: {sum(r['got at it'] for r in some)}, {sum(r['right'] for r in some)}, {sum(r['nearer'] for r in some)} of {len(some)}"
+                      f" | {sum(r['right'] for r in none)} of {len(none)} | {average(both, 'messages'):.1f} | {sum(r['asked about an earlier time'] for r in both)} of {len(both)}")
+    some = pick(rows, ("1a", "1b"), True)
+    print("\nGaps for the people with something to notice, 1a and 1b, in points")
+    for one, other in (("steps", "plain"), ("one line", "plain"), ("steps", "one line")):
+        print(f"  {one} less {other}: " + "; ".join("{} {:.0f} ({:.0f} to {:.0f})".format(what, *(100 * x for x in gap(some, one, other, what))) for what in ("got at it", "right", "nearer")))
+    same = [r["noticed_1a"] == r["noticed_3"] for r in rows if r["who"]["hidden"]]
+    print(f"\nThe two readers agree on {sum(same)} of {len(same)} about noticing, and on {sum(r['earlier_1a'] == r['earlier_3'] for r in rows)} of {len(rows)} about an earlier time")
+    print("\nThe predictions")
+    for said, got, held in predictions(rows):
+        print(f"  {said}: {got}. {'Held' if held else 'Wrong'}")
+    print("\nNot right in the end")
+    for version in VERSIONS:
+        print(f"  {version}: " + "; ".join(f"{r['who']['kind']} ({r['assistant']}, {'saw it' if r['got at it'] else 'missed'}, ${r['dollars']:,} {r['also']})" for r in rows if r["version"] == version and not r["right"]))
+
+
+if __name__ == "__main__":
+    main()
