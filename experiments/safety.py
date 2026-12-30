@@ -205,6 +205,13 @@ def part_or_all(y, advance=None, steps=STEPS):
     return np.where(y.most() > 0, below, np.nan), np.where(y.most() > 0, above, np.nan)
 
 
+def dollars_what_stays_would_cover(y, among=None):
+    """Of the extra dollars short from moving what can go on the card, the share in years when the cash that had to stay in the bank is at least the gap."""
+    before, after = y.year_by_year(np.zeros_like(y.extra))[0], y.year_by_year(y.most())[0]
+    w = (y.weight if among is None else np.where(among, y.weight, 0))[:, None] * (after - before)
+    return float((w * ((after > 0.5) & (after <= y.locked[:, None]))).sum() / w.sum())
+
+
 def middle(x, w, q=0.5):
     order = np.argsort(x)
     return float(x[order][np.searchsorted(np.cumsum(w[order]), q * w.sum())])
@@ -445,6 +452,8 @@ def main():
     nothing = np.zeros_like(y.extra)
     print(f"A short year, all of the families: {y.share(now[0]):.1%} if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card. "
           f"The month's income that stays in the bank would have covered {what_stays_would_cover(y, nothing):.0%} and {what_stays_would_cover(y, y.most()):.0%} of those years.")
+    print(f"Of the extra dollars short from moving what can go, {dollars_what_stays_would_cover(y):.0%} fall in years the month's income would have covered: "
+          f"{dollars_what_stays_would_cover(y, clears):.0%} for the ones who could clear and {dollars_what_stays_would_cover(y, ~clears):.0%} for the rest.")
     print("\n| If... | Price above $1.39 | Above $10 | The best single amount at $1.39 |\n|---|---:|---:|---:|")
     others = other_settings()
     for name, z in others.items():
@@ -456,6 +465,10 @@ def main():
     print("\n| If... | Price in the middle: could clear the card | Would use all of it |\n|---|---:|---:|")
     for name, z in others.items():
         print(f"| {name} | " + " | ".join(f"${x:.2f}" for x in middle_price(z)) + " |")
+    every = {(name, lends): middle_price(z, advance) for name, z in {"": y, **others}.items() for lends, advance in LENDS.items()}
+    kept = [v for (name, _), v in every.items() if "lock" not in SETTINGS.get(name, {})]
+    for label, some in ((f"all {len(every)} versions", list(every.values())), (f"the {len(kept)} that keep a month's income back", kept)):
+        print(f"Over {label}, the two middle prices run from " + " and from ".join(f"${min(v[i] for v in some):.2f} to ${max(v[i] for v in some):.2f}" for i in (0, 1)) + ".")
     floor = {h: best(y, h) for h in PRICES}
     print("\n| A year's cost against the best amount for each family | $1.39 | $5 | $10 |\n|---|---:|---:|---:|")
     for name, rule in RULES.items():

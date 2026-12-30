@@ -96,6 +96,15 @@ class SafetyTests(unittest.TestCase):
         nothing_to_move = S.Years(years=300, lock="bills")
         self.assertTrue(np.array_equal(np.isnan(S.part_or_all(nothing_to_move, steps=4)[0]), nothing_to_move.most() <= 0))
 
+    def test_the_dollars_what_stays_would_cover(self):
+        y = self.y
+        before, after = y.year_by_year(np.zeros_like(y.extra))[0], y.year_by_year(y.most())[0]
+        extra = (after - before) * y.weight[:, None]
+        covered = (after > 0.5) & (after <= y.locked[:, None])
+        self.assertAlmostEqual(S.dollars_what_stays_would_cover(y), float(extra[covered].sum() / extra.sum()))
+        self.assertTrue(0 < S.dollars_what_stays_would_cover(y) < 1)
+        self.assertTrue((after >= before - 1e-9).all())        # moving cash never leaves a family less short
+
     def test_what_is_best(self):
         """Nothing, part and all add up, and nobody who'd use all of the cash does best using all of it."""
         for z in (self.y, S.Years(years=300, lock="none")):
@@ -351,12 +360,21 @@ class ReadmeTests(unittest.TestCase):
         lowest = S.middle_price(others["Nothing can go on a card"])
         every = [S.middle_price(z, a) for z in others.values() for a in S.LENDS.values()] + list(mids.values())
         self.assertEqual([min(v[i] for v in every) for i in (0, 1)], list(lowest))
+        kept = [S.middle_price(z, a) for name, z in others.items() if "lock" not in S.SETTINGS[name] for a in S.LENDS.values()] + [v for (k, _), v in mids.items() if k == "income"]
+        self.assertEqual(len(kept) + 2 * len(S.LENDS), 45)
+        together = S.middle_price(S.Years(savings=0.04, **S.SETTINGS["Nothing can go on a card"]))
+        self.assertTrue(together[0] < lowest[0] and together[1] < lowest[1])   # two changes together land outside the versions
         self.assertIn(f"The two middle prices are ${mids['bills', 'none'][0]:.2f} and ${mids['bills', 'none'][1]:.2f} with a month of rent, loans and food, and "
                       f"${mids['none', 'none'][0]:.2f} and ${mids['none', 'none'][1]:.2f} with nothing. If a working card can also lend cash, they go as high as "
-                      f"${max(v[0] for v in every):.2f} and ${max(v[1] for v in every):.2f}. The lowest we found are ${lowest[0]:.2f} and ${lowest[1]:.2f}, if no cost at all can go on a card. "
-                      f"With a month's income kept back, these families come up short in "
+                      f"${max(v[0] for v in every):.2f} and ${max(v[1] for v in every):.2f}. Those two are with nothing kept back, where the groups are "
+                      f"{int((nothing.owed < nothing.extra).sum())} and {int((~(nothing.owed < nothing.extra)).sum())} families. Over the {len(kept)} versions that keep a month's income back, "
+                      f"they go as high as ${max(v[0] for v in kept):.2f} and ${max(v[1] for v in kept):.2f}. The lowest we found are ${lowest[0]:.2f} and ${lowest[1]:.2f}, "
+                      f"if no cost at all can go on a card. Each of the 45 versions changes one thing, and two changes together can land outside them.", words)
+        self.assertEqual((max(v[0] for v in every), max(v[1] for v in every)), mids["none", "all of its unused room"])
+        self.assertIn(f"With a month's income kept back, these families come up short in "
                       f"{y.share(now[0]):.1%} of the years if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card, and that month's income would have "
-                      f"covered the gap in {S.what_stays_would_cover(y, still):.0%} and {S.what_stays_would_cover(y, y.most()):.0%} of those years.", words)
+                      f"covered the gap in {S.what_stays_would_cover(y, still):.0%} and {S.what_stays_would_cover(y, y.most()):.0%} of those years. Of the extra dollars short that "
+                      f"a family's price counts, {S.dollars_what_stays_would_cover(y):.0%} fall in such years.", words)
         self.assertIn("Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes. "
                       "Once it ran out we put the fall at 25%, which is the $470 scaled by the study's own percentages.", words)
         self.assertEqual((round(470 / 6334, 2), round(470 * 64 / 19 / 6334, 2)), (0.07, 0.25))
