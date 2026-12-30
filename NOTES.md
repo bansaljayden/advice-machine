@@ -80,6 +80,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] www. A third outside check, of qqq, rrr and sss. No number was wrong. The sentences that said more than the numbers show are fixed: rrr's plan hides its price, so vvv asks again; the price in qqq's check stops at $1.39, and if it could reach $5 the main finding would be much weaker. Done (see the log).
 - [x] xxx. Every number so far leaves a month's income in the bank and never lets a family use it, not even once they're short. What if they use the part that isn't for bills? Paying the card then beats keeping the cash at $1.13 for 91% and 57% of the two kinds of family, where it was 80% and 19%, and knowing what the bills are is worth about as much to the adviser as knowing the price. Worked out after the rest, so there are no predictions. Done (see the log, and yyy, which has each family's own spending in place of an average).
 - [x] yyy. What did the same families tell the survey? Asked what they'd do if they couldn't pay all their bills, using savings is their most common answer, so letting them use that month's money fits them better than never touching it. By their own spending, paying the card beats keeping the cash at $1.13 for 89% and 53%. And with no price for a dollar short at all, 63% of the first kind and 12% of the second could pay off the card and still have what they say they need for emergencies. Worked out after the rest, so there are no predictions. Done (see the log).
+- [ ] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is that number a belief about how often bad years come, which can be wrong, or a wish to be that sure, which is theirs to choose? What would the adviser have to show them to find out? (`experiments/how_sure.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4083,3 +4084,35 @@ The other 44 and 39 had spent more than they made in the past year, big purchase
 - Emergencies, illness, losing a job or having cash on hand is among the reasons for saving that 49% and 38% of them give. That question is about saving in general, so it can't say what the money next to the card is for. It does say not to take emergencies for granted.
 - `evidence/safety_families.csv` has four new columns for this. It was built again from the survey's own files, and every other number in it and in `evidence/shocks.csv` came out the same.
 - Nobody helped the families work their number out. The cash here is what's in checking, savings and money market accounts and on prepaid cards, and a family could have more somewhere else.
+
+### 2026-12-30. Rules for zzz, written before it ran
+
+**Why.** In yyy 93 families could clear the card but would then have less than they say they need for emergencies, and for 69% of them the model still says to pay. They may expect more bad years than there are. That's a belief, and it can be checked. Or they may want to be that sure. That's a wish, and it's theirs to choose. An adviser who can't tell the two apart can't say whether it's a mistake.
+
+**What's known.** Fulford and Low ("Expense shocks matter", draft of July 2026) asked people for the chance of a major medical, car or home expense in the next year. The averages are 28%, 32% and 28%, and in the same survey 29%, 37% and 26% had an unexpected one in the past year. So on average people's guesses about how often bills come are close. The New York Fed asks for the chance of needing $2,000 for an unexpected expense in the next month, and the average was between 31% and 34% in the reports we've read. In the survey behind our made-up years 29% of adults had an unexpected cost of $2,000 or more in a whole year. Fulford (2015) used the question about what a family needs for emergencies before us, and its abstract says the answers don't go with how unsure their income is. We've read the draft's tables, the reports and that abstract. We haven't looked at anybody's answer to the New York Fed's question, or at what the families' numbers go with.
+
+**What's counted**, in `experiments/how_sure.py`, for the 386 families of zz and the same 4,000 made-up years.
+
+1. *How sure their number makes them.* A family has the number it gave in the bank for emergencies and has paid what it can of the card with the rest of its cash. In what share of the years does it need more? Then the same with the whole card paid and what's left in the bank, for the 93 who'd go under their number. The interest a year between the two is what being that sure costs them.
+2. *Bigger bills.* The study asks for the cost in dollars. Our survey has ranges, and the top one is a guess: $5,000 to $20,000. The study's bills are about as common as ours and cost more on average. So 1 and the main finding are worked out again with the top range of each kind of bill stretched until our average for all adults matches the study's.
+3. *How wrong they'd have to be.* Every year gets the bills, the time out of work and the lost cards of k years, for k from 1 to 8. When does keeping all of the cash start to beat moving all that can go? We've seen a rough version for k up to 4, so there's no prediction.
+4. *What the number goes with.* Every family in `evidence/safety_families.csv` with an income and a number above zero. The logarithm of the number on the logarithm of the income, on owning a home and on someone having been out of work in the past year. Beside it, what a year of surprise bills that need cash costs owners and renters by our count. And how many of the numbers are one of the five most common ones.
+5. *The next month.* The New York Fed's answers from 2023 on, for people with card debt, and for the ones among them who are at least 90% sure they could come up with $2,000.
+
+**Predictions.**
+
+1. The typical family that could clear the card needs more than its number in fewer than 1 year in 20, and the typical one of the 93 in fewer than 1 in 33.
+2. With the bigger bills the typical one of the 93 needs more than its number in fewer than 1 year in 20.
+3. With the bigger bills, and that month's income never touched, moving all that can go still beats keeping it all at $1.13 for at least two thirds of the families who could clear the card.
+4. With the same income, owners say they need less than 25% more than renters, and by our count the bills that need cash cost owners at least 50% more.
+5. With the same income, having had someone out of work goes with a number less than 10% higher, or lower.
+6. Five amounts make up at least half of the numbers.
+7. The middle answer about the next month is at least 10% for people with card debt, and at least 5% for the ones who are sure of the $2,000. By our count it's about 3%.
+
+**How it's read.**
+
+- If 1 and 2 hold, the typical number is enough in nearly every year. Then what's behind it is seldom a right guess about how often bills come. The adviser shows the family how often its number would have been too small, how often what's left after paying the card would have been, and what the difference costs in interest. Then it asks: did you think it was worse than that, or is it worth it to you? The first is a mistake, and the second is a choice.
+- If they don't hold, the numbers fit the risks, and keeping the cash isn't a mistake for the 93 just because the model says so.
+- If 7 holds, an adviser who asks about the next month will take people for more worried than they are, and has to ask about a year.
+
+One year at a time is a short view. Someone who needs years to save the money again may want it to last through more than one bad year, and this doesn't count that.
