@@ -198,7 +198,7 @@ class BesideTheFamilies(unittest.TestCase):
                      "$1.39, could clear the card: 76% to 94% of the families, and under half for 0 of the 15", "$1.39, would use all of their extra cash: 13% to 73% of the families",
                      "$5.00, could clear the card: 45% to 87% of the families, and under half for 7 of the 15", "$5.00, would use all of their extra cash: 0% to 55% of the families"):
             self.assertIn(line, self.out.getvalue())
-        words = section("README.md", "- **Letting them split it tells more than a yes or no.**", "\n- **It comes after the advice.**")
+        words = section("README.md", "- **In the model, letting them split it tells more than a yes or no.**", "\n- **It comes after the advice.**")
         for text in ("21 of the 34 replies that count plan for a part of it", "the split gets 84% of what knowing the person would be worth to the second kind of family, and the yes or no 63%", "about 1.7 times as hard to answer (1.2 times, against a yes or no about half a month's income), or until 15% of people answer it at random",
                      "The middle answers of the four people are $0, $2,000, $1,000 and $3,000", "for 76% to 94% of the families who could clear the card, and for 13% to 73% of the ones who'd use all of their extra cash. If a dollar short could cost up to $5, the 76% to 94% would be 45% to 87%, and under half for 7 of the 15."):
             self.assertIn(text, words)

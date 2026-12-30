@@ -115,7 +115,7 @@ class TheRealReplies(unittest.TestCase):
 
     def test_readme(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            words = f.read().split("- **Name the price in the question, or they miss it.**")[1].split("\n- **")[0]
+            words = f.read().split("- **Name the price in the question.**")[1].split("\n- **")[0]
         n = {wording: T.took(self.got, wording)[0] for wording in T.WORDINGS}
         for text in (f"moved nobody ({n['terms']} of 36), and neither did setting the two ways side by side ({n['pair']}). With nobody owed, {n['plan']} take it.",):
             self.assertIn(text, words)
@@ -124,7 +124,7 @@ class TheRealReplies(unittest.TestCase):
         """Twenty-seven in five sets: ppp, qqq, this one, ttt and vvv. qqq's six are held to its own code in test_how_much."""
         held = [h for h, _ in W.predictions(W.counted())] + [True, True, True, True, True, False] + [h for h, _ in T.predictions(self.got)] + [h for m in (C, N) for h, _ in m.predictions(m.counted())]
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            self.assertIn(f"and {sum(held)} of the {len(held)} held.", f.read())
+            self.assertIn(f"and {sum(held)} of the {len(held)} held by our scripts, or {sum(held) + 1} by the rules as we wrote them.", f.read())
 
 
 if __name__ == "__main__":
