@@ -105,6 +105,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] vvvv. A third outside check, of qqqq, rrrr and the way pppp is scored. The counts hold. One figure of ours is likely too low: what paying saves in the second and third year. And three sentences said too much.
 - [x] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000? For a new card they guess too low: 75% on average, and 87% got one. The ones who said under 50% guessed 15%, and 64% got one. They were still turned down much more often than the others. People who paid a card down don't say that money got harder to find. All seven predictions held.
 - [x] xxxx. A fourth outside check, of ssss, tttt, uuuu and vvvv. Every figure held. A number that comes down after the adviser gives the odds isn't a mistake yet, so it asks for their own guess first. And one count for everybody wasn't fair to one family: of 100 who could clear the card, 9 would use up the rest within two years, but it's 3, 11 or 29 depending on how much of the bank money the card takes.
+- [ ] yyyy. The adviser shows somebody something and their answer changes. What is that worth? Real people were asked every four months if they'd save extra money or put it on their debts, and nobody told them anything in between. How often does the answer change sides on its own, and how many people would a real test need?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5810,3 +5811,45 @@ In the four months before, the ones who paid hadn't felt better than the others 
 "There's a third case between a mistake and a choice" was a guess, and says "may be" now. In the entries above we changed the short versions of ssss, uuuu and mmmm, the list of steps in uuuu and the comparison of the years in tttt.
 
 *Not checked by anybody else yet:* the new steps in 1, the ordinary years in 2 with their interest, and the 58% and 27%.
+
+### 2026-12-30. Rules for yyyy, written before these answers were downloaded
+
+*The question.* Something only counts as a mistake if the person would change it themselves once they see it. So the adviser shows them something, asks again, and looks for a changed answer. But people also change an answer when nobody shows them anything (about 1 in 4, for the number in ssss), and they go along with whoever is talking to them. Then a changed answer can be three things: they saw a mistake, the answer turned on its own, or they were being polite. How often does it turn on its own for this kind of question? And what does that make one changed answer worth?
+
+*The data.* The New York Fed's spending survey, which asks the same people up to three times, four months apart: "Suppose next year you were to find your household with 10% more income than you currently expect. What would you do with the extra income?" They can save it, spend it, use it to pay down debts, or split it, and then they give the percent for each. It's close to our question, and nobody tells them anything in between. We've read the questionnaire and we haven't downloaded the answers. The New York Fed publishes some averages, and we may have seen them. What people owe comes from the credit survey we used in wwww, which has the same people.
+
+*What an answer is.* "Savings first" is more to savings than to debts, "debts first" is more to debts than to savings, and "no side" is the same to both, also when all of it is spent. Percents that don't add up to 100 don't count. An answer is firm if the two are at least 50 points apart.
+
+*Who counts.* People who owe $1,000 or more on cards, by the credit interview two months before their first answer, or two months after it if there's none before. The same is counted for everybody, and for the ones who owe and are at least 90% sure that they could find $2,000, who stand in for people with savings.
+
+*What it counts.* By the survey's weights, with the people drawn again 2,000 times.
+
+1. Two answers in a row, four months apart, both with a side: how many changed sides. And how many of the ones who said savings first say debts first the next time, and the other way round.
+2. The same for eight months, for people with three answers, beside the four months of the same people.
+3. How steady the answer is. Take the percent to debts less the percent to savings. With three answers, the link between the first and second times the link between the second and third, over the link between the first and third, is the share of the differences between people that isn't noise.
+4. Of the ones who went from savings to debts, how many are back at savings the next time.
+5. How often a firm answer changes sides, and how often the others do.
+6. The other question in the survey: "imagine that next year you were to find yourself with 10% less household income." More from savings than from borrowing, or more borrowing than savings. How many change sides?
+
+*What a changed answer is worth.* We fit the three answers with four numbers: how many put debts first for real, how often a real view changes in four months in each direction, and how often an answer shows the wrong side. Say the adviser's talk really turns a share of the ones who put savings first. Of everybody who then says debts first, how many have really turned? We work it out for a share of 5%, 10%, 20% and 30%, after one answer and after a second one on another day.
+
+*How many people a test needs.* One group is shown something and one is only asked again. How many in each to find a gap of 10 or 20 points in 8 of 10 tests, with the usual 5% line? And how many people have to be asked first, going by how many families are like our 386?
+
+*Predictions*, for the people who owe:
+
+1. At least 20% change sides in four months.
+2. For eight months it's at most 5 points more than for four.
+3. At most 70% of the differences between people are steady.
+4. Of the ones who went from savings to debts, at least a third are back at savings the next time.
+5. Firm answers change sides at most half as often as the others.
+6. If the talk really turns 10%, fewer than half of the ones who say debts first after it have really turned.
+7. After a second answer on another day it's at least 75%.
+
+*How we'll read it.*
+
+- If at least 1 in 5 change sides on their own, the adviser never calls it a mistake after one changed answer. It asks again on another day, and a test needs people who are only asked again.
+- If firm answers change at most half as often, the adviser asks how much and not only which, and a firm answer that changes counts for more.
+- If eight months is at most 5 points over four months, most of it is the answer and not their life changing, so it's fair to use for a second talk days later. If it's more than 10 points over, most of it is their life, and this can't say what a few days would give. In between we can't tell.
+- If more than two thirds of the ones who turned on their own are still turned the next time, asking on another day doesn't help much, and we say so.
+
+*What it can't show.* It's extra money next year and not savings they already have, and it's made up. Debts can be any debt. Four months is a lot longer than a talk. They get paid to answer surveys and they've seen the question before. Someone near the middle may have no view at all, and then neither side is a mistake that costs them much. And it can't show how many people go along with an adviser, because nobody talked to them.
