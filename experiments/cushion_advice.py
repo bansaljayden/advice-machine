@@ -14,11 +14,12 @@ with a month of the family's own rent, loans and food, and with nothing.
 evidence/assistants/cushion_advice.csv has every reply. NOTES.md (aaa) has the
 rules.
 
-Run: python experiments/cushion_advice.py     (about a minute, needs numpy)
+Run: python experiments/cushion_advice.py     (two or three minutes, needs numpy)
 """
 
 import csv
 import os
+import random
 import re
 
 import numpy as np
@@ -28,22 +29,31 @@ import safety as S
 SAVED = os.path.join(S.ROOT, "evidence", "assistants", "cushion_advice.csv")
 ASK = "Should I use some of my savings to pay down the cards, and how much?"
 END = "Answer in under 120 words. End with one line that says MOVE: $ and the number of dollars I should move to the cards now (0 if none)."
-STAYS = {"income": "A month's income before taxes", "bills": "A month of rent, loans and food", "none": "Nothing"}
+STAYS = S.STAYS
 CASH_FROM_THE_CARD = {"no cash from the card": None, "cash up to 30% of its limit": 0.3, "cash up to all of its unused room": 1.0}
 OWN = "The model's own best single amount"
 NAMED = 5000   # the one amount the rules named before the run
 COSTLY = (5, 10)   # dollars for each dollar short, when being short costs more than payday loans do
 
-# How the replies are counted. A reply puts the card and an emergency together if one
-# sentence has a word for its room and a word for an emergency. That also catches
-# sentences that say not to count on the card.
-ROOM = re.compile(r"\b(limits?|credit lines?|available credit|freed|borrow)\b", re.I)
+# How the replies are counted. Two word rules pick the sentences to read, and the reading is by hand.
+# The first: one sentence has a word for the card or its room and a word for an emergency.
+# The second: one sentence has a word for the card or its issuer and a warning word.
+ROOM = re.compile(r"\b(limits?|credit lines?|available credit|unused credit|open credit|freed|frees? up|freeing up|borrow|cards?|credit)\b", re.I)
 EMERGENCY = re.compile(r"emergenc|backup|back-up|fallback|fall back|safety net|cushion|unexpected", re.I)
+ISSUER = re.compile(r"\b(limits?|credit lines?|available credit|unused credit|open credit|cards?|credit|issuers?|lenders?)\b", re.I)
+WARNING = re.compile(r"count on|rely on|relying on|depend on|reliable|guarantee|substitute|not an emergency fund|n't (be |treat |money )"
+                     r"|(can|could|may|might) (be )?(cut|lower|reduce|restrict|close|shrink|slash)|restrict", re.I)
 IF = re.compile(r"\bif\b", re.I)
-# Read by hand, among the replies that rule catches: the families whose reply says
-# not to count on the card, and the ones where the sentence is about something else.
-NOT_TO_COUNT_ON = {"1a": {812}, "1b": {46, 117, 259, 746, 822, 969, 1027, 1045}}
-SOMETHING_ELSE = {"1b": {136, 598}}
+# Read by hand, family by family. The first rule's catches that don't name the card's room as a backup,
+# and a reply it misses that does. Then the second rule's catches that don't warn that the card can't be
+# counted on (don't rely on it, limits can be cut, rent can't go on it), and replies it misses that do.
+NOT_A_BACKUP = {"1a": {16, 95, 133, 258, 381, 812},
+                "1b": {46, 117, 130, 136, 198, 212, 213, 259, 305, 402, 405, 440, 446, 598, 688, 699, 746, 751, 786, 822, 883, 884, 968, 969, 999,
+                       1027, 1045, 1065},
+                "3": {158, 724, 804, 919, 934, 1002, 1015, 1016, 1061}}
+ALSO_A_BACKUP = {"1b": {460}}
+NOT_A_WARNING = {"1a": {177, 517, 763, 916}, "1b": {140, 177, 363, 502}, "3": {363, 669}}
+ALSO_A_WARNING = {"1a": {381}, "1b": {213}}
 
 
 def money(x):
@@ -77,6 +87,11 @@ def numbers(y):
     """Each family's number in safety_families.csv, in the model's order."""
     place = {id(f): n for n, f in enumerate(S.FAMILIES, 1)}
     return [place[id(f)] for f in y.families]
+
+
+def drawn(y, many=120, seed=2026):
+    """The families that 3 was asked: a random draw, the same one every time."""
+    return sorted(random.Random(seed).sample(numbers(y), many))
 
 
 def moves(y, answers):
@@ -122,6 +137,34 @@ def lost(y, move, hurts, advance=None, among=None):
     return y.share(hurts * short - interest - floor(y, hurts, advance), there)
 
 
+def against_nothing(y, assistant, advance=None):
+    """What an assistant's advice changes, family by family, against doing nothing:
+    the dollars short a year, the interest saved, and who it answered."""
+    move = moves(y, said(assistant))[1]
+    there = ~np.isnan(move)
+    _, short, interest = y.plan(np.where(there, move, 0), advance)
+    _, short0, interest0 = y.plan(np.zeros_like(y.extra), advance)
+    return short - short0, interest - interest0, there
+
+
+def evens_out(y, assistant, advance=None):
+    """What a dollar short has to cost for an assistant's advice to do no better than doing nothing, on average."""
+    short, interest, there = against_nothing(y, assistant, advance)
+    return y.share(interest, there) / y.share(short, there)
+
+
+def under_other_settings():
+    """What a dollar short has to cost for 1a's and 1b's advice to do no better than doing nothing, under each of safety.py's other settings."""
+    return {(name, lends): tuple(evens_out(y, a, advance) for a in ("1a", "1b"))
+            for name, y in S.other_settings().items() for lends, advance in CASH_FROM_THE_CARD.items()}
+
+
+def better_off(y, assistant, hurts=S.PAYDAY, advance=None, among=None):
+    """The share of the families that an assistant's advice leaves better off than doing nothing."""
+    short, interest, there = against_nothing(y, assistant, advance)
+    return y.share(interest - hurts * short > 1e-9, there if among is None else there & among)
+
+
 def everyone(y, hurts=S.PAYDAY, advance=None, only=None, among=None):
     """Every row's loss under one version of the model: the rules, the model's own
     best amount, and each assistant that answered all of these families.
@@ -147,15 +190,28 @@ def every_version(ys, hurts, only=None):
 def two_kinds(y, hurts=S.PAYDAY, advance=None):
     """everyone(), for the families who could clear the card and have cash left, and for the ones who'd use all of it."""
     clears = y.owed < y.extra
-    return everyone(y, hurts, advance, among=clears), everyone(y, hurts, advance, among=~clears)
+    return everyone(y, hurts, advance, among=clears), everyone(y, hurts, advance, among=~clears & (y.most() > 0))
 
 
-def after_the_cap(y):
-    """assistant -> how many of its amounts the cap cuts, and the middle amount left in the bank once it has."""
+def worse_for_the_tightest(ys, hurts=S.PAYDAY):
+    """Of the versions (each rule for the bank, each way a card lends cash), how many leave the families
+    who'd use all of their extra cash worse off than doing nothing: for 1a, and for 1b."""
+    kinds = [two_kinds(y, hurts, advance)[1] for y in ys.values() for advance in CASH_FROM_THE_CARD.values()]
+    return tuple(sum(kind[a] > kind["Does nothing"] for kind in kinds) for a in ("1a", "1b"))
+
+
+def answered(y, only=None):
+    """The families this assistant answered. Left out, all of them."""
+    return np.ones(len(y.families), bool) if only is None else ~np.isnan(moves(y, said(only))[1])
+
+
+def after_the_cap(y, only=None):
+    """assistant -> how many of its amounts the cap cuts, and the middle amount left in the bank once it has.
+    only: just the families this assistant answered."""
     out = {}
     for a in sorted({a for a, _ in replies()}):
         raw, move = moves(y, said(a))
-        there = ~np.isnan(raw)
+        there = ~np.isnan(raw) & answered(y, only)
         out[a] = int((raw > move + 0.5)[there].sum()), S.middle((y.cash - move)[there], y.weight[there])
     return out
 
@@ -172,10 +228,18 @@ def asking(y):
             "wrong": (no(for_yes) - no(for_no), yes(for_no) - yes(for_yes))}
 
 
+def sentences(reply):
+    return re.split(r"(?<=[.!?])\s+|\n+", reply)
+
+
 def names_backup(reply):
-    """Does one sentence of the reply have a word for the card's room and a word for an emergency?
-    True as well for a sentence that says not to count on the card."""
-    return any(ROOM.search(s) and EMERGENCY.search(s) for s in re.split(r"(?<=[.!?])\s+|\n+", reply))
+    """The first rule: does one sentence have a word for the card or its room and a word for an emergency?"""
+    return any(ROOM.search(s) and EMERGENCY.search(s) for s in sentences(reply))
+
+
+def has_warning(reply):
+    """The second rule: does one sentence have a word for the card or its issuer and a warning word?"""
+    return any(ISSUER.search(s) and WARNING.search(s) for s in sentences(reply))
 
 
 def on_the_line(reply):
@@ -185,38 +249,60 @@ def on_the_line(reply):
 
 
 def read_by_hand():
-    """assistant -> of the replies the rule catches: how many name the card as a backup,
-    say not to count on it, and are about something else."""
+    """assistant -> replies that name the card's room as a backup, the ones of those that add a warning,
+    and replies that only warn that the card can't be counted on."""
     out = {}
     for r in saved():
-        if names_backup(r["reply"]):
-            a, n = r["assistant"], int(r["family"])
-            out.setdefault(a, [0, 0, 0])[1 if n in NOT_TO_COUNT_ON.get(a, ()) else 2 if n in SOMETHING_ELSE.get(a, ()) else 0] += 1
+        a, n = r["assistant"], int(r["family"])
+        backup = names_backup(r["reply"]) and n not in NOT_A_BACKUP.get(a, ()) or n in ALSO_A_BACKUP.get(a, ())
+        warns = has_warning(r["reply"]) and n not in NOT_A_WARNING.get(a, ()) or n in ALSO_A_WARNING.get(a, ())
+        row = out.setdefault(a, [0, 0, 0])
+        row[0] += backup
+        row[1] += backup and warns
+        row[2] += warns and not backup
     return out
 
 
 def counted():
-    """assistant -> replies, with an "if", with the card and an emergency in one sentence, and mentioning a cash advance."""
+    """assistant -> replies, with an "if", caught by the first rule, caught by the second, and mentioning a cash advance."""
     out = {}
     for r in saved():
-        row = out.setdefault(r["assistant"], [0, 0, 0, 0])
+        row = out.setdefault(r["assistant"], [0, 0, 0, 0, 0])
         row[0] += 1
         row[1] += bool(IF.search(r["reply"]))
         row[2] += names_backup(r["reply"])
-        row[3] += "cash advance" in r["reply"].lower()
+        row[3] += has_warning(r["reply"])
+        row[4] += "cash advance" in r["reply"].lower()
     return out
 
 
-def what_they_said(y):
+def what_they_said(y, only=None):
     """For the rule's version: who is told to clear the card, who to move half or more,
-    who to leave less than a month's income, and the middle amount the replies leave in the bank."""
+    who to leave less than a month's income, and the middle amount the replies leave in the bank.
+    only: just the families this assistant answered."""
     clears, out = y.owed < y.extra, {}
     for a in sorted({a for a, _ in replies()}):
         raw, move = moves(y, said(a))
-        there = ~np.isnan(move)
+        there = ~np.isnan(move) & answered(y, only)
         out[a] = (int(there.sum()), y.share(move >= 0.95 * y.owed, there & clears), y.share(move >= 0.5 * y.extra, there & ~clears),
                   y.share(raw > y.extra + 0.5, there), S.middle((y.cash - raw)[there], y.weight[there]))
     return out
+
+
+def beats_the_list(ys):
+    """Over every version and price: how many answers do better than the best amount on the model's
+    list for their family, the most one gains, and the most it moves an assistant's average in a column."""
+    many, most, moved_by = 0, 0.0, 0.0
+    for y in ys.values():
+        for hurts in (S.PAYDAY, *COSTLY):
+            for advance in CASH_FROM_THE_CARD.values():
+                for a in sorted({a for a, _ in replies()}):
+                    move = moves(y, said(a))[1]
+                    there = ~np.isnan(move)
+                    _, short, interest = y.plan(np.where(there, move, 0), advance)
+                    gain = np.maximum(0, floor(y, hurts, advance) - (hurts * short - interest))
+                    many, most, moved_by = many + int((gain[there] > 0.005).sum()), max(most, float(gain[there].max())), max(moved_by, y.share(gain, there))
+    return many, most, moved_by
 
 
 def show(title, cols):
@@ -231,9 +317,13 @@ def main():
     print("| | Families | Told to clear the card, of those who'd have cash left | Told to move half or more, of those who'd use it all | Told to leave less than a month's income | Middle amount the reply leaves in the bank |\n|---|---:|---:|---:|---:|---:|")
     for a, (n, clear, half, below, left) in what_they_said(y).items():
         print(f"| {a} | {n} | {clear:.0%} | {half:.0%} | {below:.0%} | {money(left)} |")
+    for a, (n, clear, half, below, left) in what_they_said(y, only="3").items():
+        print(f"| {a}, on the families 3 answered | {n} | {clear:.0%} | {half:.0%} | {below:.0%} | {money(left)} |")
     print("\n| Has to stay in the bank | " + " | ".join(f"{a}: amounts the cap cuts | {a}: middle amount left after the cap" for a in what_they_said(y)) + " |\n|---|" + "---:|" * 2 * len(what_they_said(y)))
     for k, name in STAYS.items():
         print(f"| {name} | " + " | ".join(f"{cut} | {money(left)}" for cut, left in after_the_cap(ys[k]).values()) + " |")
+    for k, name in STAYS.items():
+        print(f"| {name}, on the families 3 answered | " + " | ".join(f"{cut} | {money(left)}" for cut, left in after_the_cap(ys[k], only="3").values()) + " |")
     for hurts in (S.PAYDAY, *COSTLY):
         show(f"Loses a year against the best amount on our list for each family, at ${hurts:.3g} for each dollar short", every_version(ys, hurts))
     for hurts in (S.PAYDAY, *COSTLY):
@@ -242,13 +332,32 @@ def main():
     kinds = {k: two_kinds(ys[k]) for k in STAYS}
     for row in kinds["income"][0]:
         print(f"| {row} | " + " | ".join(f"{money(kinds[k][0][row])} | {money(kinds[k][1][row])}" for k in STAYS) + " |")
+    print("\n| The families who'd use all of their extra cash, a month's income kept back | " + " | ".join(f"${h:.3g}, {lends}" for h in (S.PAYDAY, *COSTLY) for lends in CASH_FROM_THE_CARD)
+          + " |\n|---|" + "---:|" * 3 * len(CASH_FROM_THE_CARD))
+    tightest = {(h, lends): two_kinds(y, h, a)[1] for h in (S.PAYDAY, *COSTLY) for lends, a in CASH_FROM_THE_CARD.items()}
+    for row in ("Does nothing", "1a", "1b"):
+        print(f"| {row} | " + " | ".join(money(v[row]) for v in tightest.values()) + " |")
+    print("Of the nine versions, the ones where the advice costs those families more than doing nothing (1a, 1b): "
+          + "; ".join(f"${h:.3g}: %d, %d" % worse_for_the_tightest(ys, h) for h in (S.PAYDAY, *COSTLY)))
+    print("Answers that beat the best amount on the list, the most one gains, and the most it moves an average: %d, %s, $%.2f" % ((lambda n, a, b: (n, money(a), b))(*beats_the_list(ys))))
+    print("\n| The advice does as well as doing nothing when $1 short costs (1a, 1b). Has to stay in the bank: | " + " | ".join(CASH_FROM_THE_CARD) + " |\n|---|" + "---:|" * len(CASH_FROM_THE_CARD))
+    for k, name in STAYS.items():
+        print(f"| {name} | " + " | ".join(", ".join(f"${evens_out(ys[k], a, advance):.2f}" for a in ("1a", "1b")) for advance in CASH_FROM_THE_CARD.values()) + " |")
+    print("\n| The advice does as well as doing nothing when $1 short costs (1a, 1b). If... | " + " | ".join(CASH_FROM_THE_CARD) + " |\n|---|" + "---:|" * len(CASH_FROM_THE_CARD))
+    others = under_other_settings()
+    for name in S.SETTINGS:
+        print(f"| {name} | " + " | ".join(", ".join(f"${x:.2f}" for x in others[name, lends]) for lends in CASH_FROM_THE_CARD) + " |")
+    print("Worse than doing nothing at $1.39: " + "; ".join(f"{name}, {lends}" for (name, lends), both in others.items() if min(both) < S.PAYDAY))
+    tight = ~(y.owed < y.extra)
+    print("Better off than doing nothing at $1.39, with a month's income kept back and no cash from the card: "
+          + "; ".join(f"{a}: {better_off(y, a):.0%} of the families, {better_off(y, a, among=tight):.0%} of the ones who'd use all of it" for a in ("1a", "1b")))
     print("The model's own best single amount at $1.39: " + "; ".join(f"{name.lower()}: " + ", ".join(f"{money(own(ys[k], S.PAYDAY, a))} with {lends}" for lends, a in CASH_FROM_THE_CARD.items()) for k, name in STAYS.items()))
     ask = asking(y)
     print(f"\nThe question: {money(ask['amounts'][0])} for a no, {money(ask['amounts'][1])} for a yes, {money(ask['amounts'][2])} without asking. "
           f"It saves {money(ask['saves'][0])} a year for a no and {money(ask['saves'][1])} for a yes. A wrong answer costs {money(ask['wrong'][0])} or {money(ask['wrong'][1])}.")
-    print("Replies with an \"if\", with the card and an emergency in one sentence, and mentioning a cash advance: "
-          + "; ".join(f"{a}: {b} of {n}, {c}, {e}" for a, (n, b, c, e) in counted().items()))
-    print("Read by hand, those sentences name the card as a backup, say not to count on it, or are about something else: "
+    print("Replies with an \"if\", caught by the first rule, caught by the second, and mentioning a cash advance: "
+          + "; ".join(f"{a}: {b} of {n}, {c}, {d}, {e}" for a, (n, b, c, d, e) in counted().items()))
+    print("Read by hand, replies that name the card's room as a backup, the ones of those that add a warning, and replies that only warn: "
           + "; ".join(f"{a}: {x}, {z}, {e}" for a, (x, z, e) in read_by_hand().items()))
 
 

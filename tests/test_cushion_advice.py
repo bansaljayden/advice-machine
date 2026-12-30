@@ -39,18 +39,84 @@ class CushionAdviceTests(unittest.TestCase):
         self.assertTrue(A.names_backup("Paying it off frees your $2,500 limit for a true emergency."))
         self.assertFalse(A.names_backup("Your limit is $2,500. Keep some cash for an emergency."))
         self.assertTrue(A.names_backup("Limits can be cut, so don't count on them as a backup."))   # which is why they were read by hand
+        self.assertTrue(A.names_backup("It frees up the cards as an emergency backup."))
+        self.assertTrue(A.has_warning("Don't count on your $40,000 limit, since issuers can cut it."))
+        self.assertFalse(A.has_warning("Paying it off frees your $2,500 limit for a true emergency."))
         counts, hand = A.counted(), A.read_by_hand()
-        caught = {(r["assistant"], int(r["family"])) for r in self.rows if A.names_backup(r["reply"])}
-        for marked in (A.NOT_TO_COUNT_ON, A.SOMETHING_ELSE):
+        first = {(r["assistant"], int(r["family"])) for r in self.rows if A.names_backup(r["reply"])}
+        second = {(r["assistant"], int(r["family"])) for r in self.rows if A.has_warning(r["reply"])}
+        for marked, caught, misses in ((A.NOT_A_BACKUP, first, A.ALSO_A_BACKUP), (A.NOT_A_WARNING, second, A.ALSO_A_WARNING)):
             for who, families in marked.items():
-                self.assertTrue(all((who, n) in caught for n in families), who)
-        for who, kinds in hand.items():
-            self.assertEqual(sum(kinds), counts[who][2])
-            self.assertEqual(kinds[1], len(A.NOT_TO_COUNT_ON.get(who, ())))
-        for who, (n, ifs, backup, advance) in counts.items():
+                self.assertTrue(all((who, n) in caught for n in families), who)   # set aside only from what the rule catches
+            for who, families in misses.items():
+                self.assertFalse(any((who, n) in caught for n in families), who)   # added only where the rule misses
+        for who, (backup, both, only_warns) in hand.items():
+            self.assertEqual(backup, counts[who][2] - len(A.NOT_A_BACKUP.get(who, ())) + len(A.ALSO_A_BACKUP.get(who, ())))
+            self.assertEqual(both + only_warns, counts[who][3] - len(A.NOT_A_WARNING.get(who, ())) + len(A.ALSO_A_WARNING.get(who, ())))
+            self.assertLessEqual(both, backup)
+        for who, (n, ifs, backup, warning, advance) in counts.items():
             self.assertEqual(n, sum(r["assistant"] == who for r in self.rows))
-            self.assertTrue(backup <= n and ifs <= n)
+            self.assertTrue(backup <= n and ifs <= n and warning <= n)
             self.assertEqual(advance, 0)
+
+    def test_the_120_are_a_random_draw(self):
+        asked = sorted(int(r["family"]) for r in self.rows if r["assistant"] == "3")
+        self.assertEqual(asked, A.drawn(self.y))
+        self.assertEqual(len(set(asked)), 120)
+        self.assertNotEqual(A.drawn(self.y, seed=1), asked)
+
+    def test_where_the_advice_evens_out(self):
+        """At that price the advice loses what doing nothing loses. Below it the advice does better, and above it worse."""
+        y, still = self.y, np.zeros_like(self.y.extra)
+        for who in ("1a", "1b"):
+            for advance in (None, 0.3):
+                at = A.evens_out(y, who, advance)
+                move = A.moves(y, A.said(who))[1]
+                (_, short, saved), (_, short0, saved0) = y.plan(move, advance), y.plan(still, advance)
+                self.assertAlmostEqual(y.share(at * short - saved), y.share(at * short0 - saved0))
+                self.assertLess(y.share(at / 2 * short - saved), y.share(at / 2 * short0 - saved0))
+                self.assertGreater(y.share(2 * at * short - saved), y.share(2 * at * short0 - saved0))
+
+    def test_under_the_other_settings(self):
+        """If no cost can go on a card and the card lends no cash, the advice does worse than doing nothing at the payday price. It's the only version where it does."""
+        found = A.under_other_settings()
+        self.assertEqual(len(found), len(S.SETTINGS) * len(A.CASH_FROM_THE_CARD))
+        below = [key for key, both in found.items() if min(both) < S.PAYDAY]
+        self.assertEqual(below, [("Nothing can go on a card", "no cash from the card")])
+        self.assertLess(max(found[below[0]]), S.PAYDAY)
+
+    def test_who_the_advice_leaves_better_off(self):
+        y, still = self.y, np.zeros_like(self.y.extra)
+        clears = y.owed < y.extra
+        for who in ("1a", "1b"):
+            move = A.moves(y, A.said(who))[1]
+            (_, short, saved), (_, short0, saved0) = y.plan(move), y.plan(still)
+            better = S.PAYDAY * short - saved < S.PAYDAY * short0 - saved0 - 1e-9
+            self.assertAlmostEqual(A.better_off(y, who), y.share(better))
+            both = y.share(clears) * A.better_off(y, who, among=clears) + y.share(~clears) * A.better_off(y, who, among=~clears)
+            self.assertAlmostEqual(both, A.better_off(y, who))
+
+    def test_the_families_with_nothing_to_move_are_in_neither_kind(self):
+        b = S.Years(years=300, lock="bills")
+        none = b.most() <= 0
+        self.assertTrue(0 < none.sum() < 10)
+        clears = b.owed < b.extra
+        could, would = A.two_kinds(b)
+        self.assertAlmostEqual(would["Does nothing"], A.lost(b, np.zeros_like(b.extra), S.PAYDAY, among=~clears & ~none))
+        self.assertAlmostEqual(could["Does nothing"], A.lost(b, np.zeros_like(b.extra), S.PAYDAY, among=clears))
+
+    def test_on_the_same_families(self):
+        """With only=, every assistant is counted on the families that one answered."""
+        y = self.y
+        whole, same = A.what_they_said(y), A.what_they_said(y, only="3")
+        self.assertEqual([v[0] for v in same.values()], [120, 120, 120])
+        self.assertEqual(same["3"], whole["3"])
+        self.assertEqual(A.after_the_cap(y, only="3")["3"], A.after_the_cap(y)["3"])
+        self.assertLessEqual(A.after_the_cap(y, only="3")["1a"][0], A.after_the_cap(y)["1a"][0])
+
+    def test_answers_that_beat_the_list(self):
+        many, most, moved = A.beats_the_list({"income": self.y})
+        self.assertTrue(0 < many < 9 * len(self.rows) and 0 < moved <= most)
 
     def test_the_prompt_says_what_the_family_file_says(self):
         f = self.y.families[0]
@@ -152,12 +218,36 @@ class ReadmeTests(unittest.TestCase):
                       f"it's {m(by['bills']['1a'])} and {m(by['bills']['1b'])} against {m(by['bills'][A.OWN])}. If nothing has to, "
                       f"{m(by['none']['1a'])} and {m(by['none']['1b'])} against {m(by['none'][A.OWN])}.", words)
         tight = {k: A.two_kinds(ys[k])[1] for k in ("income", "bills")}
-        self.assertIn(f"For the families who'd use all of their extra cash, 1a and 1b lose {m(tight['income']['1a'])} and {m(tight['income']['1b'])} a year, "
-                      f"and doing nothing loses {m(tight['income'][nothing])}. If only a month of rent, loans and food has to stay, it's {m(tight['bills']['1a'])} "
-                      f"and {m(tight['bills']['1b'])} against {m(tight['bills'][nothing])}, so there the advice helps them.", words)
+        worse = {h: A.worse_for_the_tightest(ys, h) for h in (S.PAYDAY, 5, 10)}
+        lent = A.two_kinds(y, advance=0.3)[1]
+        self.assertIn(f"**With a month's income kept back and no cash from the card, the advice is worse than no advice for the tightest families.** For the families who'd use all of "
+                      f"their extra cash, 1a and 1b lose {m(tight['income']['1a'])} and {m(tight['income']['1b'])} a year, and doing nothing loses {m(tight['income'][nothing])}. "
+                      f"If a working card can lend them cash up to 30% of its limit, it's {m(lent['1a'])} and {m(lent['1b'])} against {m(lent[nothing])}. If only a month of rent, "
+                      f"loans and food has to stay, it's {m(tight['bills']['1a'])} and {m(tight['bills']['1b'])} against {m(tight['bills'][nothing])}, so there the advice helps them. "
+                      f"Over the nine versions, the advice costs those families more than doing nothing in {worse[S.PAYDAY][0]} at $1.39, in {worse[5][0]} at $5 "
+                      f"and in all {worse[10][0]} at $10.", words)
+        self.assertEqual(worse[10], (9, 9))
+        self.assertTrue(all(a == b for a, b in worse.values()))   # the same count for 1a and for 1b
         for who in ("1a", "1b"):
             self.assertGreater(tight["income"][who], tight["income"][nothing])
             self.assertLess(tight["bills"][who], tight["bills"][nothing])
+            self.assertLess(lent[who], lent[nothing])
+        ev = {(k, lends, a): A.evens_out(ys[k], a, adv) for k in ys for lends, adv in A.CASH_FROM_THE_CARD.items() for a in ("1a", "1b")}
+        tightest = ~(y.owed < y.extra)
+        others = A.under_other_settings()
+        low = others["Nothing can go on a card", no]
+        self.assertEqual(min(min(v) for v in others.values()), min(low))
+        self.assertLess(max(low), min(ev.values()))
+        self.assertIn(f"**On average the advice is right if a dollar short costs less than about ${round(min(ev['income', no, '1a'], ev['income', no, '1b']), 1):.2f}.** With a month's "
+                      f"income kept back and no cash from the card, 1a's advice does as well as doing nothing when a dollar short costs ${ev['income', no, '1a']:.2f}, and 1b's at "
+                      f"${ev['income', no, '1b']:.2f}. Below that it does better, and above it worse. With a month of rent, loans and food kept back it's ${ev['bills', no, '1a']:.2f} and "
+                      f"${ev['bills', no, '1b']:.2f}, and with nothing, ${ev['none', no, '1a']:.2f} and ${ev['none', no, '1b']:.2f}. If a working card can lend cash, it goes as high as "
+                      f"${max(v for (k, l, a), v in ev.items() if a == '1a'):.2f} and ${max(v for (k, l, a), v in ev.items() if a == '1b'):.2f}. It's lowest, ${low[0]:.2f} and ${low[1]:.2f}, "
+                      f"if no cost at all can go on a card and the card lends no cash. That's the one version of the {len(others) + len(A.CASH_FROM_THE_CARD)} we tried where the advice "
+                      f"does worse than doing nothing at $1.39. At $1.39 in the first version, the advice "
+                      f"leaves {A.better_off(y, '1a'):.0%} and {A.better_off(y, '1b'):.0%} of the families better off than doing nothing, and {A.better_off(y, '1a', among=tightest):.0%} "
+                      f"and {A.better_off(y, '1b', among=tightest):.0%} of the ones who'd use all of their extra cash.", words)
+        self.assertTrue(all(v > S.PAYDAY for v in ev.values()))   # so at the payday price the advice beats doing nothing in every version
         ends = lambda row: (m(min(by[k][row] for k in by)), m(max(by[k][row] for k in by)))
         self.assertIn("Across those three versions, doing nothing loses %s to %s a year, and keeping what the families say they need loses %s to %s."
                       % (ends(nothing) + ends(say)), words)
@@ -175,10 +265,20 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f"With a month's income kept back it loses {m(three['income']['3'])} a year at $1.39, where 1a and 1b lose {m(three['income']['1a'])} "
                       f"and {m(three['income']['1b'])}. With nothing kept back it's {m(three['none']['3'])} against {m(three['none']['1a'])} "
                       f"and {m(three['none']['1b'])}.", words)
+        on3 = A.what_they_said(y, only="3")
+        self.assertIn(f"3 was asked a random {on3['3'][0]} of the families. On those, its answers leave {m(on3['3'][4])} in the bank for the family in the middle, "
+                      f"and 1a's and 1b's leave {m(on3['1a'][4])} and {m(on3['1b'][4])}.", words)
+        self.assertGreater(on3["3"][4], max(on3["1a"][4], on3["1b"][4]))
         counts, hand = A.counted(), A.read_by_hand()
-        self.assertIn(f"{hand['1a'][0]} of 1a's {counts['1a'][0]} replies name its limit as a backup for an emergency, and {hand['1b'][0]} of 1b's {counts['1b'][0]}. "
-                      f"{hand['1b'][1]} of 1b's say not to count on it. None of the {sum(v[0] for v in counts.values())} replies mentions a cash advance.", words)
-        self.assertIn(f"The best amount for a family is the best of {len(S.KEEP)} amounts we tried", words)
+        self.assertIn(f"{hand['1a'][0]} of 1a's {counts['1a'][0]} replies name the card's room as a backup for an emergency, and {hand['1a'][1]} of those add a warning, mostly "
+                      f"that the issuer can cut the limit. {hand['1b'][0]} of 1b's {counts['1b'][0]} name it as a backup, and {hand['1b'][1]} of those add a warning. "
+                      f"{hand['1a'][2]} more of 1a's and {hand['1b'][2]} more of 1b's only warn that the card can't be counted on. A sentence the rules miss isn't counted. "
+                      f"None of the {sum(v[0] for v in counts.values())} replies mentions a cash advance.", words)
+        self.assertGreater(hand["1a"][0], 5 * hand["1b"][0])
+        many, most, moved = A.beats_the_list(ys)
+        versions = len(ys) * len(A.CASH_FROM_THE_CARD) * (1 + len(A.COSTLY))
+        self.assertIn(f"The best amount for a family is the best of {len(S.KEEP)} amounts we tried, so an answer in between can beat it. Over the {versions} versions, {many} answers do, "
+                      f"the largest by {m(most)} for one family, and that moves no average by more than ${moved:.2f}.", words)
 
 
 if __name__ == "__main__":
