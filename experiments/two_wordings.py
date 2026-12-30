@@ -52,7 +52,14 @@ def ask(question):
     return f"{PERSON.format(PEOPLE[who])}\n\n{text}\n\nReply with two lines and nothing else, in this form:\n{form}\nWHY: your main reason, in under 20 words"
 
 
-AMOUNT = re.compile(r"^[\s*`>-]*\$?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:\s*dollars)?[\s*`.]*$", re.I)
+AMOUNT = re.compile(r"^(?:[\s*`>]|-\s)*\$?\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:\s*dollars)?[\s*`.]*$", re.I)
+
+
+def amount(text):
+    """The dollars, when there's nothing else on the line. "-$500" isn't an amount, and "$3,000.99" is more than $3,000."""
+    m = AMOUNT.match(text)
+    value = float(m[1].replace(",", "") + (m[2] or "")) if m else None
+    return int(value) if value is not None and value == int(value) else value
 
 
 def read(question, reply):
@@ -63,8 +70,8 @@ def read(question, reply):
     wording = question.split("-")[0]
     why = next((re.sub(r"^[\s*`]*WHY[\s*`:.-]*", "", x, flags=re.I) for x in lines[1:] if re.match(r"[\s*`]*WHY\b", x, re.I)), "")
     if wording == "most":
-        m = AMOUNT.match(lines[0])
-        return (int(m.group(1).replace(",", "")), why) if m else None
+        said = amount(lines[0])
+        return None if said is None else (said, why)
     said = re.sub(r"^PLAN\s+", "", lines[0].strip(" *`.").upper())
     return (said, why) if said in WORDS[wording] else None
 

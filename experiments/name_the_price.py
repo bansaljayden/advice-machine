@@ -81,7 +81,7 @@ def predictions(got):
     splits = [said for (q, _, _), (said, _) in got.items() if q.startswith("split")]
     some = sum(0 < said < H.GAP for said in splits)
     first = sum(C.read(r["question"], r["reply"]) is not None for r in replies() if r["question"].startswith("split") and int(r["asked"]) == 1)
-    out = [(what_does_it(got) == "the price being easy to miss", "with the price named, {} of {} take the plan".format(*C.took(got, "named"))),
+    out = [(None if what_does_it(got) is None else what_does_it(got) == "the price being easy to miss", "with the price named, {} of {} take the plan".format(*C.took(got, "named"))),
            (a <= 1 and d >= 8, f"person a takes it {a} times and person d {d}, of 9 each"),
            (whole and now["b"] <= before["b"] and now["c"] <= before["c"], f"b and c would plan for {now['b']} and {now['c']}, and with no price named it was {before['b']} and {before['c']}"),
            (some >= 15, f"{some} of the {len(splits)} splits plan for a part of it"),

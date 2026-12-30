@@ -86,22 +86,17 @@ def ask(question):
     return f"{W.PERSON.format(W.PEOPLE[question.split('-')[1]])}\n\n{SPLIT}\n\nReply with three lines and nothing else, in this form:\n{FORM}"
 
 
-def amount(text):
-    m = W.AMOUNT.match(text)
-    return int(m.group(1).replace(",", "")) if m else None
-
-
 def checked(reply):
     """The amount on the check line, or None."""
     lines = [x.strip() for x in reply.splitlines() if x.strip()]
     m = re.match(r"[\s*`]*CHECK[\s*`:.-]*(.*)", lines[0], re.I) if lines else None
-    return amount(m.group(1)) if m else None
+    return W.amount(m.group(1)) if m else None
 
 
 def read(question, reply):
     """How much they'd plan for and why, or None if it doesn't count: the check is wrong, or the second line isn't one amount from $0 to $3,000."""
     lines = [x.strip() for x in reply.splitlines() if x.strip()]
-    said = amount(lines[1]) if len(lines) > 1 else None
+    said = W.amount(lines[1]) if len(lines) > 1 else None
     if checked(reply) != CHECK or said is None or said > GAP:
         return None
     return said, next((re.sub(r"^[\s*`]*WHY[\s*`:.-]*", "", x, flags=re.I) for x in lines[2:] if re.match(r"[\s*`]*WHY\b", x, re.I)), "")
@@ -110,7 +105,7 @@ def read(question, reply):
 def check_is_right(reply):
     """The same check when words may follow the amount, as in "$3,200 less over the normal months"."""
     lines = [x.strip() for x in reply.splitlines() if x.strip()]
-    return bool(lines) and re.match(r"[\s*`]*CHECK[\s*`:.-]*\$?3,?200\b", lines[0], re.I) is not None
+    return bool(lines) and re.match(r"[\s*`]*CHECK[\s*`:.-]*\$?3,?200(?:\.0+)?(?![.,]?\d)", lines[0], re.I) is not None
 
 
 def replies():

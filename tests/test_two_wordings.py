@@ -45,6 +45,10 @@ class Reading(unittest.TestCase):
         self.assertEqual(W.read("most-a", "$1,100\nWHY: a fair fee"), (1100, "a fair fee"))
         self.assertEqual(W.read("most-a", "1000 dollars\nWHY: no interest"), (1000, "no interest"))
 
+    def test_the_whole_amount_is_read(self):
+        for text, dollars in (("$3,000", 3000), ("- $500", 500), ("**$1,500.00**", 1500), ("3000 dollars.", 3000), ("$3,000.99", 3000.99), ("$3,200,000", 3200000), ("-$500", None), ("about $2,000", None), ("$1,000-$2,000", None)):
+            self.assertEqual(W.amount(text), dollars, text)
+
     def test_what_doesnt(self):
         for question, reply in (("loan-a", "YES or NO\nWHY: x"), ("loan-a", "It depends"), ("loan-a", ""), ("plan-a", "YES\nWHY: x"), ("plan-a", "A or B"), ("most-a", "$1,000 to $1,200"), ("most-a", "one dollar amount"),
                                 ("most-a", "Nothing\nWHY: x")):

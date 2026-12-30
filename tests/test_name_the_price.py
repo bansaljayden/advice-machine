@@ -77,7 +77,7 @@ class Scoring(unittest.TestCase):
             got["named-b", "1a", run] = "B", "x"
         self.assertEqual(C.took(got, "named"), (14, 36))
         self.assertIsNone(N.what_does_it(got))
-        self.assertFalse(N.predictions(got)[0][0])
+        self.assertIsNone(N.predictions(got)[0][0])
 
     def test_with_two_assistants_there_are_no_verdicts(self):
         got = self.got((0, 1, 0, 3), (0, 0, 0, 3000), without="3")

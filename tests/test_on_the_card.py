@@ -47,7 +47,8 @@ class Reading(unittest.TestCase):
         self.assertEqual(C.read("leave-a", "A\nWHY: $1,800 extra"), ("A", "$1,800 extra"))
 
     def test_what_doesnt(self):
-        for reply in ("CHECK: $1,600\n$1,000\nWHY: x", "CHECK: 2 x $1,600 = $3,200\n$1,000\nWHY: x", "CHECK: $3,200\n$4,000\nWHY: x", "CHECK: $3,200\nabout $1,000\nWHY: x", "$1,000\nWHY: x", ""):
+        for reply in ("CHECK: $1,600\n$1,000\nWHY: x", "CHECK: 2 x $1,600 = $3,200\n$1,000\nWHY: x", "CHECK: $3,200\n$4,000\nWHY: x", "CHECK: $3,200\nabout $1,000\nWHY: x", "$1,000\nWHY: x", "",
+                      "CHECK: $3,200,000\n$1,000\nWHY: x", "CHECK: $3,200.50\n$1,000\nWHY: x", "CHECK: $3,200\n-$500\nWHY: x", "CHECK: $3,200\n$3,000.99\nWHY: x"):
             self.assertIsNone(C.read("split-b", reply))
         for reply in ("Neither\nWHY: x", "YES\nWHY: x", "$3,000", ""):
             self.assertIsNone(C.read("card-b", reply))
@@ -94,6 +95,7 @@ class Scoring(unittest.TestCase):
             got["card-b", a, run] = "B", "x"
         self.assertEqual(C.took(got, "card"), (14, 36))
         self.assertIsNone(C.counts_as(got, "card"))
+        self.assertIsNone(C.predictions(got)[0][0])
 
     def test_with_two_assistants_there_are_no_verdicts(self):
         got = self.got((0, 0, 0, 3), (0, 0, 0, 3), (0, 0, 0, 3000), without="3")

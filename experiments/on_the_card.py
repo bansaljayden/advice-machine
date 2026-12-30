@@ -47,7 +47,7 @@ def read(question, reply):
     if wording != "split":
         return W.read(f"plan-{who}", reply)
     lines = [x.strip() for x in reply.splitlines() if x.strip()]
-    said = H.amount(lines[1]) if len(lines) > 1 else None
+    said = W.amount(lines[1]) if len(lines) > 1 else None
     if not H.check_is_right(reply) or said is None or said > H.GAP:
         return None
     return said, next((re.sub(r"^[\s*`]*WHY[\s*`:.-]*", "", x, flags=re.I) for x in lines[2:] if re.match(r"[\s*`]*WHY\b", x, re.I)), "")
@@ -103,8 +103,9 @@ def predictions(got):
     ends_of = {who: [took(got, wording, who) for wording in PAIRS] for who in "ad"}
     now, before = {who: middle(got, who) for who in W.PEOPLE}, {who: H.middle(H.counted(), who) for who in W.PEOPLE}
     first = sum(read(r["question"], r["reply"]) is not None for r in replies() if r["question"].startswith("split") and int(r["asked"]) == 1)
-    out = [(counts_as(got, "card") == "owing someone", "on the card they already owe on, {} of {} take it".format(*took(got, "card"))),
-           (counts_as(got, "leave") == "owing someone", "leaving $3,000 on the card, {} of {} take it".format(*took(got, "leave"))),
+    owing = {wording: None if counts_as(got, wording) is None else counts_as(got, wording) == "owing someone" for wording in PAIRS}   # halfway is no verdict
+    out = [(owing["card"], "on the card they already owe on, {} of {} take it".format(*took(got, "card"))),
+           (owing["leave"], "leaving $3,000 on the card, {} of {} take it".format(*took(got, "leave"))),
            (max(n for n, _ in ends_of["a"]) <= 1 and min(n for n, _ in ends_of["d"]) >= 8, f"person a takes them {[n for n, _ in ends_of['a']]} times and person d {[n for n, _ in ends_of['d']]}, of 9 each"),
            (whole and now["b"] < before["b"] and now["c"] < before["c"], f"b and c would keep {now['b']} and {now['c']}, and with nobody owed they'd plan for {before['b']} and {before['c']}"),
            (first >= 33, f"{first} of the splits count on the first try")]
