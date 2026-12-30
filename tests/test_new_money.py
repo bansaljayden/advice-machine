@@ -111,15 +111,24 @@ class TheFamilies(unittest.TestCase):
                 total += (owed - left) * (rate - y.savings) / 12
             self.assertAlmostEqual(got, total)
 
+    def test_with_interest(self):
+        class y: owed, rate = np.array([250.0, 3000.0, 9000.0]), np.array([.24, .2, .2])
+        months = M.months_with_interest(y)
+        self.assertEqual(months[2], np.inf)   # $150 a month in interest
+        for owed, rate, got in zip(y.owed[:2], y.rate, months):
+            r = rate / 12
+            self.assertEqual(got, np.ceil(-np.log(1 - r * owed / M.EACH_MONTH) / np.log(1 + r)))
+
     def test_the_texts(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as g:
             readme, notes = f.read(), g.read()
         for where, texts in ((self.out, ("the card first: 47% (119; 39% to 55%) | 36% (53; 26% to 46%)", "the bank first: 20% (52; 14% to 27%) | 11% (16; 5% to 19%)", "some of each: 31% (74; 24% to 38%) | 50% (64; 40% to 60%)", "spent: 2% (6; 0% to 4%) | 3% (2; 0% to 8%)",
                                          "+1.5 points of it (-0.2 to +2.9, 1069 families)", "a mistake by their own words (56): the card first 38%", "the others (195): the card first 50%", "saving for a big expense (115): the card first 42%, the bank first 23%, some of each 34%, spent 1%; would save 40%",
-                                         "Put money aside every month: 46% (124; 38% to 53%)", "after paying 44%, the rest 47%", "22% of the ones who do and 19% of the others", "18% more likely, and 18% with the habit held fixed", "every month: 19% (53)", "in 30 months and saves $114 in the first year")),
-                             (readme, ("47% would put the card first", "20% would save some and put nothing on debts, and 31% would do some of each", "38% of that one in four would, and 50% of the others", "30% would save new money and put none on debts, against 12% of the rest",
-                                       "all say pay for 10% of the ones who could clear the card (6% to 14% with the families drawn again)",
-                                       "46% of the families who could clear the card do (38% to 53% with the families drawn again)", "clears its card in 30 months and saves $114 in the first year")),
+                                         "Put money aside every month: 46% (124; 38% to 53%)", "after paying 44%, the rest 47%", "22% of the ones who do and 19% of the others", "18% more likely, and 18% with the habit held fixed", "every month: 19% (53)", "in 30 months and saves $114 in the first year",
+                                         "(kkkk): the card first for 39% of the 52 and 49% of the others", "the plans and the new money all say pay: 9% (24; 5% to 14%)", "a reason to keep it, and the bank first: 15% (42; 10% to 20%)", "If the $100 is all they pay, it's 41 months")),
+                             (readme, ("47% would put the card first", "20% would save some and put nothing on debts, and 31% would do some of each", "39% of that one in four would, and 49% of the others", "it's 43%, against 50% of the rest", "By that count it's 30% against 12%",
+                                       "all say pay for 9% of the ones who could clear the card (5% to 14% with the families drawn again). For 15% there's a reason", "(If the $100 is all it pays, that's 41 months.)",
+                                       "46% of the families who could clear the card do (38% to 53% with the families drawn again)", "the middle family clears its card in 30 months and saves $114 in the first year")),
                              (notes, ("One of the five held (1), and 2, 3, 4 and 5 were wrong", "| The card first | 47% (39% to 55%) | 36% (26% to 46%) |", "| The bank first | 20% (14% to 27%) | 11% (5% to 19%) |", "| Some of each | 31% (24% to 38%) | 50% (40% to 60%) |"))):
             for text in texts:
                 self.assertTrue(text in where, text)

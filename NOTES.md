@@ -83,8 +83,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? With its own number in the bank the typical family would still need more in 5 to 10 years out of 100. That's about what comes out when the numbers are dealt out at random, so it can't show that a family's number fits its risks, or that it doesn't. Three of the seven predictions held. Done (see the log, and gggg for what we had to take back).
 - [x] bbbb. A fourth outside check, of uuu, www, xxx, yyy and the rules for ttt and vvv. Every main number came out the same. The yes or no about bills was coded wrong, 63% is 44% once this month's bills are set aside, their own numbers don't back up the model, and what the bills are is worth about half of what the price is. Done (see the log).
 - [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, but people can misjudge that too (hhhh has how much). Four of the seven predictions held. Done (see the log, and gggg).
-- [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, neither their number nor their plans explain keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
-- [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, their plans and the new money all say pay for one in ten. (`experiments/new_money.py`)
+- [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 46% of those are saving for a big expense or have already saved for one, and the rest are 23% of all (kkkk corrected both). Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
+- [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, the price, their plans and the new money all say pay for 9% (kkkk). (`experiments/new_money.py`)
 - [x] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? No: 46% of the ones who could clear the card put money aside every month, and it's no more common among those. But it's a fix for people who want to keep their cash: send that money to the card until it's paid. (`experiments/new_money.py`)
 - [x] ffff. Why would families with more than they need add to it? Today's assistants gave 45 reasons, and none of the 13 that the survey can check explains it. In 687 other families the gap is small enough to be chance. So only the person can say, and the adviser asks with no list of answers. (`experiments/ask_why.py`)
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
@@ -4316,7 +4316,7 @@ A survey of older savers ran into the same kind of gap, between what a model wor
 
 *How we'll read it.* If both say pay and the family isn't saving for anything big, we'll call keeping the money a mistake by its own words, and the adviser can say so flatly. If saving for something big is at least 10 points more common where the two disagree, it explains some of the gap, and the adviser should ask what the money is for before it asks about a trade. If it isn't, the trade comes first there. The survey asks about the next five to ten years and not when the expense comes, so being on that list isn't proof of a good reason.
 
-### 2026-12-30. cccc: for one in four, their number, the price and their plans all say pay
+### 2026-12-30. cccc: for almost one in four, their number, the price and their plans all say pay
 
 The rules went up at 5:52 AM and the script first ran just after. Four of the five held (1, 2, 3 and 5), and half of 4 was wrong, so it counts as wrong.
 
@@ -4331,7 +4331,7 @@ The rules went up at 5:52 AM and the script first ran just after. Four of the fi
 | Where neither does | 48% of 27 | 36% of 66 |
 
 1. Held: 42%.
-2. Held, but only just. It's 25% of all who could clear the card, and 18% to 33% with the families drawn again.
+2. Held, but only just. It's 25% of all who could clear the card, and 18% to 33% with the families drawn again. (Added later, kkkk: four of these 56 families had answered "already saved for it", which we'd counted as no plan. Without them it's 23%, 17% to 30%, so by its own words this one is wrong and three of the five held.)
 3. Held. Saving for a big expense is less common where only the price says pay (37%).
 4. Half wrong. Without going under their number the ones who could clear the card could save 50% of the interest, and the others 26%, where we said under 10%. Many who'd be under their number if everything went can still pay a part.
 5. Held. Going by the number alone loses the ones who could clear the card $482 a year at the studies' prices, and the others $373. No question at all loses $2 and $12.
@@ -4340,7 +4340,7 @@ With the bigger bills the four groups are 43%, 44%, 1% and 12% for the ones who 
 
 *What it means for the adviser*, for the ones who could clear the card:
 
-- *One in four: say pay, flatly.* Their number says pay, the price says pay, and they aren't saving for anything big. By their own words that's a mistake. (dddd makes this weaker: most of them wouldn't put new money on the card first.) In the middle it costs them $227 a year ($897 on average), and paying takes them from 1.0 to 1.7 years short in 100.
+- *One in four: say pay, flatly.* Their number says pay, the price says pay, and they aren't saving for anything big. By their own words that's a mistake. (dddd makes this weaker: most of them wouldn't put new money on the card first. And kkkk: it's 23%, and 16 of those 52 do expect a big expense that they aren't saving for.) In the middle it costs them $227 a year ($897 on average), and paying takes them from 1.0 to 1.7 years short in 100.
 - *18%: ask what the money is for, and when.* Both say pay, but they're saving for a big expense. For 39% of these it's a home, for 27% school and for 19% health care.
 - *45%: ask about the trade.* The price says pay and their number doesn't. Saving for something big doesn't explain that. 73% of them have less than their number already, before they pay anything.
 - *11%: leave it.* Neither says pay. It would save the middle one $106 a year.
@@ -4397,7 +4397,7 @@ It says nothing about Mr. Green's income, his bills or how safe his job is. So i
 
 *What it can't show.* It's made-up money. "Debts" can be any debt, and saving can be more than money in the bank. A family may want its old savings for something and still think of new money as free to use.
 
-### 2026-12-30. dddd: their number doesn't tell you what they'd do with new money
+### 2026-12-30. dddd: we can't show that their number tells you what they'd do with new money
 
 The rules went up at 6:09 AM and the script first ran at 6:10. One of the five held (1), and 2, 3, 4 and 5 were wrong.
 
@@ -4411,7 +4411,7 @@ The rules went up at 6:09 AM and the script first ran at 6:10. One of the five h
 
 1. Held, with 47%. The range goes over half.
 2. Wrong. It's 20%, and we said at least a quarter.
-3. Wrong. A number twice as big goes with 1.5 points more saved, and the range is -0.2 to +2.9 (1,069 families).
+3. Wrong. A number twice as big goes with 1.5 points more saved, and the range is -0.2 to +2.9 (1,069 families). (Added later: that only just includes zero, so it doesn't show that there's no link.)
 4. Wrong, and the other way round. 38% of the 56 families that cccc called a mistake would put the card first, and 50% of the others.
 5. Wrong. The ones saving for a big expense would save 40% of the new money, and the ones who aren't 42%.
 
@@ -4422,7 +4422,7 @@ By our own rules it's mixed, and the adviser has to ask each family. And "a mist
 *Counted after the results*, for the ones who could clear the card:
 
 - *The ones with more than enough are the ones who'd add to it.* Of the 111 that would still have their number after paying, 30% would put the bank first. Of the other 140 it's 12%. That's a gap of 18 points (5 to 31 with the families drawn again). With the same income, cash, card debt and age, and the same answers about a mortgage, other debts and a big expense, it's still 18 (1 to 34). (With the survey's other four copies of each family the gap is 12 to 17 points, see gggg. Added later: in the 687 other families who owe on a card it's 4 points, which could be chance, see ffff.) It could be a habit, or money for something the survey doesn't ask about.
-- *Few are clear on everything.* The number, their plans and the new money all say pay for 10% (26 families, 6% to 14%). For 14% (41 families, 9% to 19%) there's a reason to keep the cash, because paying would take them under their number or they're saving for something big, and they'd put new money in the bank first too. For the other 77% the answers don't all point the same way.
+- *Few are clear on everything.* (With "already saved for it" counted, kkkk, the two figures here are 9% and 15%.) The number, their plans and the new money all say pay for 10% (26 families, 6% to 14%). For 14% (41 families, 9% to 19%) there's a reason to keep the cash, because paying would take them under their number or they're saving for something big, and they'd put new money in the bank first too. For the other 77% the answers don't all point the same way.
 - *"Debts" isn't only the card.* 36 of the 251 owe on nothing but cards. 39% of those would put the card first and 29% the bank first.
 - *Even splits are common.* 7% said a third each and 19% half and half. A question that asks people to split something can get answers that are just even. The split in qqq would suffer from that. If one in four say half of the $3,000 whatever they think, it gets 61% of what knowing the person is worth, down from 84%, and the yes or no gets 63% (for the ones who'd use all of their extra cash). So when real people try it, both have to be tried, and answers of exactly half need a second look.
 
@@ -4474,7 +4474,7 @@ The rules went up at 6:20 AM and the script ran at 6:21. Two of the five held (1
 4. Held. With the habit held fixed the gap in dddd is still 18 points.
 5. Wrong, just. 19% have more than their number and still put money aside every month (53 families), and we said at least 20%.
 
-*What it changes.* By our own rules the adviser gets one more easy question, "do you put money aside every month?", and one more fix, for someone who wants to keep the cash: leave it where it is, and send the monthly saving to the card until it's paid. At $100 a month the middle family clears its card in 30 months and saves $114 in the first year. That's slower than paying it off now, which saves about $490 a year from the start. But nobody gives up a dollar of the cushion they have. What they give up is a bigger one while they pay.
+*What it changes.* By our own rules the adviser gets one more easy question, "do you put money aside every month?", and one more fix, for someone who wants to keep the cash: leave it where it is, and send the monthly saving to the card until it's paid. At $100 a month the middle family clears its card in 30 months and saves $114 in the first year. (Added later: that's if what it pays now covers the interest. If the $100 is all it pays, it's 41 months.) That's slower than paying it off now, which saves about $490 a year from the start. But nobody gives up a dollar of the cushion they have. What they give up is a bigger one while they pay.
 
 *What it doesn't explain.* Why the families with more than they need would add to it. It isn't a big expense (dddd), and it isn't the monthly habit. So the adviser has to ask what the rest of the money is for.
 
@@ -4541,7 +4541,7 @@ A fifth outside reader went through yyy, zzz, bbbb, aaaa and seven of the README
 - *Bigger bills.* We'd matched how big the study's bills are and not how often they come. With both, paying is better at $1.13 for 85% and 50%, and with its gifts, loans to family and moving costs too for 83% and 43%. So it holds for the ones who could clear the card, and for the others it was about even from the start.
 - *From 3 to 6.* That's the middle of two lists, and no family's own change. The middle family's own change is 0.9 points, or 5.9 for the second kind. On average they come up short in 7.1% of years if they keep it all and 10.2% if they pay, or 20.4% and 28.9%, and paying saves them $1,111 or $785 a year.
 - *"Less than it sounds."* Compared to what? The dollars short go up by about a third, from $486 to $649 a year on average, and from $1,334 to $1,762. That heading is gone.
-- *The survey's five copies.* The Fed fills in missing answers five ways, and we'd used the first. `evidence/five_copies.py` does the rest. The middle price for the first kind is $6.14 to $6.78 with the other four, where we have $5.07, so "between $3 and $5" was too narrow and it's about $3 to $9. The shares hardly move: 89% or 90% and 52% or 53% do better paying at $1.13, 43% to 47% could pay and still have their number, and everything says pay for 8% to 10%. The gap in dddd is 12 to 17 points with the other four. We have 18, so ours is the biggest of the five.
+- *The survey's five copies.* The Fed fills in missing answers five ways, and we'd used the first. `evidence/five_copies.py` does the rest. The middle price for the first kind is $6.14 to $6.78 with the other four, where we have $5.07, so "between $3 and $5" was too narrow and it's about $3 to $9. The shares hardly move: 89% or 90% and 52% or 53% do better paying at $1.13, 43% to 47% could pay and still have their number, and everything says pay for 8% to 10% (8% to 9% with the corrections in kkkk). The gap in dddd is 12 to 17 points with the other four. We have 18, so ours is the biggest of the five.
 - *The $490 and the $5.07.* The first lets the spare part of the month's income pay for things before the card does, and the second lets it in after the card. With the first order for both, the prices are $5.20 and $1.36, and at $1.13 it's 89% and 55%.
 - *Small rules that nobody wrote down.* What goes on the card is owed for half of the year. Coming up short means by more than 50 cents. While somebody is out of work, rent and loans are set against the income lost over the whole time and not month by month, and a part of a quarter out of work counts as a whole one for losing the cards. Store cards aren't in what can be paid off, and 105 of the 386 families owe on one ($900 in the middle).
 - *Owners.* That they say they need 26% more has a range of 4% to 51%, and with age held fixed it's 19% (0% to 45%).

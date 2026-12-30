@@ -33,7 +33,7 @@ def numbers(saving_for):
     """The main numbers for the families in S.FAMILIES. saving_for: what each of them is saving for now, or empty."""
     y = S.Years()
     at = {id(f): purpose != "" for f, purpose in zip(S.FAMILIES, saving_for)}
-    purpose = np.array([at[id(f)] for f in y.families])
+    purpose = np.array([at[id(f)] for f in y.families]) | N.already_saved(y)
     first, second = D.kinds(y)
     saved, short, _ = T.years(y)
     price, wins = O.break_even(saved, short), O.moving_wins(saved, short, AT)
@@ -47,7 +47,7 @@ def numbers(saving_for):
                     f"{name}_short_keeping": round(share(keep, kind), 3), f"{name}_short_paying": round(share(pay, kind), 3),
                     f"{name}_saves": round(share(saves, kind)), f"{name}_middle_saves": round(D.middle(y, saves, kind))})
     return {**out, "has_its_number": round(share(has, first), 3), "bank_first_if_so": round(share(bank, first & has), 3), "bank_first_if_not": round(share(bank, first & ~has), 3),
-            "all_say_pay": round(share(has & ~purpose & card, first), 3), "all_say_keep": round(share((~has | purpose) & bank, first), 3)}
+            "all_say_pay": round(share(has & wins & ~purpose & card, first), 3), "all_say_keep": round(share((~has | purpose) & bank, first), 3)}
 
 
 def main(full_path, summary_path):

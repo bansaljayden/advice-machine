@@ -58,6 +58,15 @@ def to_the_card(y, each_month=EACH_MONTH):
     return np.ceil(y.owed / each_month), (y.rate - y.savings) / 12 * paid.sum(1)
 
 
+def months_with_interest(y, each_month=EACH_MONTH):
+    """The months until the card is clear if this is all they pay. It never clears where the interest alone is more."""
+    left, months = y.owed.astype(float), np.zeros(len(y.owed))
+    for _ in range(1200):
+        months += left > 0.005
+        left = np.maximum(0, left * (1 + y.rate / 12) - each_month)
+    return np.where(left > 0.005, np.inf, months)
+
+
 def main():
     y = S.Years()
     kinds, purpose, found = D.kinds(y), N.saving_for(y) != "", groups(y.families)
@@ -80,6 +89,12 @@ def main():
 
     monthly, has = column(y.families, "saves_every_month") == 1, N.number_says_pay(y)
     bank, months = found["the bank first"], to_the_card(y)
+    has_use, card = purpose | N.already_saved(y), found["the card first"]
+    those = asked["both say pay"] & ~has_use
+    print(f"  With \"already saved for it\" counted as a use for the money too (kkkk): the card first for {share(card, first & those):.0%} of the {(first & those).sum()} and {share(card, first & ~those):.0%} of the others")
+    for title, who in (("the number, the price, the plans and the new money all say pay", those & card), ("a reason to keep it, and the bank first", (~has | has_use) & bank)):
+        low, high = S.drawn_again(who[first].astype(float), y.weight[first])
+        print(f"    {title}: {share(who, first):.0%} ({(who & first).sum()}; {low:.0%} to {high:.0%})")
     print(f"\nPut money aside every month: {share(monthly, first):.0%} ({(monthly & first).sum()}; " + " to ".join(f"{end:.0%}" for end in S.drawn_again(monthly[first].astype(float), y.weight[first])) + ")")
     print(f"  the ones who'd still have their number after paying {share(monthly, first & has):.0%}, the rest {share(monthly, first & ~has):.0%}")
     print(f"  would put the bank first: {share(bank, first & monthly):.0%} of the ones who do and {share(bank, first & ~monthly):.0%} of the others")
@@ -87,6 +102,7 @@ def main():
     print(f"  still having their number makes the bank first {alone[0]:.0%} more likely, and {held[0]:.0%} with the habit held fixed")
     print(f"  have more than their number and still put money aside every month: {share(has & monthly, first):.0%} ({(has & monthly & first).sum()})")
     print(f"  ${EACH_MONTH} a month to the card and not to the bank: the middle family clears it in {D.middle(y, months[0], first):.0f} months and saves ${D.middle(y, months[1], first):.0f} in the first year")
+    print(f"    that's if what they pay now covers the interest. If the ${EACH_MONTH} is all they pay, it's {D.middle(y, months_with_interest(y), first):.0f} months")
 
 
 if __name__ == "__main__":

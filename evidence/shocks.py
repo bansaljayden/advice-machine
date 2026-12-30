@@ -55,7 +55,7 @@ def scf(full_path, summary_path):
                      "saves_for_a_rainy_day": int(any(getattr(r, k) in RAINY_DAY for k in WHY)),
                      "in_an_emergency": int(r.x7775), "when_they_overspent": int(r.x7507),
                      "normal_income": round(max(r.NORMINC, 0)), **{name: f"{max(getattr(r, k), 0):g}" for name, k in NEW_MONEY.items()},
-                     "saves_every_month": int(r.x3020 == 1)})
+                     "saves_every_month": int(r.x3020 == 1), "saving_for_a_big_expense": int(r.x7186)})   # 1 yes, 5 no, 6 already saved for it, 0 none expected
     write("safety_families.csv", rows)
     return rows
 

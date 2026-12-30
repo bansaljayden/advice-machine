@@ -36,6 +36,10 @@ class TheFamilies(unittest.TestCase):
             for ours, theirs in ((family["weight"], row["weight"]), (family["cash"], float(row["checking"]) + float(row["savings"])), (family["emergency_number"], row["emergency_number"]), (family["income"], row["income"])):
                 self.assertAlmostEqual(ours, float(theirs), delta=1)
         self.assertEqual([row["saving_now_for"] for row, _ in self.rows], list(N.saving_for(self.y)))
+        self.assertEqual([row["saving_now_for"] != "" for row, _ in self.rows], [f["saving_for_a_big_expense"] == 1 for f in self.y.families])
+        self.assertEqual({f["saving_for_a_big_expense"] for f in S.FAMILIES}, {0, 1, 5, 6})
+        self.assertFalse((N.already_saved(self.y) & (N.saving_for(self.y) != "")).any())
+        self.assertEqual((sum(f["saving_for_a_big_expense"] == 6 for f in S.FAMILIES), int((N.already_saved(self.y) & self.kinds[0]).sum())), (12, 6))
 
     def test_one_family_at_a_time(self):
         """What can go, what's spare and what the number says, from the family's own answers."""
@@ -79,8 +83,10 @@ class TheFamilies(unittest.TestCase):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as g:
             readme, notes = f.read(), g.read()
         for where, texts in ((self.out, ("both say pay: 44% | 7% (109 and 10 families)", "only the price does: 45% | 46% (113 and 56 families)", "neither does: 11% | 45% (27 and 66 families)", "both say pay: 42% of 109 | 8% of 10",
+                                         "and haven't already saved for it (kkkk): 23% | 6% (52 of the first kind, 17% to 30%); 16 of those expect one and aren't saving for it", "saving or already saved for one: both say pay 46%, only the price does 37%",
                                          "only the price does: 37% of 113 | 52% of 56", "25% | 6% ; the families drawn again: 18% to 33% | 2% to 13%", "50% of $1100 a year | 26% of $753 a year", "a year: $482.50 | $372.62", "no question: $2.01 | $11.88")),
-                             (readme, ("both say pay for 44%, only the price does for 45%, and neither does for 11%", "42% are saving for a big expense", "25% of all who could clear the card (18% to 33% with the families drawn again)", "loses the average one $482 a year")),
+                             (readme, ("both say pay for 44%, only the price does for 45%, and neither does for 11%", "Of the 44%, 46% are saving for a big expense or have already saved for one", "The rest are 23% of all who could clear the card (52 families, 17% to 30% with the families drawn again). 16 of those 52 expect a big expense and aren't saving for it.",
+                                       "loses the average one $482 a year", N.example(self.y))),
                              (notes, ("Four of the five held (1, 2, 3 and 5)", "| Both their number and the price say pay | 44% | 7% |", "| Only the price does | 45% | 46% |", "| Neither does | 11% | 45% |", "| Saving now for a big expense, where both say pay | 42% of 109 | 8% of 10 |"))):
             for text in texts:
                 self.assertTrue(text in where, text)
