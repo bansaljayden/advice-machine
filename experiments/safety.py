@@ -41,6 +41,7 @@ SAVINGS_RATE = 0.004
 PAYDAY = 520 / 375     # the usual payday borrower's fees in a year ($520) for each dollar of the loan ($375)
 ADVANCE = 0.05 + 0.30  # a cash advance on a card: the fee, and a year at the most common rate
 YEARS = 4000
+STEPS = 40             # the amounts tried between moving nothing and moving all that can go
 INCOMES = (25_000, 50_000, 100_000)
 
 
@@ -150,8 +151,8 @@ class Years:
         return np.minimum(self.owed, self.extra)
 
     def price(self, advance=None):
-        """Interest saved for each extra dollar short, if they move what can go on the card.
-        NaN for a family with nothing to move."""
+        """Interest saved for each extra dollar short, if they move all that can go on the card
+        and not nothing. NaN for a family with nothing to move."""
         a, b = self.plan(np.zeros_like(self.extra), advance), self.plan(self.most(), advance)
         return np.where(self.most() > 0, for_each_dollar(b[2] - a[2], b[1] - a[1]), np.nan), a, b
 
@@ -184,9 +185,24 @@ def middle_price(y, advance=None, q=0.5):
     """The price for the family in the middle: of the ones who could clear the card, and of the ones who'd use all of the cash.
     It's the interest the cash costs for each dollar short it saves them from, so it's also what a dollar short
     has to cost a family before the cash is worth keeping. q=0.25 gives the family a quarter of the way up."""
-    price, clears = y.price(advance)[0], y.owed < y.extra
-    has = ~np.isnan(price)
-    return tuple(float(middle(price[m & has], y.weight[m & has], q)) for m in (clears, ~clears))
+    return middle_of(y, y.price(advance)[0], q)
+
+
+def middle_of(y, x, q=0.5):
+    """The family in the middle: of the ones who could clear the card, and of the ones who'd use all of the cash."""
+    clears, has = y.owed < y.extra, ~np.isnan(x)
+    return tuple(float(middle(x[m & has], y.weight[m & has], q)) for m in (clears, ~clears))
+
+
+def part_or_all(y, advance=None, steps=STEPS):
+    """The price sets moving all that can go against moving nothing, and moving part can beat both.
+    For each family, of this many evenly spaced amounts: what a dollar short has to cost before moving
+    it all stops being the best, and what it has to cost before keeping it all becomes the best."""
+    plans = [y.plan(share * y.most(), advance) for share in np.linspace(0, 1, steps)]
+    short, saved = (np.array([p[i] for p in plans]) for i in (1, 2))
+    below = for_each_dollar(saved[-1] - saved[:-1], short[-1] - short[:-1]).min(0)
+    above = for_each_dollar(saved[1:] - saved[0], short[1:] - short[0]).max(0)
+    return np.where(y.most() > 0, below, np.nan), np.where(y.most() > 0, above, np.nan)
 
 
 def middle(x, w, q=0.5):
@@ -421,6 +437,11 @@ def main():
     print(f"A quarter of the ones who could clear the card have a price below ${low:.2f} and a quarter above ${high:.2f}. For the rest it's ${lower:.2f} and ${higher:.2f}.")
     print(f"At ${ADVANCE:.2f} for each dollar short, what a cash advance costs, the price is above it for {above(y, price, ADVANCE, clears):.0%} of the ones "
           f"who could clear and {above(y, price, ADVANCE, ~clears):.0%} of the rest, and the best single amount is ${one_amount(y, ADVANCE):,.0f}.")
+    cheap = what_is_best(y, ADVANCE)
+    print(f"At ${ADVANCE:.2f}, moving all that can go is the best amount on our list for {cheap['clears'][2]:.0%} of the ones who could clear and {cheap['uses all'][2]:.0%} of the rest.")
+    (all_1, all_2), (keep_1, keep_2) = (middle_of(y, x) for x in part_or_all(y))
+    print(f"Of {STEPS} amounts from nothing to all that can go: for the middle family that could clear the card, moving it all is the best only below ${all_1:.2f} "
+          f"and keeping it all only above ${keep_1:.2f}. For the rest it's ${all_2:.2f} and ${keep_2:.2f}.")
     nothing = np.zeros_like(y.extra)
     print(f"A short year, all of the families: {y.share(now[0]):.1%} if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card. "
           f"The month's income that stays in the bank would have covered {what_stays_would_cover(y, nothing):.0%} and {what_stays_would_cover(y, y.most()):.0%} of those years.")

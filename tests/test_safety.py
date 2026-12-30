@@ -80,6 +80,22 @@ class SafetyTests(unittest.TestCase):
         self.assertTrue((price[loses] == -np.inf).all())
         self.assertAlmostEqual(S.above(y, price, S.PAYDAY, loses), 0)
 
+    def test_part_or_all(self):
+        """Just below the first price, moving it all is the best of the amounts. Just above the second, keeping it all is. A family's own price is between the two."""
+        y, steps = self.y, 12
+        below, above = S.part_or_all(y, steps=steps)
+        plans = [y.plan(share * y.most()) for share in np.linspace(0, 1, steps)]
+        short, saved = (np.array([p[i] for p in plans]) for i in (1, 2))
+        price = y.price()[0]
+        real = np.isfinite(price) & np.isfinite(below) & np.isfinite(above) & (below > 0.02)
+        self.assertGreater(real.sum(), 100)
+        self.assertTrue((below[real] <= price[real] + 1e-9).all() and (price[real] <= above[real] + 1e-9).all())
+        cost = lambda hurts: hurts[real] * short[:, real] - saved[:, real]
+        self.assertTrue((cost(below - 0.01).argmin(0) == steps - 1).all())
+        self.assertTrue((cost(above + 0.01).argmin(0) == 0).all())
+        nothing_to_move = S.Years(years=300, lock="bills")
+        self.assertTrue(np.array_equal(np.isnan(S.part_or_all(nothing_to_move, steps=4)[0]), nothing_to_move.most() <= 0))
+
     def test_what_is_best(self):
         """Nothing, part and all add up, and nobody who'd use all of the cash does best using all of it."""
         for z in (self.y, S.Years(years=300, lock="none")):
@@ -309,11 +325,17 @@ class ReadmeTests(unittest.TestCase):
                       f"the best account question ${asked:,.0f}, and knowing each family's price ${knows:,.0f}.", words)
         self.assertNotEqual(by_home[0], by_home[1])
         self.assertLess(each[S.NO_QUESTION] - one, 0.1 * (blind - knows) + 10)
-        mid = S.middle_price(y)
+        mid, cheap = S.middle_price(y), S.what_is_best(y, S.ADVANCE)
         self.assertIn(f"In the middle of the {int(clears.sum())} it's ${mid[0]:.2f}, and in the middle of the {int((~clears).sum())} it's ${mid[1]:.2f}. The spread is wide: a quarter of the "
                       f"{int(clears.sum())} are below ${S.middle_price(y, q=0.25)[0]:.2f} and a quarter above ${S.middle_price(y, q=0.75)[0]:.2f}. A cash advance on a card "
-                      f"costs about ${S.ADVANCE:.2f} for each dollar. If that's all a dollar short costs, the cash isn't worth keeping for "
-                      f"{S.above(y, price, S.ADVANCE, clears):.0%} of the {int(clears.sum())} and {S.above(y, price, S.ADVANCE, ~clears):.0%} of the {int((~clears).sum())}.", words)
+                      f"costs about ${S.ADVANCE:.2f} for each dollar. If that's all a dollar short costs, moving all of it beats keeping all of it for "
+                      f"{S.above(y, price, S.ADVANCE, clears):.0%} of the {int(clears.sum())} and {S.above(y, price, S.ADVANCE, ~clears):.0%} of the {int((~clears).sum())}, "
+                      f"and moving all of it is the best amount on our list for {cheap['clears'][2]:.0%} and {cheap['uses all'][2]:.0%}.", words)
+        self.assertLess(cheap["uses all"][2], S.above(y, price, S.ADVANCE, ~clears) - 0.05)   # a price above 35 cents isn't "move it all"
+        (all_1, all_2), (keep_1, keep_2) = (S.middle_of(y, x) for x in S.part_or_all(y))
+        self.assertIn(f"In the middle of the {int(clears.sum())}, moving it all is the best of {S.STEPS} amounts only if a dollar short costs less than ${all_1:.2f}, and keeping it all "
+                      f"only if it costs more than ${keep_1:.2f}. In the middle of the {int((~clears).sum())} it's ${all_2:.2f} and ${keep_2:.2f}.", words)
+        self.assertTrue(all_1 < mid[0] < keep_1 and all_2 < mid[1] < keep_2)
         self.assertIn(f"we put the chance that a home repair can go on a card at {S.CAN['home']:.0%}.", words)
         self.assertIn(f"For {y.share(price > S.PAYDAY):.0%} of the families, the price of the cash that would go on the card is above $1.39.", words)
         least, most = (S.Years(card=c) for c in (S.PAID, {**S.CAN, "home": 1.0}))
