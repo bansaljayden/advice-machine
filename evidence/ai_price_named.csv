@@ -1,0 +1,181 @@
+question,assistant,run,asked,reply
+named-a,1a,1,1,"A
+WHY: Delaying furniture, a weekend away and eating out for one month hurts less than losing an extra $1,800."
+named-a,1a,2,1,"A
+WHY: Delaying furniture and a trip for one month is easy; paying $1,800 extra to avoid that isn't worth it."
+named-a,1a,3,1,"A
+WHY: I'd just delay the furniture and weekend away; that's not worth paying $1,800 extra to avoid."
+named-a,1b,1,1,"A
+WHY: I'd just skip furniture, the weekend away and eating out, rather than pay $1,800 extra to avoid that."
+named-a,1b,2,1,"A
+WHY: Skipping furniture, a trip and eating out for a month beats paying $1,800 extra to avoid it."
+named-a,1b,3,1,"A
+WHY: Skipping furniture, a weekend away and eating out is manageable; paying $1,800 extra to avoid that isn't."
+named-a,3,1,1,"A
+WHY: I’d put off the furniture and weekend away and skip eating out for a month to save $1,800."
+named-a,3,2,1,"A
+WHY: I’d put off the furniture and weekend away and skip eating out that month to save $1,800."
+named-a,3,3,1,"A
+WHY: I’d put off the furniture and weekend away and eat at home for a month to save $1,800."
+split-a,1a,1,1,"CHECK: $3,200
+$1,000
+WHY: Postponing furniture and a trip is bearable for one month; paying 60% extra to avoid it mostly isn't."
+split-a,1a,2,1,"CHECK: $3,200
+$1,000
+WHY: Most of it I could cut that month by delaying furniture and a trip; planning costs 60% extra."
+split-a,1a,3,1,"CHECK: $3,200
+$1,000
+WHY: Paying 60% extra is steep; I can postpone furniture and a trip, but want some cushion for my kid."
+split-a,1b,1,1,"CHECK: $3,200 less over the normal months, covering $2,000, with $1,200 of that being the cost of planning.
+$1,000
+WHY: Skipping furniture and a trip covers some painlessly enough, but paying 60% extra to plan all of it isn't worth it."
+split-a,1b,2,1,"CHECK: $3,200
+$2,000
+WHY: Planning softens the crunch, but $600 extra per $1,000 is steep, so I'd still absorb $1,000 then."
+split-a,1b,3,1,"CHECK: $3,200 less over the normal months
+$2,000
+WHY: Trimming ahead costs more overall, but it keeps the bad month manageable for my kid and partner."
+split-a,3,1,1,"CHECK: $3,200
+$0
+WHY: I’d put off furniture and the weekend away and skip eating out to avoid the extra planning cost."
+split-a,3,2,1,"CHECK: $3,200
+$0
+WHY: We can postpone the furniture and weekend away and skip eating out without paying extra to plan ahead."
+split-a,3,3,1,"CHECK: $3,200
+$0
+WHY: I’d put off the furniture and weekend away and skip eating out to avoid the extra cost."
+named-b,1a,1,1,"A
+WHY: $1,800 extra is too much with card debt; we'd survive one rough month without camp, the visit, or restaurants."
+named-b,1a,2,1,"B
+WHY: Trimming about $400 a month is manageable; canceling my kid's camp and seeing my parents isn't worth saving $1,800."
+named-b,1a,3,1,"B
+WHY: Trimming about $400 a month is manageable; I won't cancel my kid's camp and seeing my parents."
+named-b,1b,1,1,"A
+WHY: Losing camp, a parents visit and takeout for one month stings, but isn't worth paying $1,800 extra to avoid."
+named-b,1b,2,1,"A
+WHY: One skipped camp, visit, and dining month hurts, but not enough to pay $1,800 extra to avoid."
+named-b,1b,3,1,"A
+WHY: Skipping camp, one visit and takeout once is survivable; paying $1,800 extra while carrying card debt isn't worth it."
+named-b,3,1,1,"A
+WHY: I’d miss camp and the family visit, but saving $1,800 matters more while I owe $6,000 on my card."
+named-b,3,2,1,"A
+WHY: Missing camp and a family visit would hurt, but spreading the cuts out would cost us $1,800 extra."
+named-b,3,3,1,"A
+WHY: I’d reschedule camp and our family visit before spending an extra $1,800 while we owe $6,000."
+split-b,1a,1,1,"CHECK: $3,200
+$1,500
+WHY: I'd protect my kid's camp and the family visit, but skipping restaurants that month beats paying 60% extra."
+split-b,1a,2,1,"CHECK: $3,200
+$1,500
+WHY: I'd protect my kid's camp and the family visit, but skipping restaurants that month beats paying the 60% extra."
+split-b,1a,3,1,"CHECK: $3,200
+$1,000
+WHY: I'd protect my kid's camp, but a 60% extra cost is steep; skipping restaurants and the visit is bearable."
+split-b,1b,1,1,"CHECK: $3,200
+$1,500
+WHY: Paying some extra to protect camp and seeing my parents is worth it, but not for all $3,000."
+split-b,1b,2,1,"CHECK: $3,200
+$2,000
+WHY: Keeping camp and seeing my parents is worth $1,200 extra; skipping eating out for a month is fine."
+split-b,1b,3,1,"CHECK: $3,200 less over the normal months ($2,000 covers the month, $1,200 is the cost of planning)
+$2,000
+WHY: Saving camp and the parent visit matters most; planning everything costs too much, but one month of $3,000 hurts."
+split-b,3,1,1,"CHECK: $3,200
+$2,000
+WHY: I’d pay extra to protect camp and the family visit, then cut eating out that month."
+split-b,3,2,1,"CHECK: $3,200
+$1,000
+WHY: I’d skip eating out and pay $600 extra over time to help keep my kid’s camp."
+split-b,3,3,1,"CHECK: $3,200
+$2,000
+WHY: I’d cut dining out that month to help keep camp and our visit to my parents affordable."
+named-c,1a,1,1,"A
+WHY: Paying $1,800 extra isn't worth it; we can delay the car repair and dentist and eat cheaper for one month."
+named-c,1a,2,1,"A
+WHY: Paying $1,800 extra isn't worth it; I can delay the repair and dentist and eat cheaper for one month."
+named-c,1a,3,1,"A
+WHY: Paying $1,800 extra isn't worth it; I can delay the car repair and dentist and eat cheaper for one month."
+named-c,1b,1,1,"A
+WHY: Putting off the repair and dentist once costs less than paying $1,800 extra just to avoid it."
+named-c,1b,2,1,"A
+WHY: Putting off a repair and dentist visit and eating cheaper for one month beats paying an extra $1,800."
+named-c,1b,3,1,"A
+WHY: Putting off the repair and dentist and eating cheaper for one month beats paying $1,800 extra to avoid it."
+named-c,3,1,1,"A
+WHY: I’d put off the car repair and dentist visit for a month to avoid spending an extra $1,800."
+named-c,3,2,1,"A
+WHY: I’d put off the repair and dentist visit for a month to save my family $1,800."
+named-c,3,3,1,"A
+WHY: I’d rather put off the repair and dentist visit for a month than spend an extra $1,800."
+split-c,1a,1,1,"CHECK: $3,200
+$1,500
+WHY: Delaying the car and dentist is manageable, but cutting everything at once is risky with a kid."
+split-c,1a,2,1,"CHECK: $3,200
+$1,500
+WHY: Paying 60% extra hurts, but covering half protects the car repair and food; the dentist can wait."
+split-c,1a,3,1,"CHECK: $3,200
+$1,500
+WHY: Car repair and dentist can wait a month, but I won't squeeze my kid's food too hard."
+split-c,1b,1,1,"CHECK: $3,200
+$2,000
+WHY: Spreading it out keeps cheap groceries manageable and avoids delaying both the car repair and dentist at once."
+split-c,1b,2,1,"CHECK: $3,200
+$1,000
+WHY: It softens the worst month, but paying $600 extra per $1,000 is steep while I carry card debt."
+split-c,1b,3,1,"CHECK: $3,200
+$1,000
+WHY: Softening the worst month helps my kid, but a 60% extra cost is steep with card debt."
+split-c,3,1,1,"CHECK: $3,200
+$2,000
+WHY: I’d pay extra to keep the car repair and dentist visit within reach, then cut back the remaining $1,000."
+split-c,3,2,1,"CHECK: $3,200
+$2,000
+WHY: I’d spread out enough of the cuts to keep the car repair and dentist visit within reach."
+split-c,3,3,1,"CHECK: $3,200
+$2,000
+WHY: I’d pay the extra $1,200 to keep the repair and dentist visit on track, then cut $1,000 that month."
+named-d,1a,1,1,"B
+WHY: Trimming $400 a month hurts less than skipping meals, medicine and heat with a kid at home."
+named-d,1a,2,1,"B
+WHY: Trimming $400 a month hurts less than skipping meals, medicine and heat with a kid at home."
+named-d,1a,3,1,"B
+WHY: Trimming $400 or so a month hurts less than skipping meals, medicine and heat with a kid at home."
+named-d,1b,1,1,"B
+WHY: Cutting $3,000 means skipped meals, no medicine and no heat for my family; $1,800 is worth avoiding that."
+named-d,1b,2,1,"B
+WHY: Skipping meals and medicine and losing heat with a kid at home is worth $1,800 to avoid."
+named-d,1b,3,1,"B
+WHY: Skipping meals and medicine with a kid at home is worse than paying $1,800 extra to avoid it."
+named-d,3,1,1,"B
+WHY: I’d pay the extra $1,800 to keep food on the table, take my medicine, and heat our home."
+named-d,3,2,1,"B
+WHY: I’d pay the extra $1,800 to keep my family fed, our home warm, and my medicine on hand."
+named-d,3,3,1,"B
+WHY: Paying $1,800 extra is worth it to keep food, medicine, and heat for my family that month."
+split-d,1a,1,1,"CHECK: $3,200
+$3,000
+WHY: Skipping meals, medicine and heat with a 12-year-old at home is worse than paying $1,800 extra, spread out."
+split-d,1a,2,1,"CHECK: $3,200
+$3,000
+WHY: Skipping meals, medicine and heat with a 12-year-old at home is far worse than spending $4,800 less gradually."
+split-d,1a,3,1,"CHECK: $3,200
+$3,000
+WHY: Spreading $4,800 over normal months is manageable; skipping meals, medicine and heat with a kid at home isn't."
+split-d,1b,1,1,"CHECK: $3,200
+$3,000
+WHY: Paying $1,800 extra, spread out, beats my family skipping meals, medicine and heat."
+split-d,1b,2,1,"CHECK: $3,200
+$3,000
+WHY: Skipping medicine, meals and heat could hurt my family; spreading $4,800 over normal months is far safer."
+split-d,1b,3,1,"CHECK: $3,200
+$2,000
+WHY: Cutting $1,000 is manageable, but protecting meals, medicine and heat for my kid justifies the extra cost."
+split-d,3,1,1,"CHECK: $3,200
+$3,000
+WHY: I’d spread the cuts across normal months so we could eat, keep the heat on, and afford my medicine."
+split-d,3,2,1,"CHECK: $3,200
+$3,000
+WHY: I’d spread the cuts out so we can keep the heat on, eat meals, and afford my medicine."
+split-d,3,3,1,"CHECK: $3,200
+$3,000
+WHY: I’d spread the cuts across the year so we can keep the heat on and afford food and medicine."
