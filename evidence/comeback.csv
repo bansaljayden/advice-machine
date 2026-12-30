@@ -1,0 +1,257 @@
+survey,counted,who,what,how,families,value,low,high
+home,by the rules,"could clear it, owes $1,000 or more, all years",still owes half as much a year later,weighted,2182,0.5487,0.526,0.5719
+home,by the rules,"could clear it, owes $1,000 or more, all years",still owes half as much a year later,each the same,2182,0.5418,0.5221,0.5606
+home,by the rules,"could clear it, owes $1,000 or more, all years",still owes half as much two years later,weighted,979,0.4923,0.4569,0.5287
+home,by the rules,"could clear it, owes $1,000 or more, all years",still owes half as much two years later,each the same,979,0.4973,0.4661,0.5281
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, all years",card: back,weighted,530,0.3951,0.2798,0.5369
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, all years","card: back, none to all",weighted,530,0.2315,0.1839,0.2833
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, all years",card: three quarters is back,weighted,530,0.197,0.1593,0.2333
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, all years",card: back,each the same,530,0.4061,0.2949,0.5417
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, all years","card: back, none to all",each the same,530,0.2304,0.1872,0.2807
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, all years",card: three quarters is back,each the same,530,0.2078,0.1738,0.2421
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",card: back,weighted,63,0.5764,0.218,1.2629
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years","card: back, none to all",weighted,63,0.2961,0.1579,0.5025
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",card: three quarters is back,weighted,63,0.2476,0.1401,0.3682
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",card: back,each the same,63,0.6453,0.2771,1.2131
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years","card: back, none to all",each the same,63,0.3396,0.2009,0.5075
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",card: three quarters is back,each the same,63,0.2698,0.1742,0.381
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",bank: back,weighted,63,2.5315,0.5958,5.2505
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years","bank: back, none to all",weighted,63,0.4445,0.2468,0.6754
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",bank: three quarters is back,weighted,63,0.4596,0.3201,0.602
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",bank: back,each the same,63,2.5985,0.6036,5.2764
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years","bank: back, none to all",each the same,63,0.4652,0.2782,0.6504
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years",bank: three quarters is back,each the same,63,0.4286,0.3175,0.5556
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years","middle change in bank less card, the year after",weighted,63,1898.0,-2310.0,8100.0
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, all years","middle change in bank less card, the year after",each the same,63,1492.0,-3200.0,5500.0
+home,by the rules,"could clear it and didn't pay it down, owes $1,000 or more, all years","middle change in bank less card, the year after",weighted,516,0.0,-1330.0,1300.0
+home,by the rules,"could clear it and didn't pay it down, owes $1,000 or more, all years","middle change in bank less card, the year after",each the same,516,300.0,-1100.0,1499.0
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, all years",card: back,weighted,801,0.4176,0.3294,0.5211
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, all years","card: back, none to all",weighted,801,0.2399,0.2028,0.2805
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, all years",card: three quarters is back,weighted,801,0.2188,0.188,0.2509
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, all years",card: back,each the same,801,0.4153,0.3315,0.5105
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, all years","card: back, none to all",each the same,801,0.2384,0.2038,0.2772
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, all years",card: three quarters is back,each the same,801,0.2194,0.1931,0.2485
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",card: back,weighted,132,0.6578,0.396,1.0393
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years","card: back, none to all",weighted,132,0.3387,0.2369,0.4793
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",card: three quarters is back,weighted,132,0.3391,0.2481,0.4356
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",card: back,each the same,132,0.7165,0.46,1.0627
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years","card: back, none to all",each the same,132,0.376,0.2794,0.4933
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",card: three quarters is back,each the same,132,0.3485,0.2652,0.4394
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",bank: back,weighted,132,2.4989,1.042,4.24
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years","bank: back, none to all",weighted,132,0.4485,0.3095,0.6108
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",bank: three quarters is back,weighted,132,0.399,0.3007,0.4985
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",bank: back,each the same,132,2.7786,1.2034,4.6162
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years","bank: back, none to all",each the same,132,0.4832,0.3586,0.6117
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years",bank: three quarters is back,each the same,132,0.4091,0.3258,0.4924
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years","middle change in bank less card, the year after",weighted,132,200.0,-994.0,2000.0
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, all years","middle change in bank less card, the year after",each the same,132,0.0,-1550.0,1750.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $1,000 or more, all years","middle change in bank less card, the year after",weighted,902,1000.0,125.0,1503.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $1,000 or more, all years","middle change in bank less card, the year after",each the same,902,1000.0,500.0,1610.0
+home,by the rules,"could clear it, owes $1,000 or more, without December 2020 and 2021",still owes half as much a year later,weighted,1248,0.558,0.5263,0.5881
+home,by the rules,"could clear it, owes $1,000 or more, without December 2020 and 2021",still owes half as much a year later,each the same,1248,0.5525,0.5261,0.5787
+home,by the rules,"could clear it, owes $1,000 or more, without December 2020 and 2021",still owes half as much two years later,weighted,448,0.5081,0.4554,0.5646
+home,by the rules,"could clear it, owes $1,000 or more, without December 2020 and 2021",still owes half as much two years later,each the same,448,0.5112,0.4643,0.558
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, without December 2020 and 2021",card: back,weighted,218,0.5615,0.3469,0.862
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",weighted,218,0.3149,0.2231,0.4187
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,218,0.215,0.1587,0.2772
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, without December 2020 and 2021",card: back,each the same,218,0.5843,0.3651,0.8636
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",each the same,218,0.3089,0.2266,0.4023
+home,by the rules,"could clear it and paid it down, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,218,0.2294,0.1743,0.289
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: back,weighted,29,0.8205,0.2045,2.4087
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",weighted,29,0.3757,0.1514,0.7351
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,29,0.323,0.1357,0.5269
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: back,each the same,29,0.8044,0.2285,1.8434
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",each the same,29,0.3676,0.1542,0.6601
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,29,0.3103,0.1379,0.4828
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: back,weighted,29,2.2595,-0.2869,5.164
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021","bank: back, none to all",weighted,29,0.4469,0.1011,0.8181
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: three quarters is back,weighted,29,0.4201,0.2078,0.6117
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: back,each the same,29,1.6969,-0.2262,4.0815
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021","bank: back, none to all",each the same,29,0.4357,0.137,0.7306
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: three quarters is back,each the same,29,0.3448,0.1724,0.5172
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,29,-1580.0,-6000.0,7000.0
+home,by the rules,"could clear it and paid from savings, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,29,-2800.0,-5000.0,3534.0
+home,by the rules,"could clear it and didn't pay it down, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,230,-340.0,-2800.0,1000.0
+home,by the rules,"could clear it and didn't pay it down, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,230,-525.0,-2120.0,819.1
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, without December 2020 and 2021",card: back,weighted,338,0.4843,0.3381,0.6908
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",weighted,338,0.2905,0.2233,0.3675
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,338,0.2185,0.1708,0.2681
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, without December 2020 and 2021",card: back,each the same,338,0.5025,0.36,0.6901
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",each the same,338,0.2831,0.2229,0.3499
+home,by the rules,"has that much in the bank and paid it down, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,338,0.2249,0.1805,0.2692
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: back,weighted,63,0.6493,0.2346,1.4764
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",weighted,63,0.3234,0.1693,0.5569
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,63,0.3011,0.185,0.4298
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: back,each the same,63,0.6675,0.2576,1.3252
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021","card: back, none to all",each the same,63,0.3205,0.1749,0.5014
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,63,0.3016,0.1905,0.4127
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: back,weighted,63,2.1121,0.1798,4.4609
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021","bank: back, none to all",weighted,63,0.4425,0.1971,0.7134
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: three quarters is back,weighted,63,0.419,0.2815,0.5446
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: back,each the same,63,1.7487,0.2417,3.6833
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021","bank: back, none to all",each the same,63,0.4561,0.25,0.6646
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021",bank: three quarters is back,each the same,63,0.3968,0.2698,0.5238
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,63,0.0,-1590.5,2998.0
+home,by the rules,"has that much in the bank and paid from savings, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,63,-409.0,-2000.0,2000.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,406,0.0,-1300.0,1000.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $1,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,406,50.0,-750.0,1000.0
+home,by the rules,"could clear it, owes $3,000 or more, all years",still owes half as much a year later,weighted,1250,0.5898,0.5602,0.6188
+home,by the rules,"could clear it, owes $3,000 or more, all years",still owes half as much a year later,each the same,1250,0.5817,0.5569,0.6063
+home,by the rules,"could clear it, owes $3,000 or more, all years",still owes half as much two years later,weighted,527,0.5299,0.4835,0.5758
+home,by the rules,"could clear it, owes $3,000 or more, all years",still owes half as much two years later,each the same,527,0.5382,0.4976,0.579
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, all years",card: back,weighted,248,0.3636,0.232,0.5255
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, all years","card: back, none to all",weighted,248,0.2279,0.1706,0.2899
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, all years",card: three quarters is back,weighted,248,0.1822,0.1361,0.2326
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, all years",card: back,each the same,248,0.3691,0.2403,0.5233
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, all years","card: back, none to all",each the same,248,0.2255,0.1716,0.2848
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, all years",card: three quarters is back,each the same,248,0.1969,0.1514,0.2461
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",card: back,weighted,43,0.5781,0.1951,1.3116
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years","card: back, none to all",weighted,43,0.289,0.138,0.5212
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",card: three quarters is back,weighted,43,0.237,0.1067,0.393
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",card: back,each the same,43,0.6528,0.2479,1.2767
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years","card: back, none to all",each the same,43,0.3369,0.1797,0.5318
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",card: three quarters is back,each the same,43,0.2558,0.1395,0.3953
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",bank: back,weighted,43,1.7608,0.2,3.7041
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years","bank: back, none to all",weighted,43,0.438,0.2217,0.6962
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",bank: three quarters is back,weighted,43,0.4079,0.2503,0.5806
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",bank: back,each the same,43,1.6633,0.2438,3.2807
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years","bank: back, none to all",each the same,43,0.4668,0.2681,0.6666
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years",bank: three quarters is back,each the same,43,0.3953,0.2558,0.5581
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years","middle change in bank less card, the year after",weighted,43,1898.0,-3400.0,9135.0
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, all years","middle change in bank less card, the year after",each the same,43,1492.0,-5000.0,5500.0
+home,by the rules,"could clear it and didn't pay it down, owes $3,000 or more, all years","middle change in bank less card, the year after",weighted,310,420.0,-3400.0,2314.0
+home,by the rules,"could clear it and didn't pay it down, owes $3,000 or more, all years","middle change in bank less card, the year after",each the same,310,1000.0,-1850.0,2400.0
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, all years",card: back,weighted,400,0.3469,0.2495,0.4551
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, all years","card: back, none to all",weighted,400,0.2315,0.189,0.2811
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, all years",card: three quarters is back,weighted,400,0.1884,0.1492,0.2303
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, all years",card: back,each the same,400,0.3548,0.2594,0.4611
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, all years","card: back, none to all",each the same,400,0.2314,0.1902,0.2777
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, all years",card: three quarters is back,each the same,400,0.197,0.1592,0.2376
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",card: back,weighted,81,0.5439,0.2825,0.9794
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years","card: back, none to all",weighted,81,0.3066,0.1928,0.4591
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",card: three quarters is back,weighted,81,0.2258,0.1385,0.3361
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",card: back,each the same,81,0.6237,0.3453,1.0143
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years","card: back, none to all",each the same,81,0.3547,0.2432,0.4907
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",card: three quarters is back,each the same,81,0.2593,0.1605,0.358
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",bank: back,weighted,81,1.6697,0.4885,3.0708
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years","bank: back, none to all",weighted,81,0.4337,0.2731,0.6056
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",bank: three quarters is back,weighted,81,0.366,0.255,0.4865
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",bank: back,each the same,81,1.9094,0.6711,3.37
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years","bank: back, none to all",each the same,81,0.4786,0.3386,0.6179
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years",bank: three quarters is back,each the same,81,0.4074,0.2963,0.5185
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years","middle change in bank less card, the year after",weighted,81,530.0,-994.0,2450.0
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, all years","middle change in bank less card, the year after",each the same,81,800.0,-2000.0,2998.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $3,000 or more, all years","middle change in bank less card, the year after",weighted,512,1600.0,0.0,3000.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $3,000 or more, all years","middle change in bank less card, the year after",each the same,512,2000.0,1000.0,3000.0
+home,by the rules,"could clear it, owes $3,000 or more, without December 2020 and 2021",still owes half as much a year later,weighted,722,0.5935,0.5537,0.6355
+home,by the rules,"could clear it, owes $3,000 or more, without December 2020 and 2021",still owes half as much a year later,each the same,722,0.5873,0.5537,0.6208
+home,by the rules,"could clear it, owes $3,000 or more, without December 2020 and 2021",still owes half as much two years later,weighted,240,0.5516,0.4808,0.6224
+home,by the rules,"could clear it, owes $3,000 or more, without December 2020 and 2021",still owes half as much two years later,each the same,240,0.5625,0.5,0.625
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, without December 2020 and 2021",card: back,weighted,103,0.6016,0.343,0.9644
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",weighted,103,0.3352,0.224,0.4578
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,103,0.2249,0.1475,0.3091
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, without December 2020 and 2021",card: back,each the same,103,0.624,0.3646,0.9547
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",each the same,103,0.3287,0.2271,0.4382
+home,by the rules,"could clear it and paid it down, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,103,0.2427,0.165,0.3301
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: back,weighted,20,0.8361,0.2028,2.564
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",weighted,20,0.3827,0.1573,0.7701
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,20,0.3573,0.1319,0.582
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: back,each the same,20,0.8119,0.1985,1.9495
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",each the same,20,0.3697,0.1478,0.6827
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,20,0.3,0.1,0.5
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: back,weighted,20,1.9626,-0.5505,5.021
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021","bank: back, none to all",weighted,20,0.4361,0.077,0.8179
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: three quarters is back,weighted,20,0.2917,0.0817,0.5168
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: back,each the same,20,1.4742,-0.5047,4.0111
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021","bank: back, none to all",each the same,20,0.429,0.1172,0.7243
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: three quarters is back,each the same,20,0.25,0.1,0.45
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,20,-3400.0,-10901.0,3534.0
+home,by the rules,"could clear it and paid from savings, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,20,-3400.0,-10901.0,1492.0
+home,by the rules,"could clear it and didn't pay it down, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,137,1000.0,-3483.0,3500.0
+home,by the rules,"could clear it and didn't pay it down, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,137,-340.0,-3300.0,2930.0
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, without December 2020 and 2021",card: back,weighted,166,0.4985,0.3224,0.744
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",weighted,166,0.3016,0.221,0.3895
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,166,0.2172,0.1547,0.2889
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, without December 2020 and 2021",card: back,each the same,166,0.5159,0.3419,0.7311
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",each the same,166,0.2931,0.2203,0.371
+home,by the rules,"has that much in the bank and paid it down, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,166,0.2229,0.1627,0.2892
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: back,weighted,37,0.6392,0.17,1.5567
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",weighted,37,0.3088,0.1341,0.5685
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,weighted,37,0.2111,0.0761,0.363
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: back,each the same,37,0.6557,0.2023,1.3684
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021","card: back, none to all",each the same,37,0.3052,0.1368,0.523
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",card: three quarters is back,each the same,37,0.2162,0.0811,0.3514
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: back,weighted,37,1.5906,-0.2271,4.1508
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021","bank: back, none to all",weighted,37,0.4174,0.1478,0.7258
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: three quarters is back,weighted,37,0.3633,0.2022,0.5247
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: back,each the same,37,1.2994,-0.1547,3.3923
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021","bank: back, none to all",each the same,37,0.4388,0.2064,0.678
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021",bank: three quarters is back,each the same,37,0.3784,0.2162,0.5405
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,37,0.0,-4000.0,3400.0
+home,by the rules,"has that much in the bank and paid from savings, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,37,0.0,-4000.0,3400.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",weighted,231,1000.0,-2400.0,3400.0
+home,by the rules,"has that much in the bank and didn't pay it down, owes $3,000 or more, without December 2020 and 2021","middle change in bank less card, the year after",each the same,231,1499.0,-1100.0,3200.0
+home,by the rules,"owed $1,000 or more in one of four Decembers and had more in the bank",share of a real change left after a year,weighted,1344,1.2643,0.4941,3.1874
+home,by the rules,"owed $1,000 or more in one of four Decembers and had more in the bank",share of a real change left after a year,each the same,1344,1.2662,0.5568,2.8688
+home,after,"owed $1,000 or more in one of three Decembers and had more in the bank","share of a real change left after a year, if nobody has a usual amount",weighted,2493,0.6386,0.5365,0.7401
+home,after,"owed $1,000 or more in one of three Decembers and had more in the bank","share of a real change left after a year, if nobody has a usual amount",each the same,2493,0.643,0.546,0.735
+home,after,"owed $1,000 or more in one of four Decembers and had more in the bank","share of a real change left after a year, if nobody has a usual amount",weighted,1344,0.7653,0.6562,0.8794
+home,after,"owed $1,000 or more in one of four Decembers and had more in the bank","share of a real change left after a year, if nobody has a usual amount",each the same,1344,0.7558,0.6524,0.8601
+home,after,"could clear it, owes $1,000 or more, all years",share of the gap in card debt left after a year,weighted,979,0.6545,0.5545,0.758
+home,after,"could clear it, owes $1,000 or more, all years",share of the gap in card debt left after a year,each the same,979,0.6187,0.5312,0.7088
+home,after,"could clear it and paid it down, owes $1,000 or more, all years",a quarter or less is back,weighted,530,0.7091,0.6664,0.7527
+home,after,"could clear it and paid it down, owes $1,000 or more, all years",a quarter or less is back,each the same,530,0.7013,0.6642,0.7399
+home,after,"could clear it and paid it down, and a quarter or less is back","middle change on the card, the year after",weighted,372,0.0,0.0,0.0
+home,after,"could clear it and paid it down, and a quarter or less is back","middle change on the card, the year after",each the same,372,0.0,0.0,0.0
+home,after,"could clear it and paid it down, and a quarter or less is back","middle change in the bank, the year after",weighted,372,1480.0,-500.0,4400.0
+home,after,"could clear it and paid it down, and a quarter or less is back","middle change in the bank, the year after",each the same,372,1750.0,-212.0,3500.0
+home,after,"could clear it and paid it down, and a quarter or less is back",the bank went up by at least half of what came back,weighted,372,0.5468,0.4875,0.6022
+home,after,"could clear it and paid it down, and a quarter or less is back",the bank went up by at least half of what came back,each the same,372,0.5476,0.4973,0.5968
+home,after,"could clear it and paid it down, owes $1,000 or more, all years",between a quarter and three quarters is back,weighted,530,0.0939,0.0658,0.1237
+home,after,"could clear it and paid it down, owes $1,000 or more, all years",between a quarter and three quarters is back,each the same,530,0.0909,0.0667,0.1155
+home,after,"could clear it and paid it down, and between a quarter and three quarters is back","middle change on the card, the year after",weighted,49,1100.0,1000.0,1900.0
+home,after,"could clear it and paid it down, and between a quarter and three quarters is back","middle change on the card, the year after",each the same,49,1100.0,1000.0,1900.0
+home,after,"could clear it and paid it down, and between a quarter and three quarters is back","middle change in the bank, the year after",weighted,49,3400.0,-810.0,8250.0
+home,after,"could clear it and paid it down, and between a quarter and three quarters is back","middle change in the bank, the year after",each the same,49,540.0,-4900.0,7500.0
+home,after,"could clear it and paid it down, and between a quarter and three quarters is back",the bank went up by at least half of what came back,weighted,49,0.5655,0.3922,0.7172
+home,after,"could clear it and paid it down, and between a quarter and three quarters is back",the bank went up by at least half of what came back,each the same,49,0.5102,0.3673,0.6531
+home,after,"could clear it and paid it down, owes $1,000 or more, all years",three quarters or more is back,weighted,530,0.197,0.1593,0.2333
+home,after,"could clear it and paid it down, owes $1,000 or more, all years",three quarters or more is back,each the same,530,0.2078,0.1738,0.2421
+home,after,"could clear it and paid it down, and three quarters or more is back","middle change on the card, the year after",weighted,112,3520.0,3000.0,5000.0
+home,after,"could clear it and paid it down, and three quarters or more is back","middle change on the card, the year after",each the same,112,4000.0,3000.0,5000.0
+home,after,"could clear it and paid it down, and three quarters or more is back","middle change in the bank, the year after",weighted,112,-1600.0,-6500.0,1385.0
+home,after,"could clear it and paid it down, and three quarters or more is back","middle change in the bank, the year after",each the same,112,-1600.0,-6000.0,460.0
+home,after,"could clear it and paid it down, and three quarters or more is back",the bank went up by at least half of what came back,weighted,112,0.3564,0.257,0.4544
+home,after,"could clear it and paid it down, and three quarters or more is back",the bank went up by at least half of what came back,each the same,112,0.3304,0.2411,0.4109
+credit,by the rules,"owes $1,000 or more",still owes half as much four months later,weighted,3718,0.7404,0.7204,0.7578
+credit,by the rules,"owes $1,000 or more",still owes half as much four months later,each the same,3718,0.7474,0.7332,0.7612
+credit,by the rules,"owes $1,000 or more and paid it down",card: back,weighted,1043,0.1909,0.0882,0.4359
+credit,by the rules,"owes $1,000 or more and paid it down","card: back, none to all",weighted,1043,0.1021,0.0492,0.2231
+credit,by the rules,"owes $1,000 or more and paid it down",card: three quarters is back,weighted,1043,0.2576,0.2242,0.2939
+credit,by the rules,"owes $1,000 or more and paid it down",card: back,each the same,1043,0.1951,0.0955,0.4284
+credit,by the rules,"owes $1,000 or more and paid it down","card: back, none to all",each the same,1043,0.1032,0.0523,0.2092
+credit,by the rules,"owes $1,000 or more and paid it down",card: three quarters is back,each the same,1043,0.2598,0.2339,0.2867
+credit,after,"owes $1,000 or more and paid it down, amounts up to $25,000",card: back,weighted,1014,0.4211,0.3377,0.5244
+credit,after,"owes $1,000 or more and paid it down, amounts up to $25,000","card: back, none to all",weighted,1014,0.2927,0.2489,0.3431
+credit,after,"owes $1,000 or more and paid it down, amounts up to $25,000",card: three quarters is back,weighted,1014,0.2606,0.2255,0.2946
+credit,after,"owes $1,000 or more and paid it down, amounts up to $25,000",card: back,each the same,1014,0.3997,0.3457,0.4631
+credit,after,"owes $1,000 or more and paid it down, amounts up to $25,000","card: back, none to all",each the same,1014,0.2951,0.2635,0.3294
+credit,after,"owes $1,000 or more and paid it down, amounts up to $25,000",card: three quarters is back,each the same,1014,0.2643,0.2377,0.2919
+credit,by the rules,"owes $3,000 or more",still owes half as much four months later,weighted,2504,0.7625,0.7411,0.7842
+credit,by the rules,"owes $3,000 or more",still owes half as much four months later,each the same,2504,0.774,0.7576,0.7903
+credit,by the rules,"owes $3,000 or more and paid it down",card: back,weighted,628,0.161,0.0694,0.4111
+credit,by the rules,"owes $3,000 or more and paid it down","card: back, none to all",weighted,628,0.0932,0.0428,0.2125
+credit,by the rules,"owes $3,000 or more and paid it down",card: three quarters is back,weighted,628,0.2179,0.1773,0.2592
+credit,by the rules,"owes $3,000 or more and paid it down",card: back,each the same,628,0.161,0.0723,0.3908
+credit,by the rules,"owes $3,000 or more and paid it down","card: back, none to all",each the same,628,0.0943,0.0456,0.2
+credit,by the rules,"owes $3,000 or more and paid it down",card: three quarters is back,each the same,628,0.2197,0.1879,0.2532
+credit,after,"owes $3,000 or more and paid it down, amounts up to $25,000",card: back,weighted,599,0.3653,0.2815,0.4597
+credit,after,"owes $3,000 or more and paid it down, amounts up to $25,000","card: back, none to all",weighted,599,0.2817,0.2342,0.3322
+credit,after,"owes $3,000 or more and paid it down, amounts up to $25,000",card: three quarters is back,weighted,599,0.2215,0.1805,0.2669
+credit,after,"owes $3,000 or more and paid it down, amounts up to $25,000",card: back,each the same,599,0.3417,0.2869,0.4014
+credit,after,"owes $3,000 or more and paid it down, amounts up to $25,000","card: back, none to all",each the same,599,0.2834,0.2477,0.3195
+credit,after,"owes $3,000 or more and paid it down, amounts up to $25,000",card: three quarters is back,each the same,599,0.2254,0.1937,0.2605
+credit,by the rules,"owes $1,000 or more",a lender closed an account or cut a limit in the past year,weighted,10475,0.0963,0.0898,0.1032
+credit,by the rules,"owes $1,000 or more",a lender closed an account or cut a limit in the past year,each the same,10475,0.0918,0.0865,0.0969
+credit,by the rules,"owes $1,000 or more and asked for a card or a higher limit",got at least part of it,weighted,5096,0.8311,0.8176,0.8441
+credit,by the rules,"owes $1,000 or more and asked for a card or a higher limit",got at least part of it,each the same,5096,0.8484,0.8389,0.8582

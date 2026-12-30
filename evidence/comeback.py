@@ -1,0 +1,277 @@
+"""Does a card that was paid off fill up again? And do the savings that paid it come back?
+
+Two surveys ask the same people again. The Census Bureau's Survey of Income and Program Participation asks what
+they have in the bank and what they owe on cards every December, up to four years in a row. The New York Fed's
+credit survey asks what they owe on cards up to three times, four months apart. The rules are in NOTES.md
+("Rules for mmmm"). Rows marked "after" were added once the first results were in. Writes comeback.csv.
+
+Neither survey file is in this repo. Put pu2018_csv.zip to pu2025_csv.zip from
+https://www.census.gov/programs-surveys/sipp/data/datasets.html in one folder. next_month.py says where to get
+the other one.
+
+Run: python evidence/comeback.py folder microdata.xlsx     (needs numpy, pandas and openpyxl, a minute or two)
+"""
+
+import csv
+import os
+import sys
+import zipfile
+from multiprocessing import Pool
+
+import numpy as np
+import pandas as pd
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "comeback.csv")
+YEARS = range(2018, 2026)
+CHECKS = (2020, 2021)      # the Decembers after the government sent people checks
+DRAWS = 2000
+CAP = 25000
+SWAPPED = 202010           # from this survey on, "none of these" and "cut my limit" have changed places in the file
+THEIRS = (0, 1, 3)         # nothing to answer, answered, or follows from another answer
+KINDS = ("CHK", "SAV", "MM")
+BANK = [who + kind + "VAL" for kind in KINDS for who in ("TJS", "TJO", "TO")]
+CARD = ["TJSCCDEBTVAL", "TOCCDEBTVAL"]
+FLAGS = (["AOWN_" + k for k in KINDS] + ["A" + who + "OWN" + k for k in KINDS for who in ("JS", "JO", "O")]
+         + ["A" + c[1:] for c in BANK + CARD] + ["AJSCCDEBT", "AOCCDEBT"])
+IDS = ["SSUID", "PNUM", "ERESIDENCEID", "MONTHCODE", "ERELRPE", "WPFINWGT", "TPTOTINC"]
+
+
+def one_file(path):
+    """December's answers from the person the home is listed under and their spouse or partner, and what each made."""
+    z = zipfile.ZipFile(path)
+    december, made = [], []
+    with z.open([n for n in z.namelist() if n.endswith(".csv")][0]) as f:
+        for c in pd.read_csv(f, sep="|", usecols=IDS + BANK + CARD + FLAGS, dtype={"SSUID": str, "ERESIDENCEID": str}, chunksize=100_000):
+            made.append(c.groupby(["SSUID", "PNUM"])["TPTOTINC"].agg(["sum", "count"]))
+            december.append(c[(c["MONTHCODE"] == 12) & c["ERELRPE"].between(1, 6)])
+    made = pd.concat(made).groupby(level=[0, 1]).sum()
+    d = pd.concat(december, ignore_index=True)
+    d["month"] = (made["sum"] / made["count"]).reindex(pd.MultiIndex.from_frame(d[["SSUID", "PNUM"]])).to_numpy()
+    return d.assign(december=int(os.path.basename(path)[2:6]) - 1)
+
+
+def people(folder):
+    with Pool(8) as pool:
+        return pd.concat(pool.map(one_file, [os.path.join(folder, f"pu{y}_csv.zip") for y in YEARS]), ignore_index=True)
+
+
+def families(d):
+    """One row for each family and December. A family is one or two people, and it's a new one when they change."""
+    d = d.assign(card=d[CARD].fillna(0).sum(axis=1), bank=d[BANK].fillna(0).sum(axis=1), theirs=d[FLAGS].isin(THEIRS).all(axis=1),
+                 head=d["ERELRPE"].isin((1, 2)), weight=d["WPFINWGT"].where(d["ERELRPE"].isin((1, 2)), 0)).sort_values("PNUM")
+    f = d.groupby(["december", "SSUID", "ERESIDENCEID"]).agg(
+        who=("PNUM", lambda p: "-".join(map(str, p))), size=("PNUM", "size"), heads=("head", "sum"), card=("card", "sum"), bank=("bank", "sum"),
+        month=("month", "sum"), weight=("weight", "sum"), theirs=("theirs", "all")).reset_index()
+    f = f[(f["heads"] == 1) & (f["size"] <= 2)]
+    f["family"] = f["SSUID"] + " " + f["who"]
+    return f[["family", "december", "card", "bank", "month", "weight", "theirs"]]
+
+
+def in_a_row(f, n):
+    """The families with their own answers n Decembers in a row: card1, card2, ..., bank1, bank2, ... and the first one's weight."""
+    f = f[f["theirs"]].drop_duplicates(["family", "december"])
+    out = f.rename(columns={"card": "card1", "bank": "bank1"})
+    for k in range(1, n):
+        later = f[["family", "december", "card", "bank"]].rename(columns={"card": f"card{k + 1}", "bank": f"bank{k + 1}"})
+        out = out.merge(later.assign(december=later["december"] - k), on=["family", "december"])
+    return out[out["weight"] > 0].reset_index(drop=True)
+
+
+def draws(family, seed=2026):
+    """How many times each family is picked, in each of 2,000 draws of as many families as there are."""
+    code, names = pd.factorize(family)
+    return code, np.random.default_rng(seed).multinomial(len(names), np.full(len(names), 1 / len(names)), size=DRAWS).astype(float)
+
+
+def ratio(rows, top, bottom, weight=None):
+    """The sum of one over the sum of the other, with the middle 95% of the draws."""
+    w = rows["weight"].to_numpy() if weight is None else weight
+    top, bottom = np.asarray(top, float) * w, np.asarray(bottom, float) * w
+    code, picked = draws(rows["family"])
+    each = lambda x: picked @ np.bincount(code, x, picked.shape[1])
+    many = each(top) / each(bottom)
+    return top.sum() / bottom.sum(), *np.percentile(many, (2.5, 97.5))
+
+
+def middle(rows, x, weight=None):
+    w = rows["weight"].to_numpy() if weight is None else weight
+    x = np.asarray(x, float)
+    order = np.argsort(x, kind="stable")
+    code, picked = draws(rows["family"])
+    at = lambda each: x[order][np.argmax(np.cumsum(each, axis=-1) >= each.sum(axis=-1, keepdims=True) / 2, axis=-1)]
+    many = np.concatenate([at(picked[i:i + 100][:, code[order]] * w[order]) for i in range(0, DRAWS, 100)])
+    return float(at(w[order][None])[0]), *np.percentile(many, (2.5, 97.5))
+
+
+def back(rows, a, b, c, weight=None):
+    """What fell from a to b and how much of it is back by c: in dollars, with each family kept between none and all, and three quarters or more."""
+    fell, rose = (rows[a] - rows[b]).to_numpy(float), (rows[c] - rows[b]).to_numpy(float)
+    return {"back": ratio(rows, rose, fell, weight), "back, none to all": ratio(rows, np.clip(rose, 0, fell), fell, weight),
+            "three quarters is back": ratio(rows, rose >= 0.75 * fell, np.ones(len(rows)), weight)}
+
+
+def together(rows, n, weight=None):
+    """How n Decembers of card debt move together, one year apart, two years apart and so on. The first is for everybody, the rest for the draws."""
+    w = rows["weight"].to_numpy() if weight is None else weight
+    y = np.minimum(rows[[f"card{k}" for k in range(1, n + 1)]].to_numpy(float), CAP)
+    pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    each = np.column_stack([w] + [w * y[:, i] for i in range(n)] + [w * y[:, i] * y[:, j] for i, j in pairs])
+    code, picked = draws(rows["family"])
+    totals = np.vstack([each.sum(axis=0), picked @ np.column_stack([np.bincount(code, x, picked.shape[1]) for x in each.T])])
+    mean, apart = totals[:, 1:n + 1] / totals[:, :1], [[] for _ in range(n)]
+    for k, (i, j) in enumerate(pairs):
+        apart[j - i].append(totals[:, n + 1 + k] / totals[:, 0] - mean[:, i] * mean[:, j])
+    return [np.mean(x, axis=0) for x in apart[1:]]
+
+
+def spread(many):
+    return many[0], *np.percentile(many[1:], (2.5, 97.5))
+
+
+def left_after_a_year(rows, weight=None):
+    """The share of a real change in card debt that's still there a year later. A slip in one December doesn't count, and neither does a
+    family's usual amount."""
+    one, two, three = together(rows, 4, weight)
+    return spread((two - three) / (one - two))
+
+
+def left_if_no_usual_amount(rows, n, weight=None):
+    """The same from fewer years, if nobody has a usual amount. If they do, it's too high."""
+    apart = together(rows, n, weight)
+    return spread(apart[1] / apart[0])
+
+
+def gap_left(kept, paid, weight=None):
+    """How much less the ones who paid owe a year later, over how much less they owed right after."""
+    both = pd.concat([kept.assign(sign=1.0), paid.assign(sign=-1.0)], ignore_index=True)
+    w = both["weight"].to_numpy() if weight is None else np.ones(len(both))
+    code, picked = draws(both["family"])
+    sums = lambda x: np.concatenate([[x.sum()], picked @ np.bincount(code, x, picked.shape[1])])
+    gap = {}
+    for k in (2, 3):
+        y = np.minimum(both[f"card{k}"].to_numpy(float), CAP)
+        gap[k] = sum(s * sums(w * y * (both["sign"] == s)) / sums(w * (both["sign"] == s).to_numpy(float)) for s in (1, -1))
+    return spread(gap[3] / gap[2])
+
+
+def adder(survey, out):
+    def add(who, rows, what, count, counted="by the rules"):
+        for how, weight in (("weighted", None), ("each the same", np.ones(len(rows)))):
+            got = count(weight)
+            for name, value in (got.items() if isinstance(got, dict) else [(None, got)]):
+                out.append({"survey": survey, "counted": counted, "who": who, "what": f"{what}: {name}" if name else what, "how": how,
+                            "families": rows["family"].nunique(), "value": value[0], "low": value[1], "high": value[2]})
+    return add
+
+
+def home_survey(f):
+    two, three, four = (in_a_row(f, n) for n in (2, 3, 4))
+    out = []
+    add = adder("home", out)
+
+    checks = lambda rows, n: sum((rows["december"] + k).isin(CHECKS) for k in range(n)) == 0
+    for least in (1000, 3000):
+        for when in ("all years", "without December 2020 and 2021"):
+            some = {n: rows[(rows["card1"] >= least) & (checks(rows, n) if when != "all years" else True)] for n, rows in ((2, two), (3, three))}
+            can = {n: rows[rows["bank1"] - rows["card1"] >= rows["month"]] for n, rows in some.items()}
+            tag = f"owes ${least:,} or more, {when}"
+            for n in (2, 3):
+                if len(can[n]):
+                    r = can[n]
+                    add(f"could clear it, {tag}", r, f"still owes half as much {('a year', 'two years')[n - 2]} later",
+                        lambda w, r=r, n=n: ratio(r, r[f"card{n}"] >= r["card1"] / 2, np.ones(len(r)), w))
+            for name, r in (("could clear it", can[3]), ("has that much in the bank", some[3][some[3]["bank1"] >= some[3]["card1"]])):
+                paid = r[r["card2"] <= r["card1"] / 2]
+                fell, left = paid["card1"] - paid["card2"], paid["bank1"] - paid["bank2"]
+                used = paid[(left >= fell / 2) & (left <= 2 * fell)]
+                kept = r[r["card2"] > r["card1"] / 2]
+                if len(paid) and len(used):
+                    add(f"{name} and paid it down, {tag}", paid, "card", lambda w, r=paid: back(r, "card1", "card2", "card3", w))
+                    add(f"{name} and paid from savings, {tag}", used, "card", lambda w, r=used: back(r, "card1", "card2", "card3", w))
+                    add(f"{name} and paid from savings, {tag}", used, "bank", lambda w, r=used: back(r, "bank1", "bank2", "bank3", w))
+                    for who, q in (("paid from savings", used), ("didn't pay it down", kept)):
+                        net = (q["bank3"] - q["card3"]) - (q["bank2"] - q["card2"])
+                        add(f"{name} and {who}, {tag}", q, "middle change in bank less card, the year after", lambda w, q=q, net=net: middle(q, net, w))
+    def had_more(rows, n):
+        owed, had = rows[[f"card{k}" for k in range(1, n + 1)]], rows[[f"bank{k}" for k in range(1, n + 1)]]
+        return rows[(owed.max(axis=1) >= 1000) & (had.mean(axis=1) > owed.mean(axis=1))]
+    r4, r3 = had_more(four, 4), had_more(three, 3)
+    who = "owed $1,000 or more in one of {} Decembers and had more in the bank"
+    add(who.format("four"), r4, "share of a real change left after a year", lambda w: left_after_a_year(r4, w))
+
+    for n, rows, name in ((3, r3, "three"), (4, r4, "four")):
+        add(who.format(name), rows, "share of a real change left after a year, if nobody has a usual amount", lambda w, n=n, rows=rows: left_if_no_usual_amount(rows, n, w), "after")
+    r = three[(three["card1"] >= 1000) & (three["bank1"] - three["card1"] >= three["month"])]
+    paid, kept = r[r["card2"] <= r["card1"] / 2], r[r["card2"] > r["card1"] / 2]
+    add("could clear it, owes $1,000 or more, all years", r, "share of the gap in card debt left after a year", lambda w: gap_left(kept, paid, w), "after")
+    came = (paid["card3"] - paid["card2"]) / (paid["card1"] - paid["card2"])
+    for name, some in (("a quarter or less is back", came <= 0.25), ("between a quarter and three quarters is back", (came > 0.25) & (came < 0.75)), ("three quarters or more is back", came >= 0.75)):
+        q = paid[some]
+        add("could clear it and paid it down, owes $1,000 or more, all years", paid, name, lambda w, some=some: ratio(paid, some, np.ones(len(paid)), w), "after")
+        if len(q):
+            who, card, bank = f"could clear it and paid it down, and {name}", q["card3"] - q["card2"], q["bank3"] - q["bank2"]
+            add(who, q, "middle change on the card, the year after", lambda w, q=q, card=card: middle(q, card, w), "after")
+            add(who, q, "middle change in the bank, the year after", lambda w, q=q, bank=bank: middle(q, bank, w), "after")
+            add(who, q, "the bank went up by at least half of what came back", lambda w, q=q, card=card, bank=bank: ratio(q, bank >= card / 2, np.ones(len(q)), w), "after")
+    return out
+
+
+def credit_survey(path):
+    import openpyxl
+    book = openpyxl.load_workbook(path, read_only=True)
+    rows = book["Data"].iter_rows(min_row=2, values_only=True)
+    names = next(rows)
+    keep = ["userid", "date", "weight", "N1_1", "N2_1", "N9_1", "N9_4", "N14_2", "N14_3", "N14_4"]
+    at = [names.index(k) for k in keep]
+    d = pd.DataFrame([[r[i] for i in at] for r in rows], columns=keep)
+    book.close()
+    d[keep[1:]] = d[keep[1:]].apply(pd.to_numeric, errors="coerce")
+    d["when"] = d["date"] // 100 * 12 + d["date"] % 100
+    d["card"] = d["N2_1"].clip(lower=0).where(d["N1_1"] == 1, d["N1_1"].map({0: 0.0}))
+    d["cut"] = d["N14_4"].where(d["date"] < SWAPPED, d["N14_3"])
+    return d.rename(columns={"userid": "family"})[lambda x: x["weight"] > 0]
+
+
+def three_times(d):
+    d = d[d["card"].notna()].drop_duplicates(["family", "when"])
+    out = d.rename(columns={"card": "card1"})
+    for k in (1, 2):
+        out = out.merge(d[["family", "when", "card"]].rename(columns={"card": f"card{k + 1}"}).assign(when=lambda x: x["when"] - 4 * k), on=["family", "when"])
+    return out
+
+
+def credit(d):
+    out = []
+    add = adder("credit", out)
+
+    for least in (1000, 3000):
+        r = three_times(d)[lambda x: x["card1"] >= least]
+        paid = r[r["card2"] <= r["card1"] / 2]
+        add(f"owes ${least:,} or more", r, "still owes half as much four months later", lambda w, r=r: ratio(r, r["card2"] >= r["card1"] / 2, np.ones(len(r)), w))
+        add(f"owes ${least:,} or more and paid it down", paid, "card", lambda w, r=paid: back(r, "card1", "card2", "card3", w))
+        few = r.assign(**{k: r[k].clip(upper=CAP) for k in ("card1", "card2", "card3")})
+        few = few[few["card2"] <= few["card1"] / 2]
+        add(f"owes ${least:,} or more and paid it down, amounts up to $25,000", few, "card", lambda w, r=few: back(r, "card1", "card2", "card3", w), "after")
+    owes = d[d["card"] >= 1000]
+    asked = owes[owes["cut"].notna()]
+    add("owes $1,000 or more", asked, "a lender closed an account or cut a limit in the past year",
+        lambda w: ratio(asked, (asked["N14_2"] == 1) | (asked["cut"] == 1), np.ones(len(asked)), w))
+    tried = owes[owes["N9_1"].isin((1, 2, 3)) | owes["N9_4"].isin((1, 2, 3))]
+    add("owes $1,000 or more and asked for a card or a higher limit", tried, "got at least part of it",
+        lambda w: ratio(tried, tried["N9_1"].isin((1, 2)) | tried["N9_4"].isin((1, 2)), np.ones(len(tried)), w))
+    return out
+
+
+def main(folder, path):
+    table = home_survey(families(people(folder))) + credit(credit_survey(path))
+    with open(OUT, "w", newline="", encoding="utf-8") as f:
+        out = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
+        out.writeheader()
+        out.writerows({k: round(v, 4) if isinstance(v, float) else v for k, v in row.items()} for row in table)
+    for r in table:
+        if r["how"] == "weighted":
+            print(f"{r['counted']} | {r['who']} | {r['what']} | {r['families']} | {r['value']:.3f} ({r['low']:.3f} to {r['high']:.3f})")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

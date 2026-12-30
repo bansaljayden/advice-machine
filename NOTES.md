@@ -93,7 +93,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" ends the questions, and the reason stays unknown (llll). No real person has been asked. (`experiments/what_is_missing.py`)
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 - [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
-- [ ] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? And when it does, do the savings come back too? Two surveys ask the same people again.
+- [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Where it came back the savings mostly didn't. Done (see the log). (`evidence/comeback.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4989,3 +4989,49 @@ If 2 or 3 has fewer than 100 families, it's counted for everybody who owes at le
 - If fewer than half still owe half as much a year later, paying saves less than we say, because many would have stopped owing anyway.
 
 *What it can't show.* Nobody told these families to pay. The ones who did chose to, and they may be better than others at keeping it paid. Some of what people call card debt gets paid in full the next month. And couples who split up aren't in it.
+
+### 2026-12-30. mmmm: does the debt come back?
+
+**In short.** Some of it does. Of the families who paid a card down, 7 in 10 still had it down a year later. For 1 in 5 nearly all of it was back. In dollars about a third came back. And where it came back, the savings mostly didn't.
+
+`evidence/comeback.py` did the counting. With 95% ranges:
+
+| | Families | A year later | We'd said |
+|---|---:|---:|---|
+| 1. Could clear the card, and still owe at least half as much | 2,182 | 55% (53% to 57%) | half to two thirds. Right |
+| the same two years later | 979 | 49% (46% to 53%) | |
+| 2. Of the dollars they paid, back | 530 | 40% (28% to 54%) | a third to three quarters. Right |
+| each family kept between none and all of it | 530 | 23% (18% to 28%) | |
+| families with three quarters or more back | 530 | 20% (16% to 23%) | |
+| 3. Of the savings they used, back | 132 | 250% (104% to 424%) | at least half. Right in dollars |
+| each family kept between none and all of it | 132 | 45% (31% to 61%) | |
+| families with three quarters or more back | 132 | 40% (30% to 50%) | |
+| the same families' debt, back in dollars | 132 | 66% (40% to 104%) | |
+| 4. Bank less card, the middle change: paid from savings | 132 | +$200 (-$994 to $2,000) | at least as good as the next row. Wrong |
+| kept both | 902 | +$1,000 ($125 to $1,503) | |
+| 5. Of a real change, left | 1,344 | 126% (49% to 319%) | 20% to 60%. Wrong, and too wide to say anything |
+
+And from the New York Fed's survey:
+
+| | People | | We'd said |
+|---|---:|---:|---|
+| 6. Of the dollars they paid, back four months later | 1,043 | 19% (9% to 44%) | at least a third. Wrong |
+| 7. A lender closed an account or cut a limit in the past year | 10,475 | 10% (9% to 10%) | under 10%. Right, but only just |
+| Asked for a card or a higher limit and got at least part of it | 5,096 | 83% (82% to 84%) | at least 60%. Right |
+
+Only 63 of the families who could clear the card had used savings for it. So 3 and 4 are for everybody who had at least as much in the bank as they owed, as the rules say. The ones who owe at least $3,000 look about the same: 59% in 1, and 36%, 23% and 18% in 2. Without December 2020 and 2021 more is back in 2: 56% of the dollars (35% to 86%), and 31% with each family kept between none and all.
+
+**Two boxes in the wrong place.** In the New York Fed's file, "none of these" and "my lender cut my limit" change places from the October 2020 survey on. Before that about 80% of people ticked "none" and 2% "cut my limit". From then on it's 2% to 5% and about 80%. We put them back. With the file's own labels 7 would be over a third, and that's how we noticed.
+
+**Counted after the results were in.**
+
+- *Most of it stays down.* 71% of the families who paid the card down (67% to 75%) had a quarter or less of it back a year later. 20% had three quarters or more, and 9% were in between.
+- *How much of it is slips.* 5 was meant to tell us and can't. A simpler count can, if people don't have a usual amount that they go back to. (If they do, it's too high.) It says that 64% of a real change is left after a year with three Decembers (54% to 74%), and 77% with four (66% to 88%). Another way: right after, the families who paid owed less than the ones who didn't, and a year later 65% of that gap was left (55% to 76%). The dollars in 2 say 60%. So about two thirds is left after a year.
+- *Where it came back, the savings didn't.* In the middle those families' card went up $3,520, and their bank money went down $1,600 (from down $6,500 to up $1,385). For 36% of them the bank went up by at least half of what came back on the card. Of the ones with a quarter or less back, the middle one's bank money went up $1,480 (-$500 to $4,400). Those two ranges overlap, so the bank may not go differently for them. But it didn't go up by what the card did.
+- *A few huge amounts.* In 6 some people typed in up to $8 million. With amounts capped at $25,000, as in 5, 42% of the dollars are back after four months (34% to 52%), and 26% of people have three quarters or more back. That's as much as the other survey has after a year, so what comes back may come back early.
+
+**How we read it.** By our rule the card doesn't simply stay paid: 40% of the dollars are back, where it had to be under 25%. So the cash model gets a card that fills up again. The next rule asks if at least half of the savings come back too. The two ways to count that say 250% and 45%, so it can't settle it. The count we added says that where most of the debt came back, most of the savings didn't. So the model gets both: a card that fills up while the savings are built back, and one that fills up while they aren't.
+
+**What it changes.** Paying doesn't save the same amount every year. And "What happened the last time you paid a card down?" now has a number next to it: about 1 in 5 end up back where they were. That's likelier too high than too low, because someone who gets the second December wrong looks like one of them.
+
+**Checked.** A second program that reads the files line by line and shares no code with the first gets the same figures for 1 (a year later), for 2, and for 3. With every family counting the same, the shares in 1 and 2 move by about 1 point at most. No outside reader has checked it yet.

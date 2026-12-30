@@ -1,0 +1,178 @@
+"""Checks evidence/comeback.py on made-up families whose answers are known. The survey files aren't needed."""
+
+import csv
+import os
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "evidence"))
+
+import comeback as c
+
+
+def person(home, number, december, card, bank, month=3000, relation=1, weight=1.0, **flags):
+    row = dict.fromkeys(c.BANK + c.CARD, np.nan) | dict.fromkeys(c.FLAGS, 1)
+    row |= {"SSUID": home, "PNUM": number, "ERESIDENCEID": "1", "ERELRPE": relation, "WPFINWGT": weight, "month": month, "december": december,
+            "TOCCDEBTVAL": card, "TOSAVVAL": bank}
+    return row | flags
+
+
+def alone(home, cards, banks, start=2017, **more):
+    return [person(home, 101, start + k, card, bank, **more) for k, (card, bank) in enumerate(zip(cards, banks))]
+
+
+class Families(unittest.TestCase):
+    def test_two_people_are_added_up_and_a_new_partner_is_a_new_family(self):
+        d = pd.DataFrame([person("a", 101, 2017, 1000, 5000, weight=7), person("a", 102, 2017, 500, 2000, relation=3, weight=9),
+                          person("a", 101, 2018, 1000, 5000), person("a", 201, 2018, 0, 100, relation=4)])
+        f = c.families(d).set_index("december")
+        self.assertEqual((f.loc[2017, "card"], f.loc[2017, "bank"], f.loc[2017, "month"], f.loc[2017, "weight"]), (1500, 7000, 6000, 7))
+        self.assertEqual(len(set(f["family"])), 2)
+        self.assertEqual(len(c.in_a_row(c.families(d), 2)), 0)
+
+    def test_a_filled_in_amount_leaves_the_family_out(self):
+        d = pd.DataFrame(alone("a", [2000, 0], [9000, 7000]) + [person("b", 101, 2017, 2000, 9000), person("b", 101, 2018, 0, 7000, AOSAVVAL=2)]
+                         + [person("c", 101, 2017, 2000, 9000, AOCHKVAL=3, AJSCHKVAL=0), person("c", 101, 2018, 0, 7000)])
+        self.assertEqual(sorted(c.in_a_row(c.families(d), 2)["family"]), ["a 101", "c 101"])
+
+    def test_the_head_can_change_and_a_missing_year_breaks_the_row(self):
+        d = pd.DataFrame([person("a", 101, 2017, 1000, 0), person("a", 102, 2017, 0, 0, relation=3),
+                          person("a", 101, 2018, 1000, 0, relation=3), person("a", 102, 2018, 0, 0)] + alone("b", [1, 2], [0, 0]) + alone("b", [3], [0], 2020))
+        f = c.families(d)
+        self.assertEqual(len(c.in_a_row(f, 2)), 2)
+        self.assertEqual(len(c.in_a_row(f, 3)), 0)
+
+    def test_two_heads_or_three_people_are_left_out(self):
+        d = pd.DataFrame([person("a", 101, 2017, 1, 1), person("a", 102, 2017, 1, 1),
+                          person("b", 101, 2017, 1, 1), person("b", 102, 2017, 1, 1, relation=3), person("b", 103, 2017, 1, 1, relation=4)])
+        self.assertEqual(len(c.families(d)), 0)
+
+
+class Counts(unittest.TestCase):
+    def rows(self, *each):
+        return pd.DataFrame([{"family": str(k), "weight": w, "card1": a, "card2": b, "card3": d} for k, (w, a, b, d) in enumerate(each)])
+
+    def test_how_much_is_back(self):
+        got = c.back(self.rows((1, 4000, 0, 2000), (1, 2000, 0, 2000)), "card1", "card2", "card3")
+        self.assertAlmostEqual(got["back"][0], 4000 / 6000)
+        self.assertAlmostEqual(got["three quarters is back"][0], 0.5)
+        got = c.back(self.rows((3, 4000, 0, 0), (1, 4000, 0, 8000)), "card1", "card2", "card3")
+        self.assertAlmostEqual(got["back"][0], 8000 / 16000)
+        self.assertAlmostEqual(got["back, none to all"][0], 4000 / 16000)
+        self.assertLessEqual(got["back"][1], got["back"][0])
+        self.assertGreaterEqual(got["back"][2], got["back"][0])
+
+    def test_the_middle_one_uses_the_weights(self):
+        r = self.rows((1, 0, 0, 0), (1, 0, 0, 0), (5, 0, 0, 0))
+        self.assertEqual(c.middle(r, [1, 2, 3])[0], 3)
+        self.assertEqual(c.middle(r, [1, 2, 3], np.ones(3))[0], 2)
+
+    def test_a_slip_isnt_taken_for_a_change_that_faded(self):
+        rng, n = np.random.default_rng(1), 200_000
+        for kept in (0.4, 0.8):
+            level, y, p = rng.normal(8000, 1500, n), [], rng.normal(0, 1000 / np.sqrt(1 - kept ** 2), n)
+            for _ in range(4):
+                y.append(level + p + rng.normal(0, 1000, n))
+                p = kept * p + rng.normal(0, 1000, n)
+            r = pd.DataFrame({f"card{k + 1}": x for k, x in enumerate(y)}).assign(family=np.arange(n) % 500, weight=1.0)
+            self.assertAlmostEqual(c.left_after_a_year(r)[0], kept, delta=0.04)
+            self.assertGreater(c.left_if_no_usual_amount(r, 4)[0], kept + 0.05)   # too high when people have a usual amount
+            flat = r.assign(**{f"card{k + 1}": x - level for k, x in enumerate(y)})
+            self.assertAlmostEqual(c.left_if_no_usual_amount(flat, 3)[0], kept, delta=0.02)
+
+    def test_the_gap_a_year_later(self):
+        paid, kept = self.rows(*[(1, 4000, 0, 1000), (3, 4000, 1000, 2000)] * 20), self.rows(*[(1, 4000, 4750, 4750)] * 20)
+        self.assertAlmostEqual(c.gap_left(kept, paid)[0], (4750 - 1750) / (4750 - 750))
+        self.assertAlmostEqual(c.gap_left(kept, paid, np.ones(60))[0], (4750 - 1500) / (4750 - 500))
+
+
+class WholeThing(unittest.TestCase):
+    def test_the_home_survey_from_start_to_end(self):
+        """Ten families pay $4,000 from savings and get half of the debt and a quarter of the savings back. Ten keep both."""
+        d = []
+        for k in range(10):
+            d += alone(f"paid{k}", [4000, 0, 2000, 2000], [20000, 16000, 17000, 17000])
+            d += alone(f"kept{k}", [4000, 4000, 4000, 4000], [20000, 20000, 20500, 21000])
+            d += alone(f"cannot{k}", [4000, 0, 4000, 4000], [5000, 1000, 5000, 5000])
+        got = {(r["who"], r["what"]): r for r in c.home_survey(c.families(pd.DataFrame(d))) if r["how"] == "weighted"}
+        tag = "owes $1,000 or more, all years"
+        value = lambda who, what: round(got[f"{who}, {tag}", what]["value"], 4)
+        self.assertEqual(value("could clear it", "still owes half as much a year later"), 0.8)   # 40 of 50, because a later December counts as a start too
+        self.assertEqual(value("could clear it and paid from savings", "card: back"), 0.5)
+        self.assertEqual(value("could clear it and paid from savings", "bank: back"), 0.25)
+        self.assertEqual(value("could clear it and paid from savings", "middle change in bank less card, the year after"), -1000)
+        self.assertEqual(value("could clear it and didn't pay it down", "middle change in bank less card, the year after"), 500)
+        self.assertEqual(got["could clear it and paid it down, " + tag, "card: back"]["families"], 10)
+        self.assertEqual(got["has that much in the bank and paid it down, " + tag, "card: back"]["families"], 20)
+        between = "could clear it and paid it down, and between a quarter and three quarters is back"
+        self.assertEqual([got[between, what]["value"] for what in ("middle change on the card, the year after", "middle change in the bank, the year after", "the bank went up by at least half of what came back")], [2000, 1000, 1])
+
+    def test_three_answers_four_months_apart(self):
+        d = pd.DataFrame({"family": [1, 1, 1, 2, 2, 2, 3, 3], "when": [0, 4, 8, 0, 4, 12, 0, 4], "weight": 1.0,
+                          "card": [2000, 0, 500, 2000, 0, 500, 2000, np.nan]})
+        r = c.three_times(d)
+        self.assertEqual(list(r["family"]), [1])
+        self.assertEqual(list(r.loc[0, ["card1", "card2", "card3"]]), [2000, 0, 500])
+
+    def test_the_two_boxes_that_changed_places(self):
+        import openpyxl
+        names = ["userid", "date", "weight", "N1_1", "N2_1", "N9_1", "N9_4", "N14_2", "N14_3", "N14_4"]
+        book = openpyxl.Workbook()
+        book.active.title = "Data"
+        for row in ([""] * len(names), names, [1, 202006, 1, 1, 5000, None, None, 0, 1, 0], [2, 202006, 1, 1, 5000, None, 3, 0, 0, 1],
+                    [3, 202010, 1, 1, 5000, None, None, 0, 0, 1], [4, 202010, 1, 1, 5000, 2, None, 0, 1, 0], [5, 202010, 1, 0, None, None, None, 0, 0, 1]):
+            book.active.append(row)
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "book.xlsx")
+            book.save(path)
+            book.close()
+            d = c.credit_survey(path)
+        self.assertEqual(list(d["cut"]), [0, 1, 0, 1, 0])
+        self.assertEqual(list(d["card"]), [5000, 5000, 5000, 5000, 0])
+
+
+class Texts(unittest.TestCase):
+    def test_the_notes(self):
+        with open(os.path.join(ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
+            rows = {(r["who"], r["what"]): r for r in csv.DictReader(f) if r["how"] == "weighted"}
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+
+        def line(who, what, tag=", owes $1,000 or more, all years"):
+            r = rows[who + tag, what]
+            return "{:,} | {:.0%} ({:.0%} to {:.0%})".format(int(r["families"]), *(float(r[k]) for k in ("value", "low", "high")))
+
+        def said(who, what, tag=", owes $1,000 or more, all years"):
+            return "{:.0%} {:.0%} {:.0%}".format(*(float(rows[who + tag, what][k]) for k in ("value", "low", "high"))).split()
+
+        can, paid, used = "could clear it", "could clear it and paid it down", "has that much in the bank and paid from savings"
+        for name, who, what in (("and still owe at least half as much", can, "still owes half as much a year later"), ("the same two years later", can, "still owes half as much two years later"),
+                                ("Of the dollars they paid, back", paid, "card: back"), ("each family kept between none and all of it", paid, "card: back, none to all"),
+                                ("families with three quarters or more back", paid, "card: three quarters is back"), ("Of the savings they used, back", used, "bank: back"),
+                                ("each family kept between none and all of it", used, "bank: back, none to all"), ("families with three quarters or more back", used, "bank: three quarters is back"),
+                                ("the same families' debt, back in dollars", used, "card: back")):
+            self.assertIn(f"{name} | {line(who, what)} |", notes)
+        owes = "owes $1,000 or more"
+        for name, who, what in (("back four months later", owes + " and paid it down", "card: back"), ("cut a limit in the past year", owes, "a lender closed an account or cut a limit in the past year"),
+                                ("got at least part of it", owes + " and asked for a card or a higher limit", "got at least part of it")):
+            self.assertIn(f"{name} | {line(who, what, '')} |", notes)
+        few, some, most = (said(paid, name) for name in ("a quarter or less is back", "between a quarter and three quarters is back", "three quarters or more is back"))
+        self.assertIn(f"{few[0]} of the families who paid the card down ({few[1]} to {few[2]}) had a quarter or less of it back a year later. {most[0]} had three quarters or more, and {some[0]} were in between.", notes)
+        who = "owed $1,000 or more in one of {} Decembers and had more in the bank"
+        three, four = (said(who.format(n), "share of a real change left after a year, if nobody has a usual amount", "") for n in ("three", "four"))
+        gap = said(can, "share of the gap in card debt left after a year")
+        self.assertIn(f"{three[0]} of a real change is left after a year with three Decembers ({three[1]} to {three[2]}), and {four[0]} with four ({four[1]} to {four[2]})", notes)
+        self.assertIn(f"a year later {gap[0]} of that gap was left ({gap[1]} to {gap[2]})", notes)
+        capped = said(owes + " and paid it down, amounts up to $25,000", "card: back", "")
+        self.assertIn(f"{capped[0]} of the dollars are back after four months ({capped[1]} to {capped[2]})", notes)
+        back = rows["could clear it and paid it down, and three quarters or more is back", "middle change on the card, the year after"], rows["could clear it and paid it down, and three quarters or more is back", "middle change in the bank, the year after"]
+        self.assertIn("card went up ${:,.0f}, and their bank money went down ${:,.0f} (from down ${:,.0f} to up ${:,.0f})".format(float(back[0]["value"]), *(abs(float(back[1][k])) for k in ("value", "low", "high"))), notes)
+
+
+if __name__ == "__main__":
+    unittest.main()
