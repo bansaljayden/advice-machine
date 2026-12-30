@@ -124,6 +124,7 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f"counts what {group[2]:,} adults told the Fed in its 2025 household survey. {group[3]:,} of them have both", words)
         self.assertIn(f"That's {group[0]:.0%} of adults.", words)
         self.assertIn(f"{both('$400', W.BANK)} of them would pay with money in the bank or cash, and {both('$400', W.OVER_TIME)} would put it on a card and pay it off over time.", words)
+        self.assertIn(f"Another {both('$400', 'card, paid in full at the next statement')} would put it on a card and pay it in full at the next statement.", words)
         self.assertIn(f"{both('$400', 'payday loan, deposit advance or overdraft')} would use a payday loan or an overdraft.", words)
         self.assertIn(f"{both('largest from savings', 'under $2,000')} say the largest emergency they could handle right now from savings alone is under $2,000", words)
         self.assertIn(f"Of those {trouble[3]} people, {both('did', 'cut back on other expenses')} cut back on other spending, {both('did', W.SAVINGS)} used savings or a retirement account, "
