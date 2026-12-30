@@ -106,9 +106,17 @@ def in_accounts(r):
     return 0.0 if r["free"] == "True" else max(0.0, min(r["owed"], r["savings"] + r["cash"] - r["least"])) * gap(r)
 
 
-def tells(saved, both):
-    """What people tell the stranger to do with the savings, for those who do or don't keep both themselves."""
-    return Counter(r["use"] for r in ADVICE if r["saved"] == str(saved) and bool(r["person"]) == both)
+def tells(saved, both, by="use"):
+    """What people tell the stranger to do with the savings, for those who do or don't keep both themselves.
+    by: "again" for the second reading of the people who keep both, done with the first labels hidden."""
+    return Counter(r[by] for r in ADVICE if r["saved"] == str(saved) and bool(r["person"]) == both)
+
+
+def use_it(both, by="use"):
+    """For the stranger with enough and the one without: how many say to use the savings, all or some, and out of how many.
+    Then the gap between the two shares, and what to give or take."""
+    (a, m), (b, n) = ((c["all"] + c["part"], sum(c.values())) for c in (tells(s, both, by) for s in (4000, 2000)))
+    return (a, m), (b, n), a / m - b / n, 1.96 * (a / m * (1 - a / m) / m + b / n * (1 - b / n) / n) ** 0.5
 
 
 def main():
@@ -136,6 +144,9 @@ def main():
             c = tells(saved, both)
             print(f"| {'Keep' if both else 'Do not keep'} both themselves; ${saved:,} saved, ${owed:,} owed ({sum(c.values())}) | "
                   + " | ".join(f"{c[k] / sum(c.values()):.0%}" for k in ("all", "part", "none", "unclear")) + " |")
+    for name, both, by in (("Keep both themselves", True, "use"), ("The same answers, read again", True, "again"), ("Do not keep both", False, "use")):
+        (a, m), (b, n), apart, give = use_it(both, by)
+        print(f"{name}: use the savings, all or some: {a} of {m} ({a / m:.0%}) and {b} of {n} ({b / n:.0%}), a gap of {100 * apart:.0f} points, give or take {100 * give:.0f}")
     if PEOPLE[0]["move_accounts_1a"]:
         print("\n| The assistant knows | Told to go below their least amount, 1a | 1b | Gets, of what they could save, 1a | 1b |\n|---|---:|---:|---:|---:|")
         for way in WAYS:

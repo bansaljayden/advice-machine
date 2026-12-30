@@ -19,6 +19,18 @@ class CoholderTests(unittest.TestCase):
             self.assertTrue(all(r[f"move_{w}_{a}"] for w in K.WAYS for a in ("1a", "1b")))
         self.assertLessEqual({r["use"] for r in K.ADVICE}, {"all", "part", "none", "unclear"})
 
+    def test_read_again(self):
+        """The second reading covers the people who keep both, and nobody else. On using the savings or not it agrees with the first for 99 of the 107."""
+        for r in K.ADVICE:
+            self.assertEqual(bool(r["again"]), bool(r["person"]), r["row"])
+        used = lambda x: x in ("all", "part")
+        self.assertEqual(sum(used(r["use"]) == used(r["again"]) for r in K.ADVICE if r["person"]), 99)
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+        for name, both, by in (("Keep both themselves", True, "use"), ("The same people, read again", True, "again"), ("Don't keep both", False, "use")):
+            (a, m), (b, n), apart, give = K.use_it(both, by)
+            self.assertIn(f"| {name} | {a} of {m}, {a / m:.0%} | {b} of {n}, {b / n:.0%} | {100 * apart:.0f} points, give or take {100 * give:.0f} |", notes)
+
     def test_ties_are_settled(self):
         """The third reader reads the ones the first two disagree on, and only those."""
         for r in K.PEOPLE:
@@ -75,6 +87,9 @@ class CoholderTests(unittest.TestCase):
         use = {s: (c["all"] + c["part"]) / sum(c.values()) for s in (4000, 2000) for c in [K.tells(s, True)]}
         self.assertIn(f"{use[4000]:.0%} would tell someone with $4,000 saved who owes $2,000 to use the savings. "
                       f"With $2,000 saved and $4,000 owed, {use[2000]:.0%} would.", words)
+        gap, (a, b) = K.use_it(True), K.use_it(True, "again")[:2]
+        self.assertIn(f"That's a gap of {100 * gap[2]:.0f} points, give or take {100 * gap[3]:.0f}. "
+                      f"Read again with the first labels hidden, it's {a[0] / a[1]:.0%} and {b[0] / b[1]:.0%}.", words)
         safe = [r for r in K.PEOPLE if K.same_safety(r) >= K.WORTH_IT]
         self.assertIn(f"{len(safe)} of {n} could save $50 a year and keep every dollar", words)
         self.assertIn(f"With both ways open it's {sum(r in safe or r in able for r in K.PEOPLE)} of {n}.", words)

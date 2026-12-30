@@ -75,6 +75,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] qqq. A yes or no is about the whole gap. Surveys with made-up situations have people split money, after checking that they've understood. What would a split be worth to the adviser when each further dollar cut hurts more, and do the four made-up people split it or go all or nothing? It gets 84% of what knowing the person would be worth, where the yes or no gets 63%, and 21 of 34 replies split it. Five of the six predictions held. Done (see the log).
 - [x] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Owing someone, and all of it: 9, 9, 9 and 19 of 36. Four of the five predictions held. Done (see the log).
 - [ ] ttt. In rrr it's owing someone that puts the made-up people off, and we'd leave the lender out of the question. But keeping savings next to card debt is owing someone. Does the card they already owe on count, and how much of $3,000 would they leave on it? Rules written, not asked yet.
+- [x] uuu. In ww people advised one stranger who could pay off the card and keep half of their savings, and one who'd use them up. Does their advice go the way the model's answer does? Yes: 77% and 45% say to use the savings, and 73% and 35% when the answers are read again. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3973,3 +3974,19 @@ Two outside readers went through the four entries and a short summary of them, a
 5. At least 33 of the 36 splits count on the first try.
 
 **What it can't show.** What real people would do. And no card costs $1,800 to carry $3,000 for a year. The price is what the adviser has to ask about, because the bad month may never come, and a person who thinks of their own card may find it odd.
+
+### 2026-12-30. uuu: what people tell a stranger goes the same way as the model
+
+**Why.** The model says that most of the families who could clear the card do better paying it, and that for the ones who'd use up their cash it depends on the person. In ww people gave advice to a stranger, and that's one way the two strangers differ. One has $4,000 and owes $2,000, so half of it is left after paying. The other has $2,000 and owes $4,000, so nothing is. We hadn't put the two next to each other. Both results were known by then, so there's no prediction.
+
+| Tell the stranger to use the savings, all or some | $4,000 saved, owes $2,000 | $2,000 saved, owes $4,000 | Gap |
+|---|---:|---:|---:|
+| Keep both themselves | 40 of 52, 77% | 25 of 55, 45% | 31 points, give or take 17 |
+| The same people, read again | 38 of 52, 73% | 19 of 55, 35% | 39 points, give or take 17 |
+| Don't keep both | 121 of 145, 83% | 80 of 138, 58% | 25 points, give or take 10 |
+
+**The second reading.** The labels came from 1a and 1b. So we read the 107 answers of the people who keep both again, in mixed order and with the first labels hidden. This time "pay it off as soon as you can" counts as using the savings only if the answer mentions them or the money is clearly there. The two readings agree on using the savings or not for 99 of the 107, and in the other 8 it's the first one that says to use them. `evidence/coholders_advice.csv` has the new labels under `again`.
+
+**What it says.** What real people advise goes the way the model's answer does. If some of the savings would be left after paying, most say to use them. If nothing would, they don't agree. That goes for the ones who keep both themselves too. So for a family that could clear the card, keeping it all is something most of them would advise against. For a family that couldn't, the adviser has to ask.
+
+**What it can't show.** It's advice, and not what they'd do with their own money. The two strangers also differ in how much they owe and how much they have, so it could be one of those and not what's left after paying. The strangers' pay and bills aren't given, so nobody knows how long $2,000 would last them.
