@@ -103,6 +103,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] tttt. What if the families in the cash model had paid their card just before the crash of 2008? 12 in 100 of the ones who could clear it would have had to put some of it back on the card two years later, and 21 in 100 of the others. Our made-up years aren't too mild. Three of six predictions held.
 - [x] uuuu. Does the number people say they need know something about what's coming? No: a family that says twice as much was under 1 point more likely to run into trouble. So the adviser says what the odds were and asks for the number again. All three predictions held.
 - [x] vvvv. A third outside check, of qqqq, rrrr and the way pppp is scored. The counts hold. One figure of ours is likely too low: what paying saves in the second and third year. And three sentences said too much.
+- [ ] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5590,3 +5591,50 @@ An outside reader went over the rules and the scoring code with made-up talks. T
 One point we changed: the reader's own correction gave 76% to 93%. It took the share of cards that fell by half as 54%, families over families. By answers it's 48%.
 
 `evidence/comeback.py` has the new counts, and `experiments/fills_up_again.py` the new rows.
+
+### 2026-12-30. Rules for wwww, written before these answers were counted
+
+*The question.* The worry that people wrote most often is that the money wouldn't be there when they need it, because a card can't pay for everything or can't be counted on. The adviser answers it with an offer: say your bank promised to lend it to you again. But are people right to worry? If they think it's more likely than it is, that's a wrong guess about the odds, and the adviser can tell them what happens. If they're right, there's nothing to correct. There are two ways to see it with real people.
+
+1. Before they ask for a card, people say how likely it is that they'd get it. Later some of them ask. Who was right?
+2. When people really do pay a card down, do they say afterwards that it's harder to find money in an emergency?
+
+*The data.* The New York Fed's credit survey, which asks the same people up to four times, four months apart. We've used this file for what people owe, what lenders did, and how likely people think it is that they'll need $2,000 in the next month. So we know that 83% of the people who owe and asked for a card or a higher limit got at least part of it. The New York Fed publishes averages of what everybody expects and what everybody gets, and we may have seen them. We haven't set one person's guess beside what happened to them, and we haven't looked at how anybody's answer about finding $2,000 changes.
+
+*Who counts.* People who owe $1,000 or more on cards. The survey doesn't ask what's in the bank. The ones who are at least 90% sure that they could find $2,000 stand in for people with savings.
+
+*Part 1. Would they say yes?* People who say there's some chance that they'll apply are asked: "If you were to apply for each of the following over the next 12 months, what do you think is the percent chance that your request for each would be granted?" We take a new card and a higher limit on a card. Who counts gave a guess, hadn't asked for that thing in the past year, and says at a later interview, at most a year on, that they've now asked and what came of it. It's one row for each person and thing, with the last guess before they asked.
+
+- The average guess beside the share who got all or part of it, and beside the share who got all of it.
+- The share who were turned down, for the ones who said under 50% and the ones who said 80% or more.
+- The same for everybody, whatever they owe.
+- Most people never ask. So we also take everyone who owes and gave a guess, asked or not, and set it beside what happened to the people who asked and put their own credit score in the same range.
+
+*Part 2. After paying it down.* Two interviews in a row, four months apart, by someone who owes $1,000 or more at the first. They "paid it down" if they owe half of that or less at the second, as in mmmm. They're held against everyone else who owed. The others are made alike: they count so that as many of them as of the ones who paid gave an answer in the same range the first time (under 25%, 25 to 49, 50 to 74, 75 to 89, 90 to 99, 100) and owed about as much ($1,000 to $3,000, up to $10,000, more).
+
+- "What do you think is the percent chance that you could come up with $2,000 if an unexpected need arose within the next month?" How much did the answer change, and how much more or less than for the others?
+- The same for the chance that they'll need the $2,000.
+- The share whose chance of finding it fell by 10 points or more.
+- Of the ones who were at least 90% sure, the share who still are.
+- The same gap over the four months before, for people with three interviews. If they already felt better before they paid, it isn't the paying.
+- And the gap eight months after the first interview, for people with three.
+
+*Ranges.* The people drawn again 2,000 times, with the survey's weights.
+
+*Predictions.*
+
+1. For a new card, the ones who asked had guessed at least 5 points too low.
+2. For a higher limit too.
+3. The ones who said under 50% were turned down at least 20 points more often than the ones who said 80% or more (cards and limits together).
+4. Even of the ones who said under 50%, at least half got all or part of it.
+5. After paying it down, the chance of finding $2,000 goes up at least as much as for the others.
+6. That gap is under 5 points.
+7. Of the ones who were at least 90% sure and paid it down, the share who still are is at most 3 points lower than for the others.
+
+*How we'll read it.*
+
+- If the ones who asked guessed 10 points or more too low, and the range leaves out 0, the worry is bigger than what happens. The adviser then says what happened to people who asked. If the gap is under 5 points they're about right, and there's nothing to correct. In between we can't tell.
+- If 3 holds, people know something about their own case. Then the adviser asks for their guess, and for someone who says under 50% it doesn't count on a card for anything.
+- If the chance of finding $2,000 falls by 5 points or more against the others, and the range leaves out 0, paying does take away what they keep the money for, as they see it, and the adviser has to say so. If the whole range is above -5, people who paid don't say that it got harder, and the adviser can tell a person that.
+
+*What it can't show.* Nobody told these people to pay, and someone who paid a card down may have had a good few months. That's why we look at the time before. We can't see if the money came from savings. Only people who might ask give a guess, and only the ones who ask find out. "Come up with" counts money from anywhere, also from a card. And the survey doesn't ask how likely people think it is that a lender cuts the card they already have.
