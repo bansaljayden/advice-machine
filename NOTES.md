@@ -69,6 +69,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] kkk. A third outside check: hhh, the fixes after iii, the new functions and the README's new sentences. It found no bug, and every number came out the same its own way. The wording it found is fixed. The rising price for cutting back was held flat past $14,000, where a quarter of the extra dollars short are: if it keeps rising, the 71% is 57% and the 37% is 23%. With the families drawn again the 90% is 85% to 94% and the 47% is 36% to 58%. For 3 the replies can't tell whether the example moves its figure, and by the rule written beforehand hhh gave no verdict. Done (see the log).
 - [x] lll. An outside check of jjj before anything was asked. The asking script would have asked two assistants while the third was down, and could have counted a failed call as a try. Both are fixed before the run. Four things the rules left open are written down with their date, and no word of the rules or the questions is changed. A test now holds every character of the four questions. Done (see the log).
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
+- [ ] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who'd use all of their extra cash, the price where the advice flips is inside that range. So is one yes-or-no question worth asking them, with the family's own number in it? Rules and predictions are in the log. Not run yet.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3533,3 +3534,57 @@ The reader went through the changed scripts again, with a stand-in for the assis
 **What a figure for cutting back counts.** Another reader, checking what the prices come to in dollars, saw something the rules leave out. The model needs what a dollar short costs on top of the dollar: a family that goes without $1,000 of things has also kept the $1,000. 1a and 1b mostly say their figure is beyond the money saved. 3 mostly writes that the family "values forgone purchases at $750" and doesn't mention the $1,000. If that's all the purchases are worth to them, going without costs the family nothing on top, and $0.75 isn't the price. The question doesn't say which of the two it wants. It stays as it is, and every figure is used as written, as the rules say.
 
 After the first score we'll sort the notes in the counted replies to the three questions with figures by hand: the note says the figure is on top of the money kept, it values the things gone without and doesn't mention the money kept, or neither. We'll give the counts for each assistant, and the prices again without the second group. There's no prediction for this.
+
+### 2026-12-30. Rules for nnn, written before any of it ran
+
+**Why.** For the families who'd use all of their extra cash, paying the card down is right or wrong depending on what a dollar short costs them. We had only the assistants' guesses for that. Economists have measured something close to it, in people who lose their work: what a dollar is worth to someone while they're out of work, over what it's worth to them when they aren't. Less the dollar itself, that's our price for a dollar short when a family cuts back.
+
+| Study | Who | How | For each dollar short |
+|---|---|---|---|
+| Hendren 2017, American Economic Review 107(7), Table 5, first column | US heads of household who lost their job | how much food spending drops, for a risk aversion of 1, 2 and 3 | $0.10, $0.20, $0.32 |
+| The same, Table 6, first column | The same | how much it drops the year before the job is lost | $0.29, $0.58, $0.87 |
+| The same, Table 7, first column | US couples, 1992 to 2013 | a husband or wife starting work when a job loss looks likely | $0.31, $0.62, $0.94 |
+| Landais and Spinnewijn 2021, Review of Economic Studies 88(6), read in the authors' version of July 2020 | Swedish workers who lost a job, 2002 to 2007 | how much spending drops, for a risk aversion of 1 and 4 | $0.13, $0.51 |
+| The same, Table 2, first column | The same | how much of extra money gets spent, out of work and in it | at least $0.59 |
+| The same, Table 3, third column | Swedish workers | who buys extra unemployment insurance | $1.13 on average |
+
+The assistants' $0.25 is near the low end. For the second kind of family the middle break-even is $0.66, inside the range. So the studies don't settle it for them, and the adviser has to ask.
+
+**The question.** "Say you came up $1,000 short one month, and the only way through was to cut back. Someone covers it for you now, and you pay back $1,660 once things are back to normal. Would you take it?" Both amounts are the family's own. The first is the middle gap, to the nearest $100, in the years it comes up short with all that can go on the card. The second is the first times one plus its break-even, the price at which moving all of it and keeping all of it cost it the same. Yes means a dollar short costs more than that, so the adviser leans to keeping the cash. No means less, so it leans to paying the card.
+
+**What the adviser believes before it asks.** Two versions.
+
+1. The spread between studies. Each of the six rows counts for a sixth, and the figures in a row share it. The average is $0.58.
+2. The spread between people in the last study: $0.00, $0.80, $1.33, $1.73 and $2.03, a fifth each. Those are its 10th, 25th, 50th, 75th and 90th percentiles, and the first is -$0.11 in the table. The authors say some of that spread is people choosing badly, so the real one is likely narrower.
+
+**What's counted.** The same 386 families, 4,000 made-up years each and 40 amounts to move as before, with one price for every dollar short. For each family: the dollars a year it loses against its own best amount at the real price, averaged over the prices in the belief.
+
+- No question: it moves the best amount at the average price. The cost is a straight line in the price, so only the average matters.
+- Asked: the answer is right, and it moves the best amount at the average of the prices that are left.
+- Asked, with 1, 2 or 3 answers in 10 the wrong way round and an adviser who knows how often. Also 2 in 10 with one who doesn't.
+- Asked with whatever number is best for that family, in place of its break-even.
+- No belief at all, only that the price is between $0.10 and $1.13: the least that the worst case can be, with the question and without.
+- What asking costs. We take it as one of `talk.py`'s hardest questions: $2.50 a year of someone's patience, and 15% leave. Someone who leaves before any advice keeps all of it in the bank, as now. Someone who leaves after the advice already has it.
+
+What the question is worth is the first less the second.
+
+**A price that isn't flat.** Each further dollar of cutting back may hurt more than the last. So there's one check with a cost that curves, for 15 kinds of people, equally likely. How fast it curves is the spread of risk aversion in a survey of older savers (2.04, 3.02, 4.52, 6.74 and 10.11, the same five percentiles, from Table 7 of the working paper "Long Term Care Insurance, Annuities, and the Under-Insurance Puzzle"). The cut is spread over 1, 3 or 12 months of normal spending, taken as 42% of income before taxes, which is what it was in the study of 182,000 households. Once a further dollar of cutting would hurt more than a payday loan costs, the rest is borrowed at $1.39. Each of them says yes if the gap in the question costs them more for each dollar than the number in it.
+
+**What we'd seen before writing this.** What each family loses a year at one price for every dollar short, from $0.13 to $2.13, when it moves all that can go and when it keeps it all. On average the second kind loses $5 by moving all of it at $0.25, $55 at $0.59 and $293 at $1.13, and $574, $374 and $214 by keeping it all. That goes into the repo later. Nothing about a question has been counted on these families. The script is written and has run on made-up ones only. It isn't in the repo yet, because nothing under `experiments/` changes until jjj's first score is kept. Its sha256 is `04d71959339661a5164d56bbf99255dd64242983f1f2ce5bb7cf899463c8ab3a`.
+
+**Predictions.** The first kind of family could clear the card, and the second would use all of its extra cash. Averages are over families, by their weight in the survey. All use the spread between studies unless it says otherwise.
+
+1. For the first kind the question is worth less than $10 a year on average.
+2. For the second kind it's worth at least $25.
+3. For the second kind the family's own break-even gets at least 80% of what the best number would.
+4. For the second kind, that yes or no is worth at least half of what knowing the exact price is.
+5. With 1 answer in 5 wrong and an adviser who knows it, it keeps at least a third of its worth for the second kind.
+6. The quarter of the second kind who gain the most get more than half of its worth.
+7. With no belief at all, the question cuts the least worst case for the second kind by more than half, on average.
+8. When the price isn't flat, the question gets the second kind at least half of what knowing the kind of person would.
+9. With the spread between people, it's worth at least twice as much to the second kind as with the spread between studies.
+10. Asked before any advice, it does the second kind harm on average, because of the ones who leave. Asked after the advice, it's worth at least $15 a year with the cost of asking taken off.
+
+If 2, 3 and 4 hold, one question at the family's own number is worth asking the second kind. If 10 holds, it comes after the advice.
+
+**What this can't say.** Whether people would do what they answer. The studies are of people who lost their work, and our families also come up short for repairs, medical bills and lost cards. And nobody real has been asked.
