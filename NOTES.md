@@ -83,7 +83,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? The numbers fit the risks better than we'd guessed: with its own number in the bank the typical family would still run out in 5 to 10 years out of 100. So the adviser takes the number as it is, shows what paying does to the chance of running out and what it saves, and asks. Three of the seven predictions held. Done (see the log).
 - [x] bbbb. A fourth outside check, of uuu, www, xxx, yyy and the rules for ttt and vvv. Every main number came out the same. The yes or no about bills was coded wrong, 63% is 44% once this month's bills are set aside, their own numbers don't back up the model, and what the bills are is worth about half of what the price is. Done (see the log).
 - [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, so the adviser asks that first and shows what its advice does afterwards. Four of the seven predictions held. Done (see the log).
-- [ ] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? (`experiments/number_or_price.py`)
+- [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, nothing they told the survey explains keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4292,3 +4292,52 @@ A survey of older savers ran into the same kind of gap, between what a model wor
 5. Going by the number alone loses the ones who could clear the card more than $100 a year at the studies' prices.
 
 *How we'll read it.* If both say pay and the family isn't saving for anything big, we'll call keeping the money a mistake by its own words, and the adviser can say so flatly. If saving for something big is at least 10 points more common where the two disagree, it explains some of the gap, and the adviser should ask what the money is for before it asks about a trade. If it isn't, the trade comes first there. The survey asks about the next five to ten years and not when the expense comes, so being on that list isn't proof of a good reason.
+
+### 2026-12-30. cccc: for one in four, everything they told the survey says pay
+
+The rules went up at 5:52 AM and the script first ran just after. Four of the five held (1, 2, 3 and 5), and half of 4 was wrong, so it counts as wrong.
+
+| | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|
+| Both their number and the price say pay | 44% | 7% |
+| Only the price does | 45% | 46% |
+| Only the number does | 0% | 2% |
+| Neither does | 11% | 45% |
+| Saving now for a big expense, where both say pay | 42% of 109 | 8% of 10 |
+| Where only the price does | 37% of 113 | 52% of 56 |
+| Where neither does | 48% of 27 | 36% of 66 |
+
+1. Held: 42%.
+2. Held, but only just. It's 25% of all who could clear the card, and 18% to 33% with the families drawn again.
+3. Held. Saving for a big expense is less common where only the price says pay (37%).
+4. Half wrong. Without going under their number the ones who could clear the card could save 50% of the interest, and the others 26%, where we said under 10%. Many who'd be under their number if everything went can still pay a part.
+5. Held. Going by the number alone loses the ones who could clear the card $482 a year at the studies' prices, and the others $373. No question at all loses $2 and $12.
+
+With the bigger bills the four groups are 43%, 44%, 1% and 12% for the ones who could clear the card.
+
+*What it means for the adviser*, for the ones who could clear the card:
+
+- *One in four: say pay, flatly.* Their number says pay, the price says pay, and they aren't saving for anything big. By their own words that's a mistake. In the middle it costs them $227 a year ($897 on average), and paying takes them from 1.0 to 1.7 years short in 100.
+- *18%: ask what the money is for, and when.* Both say pay, but they're saving for a big expense. For 39% of these it's a home, for 27% school and for 19% health care.
+- *45%: ask about the trade.* The price says pay and their number doesn't. Saving for something big doesn't explain that. 73% of them have less than their number already, before they pay anything.
+- *11%: leave it.* Neither says pay. It would save the middle one $106 a year.
+
+*Their number isn't a rule for how much to keep.* It tells the adviser when it can stop asking. As a rule it keeps far too much in the bank, if the studies' prices are right.
+
+The figures in the list for the adviser were counted after the results, except for the shares of the four groups.
+
+*Checked a second way.* Going through the family file one family at a time, with our own sums for the bills and for what can go, gives the same shares, the same 25% and the same part of the interest.
+
+*What it can't show.* Nobody asked these families why they keep the cash. "Saving for a big expense" doesn't say that this is the money for it, or if it's needed next year or in ten. And one in four rests on 56 families.
+
+### 2026-12-30. A 2021 experiment that we'd missed
+
+The Consumer Financial Protection Bureau has asked real people the question that uuu is about ("Balancing savings and debt", January 2021). 551 people recruited online read about a made-up Mr. Green with $5,000 of card debt and one of ten amounts saved, and typed how much of the debt he should pay from his savings. We found it after uuu, while looking for something else.
+
+- *With twice as much saved as he owes, 77% would have him pay it all.* uuu's stranger with $4,000 saved and $2,000 owed is also twice, and 77% said to use the savings.
+- *With $6,000 to $9,000 saved, 23% to 45% would*, though he'd have $1,000 to $4,000 left. With $5,000 it's 34%.
+- *Over 90% would have him pay something in every case*, and on average they'd use 51% to 85% of what he could. So left to themselves people split it.
+- *Knowing that cards charge more than savings pay made no difference.* 79% knew.
+- *Some people misread it.* Of the 730 who started, 56 seem to have taken it for a subtraction problem, and 30 typed an amount that he couldn't pay. So a question that asks for an amount needs a check that people have understood.
+
+It says nothing about Mr. Green's income, his bills or how safe his job is. So it shows how people lean, and not what's right for him.
