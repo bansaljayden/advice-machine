@@ -18,6 +18,7 @@ import re
 import numpy as np
 
 import coholders
+import how_sure as H
 import in_dollars as D
 import new_money as M
 import number_or_price as N
@@ -194,6 +195,35 @@ def after_the_results(y, first, has):
         print(f"  {k}, the second of those less the third: " + "{:+.1%} ({:+.1%} to {:+.1%})".format(*difference(found[k][rest], frees[rest], y.weight[rest])))
 
 
+def has_enough(y):
+    """Four ways to count who has its number: nothing taken off, the card paid, this month's bills set aside too, and a whole month's income set aside instead."""
+    left = y.cash - y.most()
+    return {"in the bank now": y.cash >= y.says, "after paying": left >= y.says, "with this month's bills set aside too": left - F.spoken_for(y)[F.SPOKEN_FOR[1]] >= y.says,
+            "with a month's income set aside too": left - y.locked >= y.says}
+
+
+def after_the_check(first, asked):
+    """kkkk: the gap by each way to count who has its number, who pays under 12%, and what paying saves if the balance doesn't last all year."""
+    y = S.Years()
+    found, share = M.groups(y.families), lambda x, who: y.share(np.asarray(x, float), who)
+    print("\nAfter an outside check (kkkk), for the ones who could clear the card: the ones with their number and the rest, by how that's counted")
+    for name, has in has_enough(y).items():
+        print(f"  {name} ({(first & has).sum()}): " + "; ".join(f"{k} {share(found[k], first & has):.0%} and {share(found[k], first & ~has):.0%}, "
+              + "{:+.1%} ({:+.0%} to {:+.0%})".format(*difference(found[k][first], has[first], y.weight[first])) for k in ("the bank first", "the card first")))
+    has, low = has_enough(y)["with this month's bills set aside too"], asked["d"]
+    print(f"  with every family counted the same the third is {difference(found['the bank first'][first], has[first], np.ones(first.sum()), draws=2)[0]:+.1%}")
+    print(f"  pays under 12%: {share(low, first & has):.0%} ({(low & first & has).sum()}) and {share(low, first & ~has):.0%} ({(low & first & ~has).sum()})")
+    bills = F.spoken_for(y)[F.SPOKEN_FOR[1]]
+    (keep, pay, saves), sometimes = H.what_paying_does(y, bills), asked["e"]
+    print("  they come up short in this part of the years if they keep it and if they pay: " + "; ".join(f"{name} {share(keep, first & who):.1%} and {share(pay, first & who):.1%}, and it saves ${D.middle(y, saves, first & who):,.0f} in the middle"
+          for name, who in (("the ones with their number", has), ("the rest", ~has))))
+    all_bills = M.column(y.families, "home_and_loans") + M.column(y.families, "other_spending")
+    print(f"  bills count up to one month's income. With all of them {(first & (y.cash - y.most() - all_bills >= y.says)).sum()} have their number")
+    half = np.where(sometimes, saves / 2, saves)
+    print(f"  {share(sometimes, first):.0%} sometimes pay the card in full. If they'd have cleared it in half a year, paying saves ${share(half, first):,.0f} a year on average and ${D.middle(y, half, first):,.0f} in the middle, "
+          f"where it's ${share(saves, first):,.0f} and ${D.middle(y, saves, first):,.0f} if it lasts all year")
+
+
 def main():
     rows = replies()
     counts = named(rows)
@@ -229,6 +259,7 @@ def main():
     for n, (held, saw) in enumerate(predictions(rows, {k: gap(b, h, in_first(asked[k]), w) for k in counts}, luck, more), 1):
         print(f"  {n}. {'held' if held else 'WRONG'}: {saw}")
     after_the_results(y, first, has)
+    after_the_check(first, asked)
 
 
 if __name__ == "__main__":

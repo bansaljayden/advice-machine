@@ -143,18 +143,32 @@ class TheRealReplies(unittest.TestCase):
         self.assertEqual((after.sum(), share(found["the bank first"], after), share(found["the bank first"], ~after)), (31, 0.23, 0.10))
         self.assertEqual([round(100 * x) for x in W.difference(found["the bank first"], after, column("weight"))], [12, -6, 32])
 
+    def test_who_has_enough(self):
+        """The count that the 111 come from, and what each of the four counts gives."""
+        y = S.Years()
+        ways = list(W.has_enough(y).values())
+        np.testing.assert_array_equal(ways[2], N.number_says_pay(y))
+        for less, more in zip(ways[1:], ways):
+            self.assertFalse((less & ~more).any())
+        for text in ("in the bank now (183): the bank first 21% and 18%, +2.5% (-12% to +15%)", "after paying (158): the bank first 23% and 15%, +8.0% (-4% to +20%)", "set aside too (111): the bank first 30% and 12%, +18.0% (+5% to +31%); the card first 43% and 50%",
+                     "a month's income set aside too (97): the bank first 33% and 13%, +19.6% (+6% to +33%)", "with every family counted the same the third is +6.5%", "pays under 12%: 20% (21) and 11% (20)",
+                     "the ones with their number 2.6% and 3.2%, and it saves $383 in the middle; the rest 10.7% and 15.6%", "With all of them 107 have their number", "61% sometimes pay the card in full. If they'd have cleared it in half a year, paying saves $842 a year on average and $316 in the middle, where it's $1,111 and $487"):
+            self.assertTrue(text in self.out, text)
+
     def test_the_text(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = f.read()
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
             notes = f.read()
-        for where, texts in ((readme, ("In 687 other families who owe on a card that gap is 4 points, which could be chance", "(43% against 50% here, and 58% against 56% there)", "Only 15% of these families pay under 12% on it",
+        for where, texts in ((readme, ("By what's in the bank today, with nothing paid, it's 21% against 18%, and in 687 other families who owe on a card 14% against 10%", "20% of the families with enough pay under 12% on it, against 11% of the rest",
+                                       "on average they come up short in 2.6% of years if they keep it all and in 3.2% if they pay", "61% of them say they sometimes pay the card in full. If those would have cleared it in half a year it's $842.",
                                        "None of the 13 reasons we could check explains the gap. It's 18 points, and it stays at 17 to 19 with any one of them held fixed, or all of them.",
                                        "7 of 106 real people gave that as their main reason", "For why they keep it, six of eight held.")),
                              (notes, ("Six of the eight held (1, 2, 3, 4, 5 and 8), and 6 and 7 were wrong.", "With one named reason held fixed it's 17.0 to 18.7, and with all 13 of them at once it's 17.4.",
                                       "14% of the 98 with their number in the bank, 10% of the rest", "56% of those 21 families would put the bank first, and 26% of the other 90",
                                       "58% of them would put the card first and 7% the bank first. For the other 76 it's 44% and 17%.", "(13 points more, -8 to +33, and 9 points fewer, -21 to +2)",
-                                      "Over all 1,073 families it's 13 points (5 to 21)", "For the 687 it's 58% and 56% (2 points more, -11 to +15)."))):
+                                      "Over all 1,073 families it's 13 points (5 to 21)", "For the 687 it's 58% and 56% (2 points more, -11 to +15).", "| In the bank now | 183 | 21% | 18% | 2 (-12 to +15) |", "| After paying the card | 158 | 23% | 15% | 8 (-4 to +20) |",
+                                      "| With this month's bills set aside too | 111 | 30% | 12% | 18 (5 to 31) |", "| With a whole month's income set aside | 97 | 33% | 13% | 20 (6 to 33) |"))):
             for text in texts:
                 self.assertTrue(text in where, text)
 
