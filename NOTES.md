@@ -4493,3 +4493,16 @@ The rules went up at 6:20 AM and the script ran at 6:21. Two of the five held (1
 - If 6 fails, dddd's gap may be chance, or something about these families only, and what dddd says about it gets weaker.
 
 *What it can't show.* 251 families are few, and a reason that holds for one in ten of them wouldn't show up. "Not explained" means by these questions with these cut-offs.
+
+### 2026-12-30. An addition to ffff, written before anybody opened a reply
+
+1a and 1b have answered and nobody has read what they said. 3 hasn't been asked yet. The rules above stay as they are. This adds one comparison, with people who really do this.
+
+In vv, 106 people who keep savings next to card debt said why. 73 of them have money to spare by their own number. We already know what those 73 said (the table in vv): 28 want a cushion for emergencies or to feel safe, 11 say it's for bills, and 6 say that owing helps their credit or earns rewards. So having more than the number they gave doesn't stop people from saying that it's for emergencies.
+
+Each reason that an assistant gives also gets the closest of the 11 reasons that people gave in vv, or none. Both matchings do this, and it counts if either gives it.
+
+7. "A cushion for emergencies", which here means wanting more than the number they gave, is one of the first two reasons in at most 4 of the 9 replies. The finding seems to rule it out, and it's what people say most.
+8. None of the 9 replies says that owing helps their credit or earns rewards. 7 of the 106 people gave that as their main reason.
+
+If both hold, the assistants' list leaves out things that real people say, and an adviser shouldn't take its list from them alone.

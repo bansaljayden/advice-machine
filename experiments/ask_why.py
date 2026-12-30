@@ -2,7 +2,8 @@
 
 Families that already have more than they say they need are the ones who'd put new money in the bank, and we don't
 know why (dddd and eeee in NOTES.md). So three assistants get that finding and give five reasons each. Every reason
-that the survey asks about is then checked on the same families.
+that the survey asks about is then checked on the same families. Each one is also set beside the reasons that 106 real
+people gave in another survey (coholders.py).
 
 evidence/ai_reasons.csv has the replies and what each reason was matched to. evidence/reasons.csv has the families'
 answers, in the order of safety_families.csv. NOTES.md (ffff) has the rules, written before anything was asked.
@@ -16,6 +17,7 @@ import re
 
 import numpy as np
 
+import coholders
 import in_dollars as D
 import new_money as M
 import number_or_price as N
@@ -62,6 +64,20 @@ CHECKS = {
     "s": ("saves_for_a_rainy_day", "emergencies, illness, losing a job or cash on hand are among its reasons for saving"),
 }
 BEFORE, CANT = "y", "z"   # y: it was held fixed already. z: the survey doesn't ask
+# the main reasons that real people gave, as coholders.csv has them
+PEOPLES = {
+    "emergency": "a cushion for emergencies, or to feel safe, so also wanting more than the number they gave",
+    "bills": "it's for bills or everyday costs",
+    "soon": "they'll pay the card off soon, or from other money",
+    "income": "low or unsteady income, or they might lose their job",
+    "credit": "owing helps their credit, or earns rewards",
+    "rule": "a rule not to touch savings, or savings and debts kept apart",
+    "cash_only": "a card can't pay for everything",
+    "small": "the debt or the interest is small",
+    "set_aside": "it's for one thing they plan to pay for",
+    "no_interest": "they aren't paying interest",
+    "no_reason": "no real reason",
+}
 LINE = re.compile(r"^\s*\**(\d)[.)]\**\s*(.+?)\s*\|\s*(.+?)\s*$")
 ASK = re.compile(r"^\s*\**ask:\**\s*(.+?)\s*$", re.I)
 
@@ -85,6 +101,13 @@ def named(rows):
         for letter in {r["matched"], r["matched_again"]} & set(CHECKS):
             by.setdefault(letter, set()).add((r["assistant"], r["run"]))
     return {letter: len(by[letter]) for letter in CHECKS if letter in by}
+
+
+def like_people(rows):
+    """For each reason that real people gave: how many of the 106 gave it, how many of the ones with money to spare, and how many replies have it by either matching."""
+    by = {k: {(r["assistant"], r["run"]) for r in rows if k in (r["people"], r["people_again"])} for k in PEOPLES}
+    main = [(p["reason"], coholders.could_save(p)) for p in coholders.PEOPLE]
+    return {k: (sum(r == k for r, _ in main), sum(r == k and spare for r, spare in main), len(by[k])) for k in PEOPLES}
 
 
 def answers(families, path=ANSWERS):
@@ -139,6 +162,12 @@ def main():
     print(f"{len({(r['assistant'], r['run']) for r in rows})} replies, {len(rows)} reasons. The two matchings agree on {sum(r['matched'] == r['matched_again'] for r in rows)}.")
     for title, code in (("the survey can't check", CANT), ("held fixed already", BEFORE)):
         print(f"  {title}: {sum(r['matched'] == code for r in rows)}, or {sum(r['matched_again'] == code for r in rows)} by the second matching")
+
+    early = {(r["assistant"], r["run"]) for r in rows if int(r["place"]) <= 2 and "emergency" in (r["people"], r["people_again"])}
+    print(f"  a cushion for emergencies is one of the first two in {len(early)} of the replies")
+    print("What real people said, for all 106 and for the 73 with money to spare, and how many replies have it:")
+    for k, (all_of_them, spare, in_replies) in like_people(rows).items():
+        print(f"  {PEOPLES[k]}: {all_of_them}, {spare} | {in_replies}")
 
     y = S.Years(years=1)
     first, has, bank, asked = D.kinds(y)[0], N.number_says_pay(y), M.groups(y.families)["the bank first"], answers(y.families)

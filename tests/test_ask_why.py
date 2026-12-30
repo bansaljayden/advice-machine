@@ -34,6 +34,14 @@ class AskWhy(unittest.TestCase):
         rows = [row("1a", "1", "d", "d"), row("1a", "1", "d", "z"), row("1b", "2", "z", "d"), row("3", "3", "y", "z"), row("3", "1", "q", "q")]
         self.assertEqual(W.named(rows), {"d": 2, "q": 1})
 
+    def test_beside_real_people(self):
+        """The counts of real people are the ones in vv's table, and they don't depend on the replies."""
+        row = lambda who, run, one, two: {"assistant": who, "run": run, "people": one, "people_again": two}
+        found = W.like_people([row("1a", "1", "rule", "rule"), row("1a", "2", "none", "rule"), row("3", "1", "emergency", "none")])
+        self.assertEqual({k: v[:2] for k, v in found.items()}, {"emergency": (43, 28), "bills": (12, 11), "soon": (8, 5), "income": (8, 4), "credit": (7, 6), "rule": (5, 3),
+                                                                "cash_only": (3, 2), "small": (3, 3), "set_aside": (3, 3), "no_interest": (2, 0), "no_reason": (2, 2)})
+        self.assertEqual([found[k][2] for k in ("rule", "emergency", "bills")], [2, 1, 0])
+
     def test_the_gap(self):
         """With nothing held fixed it's the difference between two shares. A reason that is the whole story takes it to nothing."""
         rng = np.random.default_rng(1)
