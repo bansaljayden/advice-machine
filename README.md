@@ -16,7 +16,7 @@ A small model of an adviser that asks a person a few questions about their credi
 
 Steps 1 to 4 are in `talk.py`. With no advice the average person in the model loses $258 a year, and with these steps $70. `correct.py` adds step 5. If a quarter of the people with a mistake have a reason for what they do, it takes the loss from $74 to $70. The people with a reason lose $105 and not $146. Someone making a mistake loses about $5 more, because a few say no to a fix that was right. The quarter is a guess, and how often people say yes comes from AI models that play the customer.
 
-For someone who keeps savings next to card debt, the adviser shows them their own numbers and asks. `experiments/safety.py` works out, from real families and real costs, what the cash costs them a year and how much more often they'd come up short without it. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and the card is paid off. That saves you about $475 a year. By our count, the chance that a bad year leaves you short goes from 11% to 14%. Would you keep the cash or move it?" What they answer decides it. That isn't in the dollar figures above, and no real person has seen it yet.
+For someone who keeps savings next to card debt, the adviser shows them their own numbers and asks. `experiments/safety.py` works out, from real families and real costs, what the cash costs them a year and how much more often they'd come up short without it. For a family near the middle: "You have $8,727 more than a month's income in the bank, and you owe $2,800 at 19%. If you put $2,800 on the card, you still have $5,927 of it, and the card is paid off. That saves you about $475 a year. By our count, the chance that a bad year leaves you short goes from 11% to 14%. Would you keep the cash or move it?" If they'd keep it, it asks for the main reason and puts that beside what they said they need. When the two don't fit, they can change either one. If they pay after that, keeping the cash was a mistake. If they raise what they need, it was a choice. That isn't in the dollar figures above, and no real person has seen it yet.
 
 ## Part 3: what are today's AI assistants missing?
 
@@ -465,7 +465,7 @@ It's only a mistake if the person would agree that it is. Take two people who ea
 
 Nobody has measured how many people follow advice that doesn't fit, or make excuses. In the Fed's survey, 40% of families with spare savings say they're saving for a big expense, but not whether this is the money for it.
 
-One case is left, and it may be a common one: the money isn't for anything, and they still want to keep it. Asking "did you know what this costs?" won't settle that, because 76% of people who do this say they already knew. Show the cost and ask again: "It costs you about $65 a month to keep it there. Do you want to keep it, or use it?" If they'd still keep it, it's a choice.
+One case is left, and it may be a common one: the money isn't for anything, and they still want to keep it. Asking "did you know what this costs?" won't settle that, because 76% of people who do this say they already knew. Show the cost and ask again: "It costs you about $65 a month to keep it there. Do you want to keep it, or use it?" If they'd still keep it, that may be a choice, or they may have something wrong. The [part on the cash](#what-the-cash-is-for) goes on from there, up to putting two of their own answers side by side.
 
 #### What 107 real people say
 
