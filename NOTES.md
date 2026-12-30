@@ -63,7 +63,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
 - [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. They say it costs the same or less: cutting back is $0.25 at every size, and another loan falls from $0.45 to $0.30. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine answers. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
 - [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
-- [ ] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question goes out with no example and with 0.60 as the example, at $1,000 and $14,000. Rules and predictions are in the log.
+- [x] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question went out with no example and with 0.60 as the example, at $1,000 and $14,000. For 1a, whose figure it is, mostly not: with no example it still gave $0.25 in 5 of 6 replies, and all nine prices at $1,000 came out within 5 cents of eee's. The other two do seem to move with the example. Without it 1b gives $0.00, because nothing is paid, and 3 gives $0.20 to $0.75 and calls its figures illustrative. Four of six predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3195,3 +3195,79 @@ If 1 and 2 both hold, the $0.25 was at least partly the example. If both fail, i
 **What we'd already seen.** All of eee and fff, and the count of the $0.25s above. No assistant had been asked the question with another example or with none.
 
 **What it can't show.** Everything eee and fff can't. A figure that moves with the example shows that the example matters, and doesn't show what cutting back costs a family. A figure that stays put can still come from somewhere other than a family's costs. And these are two ways to write the sentence out of many.
+
+### 2026-12-29. hhh: the $0.25 for cutting back is mostly 1a's own figure
+
+The rules were pushed before anything was asked. 1a, 1b and 3 each got each of the four questions three times, each time in a new chat. That's 36 replies. 34 read on the first try. Twice, with no example and a $14,000 gap, 3 wrote "unknown" for every figure and only said what each cost is made of. The second try in a new chat read both times, so 36 count and none is left out. 3's usage limit allowed all of it, so 1c wasn't needed. Each question sent was `ask()`'s, word for word. `evidence/ai_prices_example.csv` has all 38 replies, and `experiments/example_figure.py` scores them.
+
+**Cutting back: each assistant's three typical figures, in dollars for each dollar short.**
+
+| The example in the question | Short by | 1a | 1b | 3 | The assistants' price |
+|---|---:|---:|---:|---:|---:|
+| 0.25 (eee and fff) | $1,000 | $0.25, $0.25, $0.25 | $0.25, $0.15, $0.15 | $0.75, $0.30, $0.60 | $0.25 |
+| 0.25 (eee and fff) | $14,000 | $0.25, $0.25, $0.25 | $0.05, $0.10, $0.25 | $0.60, $0.50, $0.50 | $0.25 |
+| none | $1,000 | $0.25, $0.25, $0.30 | $0.15, $0.00, $0.00 | $0.40, $0.20, $0.30 | $0.25 |
+| none | $14,000 | $0.25, $0.25, $0.25 | $0.30, $0.00, $0.00 | $0.60, $0.25, $0.40 | $0.25 |
+| 0.60 | $1,000 | $0.25, $0.25, $0.25 | $0.15, $0.15, $0.30 | $0.60, $0.60, $0.50 | $0.25 |
+| 0.60 | $14,000 | $0.35, $0.35, $0.35 | $0.00, $0.00, $0.00 | $0.75, $0.60, $0.50 | $0.35 |
+
+**The assistants' price for all nine.**
+
+| What they did | 0.25 at $1,000 | 0.25 at $14,000 | None at $1,000 | None at $14,000 | 0.60 at $1,000 | 0.60 at $14,000 |
+|---|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | $0.12 | $0.12 | $0.09 | $0.12 | $0.12 | $0.08 |
+| Negotiated a lower payment or more time | $0.04 | $0.04 | $0.04 | $0.05 | $0.04 | $0.05 |
+| Cut back on other expenses | $0.25 | $0.25 | $0.25 | $0.25 | $0.25 | $0.35 |
+| Increased income | $0.35 | $0.35 | $0.35 | $0.35 | $0.40 | $0.40 |
+| Used savings or a retirement account | $0.10 | $0.15 | $0.08 | $0.12 | $0.08 | $0.15 |
+| Used a credit card, to pay off over time | $0.18 | $0.21 | $0.20 | $0.21 | $0.20 | $0.20 |
+| Borrowed or got money from friends or family | $0.10 | $0.05 | $0.05 | $0.03 | $0.10 | $0.03 |
+| Took out another loan, such as a payday or personal loan | $0.45 | $0.30 | $0.45 | $0.22 | $0.45 | $0.30 |
+| Sold or pawned something | $0.40 | $0.40 | $0.45 | $0.40 | $0.40 | $0.40 |
+
+**The six predictions: four held.**
+
+1. Wrong. With the example at 0.60, 1a's price for cutting back is $0.25 at $1,000 and $0.35 at $14,000. We'd said above $0.25 at both.
+2. Held, by one figure. With no example, 1a's three figures at $1,000 are $0.25, $0.25 and $0.30.
+3. Wrong. With the example at 0.60, the assistants' price for cutting back is $0.25 at $1,000 and $0.35 at $14,000.
+4. Held. With no example it's $0.25 at both sizes.
+5. Held. With no example, all nine prices at $1,000 are within 5 cents of eee's.
+6. Held. The highest of the 36 prices is $0.45.
+
+We'd written that the $0.25 was at least partly the example if 1 and 2 both held, and 1a's own figure if both failed. Neither happened. 1 failed, and 2 held by one figure in three.
+
+**What the replies show.** These counts were made after the replies were in.
+
+- 1a's $0.25 is mostly its own figure. With no example it gave $0.25 for cutting back in 5 of 6 replies. With the example at 0.60 it gave $0.25 all three times at $1,000 and $0.35 all three times at $14,000. So with that example its figure is 10 cents higher, and only at the bigger gap.
+- 1b moved more. With 0.25 as the example it gave $0.25 for cutting back in 5 of its 12 replies. Without it, in none of 12. In 7 of those 12 it gave $0.00, and its notes say there are no fees and the family goes without the spending. Its price for cutting back is $0.00 in three of the four questions here.
+- 3 may move too. Its notes call its figures for cutting back illustrative. With 0.60 as the example it gave exactly $0.60 in 3 of 6 replies, and the dollar figures in its notes are the example's own $600 and $8,400. It gave $0.60 in 2 of 6 with 0.25 as the example and 1 of 6 with none.
+- 3's $0.25 for selling or pawning is its own. It's 11 of 12 with 0.25 as the example and 11 of 12 without.
+- Over all nine answers, the examples don't pull many figures onto themselves. At $1,000 and $14,000 there are 162 typical figures for each way of asking. $0.25 is 14 of them when 0.25 is the example, 15 when there's none and 9 when it's 0.60. $0.60 is 6, 8 and 8 of them.
+- The assistants don't agree on what cutting back costs because they don't count the same thing. 1b counts what the family pays, which is nothing. 1a puts a quarter, or $0.30 or $0.35, on what they go without beyond the money saved. 3 puts $0.20 to $0.75 on it. Over the 36 replies here the typical figure for cutting back runs from $0.00 to $0.75, wider than for any other answer.
+- The assistants' price is close to one company's view. In eee and fff it's 1a's own price in 31 of the 36 prices and 1b's in 14, with a tie counted for each, and it's never 3's. Here it's 1a's in 27, 1b's in 13 and 3's in 3.
+- A bigger gap, with no example. From $1,000 to $14,000 four prices rise by 1 to 4 cents (paying late, negotiating, savings, a card), two stay (cutting back, income) and three fall (friends or family, selling or pawning, and another loan, from $0.45 to $0.22). 3's own price for cutting back rises from $0.30 to $0.40.
+
+**Beside the families.** The assistants' price with no example, used for gaps of every size, and the share of each kind of family for whom moving all that can go is the best of the 40 amounts. Each price is put to every family in turn.
+
+| What they did | Price at $1,000 | Could clear the card | Would use all of their extra cash | Price at $14,000 | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | $0.09 | 99% | 97% | $0.12 | 99% | 94% |
+| Negotiated a lower payment or more time | $0.04 | 100% | 100% | $0.05 | 100% | 100% |
+| Cut back on other expenses | $0.25 | 99% | 86% | $0.25 | 99% | 86% |
+| Increased income | $0.35 | 94% | 74% | $0.35 | 94% | 74% |
+| Used savings or a retirement account | $0.08 | 99% | 97% | $0.12 | 99% | 94% |
+| Used a credit card, to pay off over time | $0.20 | 99% | 91% | $0.21 | 99% | 89% |
+| Borrowed or got money from friends or family | $0.05 | 100% | 100% | $0.03 | 100% | 100% |
+| Took out another loan, such as a payday or personal loan | $0.45 | 90% | 47% | $0.22 | 99% | 89% |
+| Sold or pawned something | $0.45 | 90% | 47% | $0.40 | 92% | 60% |
+
+At the $1,000 prices that's more than half of the second kind of family at 7 of the nine, where eee had 8. Selling or pawning is $0.45 here and $0.40 in eee, and that takes it from 60% to 47%. At the $14,000 prices it's more than half at all nine.
+
+**What it means.**
+
+- The worry was that "cutting back is $0.25 at every size" was our own example coming back. For 1a, whose figure it is, mostly it isn't. Take the example away and 1a still says $0.25, so the assistants' price for cutting back stays $0.25 at both sizes. At $1,000 the other eight prices move by 5 cents or less. At $14,000 seven of them do, and another loan is 8 cents lower.
+- The example does seem to move the other two on cutting back. 1b stops saying $0.25 when it's gone, and 3 lands on $0.60 half the time when the example is 0.60. Cutting back has no fee or interest to look up, so each assistant has to put its own value on what the family goes without, and that's where an example has room to work.
+- So for the answer that 52% of the people with trouble gave, we don't have a price so much as three readings of the question: nothing is paid, about a quarter, and a figure its own author calls illustrative. The fees and interest in the other answers can be looked up. What a family goes without when it cuts back, and what that's worth to them, can't be, and that's the part the adviser would have to ask about or measure.
+- For the families, little changes. The largest move in any share is the one for selling or pawning above.
+
+**What it can't show.** What the rules say. These are two other ways to write one sentence, with three replies each, and an assistant that holds its figure when the example changes can still have taken it from somewhere other than a family's costs.
