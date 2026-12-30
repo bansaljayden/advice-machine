@@ -87,6 +87,21 @@ def as_felt(short, often, curve):
     return np.where(often > 0, short * weighs(often, curve) / np.where(often > 0, often, 1), 0)
 
 
+def each_year(years, curve):
+    """What each year counts for when they're ranked from the worst down and the curve goes on the chance of a year at least that bad.
+    That's how the curve is meant when there's more than one size of loss. 1 counts them all the same."""
+    return np.diff(weighs(np.arange(years + 1) / years, curve))
+
+
+def felt_by_rank(y, curves):
+    """as_felt with the curve on every year, and not only on the chance of coming up short: by curve, amount and family."""
+    spoken, out = F.spoken_for(y)[F.SPOKEN_FOR[1]], []
+    for share in np.linspace(0, 1, S.STEPS):
+        gap = -np.sort(-F.left(y.year_by_year(share * y.most())[0], y, spoken), 1)
+        out.append(np.array([each_year(gap.shape[1], curve) for curve in curves]) @ gap.T)
+    return np.array(out).swapaxes(0, 1)
+
+
 def no_question(saved, short, real=None):
     prices, chance = O.belief()
     return O.on_average(*(real or (saved, short)), O.go_by(saved, short, (prices * chance).sum()), prices, chance)
@@ -218,6 +233,14 @@ def main():
     for name, r in list(O.results(y, saved, short).items()):
         if name in ("studies", "people"):
             print(f"  prices as far apart as the {name}': {dollars(r['before'])} before; {dollars(r['after'])} after")
+
+    print("\nAfter an outside check (kkkk): the same with the curve on every year, ranked from the worst down")
+    for (name, _), felt in zip(CURVES.items(), felt_by_rank(y, CURVES.values())):
+        clue = [dollars(as_a_clue(saved, short, felt, five, thinks)) for thinks in (short, felt)]
+        print(f"  the curve for {name}: " + "; ".join(f"{title} {dollars(from_a_menu(saved, felt, menu, real=(saved, short)))}" for title, menu in menus.items()))
+        print(f"    shown five and the pick taken as a clue: {clue[0]} if the adviser thinks they read the chances right, {clue[1]} if it knows the curve")
+        print(f"    keep it all or move it all, the share whose pick isn't the better one: " + " | ".join(f"{y.share(not_its_own_best(saved, short, felt), kind):.0%}" for kind in kinds)
+              + f"; the yes or no, then what the advice does, to take or to keep it all: {dollars(take_it_or_keep(saved, short, felt))}")
 
 
 if __name__ == "__main__":

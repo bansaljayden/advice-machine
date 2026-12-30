@@ -81,6 +81,17 @@ class MadeUp(unittest.TestCase):
         np.testing.assert_allclose(lost(1), T.with_a_price_that_rises(self.costs, menu))
         np.testing.assert_allclose(lost(0.69), self.by_hand(menu, 0.69))
 
+    def test_an_adviser_that_expects_the_wrong_picks(self):
+        real, wrong = (np.random.default_rng(seed).integers(0, 3, (4, 3)) for seed in (4, 5))
+        np.testing.assert_allclose(W.wrong_about_it(self.costs, real, real), M.knowing_the_answer(self.costs, real))
+        for f in range(3):
+            total = 0
+            for k in range(4):
+                same = [j for j in range(4) if wrong[j, f] == real[k, f]] or range(4)
+                amount = min(range(6), key=lambda i: sum(self.costs[j, i, f] for j in same))
+                total += (self.costs[k, amount, f] - min(self.costs[k, :, f])) / 4
+            self.assertAlmostEqual(W.wrong_about_it(self.costs, real, wrong)[f], total)
+
     def by_hand(self, menu, curve):
         out = []
         for f in range(3):
@@ -99,6 +110,20 @@ class TheFamilies(unittest.TestCase):
         np.testing.assert_allclose(hurts - saved, np.array([c for c, _ in O.when_cutting_hurts_more(y, saved, 6).values()]))
         np.testing.assert_allclose(often[-1], y.plan(y.most())[0])
 
+    def test_the_curve_on_every_year(self):
+        """No curve gives the plain costs back. With one, a few families year by year."""
+        y = S.Years(years=200)
+        own = F.spoken_for(y)[F.SPOKEN_FOR[1]]
+        for spoken in (None, own):
+            plain, curved = W.felt_by_rank(y, spoken, (1.0, 0.69), steps=3)
+            np.testing.assert_allclose(plain, W.what_it_costs(y, spoken, steps=3)[0], atol=1e-6)
+            short = y.year_by_year(y.most())[0]
+            short = short if spoken is None else F.left(short, y, spoken)
+            risk, months = O.RISK[-1], O.MONTHS[0]
+            for f in np.flatnonzero((short > 0).any(1))[:4]:
+                year = sorted((float(O.cutting(np.array(x), np.array(months * O.CAN_CUT * y.income[f] / 12), risk)) for x in short[f]), reverse=True)
+                self.assertAlmostEqual(curved[(len(O.RISK) - 1) * len(O.MONTHS), -1, f], sum(w * x for w, x in zip(T.each_year(200, 0.69), year)), places=5)
+
     def test_the_results(self):
         """hhhh's seven predictions as they came out the first time, and the figures in the texts."""
         with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -114,17 +139,25 @@ class TheFamilies(unittest.TestCase):
         better = lambda g: split(g, "14%") >= g[shown] + 0.2 and split(g, "35%") > g[shown]
         bills, never = gets
         self.assertEqual([split(bills, "8%") >= 0.75, split(bills, "14%") >= 0.65, split(bills, "35%") >= 0.35, bills[shown] < 0.4, better(bills), bills[shown] < bills[clue] < split(bills, "14%"), better(never)], [True] * 7)
+        after = out.split("After an outside check (kkkk)")[1]
+        picked, as_clue, untouched = (int(after.split(before)[1].split("| ")[1].split("%")[0]) / 100 for before in ("0.69: five amounts ", "0.69: five amounts -1381% | -568% when the adviser does what they pick, ", "done as picked "))
+        self.assertEqual([picked < 0.4, split(bills, "14%") >= picked + 0.2 and split(bills, "35%") > picked, picked < as_clue < split(bills, "14%"), split(never, "14%") >= untouched + 0.2 and split(never, "35%") > untouched], [True] * 4)
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as g:
             readme, notes = f.read(), g.read()
         for where, texts in ((out, ("no question: $1.28, 0% | $6.35, 0%", "the split, nobody off: $0.10, 92% | $0.53, 92%", "off like the middle person (8%): $0.17, 87% | $0.87, 86%", "allowing for the close fit (14%): $0.26, 80% | $1.27, 80%",
                                     "off like all but 1 in 20 (20%): $0.38, 70% | $1.81, 71%", "allowing for the close fit (35%): $0.69, 46% | $3.42, 46%", "the chances read as they are: $1.29, -1% | $2.94, 54%",
                                     "the curve for losses: $10.44, -716% | $39.28, -519%", "takes the pick as a clue: $0.92, 28% | $5.27, 17%", "allowing for the close fit (14%): $1.02, 75% | $5.11, 72%", "the curve for losses: $20.62, -411% | $130.41, -618%",
-                                    "1 96% | 96%; 0.95 88% | 83%; 0.9 50% | 47%", "0.69 -163% | -223%", "-33% 14% | 26%; -20% 57% | 61%", "+20% 62% | 64%; +33% 37% | 37%; +50% -0% | -2%", "when the adviser thinks it's 14%: 34% | 38%")),
-                             (readme, ("8% of the whole sum for the middle person, and at most 20% for 95% of them", "the split then gets 86% and 71% of what knowing the person would be worth, or 46% if those errors are really bigger",
-                                       "gets 96% if they read the chances right, and does worse than no question if they read them by that curve", "lean the same way by 20% of the sum it still gets about 60%, and by half it's no better than nothing")),
+                                    "1 96% | 96%; 0.95 88% | 83%; 0.9 50% | 47%", "0.69 -163% | -223%", "-33% 14% | 26%; -20% 57% | 61%", "+20% 62% | 64%; +33% 37% | 37%; +50% -0% | -2%", "when the adviser thinks it's 14%: 34% | 38%",
+                                    "0.69: five amounts -1381% | -568% when the adviser does what they pick, 66% | 71% as a clue; the amounts that make sense -37% | -5% when the adviser does what they pick, 45% | 60% as a clue",
+                                    "0.9: five amounts -96% | -26% when the adviser does what they pick, 87% | 87% as a clue; the amounts that make sense 67% | 76%", "0.95: five amounts -23% | 41%",
+                                    "five amounts as a clue, for people at 0.69, when the adviser thinks it's: 1.0 -19% | 20%; 0.8 36% | 45%; 0.69 66% | 71%; 0.61 27% | 42%", "off by 17% 75% | 76%; off by 42% 36% | 36%",
+                                    "never touched, five amounts at 0.69: done as picked -539% | -74%; as a clue 67% | 77%", "is worth this many dollars a year: $1.02 | $5.08")),
+                             (readme, ("8% of the whole sum for the middle person, and at most 20% for 95% of them", "the split then gets 80% of what knowing the person would be worth if they're off by 14% ($1 a year for the first kind of family and $5 for the second), 71% at 20% and 46% at 35%",
+                                       "gets 66% to 71% if the adviser knows the curve and 27% to 45% if it's a bit wrong about it", "lean the same way by 20% of the sum it still gets about 60%, and by half it's no better than nothing")),
                              (notes, ("All seven held.", "| Off by 8%, like the middle person | 87% | 86% |", "| Off by 14%, the same with the close fit allowed for | 80% | 80% |", "| Off by 35%, the same with the close fit allowed for | 46% | 46% |",
                                       "| Shown five, the curve for losses | -716% | -519% |", "| The same picks, taken as a clue | 28% | 17% |", "at 0.95, where 1 is no curve at all, showing gets 88% and 83%, and at 0.9 it's 50% and 47%",
-                                      "still gets 57% to 64%. At a third it's 14% to 37%", "the split gets 34% and 38%"))):
+                                      "still gets 57% to 64%. At a third it's 14% to 37%", "the split gets 34% and 38%", "| Shown five, and the adviser does what they pick | -1381% | -568% |", "| The pick as a clue, if it knows the curve | 66% | 71% |",
+                                      "| The pick as a clue, if it thinks 0.8 where it's 0.69 | 36% | 45% |", "| The pick as a clue, if it thinks 0.61 | 27% | 42% |", "(77% against 72%)", "so 17% and 42%, and the split gets 75% or 76%, and 36%"))):
             for text in texts:
                 self.assertTrue(text in where, text)
 

@@ -85,6 +85,21 @@ class MadeUp(unittest.TestCase):
         np.testing.assert_allclose(T.weighs(np.array([0.0, 0.3, 1.0]), 1.0), [0, 0.3, 1])
         np.testing.assert_allclose(T.as_felt(np.array([[0.0, 100.0]]), np.array([[0.0, 0.05]]), 0.61), [[0, 100 * T.weighs(0.05, 0.61) / 0.05]])
 
+    def test_the_curve_on_every_year(self):
+        np.testing.assert_allclose(T.each_year(50, 1.0), np.full(50, 1 / 50))
+        for curve in T.CURVES.values():
+            weights = T.each_year(4000, curve)
+            self.assertAlmostEqual(weights.sum(), 1)
+            self.assertAlmostEqual(weights[:200].sum(), float(T.weighs(np.array(0.05), curve)))   # one size of bad year is one chance
+
+    def test_why_every_year_counts(self):
+        """Both lose $100 in 40 of 4,000 years, and one of them loses $1 more in 1,960 others. On one chance times the average loss that one looks better."""
+        plain, worse = np.repeat([100.0, 0], [40, 3960]), np.repeat([100.0, 1, 0], [40, 1960, 2000])
+        one_chance = [float(T.as_felt(np.array([[x.mean()]]), np.array([[(x > 0).mean()]]), 0.69)[0, 0]) for x in (plain, worse)]
+        every_year = [float(T.each_year(4000, 0.69) @ x) for x in (plain, worse)]
+        self.assertGreater(one_chance[0], one_chance[1])
+        self.assertLess(every_year[0], every_year[1])
+
     def test_evenly(self):
         self.assertEqual([list(T.evenly(n)) for n in (2, 3, 5)], [[0, 39], [0, 20, 39], [0, 10, 20, 29, 39]])
 
@@ -103,6 +118,9 @@ class TheFamilies(unittest.TestCase):
         np.testing.assert_allclose(self.short, F.amounts(self.y, own))
         gap = F.left(self.y.year_by_year(self.y.most())[0], self.y, own)
         np.testing.assert_allclose(self.often[-1], (gap > 0.5).mean(1))
+        plain, curved = T.felt_by_rank(self.y, (1.0, 0.69))
+        np.testing.assert_allclose(plain, self.short)
+        np.testing.assert_allclose(curved[-1, :3], [sum(w * x for w, x in zip(T.each_year(gap.shape[1], 0.69), sorted(row, reverse=True))) for row in gap[:3]])
 
     def test_the_first_score(self):
         """aaaa's seven predictions, as they came out the first time."""
@@ -125,12 +143,16 @@ class TheFamilies(unittest.TestCase):
                                          "someone who flips a coin loses $3.78 | $22.39 with the yes or no, and someone who picks any of the five amounts $494.41 | $254.70",
                                          "a spread of 0.1: the yes or no $0.77 | $4.24; shown five $0.46 | $1.47", "a spread of 0.3: the yes or no $0.97 | $5.41; shown five $1.27 | $5.21", "a spread of 0.7: the yes or no $1.62 | $9.36; shown five $6.92 | $22.95",
                                          "with the curve for losses: 4% | 13%", "as twice as big: 8% | 23%", "can take it or keep it all: $1.03 | $3.15",
+                                         "the curve for losses: shown two amounts $3.63 | $13.13; shown three $3.98 | $9.10; shown five $4.18 | $9.36", "the curve for gains: shown two amounts $5.83 | $16.57; shown three $8.32 | $16.52; shown five $6.28 | $12.97",
+                                         "$1.05 | $3.77 if the adviser thinks they read the chances right, $0.05 | $0.63 if it knows the curve", "isn't the better one: 3% | 7%; the yes or no, then what the advice does, to take or to keep it all: $2.94 | $9.63",
                                          "studies': $-152.72 | $-73.76 before; $-1.38 | $4.31 after", "people': $-134.56 | $-25.23 before; $4.19 | $26.57 after")),
-                             (readme, ("reads the chances as they are loses $1 a year against its best amount, where it's $3 with the yes or no and $12 with no question", "it loses $12 to $15", "half or twice what it does loses $17 or $12",
+                             (readme, ("reads the chances as they are loses $1 a year against its best amount, where it's $3 with the yes or no and $12 with no question", "the average one loses $9 to $13, about as much as with no question", "it's $1 when it knows how they weigh chances, and $4 when it thinks they read them right", "(the second kind then loses $10 a year, and $3 if they follow the advice)", "half or twice what it does loses $17 or $12",
                                        "costs the average one $74 before the advice and is worth $4 after it, and with prices as far apart as people were it costs $25 before and is worth $27 after")),
                              (notes, ("Four of the seven held (2, 3, 4 and 7)", "| No question | $2.01 | $11.88 |", "| The yes or no at 60 cents | $0.61 | $3.35 |", "| Shown five | $0.35 | $1.03 |", "| Shown five, and they take the differences as twice as big | $10.27 | $34.88 |",
                                       "| 0.1 | $4.24 | $1.47 |", "| 0.2 | $4.66 | $2.88 |", "| 0.3 | $5.41 | $5.21 |", "| 0.5 | $7.34 | $12.51 |", "| 0.7 | $9.36 | $22.95 |", "loses $22.39 with the yes or no and someone who picks an amount at random $254.70",
-                                      "4% of the time if it could clear the card, and 13% if it's one of the others. If it takes the differences as twice as big it's 8% and 23%"))):
+                                      "4% of the time if it could clear the card, and 13% if it's one of the others (3% and 7% with the curve on every year, see kkkk). If it takes the differences as twice as big it's 8% and 23%",
+                                      "it's $9.36 or $12.97 for the second kind and $4.18 or $6.28 for the first", "| Shown five, and the adviser does what they pick | $4.18 | $9.36 |", "| The pick as a clue, if it thinks they read the chances right | $1.05 | $3.77 |",
+                                      "| The pick as a clue, if it knows the curve | $0.05 | $0.63 |", "that loses the second kind $9.63 a year, where following the advice loses $3.35"))):
             for text in texts:
                 self.assertTrue(text in where, text)
 

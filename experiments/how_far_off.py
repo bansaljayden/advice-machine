@@ -7,7 +7,7 @@ weigh chances. This puts those in, for people who find each further dollar cut h
 
 NOTES.md (hhhh) has the rules, written before it ran.
 
-Run: python experiments/how_far_off.py   (about a minute and a half, needs numpy)
+Run: python experiments/how_far_off.py   (about two minutes, needs numpy)
 """
 
 from itertools import product
@@ -27,6 +27,7 @@ ERRORS = {"the middle person": 0.08, "the middle person, allowing for the close 
 STEP = 500
 SHOWN = 5
 FLATTER = (0.95, 0.9, 0.8)
+STRICTER = (0.08 * (9 / 2) ** 0.5, 0.20 * (9 / 2) ** 0.5)   # nine answers for seven unknowns. The 1.7 in ERRORS is for the six that aren't the error itself
 LEANS = (-0.5, -0.33, -0.2, -0.1, 0.1, 0.2, 0.33, 0.5)
 BELOW = np.vectorize(NormalDist().cdf, otypes=[float])
 
@@ -65,19 +66,50 @@ def knowing_what_it_says(costs, chance):
     return total / len(costs)
 
 
-def picks(hurts, saved, often, menu, curve=1.0):
-    """The amount each kind of person picks from the menu when it weighs its chance of coming up short by that curve.
+def felt_by_rank(y, spoken, curves, steps=S.STEPS):
+    """what_it_costs for people who put the curve on every year, ranked from the worst down (show_them.each_year): by curve, kind of person, amount and family."""
+    people = list(product(O.RISK, O.MONTHS))
+    out = np.zeros((len(curves), len(people), steps, len(y.income)))
+    for i, share in enumerate(np.linspace(0, 1, steps)):
+        short = y.year_by_year(share * y.most())[0]
+        short = -np.sort(-(short if spoken is None else F.left(short, y, spoken)), 1)
+        family, rank = np.nonzero(short > 0)   # the other years cost nothing
+        weights = [T.each_year(short.shape[1], curve)[rank] for curve in curves]
+        for k, (risk, months) in enumerate(people):
+            hurt = O.cutting(short[family, rank], (months * O.CAN_CUT * y.income / 12)[family], risk)
+            out[:, k, i] = [np.bincount(family, w * hurt, minlength=len(y.income)) for w in weights]
+    return out
+
+
+def choose(felt, saved, menu):
+    """The amount each kind of person picks from the menu, by what coming up short counts for to it.
     menu: the amounts, the same for every family or a column for each."""
-    counts = np.where(often > 0, T.weighs(often, curve) / np.where(often > 0, often, 1), 0)
     n, menu = np.arange(saved.shape[1]), np.asarray(menu)
     menu = np.repeat(menu[:, None], len(n), 1) if menu.ndim == 1 else menu
-    return menu[(hurts * counts - saved)[:, menu, n].argmin(1), n]
+    return menu[(felt - saved)[:, menu, n].argmin(1), n]
+
+
+def picks(hurts, saved, often, menu, curve=1.0):
+    """The same when it puts the curve on one chance only, the chance of coming up short at all."""
+    return choose(hurts * np.where(often > 0, T.weighs(often, curve) / np.where(often > 0, often, 1), 0), saved, menu)
 
 
 def loses(costs, amount):
     """What each family loses against knowing the kind of person, when each kind moves this amount. amount: kind of person by family."""
     kind, n = np.arange(len(costs))[:, None], np.arange(costs.shape[2])
     return (costs[kind, amount, n] - costs.min(1)).mean(0)
+
+
+def wrong_about_it(costs, picked, expected):
+    """What each family loses when the adviser takes the pick as a clue but expects the wrong picks. It goes by the kinds of people it expects
+    to pick that, or by everyone if it expects nobody to. picked, expected: the amount, by kind of person and family."""
+    n, least, total = np.arange(costs.shape[2]), costs.min(1), np.zeros(costs.shape[2])
+    for k, pick in enumerate(picked):
+        same = expected == pick
+        same = np.where(same.any(0), same, True)
+        amount = (costs * same[:, None]).sum(0).argmin(0)
+        total += costs[k, amount, n] - least[k]
+    return total / len(costs)
 
 
 def after_each_answer(costs, plans):
@@ -97,9 +129,9 @@ def leaning(costs, plans, lean, error, thinks):
     return total / len(costs)
 
 
-def compared(y, spoken=None):
-    """What each family loses a year against knowing the kind of person, with each way to find out."""
-    hurts, saved, often = what_it_costs(y, spoken)
+def compared(y, spoken=None, counted=None):
+    """What each family loses a year against knowing the kind of person, with each way to find out. counted: what_it_costs, if it's been worked out already."""
+    hurts, saved, often = counted or what_it_costs(y, spoken)
     costs, plans, menu = hurts - saved, M.plans_for(y), T.evenly(SHOWN)
     nobody = np.zeros(plans.shape, int)
     out = {"no question": M.knowing_the_answer(costs, nobody), "the split, nobody off": M.knowing_the_answer(costs, np.round(plans / STEP))}
@@ -113,9 +145,9 @@ def compared(y, spoken=None):
     return out
 
 
-def after_the_results(y, spoken):
+def after_the_results(y, counted):
     """Not in the rules: showing only amounts that make sense for the family, how flat the curve has to be, and answers that all lean one way."""
-    hurts, saved, often = what_it_costs(y, spoken)
+    hurts, saved, often = counted
     costs, plans, kinds = hurts - saved, M.plans_for(y), D.kinds(y)
     whole = M.knowing_the_answer(costs, np.zeros(plans.shape))
     part = lambda x: " | ".join(f"{1 - y.share(x, kind) / y.share(whole, kind):.0%}" for kind in kinds)
@@ -127,16 +159,44 @@ def after_the_results(y, spoken):
     print(f"  the split off by 35% when the adviser thinks it's 14%: {part(leaning(costs, plans, 0, 0.35, 0.14))}")
 
 
+def after_the_check(y, spoken, counted, never):
+    """kkkk: the curve on every year, a stricter correction for the close fit, and what the parts come to in dollars.
+    counted: what_it_costs with this month's bills set aside. never: the same with a month's income never touched."""
+    hurts, saved, _ = counted
+    costs, plans, kinds = hurts - saved, M.plans_for(y), D.kinds(y)
+    whole = M.knowing_the_answer(costs, np.zeros(plans.shape))
+    part = lambda x: " | ".join(f"{1 - y.share(x, kind) / y.share(whole, kind):.0%}" for kind in kinds)
+    menus = {"five amounts": T.evenly(SHOWN), "the amounts that make sense": after_each_answer(costs, plans)}
+    curves = (*FLATTER, *T.CURVES.values())
+    print("\nAfter an outside check (kkkk), this month's bills set aside: the same parts with the curve on every year, ranked from the worst down")
+    chosen = {1.0: {name: choose(hurts, saved, menu) for name, menu in menus.items()}}
+    for curve, felt in zip(curves, felt_by_rank(y, spoken, curves)):
+        chosen[curve] = {name: choose(felt, saved, menu) for name, menu in menus.items()}
+        print(f"  {curve}: " + "; ".join(f"{name} {part(loses(costs, x))} when the adviser does what they pick, {part(M.knowing_the_answer(costs, x))} as a clue" for name, x in chosen[curve].items()))
+    real = T.CURVES["losses"]
+    for name in menus:
+        print(f"  {name} as a clue, for people at {real}, when the adviser thinks it's: " + "; ".join(f"{thinks} {part(wrong_about_it(costs, chosen[real][name], chosen[thinks][name]))}" for thinks in (1.0, 0.8, real, T.CURVES["gains"])))
+    print("  the split, with the close fit corrected for seven unknowns and not six: " + "; ".join(f"off by {error:.0%} {part(knowing_what_it_says(costs, says(plans, error)))}" for error in STRICTER))
+    felt, menu = felt_by_rank(y, None, (real,))[0], menus["five amounts"]
+    untouched = never[0] - never[1]
+    print(f"  with a month's income never touched, five amounts at {real}: " + "; ".join(f"{name} " + " | ".join(f"{1 - y.share(x, kind) / y.share(M.knowing_the_answer(untouched, np.zeros(plans.shape)), kind):.0%}" for kind in kinds)
+          for name, x in (("done as picked", loses(untouched, choose(felt, saved, menu))), ("as a clue", M.knowing_the_answer(untouched, choose(felt, saved, menu))))))
+    split = knowing_what_it_says(costs, says(plans, 0.14))
+    print("  the split off by 14% is worth this many dollars a year: " + " | ".join(f"${y.share(whole, kind) - y.share(split, kind):.2f}" for kind in kinds))
+
+
 def main():
     y = S.Years()
-    kinds = D.kinds(y)
-    for title, spoken in (("With this month's bills set aside and the rest there to use", F.spoken_for(y)[F.SPOKEN_FOR[1]]), ("\nWith a month's income never touched", None)):
-        found = compared(y, spoken)
+    kinds, spoken = D.kinds(y), F.spoken_for(y)[F.SPOKEN_FOR[1]]
+    bills, never = what_it_costs(y, spoken), what_it_costs(y)
+    for title, counted in (("With this month's bills set aside and the rest there to use", bills), ("\nWith a month's income never touched", never)):
+        found = compared(y, counted=counted)
         whole = [y.share(found["no question"], kind) for kind in kinds]
         print(f"{title}: the average loss a year, and the part of what knowing the person would be worth: " + " | ".join(P.KINDS))
         for name, x in found.items():
             print(f"  {name}: " + " | ".join(f"${y.share(x, kind):.2f}, {1 - y.share(x, kind) / all_of_it:.0%}" for kind, all_of_it in zip(kinds, whole)))
-    after_the_results(y, F.spoken_for(y)[F.SPOKEN_FOR[1]])
+    after_the_results(y, bills)
+    after_the_check(y, spoken, bills, never)
 
 
 if __name__ == "__main__":
