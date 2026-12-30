@@ -91,6 +91,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
 - [x] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. 34 of the 73 real people with money to spare give a reason that the least they say they need already covers. If they pay when they see both, that points to a mistake. If they raise the number, that points to a choice. What to do when they change neither is open. (`experiments/two_answers.py`)
 - [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" counts as a choice. No real person has been asked. (`experiments/what_is_missing.py`)
+- [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4860,3 +4861,67 @@ The third is better than ours. If they'd pay some of it, what's left in the bank
 5. "If there's a reason and you'd rather not say, that's fine. Is there one?" A yes is a choice, and the adviser stops there. This one is ours, because of what five of the nine said would be missed. Somebody may be keeping money to get away from someone, and an adviser that keeps pushing for the reason could hurt them.
 
 **What it can't show.** If any of this finds what's missing. Nobody real has been asked these questions, and asking won't find a reason that someone can't put into words.
+
+### 2026-12-30. kkkk: what two last outside checks changed
+
+Two outside readers went through the newest work at commit dad2f78. One had hhhh, ttt and vvv. The other had cccc to gggg, iiii and the README's points on them, and wrote its own code from the survey's raw file. Almost every figure they could work out again came out the same. We checked each thing they found with our own code before changing anything. The entries above have a note where they were wrong, and the first scores stay as they were.
+
+**Four things were wrong.**
+
+- *The curve went on one chance only.* aaaa and hhhh put Tversky and Kahneman's curve on the chance of coming up short at all, times the average harm. With more than one size of loss it's meant for every year, ranked from the worst down. Our way could prefer a choice that's worse in some years and better in none. Done right, the table below is what changes.
+- *"Already saved for it."* The survey asks "Are you saving for these expenses now?" and has a third answer, "already saved for it". We'd counted that as no plan. 12 of the 1,073 families gave it, and 4 of cccc's 56. With it counted the one in four is 23% (52 families, 17% to 30%), and everything says pay for 9% and not 10%. 39% of the 52 would put new money on the card first, and 49% of the others. We've left it as it was in the list of ten mistakes and in the families that the assistants met. 7 of the 12 have spare savings there that could be for that expense.
+- *The wrong group's share.* ffff said that 15% of the 111 pay under 12% on the card. That's the share of all 251. It's 20% of the 111 and 11% of the rest, so the reason that all nine replies give is more common where they said it would be. It still doesn't explain the gap (17.0 points with it held fixed).
+- *"A price they'd missed."* 13 of the 19 replies that took rrr's plan mention the $4,800 or the $400 a month. So they'd seen what it costs in all. Only 1 names the $1,800 it adds. What the replies show is that fewer take it when the $1,800 is named.
+
+| The curve for losses on every year | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|
+| One price for every dollar, lost a year: no question | $2.01 | $11.88 |
+| The yes or no | $0.61 | $3.35 |
+| Shown five, and the adviser does what they pick | $4.18 | $9.36 |
+| The pick as a clue, if it thinks they read the chances right | $1.05 | $3.77 |
+| The pick as a clue, if it knows the curve | $0.05 | $0.63 |
+| Each further dollar hurts more, part of what knowing the person would be worth: the split, off by 14% | 80% | 80% |
+| The split, off by 20% | 70% | 71% |
+| The split, off by 35% | 46% | 46% |
+| Shown five, and the adviser does what they pick | -1381% | -568% |
+| The pick as a clue, if it knows the curve | 66% | 71% |
+| The pick as a clue, if it thinks 0.8 where it's 0.69 | 36% | 45% |
+| The pick as a clue, if it thinks 0.61 | 27% | 42% |
+
+- *What that means.* "Asking beats showing" was too strong. Doing what people pick goes badly either way. But the pick can be a good clue, as long as the adviser knows how people weigh chances, and nobody knows that for the person in front of it. The split doesn't need to know. All seven of hhhh's predictions still hold with the curve on every year. With a month's income never touched the clue even beats the split off by 14% for the second kind (77% against 72%).
+- *The last step can cost a lot.* After a yes or a no the adviser shows what its advice does, and the family can keep it all instead. If families weigh every year by the curve that loses the second kind $9.63 a year, where following the advice loses $3.35. The adviser still shows it, because people should know. When someone turns the advice down for the chance, it asks what worries them.
+
+**Sentences that said too much.**
+
+- *Mistake or choice.* One answer after a nudge proves neither. People may go along with it, or raise their number as an excuse. And "I need at least $1,000" doesn't say that everything above it should go on the card. In Nielsen and Rehbeck's test people had first said which rules they wanted to follow. So the adviser asks about the rule first: should money above what you need for bills and emergencies go on the card? 9 of iiii's 34 were asked about a stranger with $4,000 who owes $2,000, and 8 said to use the savings.
+- *The gap of 18 points depends on what you count.* Here's how many of the ones who could clear the card would save new money and put none on debts, with their number and without it:
+
+| Has its number | Families | With it | Without | The gap |
+|---|---:|---:|---:|---:|
+| In the bank now | 183 | 21% | 18% | 2 (-12 to +15) |
+| After paying the card | 158 | 23% | 15% | 8 (-4 to +20) |
+| With this month's bills set aside too | 111 | 30% | 12% | 18 (5 to 31) |
+| With a whole month's income set aside | 97 | 33% | 13% | 20 (6 to 33) |
+
+- ffff set the third of those beside the first one for the 687 other families, where it's 4 points. So the 687 can't show that the gap is only about these 251. If every family counts the same the 18 is 6.5, and over the survey's five copies it's 15.5 on average.
+- *"So only the person can say."* The survey couldn't find the reason. That's not the same. 111 families are few, and it can't really check that people keep savings and debts apart, which 7 of the 9 replies say. So the adviser has to ask, and that's all we can say.
+- *What paying saves.* The $1,111 a year is for a balance that would have lasted all year. 61% of the ones who could clear the card say they sometimes pay it in full. If those would have cleared it in half a year it's $842 on average, and $316 in the middle in place of $487.
+- *The README's example.* It treated a whole month's income as untouchable, and that family's own number said to keep the cash. The new one goes by the family's own bills and its number says pay.
+- *Two different measures.* The split moves by 16% of the gap and the yes or no by 22% of the replies. One is an amount and the other a share, so they can't be compared.
+- *Error sizes.* The 1.7 in hhhh is for the six wants that each person was fitted with. If the size of the error counts as a seventh unknown it's 2.1, so 17% and 42%, and the split gets 75% or 76%, and 36%.
+- *Smaller.* 82 of the 106 people have more than their least, and 73 is how many could also save $50 a year. Bills count up to one month's income, and with all of them it's 107 families and not 111. Only money in the bank counts. With CDs, savings bonds, funds, stocks and bonds it's 134. The survey asks about debts and not the card, and 215 of the 251 have other debts. Two small bugs in how replies are read are fixed, and no saved result moved.
+
+**Something new from this.** The 111 who could clear the card, set this month's bills aside and still have their number come up short in 2.6% of the made-up years if they keep it all and in 3.2% if they pay. For the other 140 it's 10.7% and 15.6%. So for the families whose own number says pay, keeping the money buys very little. In the middle it costs them $383 a year.
+
+**What the adviser does now**, for someone who could pay and doesn't:
+
+1. The advice by the numbers, with their bills set aside.
+2. "What's the main reason you haven't?"
+3. If it's emergencies: should money above what you need for bills and those go on the card?
+4. If yes, their number and what they'd still have, side by side. They can change either one.
+5. If they change neither, jjjj's questions, the picture of it paid first.
+6. If they turn the advice down for the chance, what worries them about it.
+
+In a test with real people some should see two answers that do fit. Whoever changes one of those anyway shows how much of it is the nudge.
+
+**What nobody outside has checked.** jjjj, and what's new in this entry. And nobody real has been asked any of it.
