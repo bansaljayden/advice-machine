@@ -4317,7 +4317,7 @@ A survey of older savers ran into the same kind of gap, between what a model wor
 
 *How we'll read it.* If both say pay and the family isn't saving for anything big, we'll call keeping the money a mistake by its own words, and the adviser can say so flatly. If saving for something big is at least 10 points more common where the two disagree, it explains some of the gap, and the adviser should ask what the money is for before it asks about a trade. If it isn't, the trade comes first there. The survey asks about the next five to ten years and not when the expense comes, so being on that list isn't proof of a good reason.
 
-### 2026-12-30. cccc: for almost one in four, their number, the price and their plans all say pay
+### 2026-12-30. cccc: for almost one in four, their number and the price say pay, and they aren't saving for anything big
 
 The rules went up at 5:52 AM and the script first ran just after. Four of the five held (1, 2, 3 and 5), and half of 4 was wrong, so it counts as wrong.
 

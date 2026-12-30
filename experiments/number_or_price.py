@@ -66,12 +66,16 @@ def groups(y):
     return dict(zip(GROUPS, (number & price, ~number & price, number & ~price, ~number & ~price)))
 
 
-def goes_by_the_number(y, saved, shorts):
-    """What each family loses at the studies' prices when it moves only what its number leaves, against its best amount."""
-    move = spare(y)
+def always_moves(y, saved, shorts, move):
+    """What each family loses at the studies' prices when it moves this much whatever a dollar short costs it, against its best amount."""
     ours = interest(y, move), short(y, move)
     prices, chance = O.belief()
     return sum(c * (O.cost(ours[0], ours[1], p) - O.cost(saved, shorts, p).min(0)) for p, c in zip(prices, chance))
+
+
+def goes_by_the_number(y, saved, shorts):
+    """The same when it moves only what its number leaves."""
+    return always_moves(y, saved, shorts, spare(y))
 
 
 def in_its_own_words(y, i):
@@ -121,6 +125,7 @@ def main():
     print("Going by the number alone loses at the studies' prices, a year:", both(goes_by_the_number(y, saved, shorts), "${:.2f}"))
     prices, chance = O.belief()
     print("  no question:", both(O.on_average(saved, shorts, O.go_by(saved, shorts, (prices * chance).sum()), prices, chance), "${:.2f}"))
+    print("  telling all of them to move all that can go:", both(always_moves(y, saved, shorts, y.most()), "${:.2f}"))
 
 
 if __name__ == "__main__":
