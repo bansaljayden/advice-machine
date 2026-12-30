@@ -94,6 +94,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 - [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
 - [x] mmmm. Everything so far takes it that a card someone pays off stays paid. Does the debt come back? For 7 in 10 families who paid a card down it was still down a year later, and for 1 in 5 nearly all of it was back. Where it came back the savings mostly didn't. Done (see the log). (`evidence/comeback.py`)
+- [ ] nnnn. Put that in the cash model. What does paying from savings still save when the card fills up again, when is it the wrong advice, and what should the adviser say to someone whose card always does?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5035,3 +5036,42 @@ Only 63 of the families who could clear the card had used savings for it. So 3 a
 **What it changes.** Paying doesn't save the same amount every year. And "What happened the last time you paid a card down?" now has a number next to it: about 1 in 5 end up back where they were. That's likelier too high than too low, because someone who gets the second December wrong looks like one of them.
 
 **Checked.** A second program that reads the files line by line and shares no code with the first gets the same figures for 1 (a year later), for 2, and for 3. With every family counting the same, the shares in 1 and 2 move by about 1 point at most. No outside reader has checked it yet.
+
+### 2026-12-30. Rules for nnnn: a card that fills up again, in the cash model
+
+*The question.* mmmm found that about a third of what people pay off is back a year later, and that where most of it came back the savings mostly didn't. What does paying from savings still save? When is it the wrong advice? And what should the adviser say to someone whose card always fills up again?
+
+*The model.* safety.py's families and made-up years, with this month's bills set aside and the rest of the bank there for emergencies, as in the README's 7 and 10 years out of 100. They pay all that can go, or they keep it all. After t years a share of what they paid is still off the card: the share left after one year, to the power t. We take a year at the middles of its four quarters, and add up three years. Three shares: 100% (the card stays paid, as before), 65% (mmmm's, where its three ways say 60%, 64% to 77%, and 65%) and 40% (between the 34% and 47% that the credit bureau study gives). Two ways for it to come back:
+
+- *Built back.* For every dollar back on the card a dollar is back in the bank. In the end they're where they started.
+- *Not built back.* The card fills up with extra spending, and the bank stays where paying left it. What they bought is counted as worth what it cost.
+
+The bills that hit the card in a bad year were in the model already, and they put 6% of what the first kind paid back on the card in a year (20% for the second kind). mmmm's third has those in it too, so some of it is counted twice. That makes paying look a bit worse than it is.
+
+*What it counts*, for both kinds of family:
+
+1. The interest that paying saves in the first year and in three, the years they come up short, and the dollars.
+2. The share who do better paying over the three years when a dollar short costs $1.13 on top of the dollar, and $2.13.
+3. When the savings aren't built back: how much has to be left after a year before paying is right for the middle family, and for half of the families.
+4. Three kinds of people, with mmmm's shares: it stays down (71%, all of it is left), it's half back after a year (9%), and it comes right back (20%, three quarters is back after four months). Of the last two, 36% build the savings back and 64% don't. For each, three pieces of advice: keep it all, pay, or pay and have the bank lower the limit, so that only $0, $500, $1,000, $2,000 or $5,000 can go on the card after that (the best of those for each family). Which one is best at $1.13?
+5. What it's worth to ask "What happened the last time you paid a card down?" That's what a family loses with the one piece of advice that's best for the mix of people, less what it loses when the adviser knows which kind they are. Also with 1 answer in 5 wrong.
+6. The same for the 111 who still have their own number after paying.
+
+*Predictions.*
+
+1. If the savings are built back, the share who do better paying at $1.13 stays within 3 points of what it is when the card stays paid, for both kinds and both rates.
+2. If they aren't, with 65% left: at least 65% of the first kind do better paying, and fewer than 40% of the second.
+3. If they aren't, with 40% left: fewer than half of the first kind do.
+4. For the middle family of the first kind, paying is right as long as at least somewhere between 25% and 50% is left after a year.
+5. For someone whose card comes right back and who doesn't build the savings back, paying with a lower limit is best for at least half of the first kind, and keeping it all for at least half of the second.
+6. For the first kind, asking about last time is worth less than $20 a year, because a lower limit for everybody who gains from one gets most of it.
+7. For the 111, paying is best over the three years for at least 80%, even at 40% left with nothing built back.
+
+*How we'll read it.*
+
+- If at least half of the first kind do better paying at both rates and both ways, the advice stands, and the adviser changes what it says about how much it saves.
+- If not, the adviser asks what happened last time before it gives the advice.
+- If paying with a lower limit is best for at least half of the ones whose card comes right back, that's the advice for someone who says it came back.
+- If asking is worth less than $2.50 a year, what we count for someone's patience, it isn't worth asking for this.
+
+*What it leaves out.* Each year starts fresh, so one bad year doesn't make the next one worse. A lower limit could change a credit score, and some people won't want one. And mmmm's families chose to pay. Someone who's told to pay may be likelier to fill the card up again.
