@@ -67,14 +67,15 @@ REASONS = {
 }
 
 
-def load(full_path, summary_path):
+def load(full_path, summary_path, copy=1):
+    """copy: the survey has every family five times, with the missing answers filled in differently."""
     d = pd.read_stata(full_path, convert_categoricals=False, columns=[
         "y1", "x7973", "x411", "x413", "x421", "x7132", "x432", "x412", "x420", "x7187", "x3010", "x3011", "x7186",
         "x7510", "x7509", "x7508", *MISSED])
     d = d.merge(pd.read_csv(summary_path, usecols=[
         "Y1", "WGT", "INCOME", "LIQ", "CHECKING", "VEH_INST", "EDN_INST", "OTH_INST", "MORTPAY", "RENT",
         "TURNDOWN", "FEARDENIAL"]), left_on="y1", right_on="Y1", validate="1:1")
-    return d[(d.y1 % 10 == 1) & (d.x7973 == 1) & (d.x413 > 0) & (d.x7132 > 0) & (d.x432 != 1)]
+    return d[(d.y1 % 10 == copy) & (d.x7973 == 1) & (d.x413 > 0) & (d.x7132 > 0) & (d.x432 != 1)]
 
 
 def family(r):
