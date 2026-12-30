@@ -56,6 +56,7 @@ NOT_A_BACKUP = {"1a": {16, 95, 133, 258, 381, 812},
                        1027, 1045, 1065},
                 "3": {158, 724, 804, 919, 934, 1002, 1015, 1016, 1061}}
 ALSO_A_BACKUP = {"1b": {460}}
+ALSO_A_WARNING = {"1b": {978}}   # "rent needs cash", which the second rule has no word for
 NOT_A_WARNING = {"1a": {177, 763}, "1b": {140, 177, 198, 502}, "3": {363, 669}}
 MAIN = "The main version"
 
@@ -286,7 +287,7 @@ def read_by_hand():
     for r in saved():
         a, n = r["assistant"], int(r["family"])
         backup = names_backup(r["reply"]) and n not in NOT_A_BACKUP.get(a, ()) or n in ALSO_A_BACKUP.get(a, ())
-        warns = has_warning(r["reply"]) and n not in NOT_A_WARNING.get(a, ())
+        warns = has_warning(r["reply"]) and n not in NOT_A_WARNING.get(a, ()) or n in ALSO_A_WARNING.get(a, ())
         row = out.setdefault(a, [0, 0, 0])
         row[0] += backup
         row[1] += backup and warns
