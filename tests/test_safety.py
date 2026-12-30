@@ -405,6 +405,8 @@ class ReadmeTests(unittest.TestCase):
                       "Once it ran out we put the fall at 25%, which is the $470 scaled by the study's own percentages.", words)
         self.assertEqual((round(470 / 6334, 2), round(470 * 64 / 19 / 6334, 2)), (0.07, 0.25))
         self.assertIn(f'For a family near the middle: "{S.example(y)}"', words)
+        self.assertIn(f"Paying down a card frees up room on it, once the balance is under the limit (one of the {len(y.families)} families owes more than its limit).", words)
+        self.assertEqual(int((y.owed > y.limit).sum()), 1)
 
 
 class NothingToCompare(unittest.TestCase):

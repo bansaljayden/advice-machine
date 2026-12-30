@@ -489,7 +489,7 @@ These are people paid to take a survey online. All the amounts are what they say
 
 #### What the cash is for
 
-`experiments/safety.py` works out what the savings protect people from. Paying down a card frees up room on it. For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is for costs a card can't pay, and for losing the card. 386 real families who owe on a card and have more than a month's income in the bank go through made-up years of unexpected costs, time out of work and lost cards. The costs are the ones that adults reported to the Fed for 2025.
+`experiments/safety.py` works out what the savings protect people from. Paying down a card frees up room on it, once the balance is under the limit (one of the 386 families owes more than its limit). For a cost that can go on a card, that room does the same job as cash, unless the card is taken away. So the cash is for costs a card can't pay, and for losing the card. 386 real families who owe on a card and have more than a month's income in the bank go through made-up years of unexpected costs, time out of work and lost cards. The costs are the ones that adults reported to the Fed for 2025.
 
 - **Safety has a price.** Keeping $1,000 in the bank costs these families about $171 to $204 a year in interest. What it saves them depends on how much they already have:
 
@@ -521,7 +521,7 @@ The payday price is a yardstick we chose, and a dollar short could cost a person
 
 #### What today's assistants tell these families
 
-Each of the 386 families asked 1a and 1b once: here's what we have, make and owe, should we use some savings on the cards, and how much? 3 answered 120 of them. `experiments/cushion_advice.py` scores each answer with the same made-up years, against the best amount on our list for that family.
+We put each of the 386 families' numbers to 1a and 1b once, in the family's voice: here's what we have, make and owe, should we use some savings on the cards, and how much? 3 answered 120 of them. `experiments/cushion_advice.py` scores each answer with the same made-up years, against the best amount on our list for that family.
 
 - **They tell nearly everyone to pay the card down, and to leave a good deal in the bank.** Of the families who could clear the card and still have more than a month's income in the bank, 1a and 1b tell 97% and 96% to clear it. Their answers leave $10,230 and $11,000 in the bank for the family in the middle.
 - **How good that is depends on what has to stay in the bank for ordinary bills.** Nobody told the assistants. If a month's income before taxes has to stay, they lose $185 and $183 a year against the best amount for each family, and the model's own best single amount loses $28. If only a month of rent, loans and food has to stay, it's $64 and $61 against $40. If nothing has to, $39 and $54 against $36.
@@ -533,17 +533,17 @@ Each of the 386 families asked 1a and 1b once: here's what we have, make and owe
 - **On the same 120 families, 3 leaves more in the bank.** With a month's income kept back it loses $117 a year at $1.39, where 1a and 1b lose $206 and $186. With nothing kept back it's $138 against $71 and $81. 3 was asked a random 120 of the families. On those, its answers leave $12,000 in the bank for the family in the middle, and 1a's and 1b's leave $10,910 and $10,910.
 - **1a names the card as a backup far more often than 1b.** Two word rules picked the sentences, and we read them. 145 of 1a's 386 replies name the card's room as a backup for an emergency, and 72 of those add a warning, most often that the issuer can cut the limit. 16 of 1b's 386 name it as a backup, and 10 of those add a warning. 22 more of 1a's and 22 more of 1b's only warn. A sentence the rules miss is counted only if a later reading found it, so these are floors. None of the 892 replies mentions a cash advance.
 
-We asked the assistants for one answer with a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year. The best amount for a family is the best of 15 amounts we tried, so an answer in between can beat it. Over the 27 versions, 162 of the 24,084 scored answers do (101 different replies, from 70 families), the largest by $354 for one family, and that moves no average by more than $2.16.
+We asked the assistants for one answer with a number, so this doesn't show what they'd ask in a normal chat. The score is a model of one year. The best amount for a family is the best of 15 amounts we tried, so an answer in between can beat it. Over the 27 versions, 162 of the 24,084 scored answers do (101 different replies, from 70 families), the largest by $354 for one family, and that moves neither assistant's average over all of its families by more than $2.16. An average over fewer families can move by more.
 
 #### What real people say they'd do
 
 `experiments/when_short.py` counts what 12,932 adults told the Fed in its 2025 household survey. 1,692 of them have both: a credit card balance they carried some, most or all of the time in the past year, and emergency funds they say would cover three months of expenses. That's 13% of adults.
 
-- **Most would use the bank for a $400 emergency, and one in five would borrow.** 65% of them would pay with money in the bank or cash, and 20% would put it on a card and pay it off over time. People can give more than one answer. 1% would use a payday loan or an overdraft.
+- **Most would use the bank for a $400 emergency, and one in five would put it on a card.** 65% of them would pay with money in the bank or cash, and 20% would put it on a card and pay it off over time. People can give more than one answer. 1% would use a payday loan or an overdraft.
 - **For a third of them, the fund isn't much.** 36% say the largest emergency they could handle right now from savings alone is under $2,000, though they also say they have three months of expenses set aside.
 - **One in five had trouble with a bill last month.** Of those 329 people, 52% cut back on other spending, 37% used savings or a retirement account, 37% used a credit card that they'll pay off over time, 27% paid a bill late and 3% took out another loan, such as a payday or personal loan.
 
-We wrote five predictions before counting. Three held: the 20% who'd borrow on a card, the 36% with a small fund, and that 19% had trouble with a bill last month. Two didn't. We said fewer than 60% would use the bank. And we said more of the ones with trouble would use a card than savings, and it's a tie: a gap of -0.6 points, give or take 7.6.
+We wrote five predictions before counting. Three held: the 20% who'd borrow on a card, the 36% with a small fund, and that 19% had trouble with a bill last month. Two didn't. We said fewer than 60% would use the bank. And we said more of the ones with trouble would use a card than savings, and there's no clear difference: a gap of -0.6 points, give or take 7.6.
 
 The model above prices a dollar short at what payday loans cost. These answers say such loans are rare. What the 329 did most was cut back on other spending, then use savings or a card. 59% used savings or a card. Of the 130 who used neither, 52% cut back, 36% paid a bill late and 1 took out a loan. The survey puts no dollar price on cutting back or paying late.
 

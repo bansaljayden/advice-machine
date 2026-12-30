@@ -341,7 +341,7 @@ class ReadmeTests(unittest.TestCase):
         versions = len(ys) * len(A.CASH_FROM_THE_CARD) * (1 + len(A.COSTLY))
         self.assertIn(f"The best amount for a family is the best of {len(S.KEEP)} amounts we tried, so an answer in between can beat it. Over the {versions} versions, {many} of the "
                       f"{scored:,} scored answers do ({different} different replies, from {families} families), the largest by {m(most)} for one family, "
-                      f"and that moves no average by more than ${moved:.2f}.", words)
+                      f"and that moves neither assistant's average over all of its families by more than ${moved:.2f}.", words)
         self.assertEqual(scored, versions * len(A.replies()))
         self.assertTrue(families <= different <= many)
 
