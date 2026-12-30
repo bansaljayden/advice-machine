@@ -89,6 +89,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ffff. Why would families with more than they need add to it? Today's assistants gave 45 reasons, and none of the 13 that the survey can check explains it. In 687 other families the gap is small enough to be chance. So only the person can say, and the adviser asks with no list of answers. (`experiments/ask_why.py`)
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
+- [ ] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. How often don't the two fit? (`experiments/two_answers.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4703,3 +4704,42 @@ By our own rules, 4 and 5 mean that the survey can't say which reason it is, so 
 *Checked a second way.* With separate code the gap, all 19 gaps with a reason held fixed and the count for the 687 come out the same, and shuffling gives 43% in place of 40%.
 
 **What it can't show.** Why any of these families keeps the money. Nobody asked them.
+
+### 2026-12-30. Rules for iiii, written before it ran
+
+*The question.* By ffff only the person can say why they keep the money. What does an adviser do with the answer? It can put it beside another answer from the same person. In vv, 73 real people could save $50 a year or more and still have the least they say they need. They also said why they keep it. How often don't those two answers fit together?
+
+*How that could tell a mistake from a choice.* Someone who sees two of their own answers that don't fit can do one of three things:
+
+- Change what they do with the money. Then it was a mistake.
+- Change the number. Then it was a choice, and the sums get done again with the new number.
+- Change neither. Then something is missing, and we don't know what.
+
+Nielsen and Rehbeck (2022) did this with 110 people, mostly students, who picked between gambles and saw which of their choices broke a rule they wanted to follow. 47% of the time they changed the choice, 13% of the time they dropped the rule, and 37% of the time they left both.
+
+*How the reasons are sorted* (`experiments/two_answers.py`), by what the adviser could say next:
+
+1. Their least amount covers it already: it's for emergencies or to feel safe, their income is low or unsteady, or a card can't pay for everything. "You said you need at least this much, and after paying you'd still have it."
+2. It can be looked up: owing helps their credit or earns rewards, the interest is small, they aren't paying any, or they'll pay it off soon.
+3. The money is spoken for, by bills or one thing they plan to pay for. How much is that?
+4. It's a rule not to touch savings.
+5. No real reason, or another one.
+
+*What it counts* for each kind: who could pay off the whole card and still have the least they need, who could save $50 a year and still have what they generally like to have (the bigger of their two amounts), who already knew that it costs them, who could save $50 with the money in checking left alone, and the median they'd save in a year.
+
+*Predictions.* We know how many people gave each reason, and these counts for everyone together. We haven't split them by reason.
+
+1. At least half of the first kind could pay off the whole card and still have the least they need.
+2. At least 80% of the first kind would still have what they like to have.
+3. At least 75% of the first kind already knew that it costs them.
+4. At most 5 of the 11 who say it's for bills could save $50 a year with checking left alone.
+5. The median the second kind would save is less than everyone's $182.
+
+*How we'll read it.*
+
+- If 2 holds, the two answers don't fit even by the bigger number, so "the least is only a floor" doesn't explain it for most of them.
+- If 2 fails, the adviser goes by what they like to have, because the least amount isn't what the money is for.
+- If 3 holds, saying what it costs isn't enough. What nobody has shown them is the two answers together.
+- If 4 holds, the adviser takes the bills off before it says anything about money to spare.
+
+*What it can't show.* What anyone would do when they see both. We did the sorting, and each person counts under one main reason only.
