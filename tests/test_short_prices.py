@@ -216,6 +216,15 @@ class BesideTheFamilies(unittest.TestCase):
         self.assertTrue(P.over(y, 1000) > P.over(y) > P.over(y, 50000) > 0)
         self.assertAlmostEqual(P.over(y, P.gaps(y)[1][2]), 0.25, delta=0.002)
 
+    def test_the_families_drawn_again(self):
+        p = P.prices()
+        ranges, more = P.drawn_again(self.y, self.saved, self.parts, draws=2000)
+        for i, (low, high) in enumerate(ranges):
+            self.assertTrue(low < min(self.best(P.flat(p[k][1]))[i][0] for k in P.ANSWERS) < high)
+        self.assertAlmostEqual(sum(more.values()), 1.0, places=12)
+        self.assertEqual(P.drawn_again(self.y, self.saved, self.parts, draws=2000), (ranges, more))
+        self.assertNotEqual(P.drawn_again(self.y, self.saved, self.parts, draws=2000, seed=4)[0], ranges)
+
     def test_more_than_half_counts_the_versions(self):
         v = self.y, self.saved, self.parts
         self.assertEqual(P.more_than_half({1: v, 2: v}, P.flat(0.0)), [2, 2])
@@ -265,6 +274,12 @@ class ThePredictions(unittest.TestCase):
         self.assertEqual((len(draws), {n for _, n, _ in draws}), (5, {sum(x > 0.5 for x in second)}))
         self.assertIn(f"In five other draws of the made-up years the {min(first):.0%} is {min(low for low, _, _ in draws):.0%} to {max(low for low, _, _ in draws):.0%}, "
                       f"and it's {sum(x > 0.5 for x in second)} of the nine each time.", words)
+        ((low, high), (low2, high2)), more = P.drawn_again(y, self.saved, self.parts)
+        eight = sum(x > 0.5 for x in second)
+        self.assertIn(f"With the families drawn again, which moves them more than the draw of the years does, the middle 95% is {low:.0%} to {high:.0%} for the {min(first):.0%} and "
+                      f"{low2:.0%} to {high2:.0%} for the {loan[0]:.0%}, and it's {eight} of the nine in about two draws in three and all nine in most of the rest.", words)
+        self.assertTrue(0.6 < more[eight] < 0.73 and more[len(P.ANSWERS)] > 0.5 * (1 - more[eight]))
+        self.assertTrue(high - low > max(d[0] for d in draws) - min(d[0] for d in draws))
         top = {k: best(P.flat(p[k][3])) for k in P.ANSWERS}
         first = [top[k][0][0] for k in P.ANSWERS]
         self.assertIn(f"With the highest of the nine replies in place of the assistants' price, moving it all is still the best for {min(first):.0%} to {max(first):.0%} of the first kind. "

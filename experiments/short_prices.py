@@ -210,14 +210,19 @@ def past_the_largest(y, steps=S.STEPS):
     return np.array(saved), np.array(parts)
 
 
+def best_for(saved, parts, at):
+    """For each family: is moving all that can go the best of the amounts at these prices, and if it isn't, is keeping it all?"""
+    cost = np.tensordot(parts, np.asarray(at, float), axes=([1], [0])) - saved
+    least = cost.min(0)
+    everything = cost[-1] <= least + 1e-9
+    return everything, ~everything & (cost[0] <= least + 1e-9)
+
+
 def best_at(y, saved, parts, at):
     """For each kind of family, the shares who do best to move all that can go, to move part, and to keep it all,
     when a dollar short costs this much in a gap of each of SIZES (with past_the_largest()'s parts: keeps_rising()'s
     two figures). A tie for the least cost goes to moving it all, and then to keeping it all."""
-    cost = np.tensordot(parts, np.asarray(at, float), axes=([1], [0])) - saved
-    least = cost.min(0)
-    everything = cost[-1] <= least + 1e-9
-    nothing = ~everything & (cost[0] <= least + 1e-9)
+    everything, nothing = best_for(saved, parts, at)
     clears, has = y.owed < y.extra, y.most() > 0
     return [(y.share(everything, kind & has), y.share(~everything & ~nothing, kind & has), y.share(nothing, kind & has)) for kind in (clears, ~clears)]
 
@@ -269,6 +274,25 @@ def other_draws(seeds=(1, 2, 3, 4, 5)):
         up = [best_at(y, saved, parts, rising(p["c"][1], times))[1][0] for times in (2, 3)]
         out.append((min(s[0][0] for s in shares), sum(s[1][0] > 0.5 for s in shares), up))
     return out
+
+
+def drawn_again(y, saved, parts, draws=10000, seed=3):
+    """The families drawn again, with replacement and with their weights, the made-up years held as they are, at the assistants'
+    nine prices. For each kind of family: the middle 95% of the lowest of the nine shares that do best to move all that can go.
+    And number of the nine -> the share of the draws where it's more than half of the second kind for that many.
+    It isn't the survey's own margin of error."""
+    p, rng = prices(), np.random.default_rng(seed)
+    all_of_it = np.array([best_for(saved, parts, flat(p[k][1]))[0] for k in ANSWERS])
+    clears, has = y.owed < y.extra, y.most() > 0
+    found = [], []
+    for start in range(0, draws, 2000):
+        pick = rng.integers(0, len(y.weight), (min(2000, draws - start), len(y.weight)))
+        for kind, out in zip((clears & has, ~clears & has), found):
+            w = np.where(kind, y.weight, 0)[pick]
+            out.append((w * all_of_it[:, pick]).sum(2) / w.sum(1))
+    first, second = (np.concatenate(out, axis=1) for out in found)
+    more = (second > 0.5).sum(0)
+    return [tuple(float(x) for x in np.quantile(shares.min(0), (0.025, 0.975))) for shares in (first, second)], {int(n): float((more == n).mean()) for n in np.unique(more)}
 
 
 def predictions(y, saved, parts):
@@ -340,6 +364,9 @@ def main():
     draws = other_draws()
     print("\nIn five other draws of the made-up years, the lowest of the nine shares for the families who could clear the card: " + ", ".join(f"{low:.1%}" for low, _, _ in draws)
           + ". More than half of the other kind for " + ", ".join(str(n) for _, n, _ in draws) + " of the nine.")
+    (low, high), (low2, high2) = (again := drawn_again(y, saved, parts))[0]
+    print(f"With the families drawn again, the middle 95% of the lowest of the nine shares: {low:.1%} to {high:.1%} for the families who could clear the card, and {low2:.1%} to "
+          f"{high2:.1%} for the other kind. More than half of the other kind for " + ", ".join(f"{n} of the nine in {share:.0%} of the draws" for n, share in again[1].items()) + ".")
     print("In those draws, the other kind when cutting back costs 2 times as much at the largest gap: " + ", ".join(f"{up[0]:.1%}" for _, _, up in draws)
           + ". At 3 times: " + ", ".join(f"{up[1]:.1%}" for _, _, up in draws) + ".")
     rows = []
