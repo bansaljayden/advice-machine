@@ -83,13 +83,43 @@ class TheFamilies(unittest.TestCase):
         self.assertEqual([round(share(bank, first & x), 2) for x in (has, ~has)], [0.30, 0.12])
         self.assertEqual([[round(float(x), 2) for x in S.drawn_again(who[first].astype(float), y.weight[first])] for who in (pay, keep)], [[0.06, 0.14], [0.09, 0.19]])
 
+    def test_the_monthly_habit(self):
+        """eeee's five predictions, as they came out the first time."""
+        y, first, has, monthly, bank = self.y, self.first, N.number_says_pay(self.y), M.column(self.y.families, "saves_every_month") == 1, self.groups["the bank first"]
+        share = lambda x, who=first: y.share(np.asarray(x, float), who)
+        held = M.more_likely(bank[first].astype(float), [has[first], monthly[first]], y.weight[first])[0]
+        self.assertEqual([share(monthly) >= .4, share(monthly, first & has) - share(monthly, first & ~has) >= .1, share(bank, first & monthly) - share(bank, first & ~monthly) >= .05, held >= .12, share(has & monthly) >= .2],
+                         [True, False, False, True, False])
+
+    def test_how_much_more_likely(self):
+        """With one reason it's the difference between the two shares, and with two made-up ones it gives them back."""
+        rng = np.random.default_rng(2)
+        a, b, w = rng.random(300) < .5, rng.random(300) < .3, rng.uniform(1, 4, 300)
+        hit = rng.random(300)
+        self.assertAlmostEqual(M.more_likely(hit, [a], w)[0], np.average(hit[a], weights=w[a]) - np.average(hit[~a], weights=w[~a]))
+        np.testing.assert_allclose(M.more_likely(.1 + .2 * a - .3 * b, [a, b], w), [.2, -.3])
+
+    def test_sending_it_to_the_card(self):
+        """Month by month, for three made-up families."""
+        class y: owed, rate, savings = np.array([250.0, 1200.0, 3000.0]), np.array([.24, .12, .2]), .0043
+        months, saved = M.to_the_card(y)
+        self.assertEqual(list(months), [3, 12, 30])
+        for owed, rate, got in zip(y.owed, y.rate, saved):
+            left, total = owed, 0
+            for _ in range(12):
+                left = max(0, left - M.EACH_MONTH)
+                total += (owed - left) * (rate - y.savings) / 12
+            self.assertAlmostEqual(got, total)
+
     def test_the_texts(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as g:
             readme, notes = f.read(), g.read()
         for where, texts in ((self.out, ("the card first: 47% (119; 39% to 55%) | 36% (53; 26% to 46%)", "the bank first: 20% (52; 14% to 27%) | 11% (16; 5% to 19%)", "some of each: 31% (74; 24% to 38%) | 50% (64; 40% to 60%)", "spent: 2% (6; 0% to 4%) | 3% (2; 0% to 8%)",
-                                         "+1.5 points of it (-0.2 to +2.9, 1069 families)", "a mistake by their own words (56): the card first 38%", "the others (195): the card first 50%", "saving for a big expense (115): the card first 42%, the bank first 23%, some of each 34%, spent 1%; would save 40%")),
+                                         "+1.5 points of it (-0.2 to +2.9, 1069 families)", "a mistake by their own words (56): the card first 38%", "the others (195): the card first 50%", "saving for a big expense (115): the card first 42%, the bank first 23%, some of each 34%, spent 1%; would save 40%",
+                                         "Put money aside every month: 46% (124; 38% to 53%)", "after paying 44%, the rest 47%", "22% of the ones who do and 19% of the others", "18% more likely, and 18% with the habit held fixed", "every month: 19% (53)", "in 30 months and saves $114 in the first year")),
                              (readme, ("47% would put the card first", "20% would save some and put nothing on debts, and 31% would do some of each", "38% of that one in four would, and 50% of the others", "30% would save new money and put none on debts, against 12% of the rest",
-                                       "all say pay for 10% of the ones who could clear the card (6% to 14% with the families drawn again)")),
+                                       "all say pay for 10% of the ones who could clear the card (6% to 14% with the families drawn again)",
+                                       "46% of the families who could clear the card do (38% to 53% with the families drawn again)", "clears its card in 30 months and saves $114 in the first year")),
                              (notes, ("One of the five held (1), and 2, 3, 4 and 5 were wrong", "| The card first | 47% (39% to 55%) | 36% (26% to 46%) |", "| The bank first | 20% (14% to 27%) | 11% (5% to 19%) |", "| Some of each | 31% (24% to 38%) | 50% (40% to 60%) |"))):
             for text in texts:
                 self.assertTrue(text in where, text)

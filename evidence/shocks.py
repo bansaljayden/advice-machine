@@ -4,8 +4,9 @@ Writes safety_families.csv: the families in card_families.csv, with their credit
 limit, their monthly rent, mortgage and loan payments, the weeks someone was out of work, what they spend
 on everything else in a month, whether emergencies, illness, losing a job or having cash on hand is among
 their most important reasons for saving, the survey's codes for what they'd do in a money emergency and
-for what they did if they spent more than they made (0: not asked), their income in a normal year, and what
-percent of an unexpected month's income they'd spend, save and use to pay down debts.
+for what they did if they spent more than they made (0: not asked), their income in a normal year, what
+percent of an unexpected month's income they'd spend, save and use to pay down debts, and whether they save
+regularly by putting money aside each month.
 Writes shocks.csv: every combination of large unexpected costs that adults
 reported for the past year, with how common it is, by income and home. The
 survey's types are wider than the short names here: "a major house or appliance
@@ -40,7 +41,7 @@ INCOMES = {"Less than $25,000": 0, "$25,000–$49,999": 1, "$50,000–$99,999": 
 
 def scf(full_path, summary_path):
     d = families.load(full_path, summary_path)
-    more = pd.read_stata(full_path, convert_categoricals=False, columns=["y1", "x414", "x6780", "x6781", "x6784", "x6785", "x7790", "x7797", "x7775", "x7507", "x9375", "x9376", "x9377", *WHY])
+    more = pd.read_stata(full_path, convert_categoricals=False, columns=["y1", "x414", "x6780", "x6781", "x6784", "x6785", "x7790", "x7797", "x7775", "x7507", "x9375", "x9376", "x9377", "x3020", *WHY])
     extra = pd.read_csv(summary_path, usecols=["Y1", "HOUSECL", "FOODHOME", "TPAY", "REVPAY", "NORMINC"])
     d = d.merge(more, on="y1", validate="1:1").merge(extra, left_on="y1", right_on="Y1", validate="1:1", suffixes=("", "_"))
     rows = []
@@ -53,7 +54,8 @@ def scf(full_path, summary_path):
                      "other_spending": round(r.x7790 * A_YEAR[r.x7797] / 12),
                      "saves_for_a_rainy_day": int(any(getattr(r, k) in RAINY_DAY for k in WHY)),
                      "in_an_emergency": int(r.x7775), "when_they_overspent": int(r.x7507),
-                     "normal_income": round(max(r.NORMINC, 0)), **{name: f"{max(getattr(r, k), 0):g}" for name, k in NEW_MONEY.items()}})
+                     "normal_income": round(max(r.NORMINC, 0)), **{name: f"{max(getattr(r, k), 0):g}" for name, k in NEW_MONEY.items()},
+                     "saves_every_month": int(r.x3020 == 1)})
     write("safety_families.csv", rows)
     return rows
 

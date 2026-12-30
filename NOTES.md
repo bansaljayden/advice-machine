@@ -85,7 +85,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, so the adviser asks that first and shows what its advice does afterwards. Four of the seven predictions held. Done (see the log).
 - [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, neither their number nor their plans explain keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
 - [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, their plans and the new money all say pay for one in ten. (`experiments/new_money.py`)
-- [ ] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? The survey asks how people save. If many put money aside every month, they could send that to the card and keep every dollar they have. (`experiments/new_money.py`)
+- [x] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? No: 46% of the ones who could clear the card put money aside every month, and it's no more common among those. But it's a fix for people who want to keep their cash: send that money to the card until it's paid. (`experiments/new_money.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4442,3 +4442,21 @@ By our own rules it's mixed, and the adviser has to ask each family. And "a mist
 - If 3 fails, habit isn't it, and we don't know what is. Then the adviser can only ask what the rest of the money is for.
 
 *What it can't show.* The survey doesn't say how much they put aside or where. It counts investing as saving, so some of it goes to a retirement plan that an employer adds to, and that part shouldn't go to the card.
+
+### 2026-12-30. eeee: almost half put money aside every month, and that isn't why they have more than they need
+
+The rules went up at 6:20 AM and the script ran at 6:21. Two of the five held (1 and 4), and 2, 3 and 5 were wrong.
+
+1. Held. 46% of the ones who could clear the card put money aside every month while they owe on it (124 families, 38% to 53% with the families drawn again). Over everybody in the survey it's 44%, so card debt doesn't seem to stop anyone.
+2. Wrong. It's 44% of the ones who'd still have their number after paying, and 47% of the rest.
+3. Wrong. 22% of the ones who put money aside every month would put new money in the bank first, and 19% of the others.
+4. Held. With the habit held fixed the gap in dddd is still 18 points.
+5. Wrong, just. 19% have more than their number and still put money aside every month (53 families), and we said at least 20%.
+
+*What it changes.* By our own rules the adviser gets one more easy question, "do you put money aside every month?", and one more fix, for someone who wants to keep the cash: leave it where it is, and send the monthly saving to the card until it's paid. At $100 a month the middle family clears its card in 30 months and saves $114 in the first year. That's slower than paying it off now, which saves about $490 a year from the start. But nobody gives up a dollar of the cushion they have. What they give up is a bigger one while they pay.
+
+*What it doesn't explain.* Why the families with more than they need would add to it. It isn't a big expense (dddd), and it isn't the monthly habit. So the adviser has to ask what the rest of the money is for.
+
+*What's left open.* The survey doesn't say how much they put aside or where. If some goes to a retirement plan that an employer adds to, that part should stay there.
+
+*Checked a second way.* Counted again from the survey's raw file with none of our own functions, every figure here comes out the same.
