@@ -40,6 +40,16 @@ class TheQuestion(unittest.TestCase):
         quoted = [line[2:] if line.startswith("> ") else "" for line in rules.splitlines() if line.startswith(">")]
         self.assertEqual("\n".join(quoted), P.ASK)
 
+    def test_the_question_for_a_bigger_gap_changes_only_the_amounts(self):
+        self.assertEqual(P.ask(1000), P.ASK)
+        self.assertEqual(P.SIZES, (1000, 3000, 7500, 14000))
+        for short, quarter in ((3000, "$750"), (7500, "$1,875"), (14000, "$3,500")):
+            asked = P.ask(short)
+            self.assertIn(f"One month they're ${short:,} short for their bills.", asked)
+            self.assertIn(f"0.25 means {quarter} on the ${short:,}.", asked)
+            self.assertEqual(asked.replace(f"${short:,}", "$1,000").replace(quarter, "$250"), P.ASK)
+            self.assertNotIn("$1,000", asked)
+
     def test_the_families_prices_come_only_in_the_third_round(self):
         for known in ("$2.41", "$6.36", "$0.44", "$0.87"):
             self.assertIn(known, P.FOR)

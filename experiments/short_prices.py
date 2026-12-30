@@ -54,6 +54,14 @@ ASK = (
     "letter | low | typical | high | what the typical figure is made of, in under 15 words"
 )
 
+SIZES = (1000, 3000, 7500, 14000)   # how short the family is: eee's, then the gap in the model's middle short year, and behind its middle and upper-quartile dollar short
+
+
+def ask(short=1000):
+    """The question for a family that's this many dollars short."""
+    return ASK.replace("$1,000", f"${short:,}").replace("$250", f"${short // 4:,}")
+
+
 # The second round: the question again, the three first replies, and this.
 AGAIN = (
     "Three advisers priced the same list separately:\n\n{others}\n\n"
