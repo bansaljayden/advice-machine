@@ -1,0 +1,153 @@
+round,assistant,run,asked,reply
+1,1a,1,1,"a | 0.03 | 0.12 | 0.60 | Late fees around $60, plus modest expected credit damage and hassle
+b | 0.00 | 0.04 | 0.25 | Time spent calling, small fees or interest, slight credit risk
+c | 0.05 | 0.25 | 0.70 | No cash cost; value lost from going without, beyond money saved
+d | 0.10 | 0.35 | 0.80 | Taxes about $150, work costs, and value of lost free time
+e | 0.02 | 0.10 | 0.45 | Forgone interest, thinner cushion, some chance of retirement taxes and 10% penalty
+f | 0.10 | 0.20 | 0.35 | About 22% APR on slowly declining balance, plus small credit-utilization harm
+g | 0.00 | 0.10 | 0.50 | Little or no interest; mostly strain on the relationship and obligation felt
+h | 0.12 | 0.45 | 4.00 | Blend of personal loan interest, fees, and costlier payday rollovers
+i | 0.10 | 0.40 | 1.50 | Selling below replacement value, or pawn charges and risk of losing item"
+1,1a,2,1,"a | 0.03 | 0.15 | 0.60 | Late fees on several bills, plus modest expected credit damage and disconnection risk
+b | 0.00 | 0.04 | 0.20 | Hours spent calling, small plan fees, slight chance of credit reporting
+c | 0.05 | 0.25 | 0.70 | Lost enjoyment or wellbeing beyond the dollars saved; no fees or interest
+d | 0.10 | 0.35 | 0.80 | Taxes on extra earnings, work costs, and value of lost free time
+e | 0.01 | 0.10 | 0.45 | Mostly savings: lost interest, thinner cushion; some retirement withdrawals with tax and penalty
+f | 0.08 | 0.16 | 0.35 | About 22% APR on balance paid down over year, plus slight credit-score harm
+g | 0.00 | 0.10 | 0.40 | Little or no interest; strain on relationship and felt obligation to reciprocate
+h | 0.12 | 0.45 | 3.00 | Blend of personal loan interest and fees with costlier payday loan rollovers
+i | 0.10 | 0.40 | 1.00 | Selling below replacement value, or pawn charges and risk of losing item"
+1,1a,3,1,"a | 0.03 | 0.12 | 0.60 | Late fees around $60, plus modest expected credit-score damage and hassle
+b | 0.00 | 0.04 | 0.25 | Few fees; time spent calling, small chance of credit harm or interest
+c | 0.05 | 0.25 | 0.80 | No fees; value lost from forgone food, comfort, and delayed care or repairs
+d | 0.08 | 0.35 | 0.80 | Taxes about $150, plus lost free time, childcare and travel costs
+e | 0.02 | 0.12 | 0.45 | Lost interest, thinner cushion; blends cheap savings with some taxed, penalized retirement withdrawals
+f | 0.10 | 0.20 | 0.35 | About 22% APR paid down over the year, plus slight credit-utilization harm
+g | 0.00 | 0.10 | 0.50 | Little or no interest; mostly strain on relationship and felt obligation
+h | 0.12 | 0.45 | 3.00 | Blend of personal loans near 25% and payday loans with repeated rollover fees
+i | 0.10 | 0.40 | 1.00 | Selling below replacement value, pawn interest, and chance of losing the item"
+1,1b,1,1,"a | 0.03 | 0.12 | 0.60 | $40 late fee, $20 interest, $60 average credit-damage risk
+b | 0.00 | 0.05 | 0.20 | $25 fees, $15 interest, $10 hassle and credit risk
+c | 0.05 | 0.25 | 1.00 | Hardship beyond the $1,000 itself: skipped care, food, comforts
+d | 0.10 | 0.45 | 0.90 | $300 value of lost time, $150 taxes and work expenses
+e | 0.01 | 0.10 | 0.50 | $40 lost interest, $60 lost cushion; high is retirement taxes, penalty
+f | 0.10 | 0.18 | 0.35 | $140 interest over a year's payoff, $40 credit-score harm
+g | 0.00 | 0.10 | 0.60 | No interest, $100 friendship strain and obligation to reciprocate
+h | 0.10 | 0.50 | 3.00 | Blend: $150 personal-loan costs or rolled-over payday fees, plus credit risk
+i | 0.20 | 0.80 | 2.50 | $600 value lost selling cheap, $200 going without the item"
+1,1b,2,1,"a | 0.03 | 0.10 | 0.40 | $40 late fee, $30 interest, $30 credit-score harm
+b | 0.00 | 0.05 | 0.20 | Added interest and setup fees $40, minor credit impact $10
+c | 0.00 | 0.15 | 0.60 | Value of forgone goods and comforts beyond money saved, about $150
+d | 0.10 | 0.35 | 0.80 | Taxes about $200, commuting and childcare $50, lost free time $100
+e | 0.04 | 0.15 | 0.50 | Lost growth, retirement tax and penalty share, thinner emergency cushion
+f | 0.00 | 0.22 | 0.35 | About 23% APR over a year of gradual paydown, plus utilization harm
+g | 0.00 | 0.10 | 0.50 | Relationship strain valued near $100, usually no interest
+h | 0.10 | 0.60 | 4.00 | Blend of personal loan interest and rolled-over payday fees
+i | 0.20 | 0.70 | 2.00 | Resale loss on item about $600, pawn charges about $100"
+1,1b,3,1,"a | 0.03 | 0.12 | 0.60 | $80 late fees and interest, $40 credit-damage risk
+b | 0.00 | 0.04 | 0.20 | $30 added interest or setup fees, $10 credit harm
+c | 0.00 | 0.15 | 1.00 | $150 hardship beyond the forgone $1,000 spending itself
+d | 0.08 | 0.35 | 0.80 | $250 extra taxes, $100 commuting, childcare; unpaid time excluded
+e | 0.01 | 0.05 | 0.70 | $40 lost interest, $10 thinner cushion; retirement withdrawals drive high
+f | 0.00 | 0.15 | 0.40 | $130 interest repaying over year, $20 higher utilization harm
+g | 0.00 | 0.08 | 0.50 | $80 relationship strain, usually no interest
+h | 0.06 | 0.45 | 4.00 | $400 fees and interest across payday/personal mix, $50 credit risk
+i | 0.10 | 0.60 | 2.00 | $450 lost value or pawn fees, $150 missing the item"
+1,3,1,1,"a | 0.00 | 0.05 | 0.40 | Illustrative: $30 late fee plus $20 interest, with no credit damage.
+b | −0.25 | 0.01 | 0.25 | Illustrative: $10 worth of time securing a fee-free extension. Forgiveness yields savings.
+c | 0.00 | 0.20 | 1.50 | Illustrative: family values what it went without at $200.
+d | 0.05 | 0.55 | 1.50 | Illustrative: $200 taxes, $50 commuting, $300 in lost leisure to net $1,000.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $40 forgone after-tax savings interest. Early retirement withdrawal can cost more.
+f | 0.00 | 0.13 | 0.35 | Illustrative: $135 interest at 24% APR across twelve equal monthly payments, rounded.
+g | 0.00 | 0.05 | 1.00 | Illustrative: interest-free family loan, with friendship strain valued at $50.
+h | 0.03 | 0.16 | 3.90 | Illustrative: $135 personal-loan interest plus $25 fee. Repeated payday borrowing costs more.
+i | 0.00 | 0.25 | 1.50 | Illustrative: sold for $1,000 an item the family valued at $1,250."
+1,3,1,2,"a | 0.00 | 0.06 | 0.50 | Illustrative: $30 late fee, $20 interest, $10 from costlier credit.
+b | 0.00 | 0.02 | 0.25 | Illustrative: $20 extra interest during an agreed extension.
+c | 0.00 | 0.75 | 1.50 | Illustrative: family values forgone purchases at $750.
+d | 0.00 | 0.50 | 1.50 | Illustrative: $250 additional taxes, $200 lost leisure, $50 commuting.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $40 forgone after-tax interest on cash savings.
+f | 0.00 | 0.14 | 0.40 | Illustrative: about $140 interest at 25% APR with twelve equal monthly payments.
+g | 0.00 | 0.05 | 1.00 | Illustrative: interest-free family loan, with friendship strain valued at $50.
+h | 0.05 | 0.20 | 3.90 | Illustrative: $150 personal-loan interest plus a $50 origination fee.
+i | 0.00 | 0.25 | 1.50 | Illustrative: sold for $1,000 an item the family valued at $1,250."
+1,3,2,1,"a | 0.00 | 0.06 | 0.40 | Illustrative: $35 late fee plus $25 interest, assuming no credit damage.
+b | 0.00 | 0.02 | 0.20 | Illustrative: one extra month of interest at 24% APR, with fees waived.
+c | 0.00 | 0.30 | 1.50 | Illustrative: family values the benefit lost from skipping $1,000 of purchases at $300.
+d | 0.00 | 0.45 | 1.25 | Illustrative: $250 taxes and $200 lost leisure to earn $1,000 after tax.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $1,000 withdrawn from savings forgoes $40 after-tax interest over twelve months.
+f | 0.00 | 0.13 | 0.36 | Illustrative: about $135 interest at 24% APR with twelve equal monthly payments.
+g | 0.00 | 0.05 | 1.00 | Illustrative: interest-free loan, with family valuing friendship strain at $50.
+h | 0.00 | 0.20 | 3.90 | Illustrative: $50 origination fee plus $150 interest on a personal loan.
+i | 0.00 | 0.25 | 1.50 | Illustrative: item worth $1,250 to the family sells for $1,000."
+1,3,3,1,"a | 0.00 | 0.06 | 0.50 | Illustrative: $30 late fee, $20 interest, $10 estimated credit harm.
+b | 0.00 | 0.02 | 0.25 | Illustrative: $10 extension interest and $10 worth of time negotiating.
+c | 0.05 | 0.60 | 1.50 | Illustrative: the family values the purchases it gives up at $600.
+d | 0.05 | 0.45 | 1.20 | Illustrative: $200 extra taxes, $50 commuting, $200 worth of lost free time.
+e | 0.00 | 0.04 | 0.55 | Illustrative: $40 forgone savings interest. Retirement withdrawals can trigger taxes and penalties.
+f | 0.00 | 0.14 | 0.40 | Illustrative: about $140 interest at 25% APR across twelve equal monthly payments.
+g | 0.00 | 0.05 | 0.75 | Illustrative: interest-free family loan with friendship strain valued at $50.
+h | 0.05 | 0.20 | 3.90 | Illustrative: $50 origination fee plus $150 personal-loan interest. Repeated payday renewals cost more.
+i | 0.00 | 0.25 | 1.50 | Illustrative: selling for $1,000 gives up an item the family values at $1,250."
+2,1a,1,1,"a | 0.03 | 0.12 | 0.60 | $40 late fee, $20 interest, $60 average credit-damage risk
+b | 0.00 | 0.04 | 0.25 | $20 extra interest, $10 fees, $10 hassle and credit risk
+c | 0.05 | 0.25 | 1.00 | Hardship beyond the $1,000 saved: skipped care, food, comforts
+d | 0.10 | 0.45 | 1.00 | $150 taxes, $50 work costs, $250 value of lost time
+e | 0.01 | 0.10 | 0.60 | $40 lost interest, $60 thinner cushion; high is retirement taxes, penalty
+f | 0.10 | 0.18 | 0.40 | $140 interest over twelve equal payments, $40 credit-score harm
+g | 0.00 | 0.10 | 0.60 | No interest; $100 friendship strain and obligation to reciprocate
+h | 0.10 | 0.45 | 3.90 | $200 personal-loan interest and fee, $250 averaged payday rollover and credit risk
+i | 0.10 | 0.45 | 2.00 | $350 lost selling below replacement value, $100 going without the item
+HIGHER QUESTION: Is this a one-time shortfall or a permanent gap between income and bills, so that the family needs debt relief or a changed budget rather than the cheapest way to cover one month?
+TEST: Follow 100 card-indebted families for twelve months after a roughly $1,000 shortfall, recording the method used, actual fees, interest, taxes and credit changes, and what they'd have paid to avoid the non-cash harm. My figures fail if a method's median cost falls outside my low-high range, or if the medians rank the methods in a clearly different order."
+2,1b,1,1,"a | 0.03 | 0.12 | 0.60 | $60 late fee and interest, $60 expected credit damage and hassle
+b | 0.00 | 0.04 | 0.25 | $25 fees or extension interest, $15 hassle and credit risk
+c | 0.00 | 0.25 | 1.00 | Hardship from going without, beyond the $1,000 itself
+d | 0.05 | 0.40 | 1.00 | $150 taxes, $50 work expenses, $200 lost free time
+e | 0.01 | 0.10 | 0.60 | $40 lost interest, $60 lost cushion and retirement-withdrawal risk
+f | 0.10 | 0.19 | 0.40 | About $150 interest at 22–25% APR, $40 credit-score harm
+g | 0.00 | 0.08 | 0.80 | Usually no interest; about $80 of friendship strain and obligation
+h | 0.05 | 0.45 | 4.00 | Blend of personal-loan interest and fees, payday rollovers, credit risk
+i | 0.05 | 0.45 | 2.00 | Value lost selling cheap or pawn charges, plus going without
+HIGHER QUESTION: Is this $1,000 gap a one-off or recurring, so should the family be choosing a stopgap or changing its income and spending?
+TEST: Ask ten families short about a year ago for statements: tally actual fees, interest, taxes and repeat borrowing by option, plus what they'd have paid to avoid non-cash harms."
+2,3,1,1,"a | 0.00 | 0.06 | 0.50 | $30 late fee, $20 interest, $10 expected extra borrowing costs
+b | 0.00 | 0.02 | 0.25 | $20 extra interest during an agreed extension
+c | 0.00 | 0.75 | 1.50 | Family values twelve months without the forgone purchases at $750
+d | 0.00 | 0.50 | 1.50 | $250 extra taxes, $200 in lost free time, $50 commuting
+e | 0.00 | 0.04 | 0.60 | $40 in after-tax interest forgone by withdrawing cash savings
+f | 0.00 | 0.14 | 0.40 | About $140 interest at 25% APR with twelve equal monthly payments
+g | 0.00 | 0.05 | 1.00 | Interest-free family loan with relationship strain valued at $50
+h | 0.05 | 0.20 | 3.90 | $150 personal-loan interest plus a $50 origination fee
+i | 0.00 | 0.25 | 1.50 | Family sells an item it values at $1,250 for $1,000
+HIGHER QUESTION: What outcome matters most to this family when the cheapest option puts something essential at risk?
+TEST: Test one row. Track five independent, representative cases for twelve months using receipts and families’ dollar valuations. Five totals strictly above $140 reject row f’s median in a prespecified one-sided sign test (p = 0.031)."
+3,1a,1,1,"**ANSWER:** I pick a better question that all three miss: ""When this family comes up short, will the cheap way out they name still be open?""
+
+Often yes for one shortfall, less so for a second soon after. Cards get maxed out or cut, and friends tire. So ask, ""And if that fell through?"", then price the fallback.
+- **Could pay off and keep a month's income:** typical fallbacks cost about $0.45 per dollar short, far below $2.41. Move all they can to the card, unless the fallback is payday-style borrowing or losing something vital.
+- **Couldn't:** cheap ways (about $0.05 to $0.20) still favor the card. But $0.45 sits right at their $0.44 line, so losing the cheap way can justify keeping some savings. Above $0.87, keep all.
+
+These are middle prices, so use the family's own.
+
+**STILL UNKNOWN:** Whether the model already counts re-borrowing on the card before calling a family short. If so, card borrowing can't be the cheap way out. The advisers' costs are also guesses, and their agreement isn't evidence.
+
+**HIGHER QUESTION:** Are the savings really there for shortfalls, or to guard against something else, such as running the card up again? If the latter, pricing a shortfall can't show a mistake.
+
+**TEST:** Ask 30 card-owing savers for their first and second ways out. For six months, record what each shortfall actually used and cost. I'm wrong if first choices nearly always work, even on repeat shortfalls."
+3,1b,1,1,"**ANSWER:** None of the three. The better question, which I take as open: *Once a family sees the trade in its own numbers, would it call what it does now a mistake?*
+
+My answer: often yes for families with a cheap fallback, but the adviser must ask. Find what the family would really do and what each missing dollar would cost them. Compare that with their own two prices. Below the first, show what paying down saves; above the second, leave the cash; between, discuss paying part. Most middle estimates sit far below $2.41, so typical families who could keep a month's income have a strong case for paying down. For the others, costs near $0.44 to $0.87 make it much closer.
+
+**STILL UNKNOWN:** These are middle figures, not any one family's. The estimates are judgments, not measurements. A family may reasonably value cash for reasons the model leaves out, such as job loss or the card limit being cut.
+
+**HIGHER QUESTION:** Instead of choosing between cash and debt, can the adviser get the family a cheaper, dependable fallback, so that running short matters much less?
+
+**TEST:** Take ten card-owing families with savings, fallback costs under $0.44 per dollar, and prices saying pay down. Show each its numbers, then ask a week later. If fewer than five call keeping all the cash a mistake, my ""often yes"" is wrong for this group."
+3,3,1,1,"ANSWER: I’d pick question 2. Ask the family what it would actually do if it came up $1,000 short and what that would put at risk. A family that can get a $20 extension has a different reason to keep cash than one that would skip medicine. Compare the cost the family sees in its realistic fallback with its own two prices. Below the first, pay down as much as possible. Between them, pay down part. Above the second, keep the cash.
+
+STILL UNKNOWN: The group medians give neither this family’s prices nor its fallback. An extension might be refused, and a family may be unable to put a dollar value on missing medicine.
+
+HIGHER QUESTION: Is there a change the adviser can help secure that would prevent the shortfall or give the family a safer way through it?
+
+TEST: Take one family that values its fallback below its first price. Record that judgment, then show the family what full paydown would save and how often the model predicts it would come up short. If it understands both, stands by its valuation, and still prefers to keep cash, the price comparison gives the wrong advice for that family."
