@@ -3417,3 +3417,19 @@ jjj's rules were pushed while this read was still running. Nothing in jjj had be
 **What it couldn't check.** The clock times. That each question sent was the script's, word for word, and that the reply files hold what the assistants returned. The Fed's source files, and the model in `safety.py` itself, which it used as given. It didn't run the two scripts whole: it used our printouts and its own runs of the parts.
 
 **What nobody outside has checked.** The fixes in this entry, jjj's rules and code, and jjj's replies when they come.
+
+### 2026-12-30. Added to the rules for jjj, before anything was asked
+
+An outside reader went through jjj before anything was asked (lll, below). No word of the rules for jjj is changed, and no word of the four questions: a test now holds every character of them. These are things the rules left open or didn't say. They're written down here while no reply exists.
+
+**Before the questions go out.** Each of the three assistants gets one line that isn't part of the test, "Reply with the one word READY.", in a chat of its own. Nothing is asked until all three answer it. We try every ten minutes for two hours. If 3 is the only one still not answering then, 1c takes its place for all four questions, as the rules say. If it's 1a or 1b that doesn't answer, we wait for it.
+
+**A call that fails isn't a reply.** It doesn't use up a try. A call fails when the tool stops with an error, takes more than 280 seconds, or gives back nothing or its own usage-limit message. Nothing in that looks at what an answer says. If a call fails partway, nothing more is sent to any of the three until all three answer the READY line again, and we say which replies came later. A reply that's kept is never asked for again. The helper that makes a call tries a failed call once more straight away, so a call that fails and then works leaves one reply and no record of the failure.
+
+**If 1c takes 3's place.** It takes it for all four questions. Whatever 3 had answered is kept in a file of its own and isn't used in any price or count. `two_gaps.py` then reads 1c where it reads 3, and that's its only change.
+
+**Fewer than three replies that count.** If one of an assistant's three replies to a question is left out, its price for that question is halfway between the two typical figures that are left. With one left, it's that figure. If none of the three counts, that assistant has no price for the question, and a prediction that needs the assistants' price for it gets no verdict. Predictions 1 and 4 stay out of 9: a reply that's left out isn't one of the 7.
+
+**A reply can count and still be odd.** The rule counts a line of three figures in order whatever their size, and a first line with exactly one of the three words. So a reply whose figures are plainly dollar totals or percents, like 250 or 25, counts, and so does a first line that says "not higher". If one comes in we say so, and give every result that uses it with it and without it.
+
+**What every chat carries.** Each chat in eee, fff, hhh and jjj has one fixed line besides the question: "Answer the question directly. Output only what is asked for." For 1a and 1b it's sent in place of the tool's own standing instructions, with no tools and no saved settings. For 3 it's the first line of the message, and 3 answers from inside a command-line helper that has standing instructions of its own, can read files in an empty folder and has no web. So "a new chat with nothing else in it" means nothing else that we put there but that line.
