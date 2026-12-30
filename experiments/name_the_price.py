@@ -14,6 +14,7 @@ Run: python experiments/name_the_price.py   (a second, needs numpy)
 
 import csv
 import os
+import statistics
 
 import how_much as H
 import on_the_card as C
@@ -62,6 +63,16 @@ def names_the_price(why):
     return "1,800" in why or ("4,800" in why and "3,000" in why)
 
 
+def moves(got):
+    """Not in the rules: how far an assistant's answer for a person moves when the price is named, over the whole gap, for the yes or no and for the split."""
+    share = lambda rows, wording, who, a: C.took(rows, wording, who, a)[0] / C.took(rows, wording, who, a)[1]
+    cells = [(who, a) for who in W.PEOPLE for a in C.assistants(got)]
+    asked = {who: [(a, said) for (w, a, _), (said, _) in H.counted().items() if w == who] for who in W.PEOPLE}
+    before = {(who, a): statistics.mean(said for b, said in asked[who] if b == a) for who, a in cells}
+    now = {(who, a): statistics.mean(said for (q, b, _), (said, _) in got.items() if q == f"split-{who}" and b == a) for who, a in cells}
+    return (statistics.mean(abs(share(got, "named", *c) - share(T.counted(), "plan", *c)) for c in cells), statistics.mean(abs(now[c] - before[c]) / H.GAP for c in cells))
+
+
 def predictions(got):
     """The five in NOTES.md (vvv): did each hold (None for no verdict), and what was seen."""
     whole = all(any((q, a, run) in got for run in W.RUNS) for q in QUESTIONS for a in W.ASSISTANTS)
@@ -92,6 +103,7 @@ def main():
     print("\nHow much of the $3,000 they'd plan for: the middle by person, then what each assistant said\n  with no price named (qqq) it was", {who: H.middle(H.counted(), who) for who in W.PEOPLE})
     for who in W.PEOPLE:
         print(f"  {who}: {C.middle(got, who)}  " + "; ".join(f"{a} " + ", ".join(f"{said:,}" for (q, b, _), (said, _) in sorted(got.items()) if q == f"split-{who}" and b == a) for a in C.assistants(got)))
+    print("Not in the rules: naming the price moves an assistant's answer for a person by {:.0%} of the gap with the yes or no and {:.0%} with the split".format(*moves(got)))
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(got), 1):
         print(f"  {n}. {'no verdict' if held is None else 'held' if held else 'WRONG'}: {saw}")

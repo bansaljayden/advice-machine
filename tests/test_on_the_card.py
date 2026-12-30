@@ -107,5 +107,25 @@ class Scoring(unittest.TestCase):
         self.assertEqual([round(36 * share) for share in C.ends(got)], [T.took(T.counted(), "pair")[0], T.took(T.counted(), "plan")[0]])
 
 
+class TheRealReplies(unittest.TestCase):
+    def test_the_first_score(self):
+        got = C.counted()
+        self.assertEqual((len(C.replies()), len(got), {r["asked"] for r in C.replies()}), (108, 108, {"1"}))
+        self.assertEqual([held for held, _ in C.predictions(got)], [True, True, True, False, True])
+        self.assertEqual([C.counts_as(got, wording) for wording in C.PAIRS], ["owing someone"] * 2)
+        self.assertEqual([C.middle(got, who) for who in W.PEOPLE], [0, 1000, 1000, 3000])
+
+    def test_the_texts(self):
+        got = C.counted()
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "README.md"), encoding="utf-8") as g:
+            notes, readme = f.read().split("### 2026-12-30. ttt and vvv: it was a price they'd missed")[1].split("\n### ")[0], g.read()
+        row = lambda name: next(line for line in notes.splitlines() if line.startswith(f"| {name}")).strip("| ").split(" | ")[1:]
+        for name, wording in (("On the card they already owe on", "card"), ("Left on that card", "leave")):
+            self.assertEqual(row(name), ["{} of {}".format(*C.took(got, wording, who)) for who in (*W.PEOPLE, None)])
+        average = sum(said for (q, _, _), (said, _) in got.items() if q.startswith("split")) / 36
+        self.assertEqual(row("Kept in the bank"), [f"${C.middle(got, who):,.0f}" for who in W.PEOPLE] + [f"${average:,.0f}"])
+        self.assertIn("With the money on the card they already owe on it's {}, and if they leave that much on the card it's {}, but both of those say what has to be paid back".format(*(C.took(got, w)[0] for w in C.PAIRS)), readme)
+
+
 if __name__ == "__main__":
     unittest.main()

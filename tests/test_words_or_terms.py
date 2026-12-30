@@ -11,6 +11,8 @@ from unittest import mock
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 
+import name_the_price as N  # noqa: E402
+import on_the_card as C  # noqa: E402
 import two_wordings as W  # noqa: E402
 import words_or_terms as T  # noqa: E402
 
@@ -113,14 +115,14 @@ class TheRealReplies(unittest.TestCase):
 
     def test_readme(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            words = f.read().split("- **With nobody to pay back, twice as many take it.**")[1].split("\n- **")[0]
+            words = f.read().split("- **Name the price in the question, or they miss it.**")[1].split("\n- **")[0]
         n = {wording: T.took(self.got, wording)[0] for wording in T.WORDINGS}
-        for text in (f"moved nobody ({n['terms']} of 36), and neither did setting the two ways side by side ({n['pair']}). With nobody owed, {n['plan']} take it.", "All 81 who turn it down with someone owed name the price", "names the $1,800 in 22 of 27 replies with someone owed, and in none of 9 without"):
+        for text in (f"moved nobody ({n['terms']} of 36), and neither did setting the two ways side by side ({n['pair']}). With nobody owed, {n['plan']} take it.",):
             self.assertIn(text, words)
 
     def test_the_predictions_in_the_readme(self):
-        """Seventeen in three sets, from ppp, qqq and this one. qqq's six are held to its own code in test_how_much."""
-        held = [h for h, _ in W.predictions(W.counted())] + [True, True, True, True, True, False] + [h for h, _ in T.predictions(self.got)]
+        """Twenty-seven in five sets: ppp, qqq, this one, ttt and vvv. qqq's six are held to its own code in test_how_much."""
+        held = [h for h, _ in W.predictions(W.counted())] + [True, True, True, True, True, False] + [h for h, _ in T.predictions(self.got)] + [h for m in (C, N) for h, _ in m.predictions(m.counted())]
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             self.assertIn(f"and {sum(held)} of the {len(held)} held.", f.read())
 

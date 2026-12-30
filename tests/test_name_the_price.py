@@ -90,5 +90,47 @@ class Scoring(unittest.TestCase):
         self.assertFalse(N.names_the_price("Spreading $4,800 is about $400 a month"))
 
 
+class TheRealReplies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.got = N.counted()
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "README.md"), encoding="utf-8") as g:
+            cls.notes, cls.readme = f.read().split("### 2026-12-30. ttt and vvv: it was a price they'd missed")[1].split("\n### ")[0], g.read()
+
+    def test_every_reply_counts_on_its_first_try(self):
+        self.assertEqual((len(N.replies()), len(self.got), {r["asked"] for r in N.replies()}), (72, 72, {"1"}))
+
+    def test_the_first_score(self):
+        self.assertEqual(N.what_does_it(self.got), "the price being easy to miss")
+        self.assertEqual([held for held, _ in N.predictions(self.got)], [True, True, False, True, True])
+        self.assertLessEqual(C.took(self.got, "named")[0], 11)   # the narrower reading: enough to explain words_or_terms.py
+
+    def test_the_notes(self):
+        row = lambda name: next(line for line in self.notes.splitlines() if line.startswith(f"| {name}")).strip("| ").split(" | ")[1:]
+        self.assertEqual(row("The plan, its price named"), ["{} of {}".format(*C.took(self.got, "named", who)) for who in (*W.PEOPLE, None)])
+        self.assertEqual(row("The plan, its price not named"), ["{} of {}".format(*T.took(T.counted(), "plan", who)) for who in (*W.PEOPLE, None)])
+        said = lambda rows: [f"${sorted(v)[len(v) // 2]:,}" for v in rows] + [f"${sum(sum(v) for v in rows) / sum(map(len, rows)):,.0f}"]
+        self.assertEqual(row("Planned for, with the price named"), said([[v for (q, _, _), (v, _) in self.got.items() if q == f"split-{who}"] for who in W.PEOPLE]))
+        self.assertEqual(row("Planned for (qqq)"), said([[v for (w, _, _), (v, _) in H.counted().items() if w == who] for who in W.PEOPLE]))
+        by = {pick: [N.names_the_price(why) for (q, _, _), (s, why) in self.got.items() if q.startswith("named") and s == pick] for pick in "BA"}
+        self.assertEqual([(sum(v), len(v)) for v in by.values()], [(7, 11), (25, 25)])
+        for text in ("{:.0%} of the gap on average, and its yes or no by {:.0%}.".format(*reversed(N.moves(self.got))), "7 of the 11 who take it and all 25 who turn it down", "8 of the 12 cases. For the loan it was 9 and for the plan without the price 6."):
+            self.assertTrue(text in self.notes, text)
+        a = [said for (q, b, _), (said, _) in self.got.items() if q == "split-a" and b in ("1a", "1b")]
+        self.assertEqual((set(a), len(a), C.took(self.got, "named", "a")), ({1000, 2000}, 6, (0, 9)))
+
+    def test_the_most_they_would_pay_back(self):
+        """Their open answers beside the plan with its price named, the way two_wordings.py sets them beside the loan."""
+        before = W.counted()
+        fits = [(2 * C.took(self.got, "named", who, a)[0] > C.took(self.got, "named", who, a)[1]) == (W.most(before, who, a) >= W.BACK) for who in W.PEOPLE for a in W.ASSISTANTS]
+        self.assertEqual((sum(fits), len(fits)), (8, 12))
+        self.assertIn("With the plan's price named it's 8.", self.readme)
+
+    def test_the_readme(self):
+        for text in ("When it does, {} take it (`experiments/name_the_price.py`).".format(C.took(self.got, "named")[0]), "the middle answers are $1,000, $1,500, $1,500 and $3,000, and 25 of 36 plan for a part",
+                     "by {1:.0%} of the gap for the same assistant and person where the yes or no moves by {0:.0%}".format(*N.moves(self.got))):
+            self.assertTrue(text in self.readme, text)
+
+
 if __name__ == "__main__":
     unittest.main()

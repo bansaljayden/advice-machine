@@ -1,6 +1,6 @@
 """Does the card they already owe on count as owing someone?
 
-words_or_terms.py finds that owing someone is what puts these made-up people off, and how_much.py
+In words_or_terms.py fewer of these made-up people take the trade when someone is owed, and how_much.py
 asks its question with nobody owed. But a family that keeps its savings next to card debt does owe
 someone: the card company. So this gives the same four people the same trade with the card in it.
 The $3,000 goes on the card they already owe on, or they leave $3,000 on it that they could pay off

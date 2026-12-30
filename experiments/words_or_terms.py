@@ -3,7 +3,8 @@
 But those two differ in more than the words. The plan comes next year and is paid for over the
 normal months, and the loan only says "once things are back to normal". The plan sets two ways
 side by side. And with the plan nobody is owed anything. So this goes from the loan to the plan
-in three steps, with one of those changed at each.
+in three steps, with one of those changed at each. The last step also takes out the only thing that
+says what the extra $1,800 is for, and name_the_price.py finds that that's what does it.
 
 evidence/ai_terms.csv has every reply. NOTES.md (rrr) has the rules, which were written before
 anything was asked. No real person took part.
