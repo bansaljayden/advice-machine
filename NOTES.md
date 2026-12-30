@@ -3653,7 +3653,7 @@ In the question with both gaps 1b counts the dollar itself. Its notes say "$1 of
 
 1a, 1b and 3 each get each of the twelve questions three times, each time in a new chat. That's 108 replies. Each gives an answer and its main reason in under 20 words. The asking follows jjj's rules and their additions: the READY line first, a call that fails isn't a reply, and 1c takes 3's place for everything if 3 is down for two hours.
 
-**What counts.** YES or NO, A or B, or one dollar amount, alone on the first line. A reply that doesn't count gets one more try in a new chat. If that fails too it's left out, and we say so. Once they're in, the reasons of everyone who says no to the loan are sorted by hand: what it costs, they'd use the savings, they can cut back instead, or something else.
+**What counts.** YES or NO, A or B, or one dollar amount, alone on the first line. A reply that doesn't count gets one more try in a new chat. If that fails too it's left out, and we say so. A prediction gets no verdict if one of the three has no reply that counts to a question it needs. Once they're in, the reasons of everyone who says no to the loan are sorted by hand: what it costs, they'd use the savings, they can cut back instead, or something else.
 
 **Predictions.**
 

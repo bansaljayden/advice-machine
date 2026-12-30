@@ -88,6 +88,14 @@ class Scoring(unittest.TestCase):
         self.assertEqual([held for held, _ in W.predictions(got)], [False, False, False, None, False, None])
         self.assertFalse(any(W.agree(got).values()))
 
+    def test_no_verdict_without_an_assistant(self):
+        got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (1000, 1200, 1600, 3000))
+        without = lambda *left_out: [held for held, _ in W.predictions({key: value for key, value in got.items() if not (key[1] == "3" and key[0].startswith(left_out))})]
+        self.assertEqual(without("loan", "plan", "most"), [None] * 6)
+        self.assertEqual(without("plan"), [None, None, True, None, True, None])
+        self.assertEqual(without("most-b"), [True, True, True, None, None, None])
+        self.assertEqual([held for held, _ in W.predictions({})], [None] * 6)
+
     def test_the_reasons(self):
         got = self.got((0, 1, 2, 3), (1, 2, 3, 3), (1000, 1200, 1600, 3000))
         no = [(q.split("-")[1], a, run) for (q, a, run), (said, _) in got.items() if q.startswith("loan") and said == "NO"]

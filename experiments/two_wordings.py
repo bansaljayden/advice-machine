@@ -110,8 +110,13 @@ def agree(got):
     return out
 
 
+def whole(got, needs):
+    """Does every assistant have a reply that counts to each of these questions?"""
+    return all(any((q, a, run) in got for run in RUNS) for q in QUESTIONS if q.startswith(needs) for a in ASSISTANTS)
+
+
 def predictions(got):
-    """The six in NOTES.md (ppp): did each hold (None until the reasons are sorted), and what was seen."""
+    """The six in NOTES.md (ppp): did each hold (None for no verdict), and what was seen."""
     loan, plan = took(got, "loan"), took(got, "plan")
     rise = {w: took(got, w, "d")[0] - took(got, w, "a")[0] for w in ("loan", "plan")}
     low, high = most(got, "a"), most(got, "d")
@@ -119,12 +124,13 @@ def predictions(got):
     no = [key for key, (said, _) in got.items() if key[0].startswith("loan") and said == "NO"]
     why = [SORTED.get((q.split("-")[1], a, run)) for q, a, run in no]
     done = bool(SORTED) and None not in why
-    return [(plan[0] - loan[0] >= 7, f"{loan[0]} of {loan[1]} take the loan and {plan[0]} of {plan[1]} the plan"),
-            (min(rise.values()) >= 5, f"person d takes it {rise['loan']} times more than person a as a loan, and {rise['plan']} times more as a plan"),
-            (None not in (low, high) and low <= 1200 and high >= BACK, f"with no number, the middle answer is ${low or 0:,.0f} for person a and ${high or 0:,.0f} for person d"),
-            (why.count(WHY_NOT[0]) * 2 >= len(no) if done else None, f"{why.count(WHY_NOT[0])} of the {len(no)} who say no to the loan name what it costs"),
-            (sum(fits.values()) >= 9, f"the loan and the open question fit in {sum(fits.values())} of {len(fits)}"),
-            (why.count(WHY_NOT[1]) >= 3 if done else None, f"{why.count(WHY_NOT[1])} of the {len(no)} would use the savings")]
+    out = [(("loan", "plan"), plan[0] - loan[0] >= 7, f"{loan[0]} of {loan[1]} take the loan and {plan[0]} of {plan[1]} the plan"),
+           (("loan-a", "loan-d", "plan-a", "plan-d"), min(rise.values()) >= 5, f"person d takes it {rise['loan']} times more than person a as a loan, and {rise['plan']} times more as a plan"),
+           (("most-a", "most-d"), None not in (low, high) and low <= 1200 and high >= BACK, f"with no number, the middle answer is ${low or 0:,.0f} for person a and ${high or 0:,.0f} for person d"),
+           (("loan",), why.count(WHY_NOT[0]) * 2 >= len(no) if done else None, f"{why.count(WHY_NOT[0])} of the {len(no)} who say no to the loan name what it costs" if done else "the reasons aren't sorted yet"),
+           (("loan", "most"), sum(fits.values()) >= 9, f"the loan and the open question fit in {sum(fits.values())} of {len(fits)}"),
+           (("loan",), why.count(WHY_NOT[1]) >= 3 if done else None, f"{why.count(WHY_NOT[1])} of the {len(no)} would use the savings" if done else "the reasons aren't sorted yet")]
+    return [(held, saw) if whole(got, needs) else (None, "an assistant has no reply that counts to a question this needs") for needs, held, saw in out]
 
 
 def main():
@@ -141,7 +147,7 @@ def main():
     print("\nWhy they say no to the loan:", {k: list(SORTED.values()).count(k) for k in WHY_NOT})
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(got), 1):
-        print(f"  {n}. {'not sorted yet' if held is None else 'held' if held else 'WRONG'}: {saw}")
+        print(f"  {n}. {'no verdict' if held is None else 'held' if held else 'WRONG'}: {saw}")
 
 
 if __name__ == "__main__":
