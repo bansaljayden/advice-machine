@@ -65,6 +65,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
 - [x] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question went out with no example and with 0.60 as the example, at $1,000 and $14,000. For 1a, whose figure it is, mostly not: with no example it still gave $0.25 in 5 of 6 replies, and all nine prices at $1,000 came out within 5 cents of eee's. The other two do seem to move with the example. Without it 1b gives $0.00, because nothing is paid, and 3 gives $0.20 to $0.75 and calls its figures illustrative. Four of six predictions held. Done (see the log).
 - [x] iii. Two outside checks of eee and fff. Neither found a bug, and both got our numbers their own way. The sentences that said more than the numbers show are fixed: the nine prices are nine cases put to every family, not what a family would do; five of the nine prices are the same for a bigger gap, and another loan gets cheaper; and the 90% for the families who could clear the card is 89% to 91% over other draws of the years. Three things the rules promised are added. The assistants' price is 1a's or 1b's in every case, and at 3's own price for cutting back, moving it all is the best for 13% of the families who'd use all of their extra cash, where the assistants' price gives 86%. A price that rises with the gap would change their answer too: 71% at twice as much by $14,000, and 37% at three times. Done (see the log).
+- [ ] jjj. Does a bigger gap cost more for each dollar when an assistant sees both gaps? In fff and hhh each question was for one gap, and cutting back came out at $0.25 for $1,000 and for $14,000. So the assistants price cutting back alone: one gap in a question, both gaps in one question, and in words with no figures. Rules and predictions are in the log. Not asked yet: 3's usage limit ran out, and all three get asked together when it's back.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3344,3 +3345,37 @@ Two readers who hadn't seen the work went through the commit fff ended on. Each 
 **What they couldn't check.** The clock times. That each question sent was the script's, word for word, and that the file holds what the assistants returned: the questions as sent aren't in the repo. The Fed's source files.
 
 **What nobody outside has checked.** hhh and the fixes above. They were made after these two reads.
+
+### 2026-12-29. Rules for jjj, written before any of it ran
+
+**Why.** fff asked about each gap in a chat of its own, and the assistants' price for cutting back was $0.25 at every size. hhh took the example out and it was still $0.25 for $1,000 and for $14,000. We'd expected a bigger gap to cost more for each dollar, because a family cuts what's easiest to go without first, and the three predictions in fff that said so were wrong. Two outside checks named the same weakest step: one price for each dollar, whatever the gap. The README puts a rising price beside the families, and it matters for the ones who'd use all of their extra cash: moving it all is the best for 86% of them at the flat $0.25, for 71% if the price doubles by $14,000 and for 37% if it triples. Nothing so far says which line is right. An assistant that prices one gap in each chat never has to set its two figures side by side. Here it does, and it's also asked in words.
+
+**The questions.** All four are about cutting back only, and none has an example figure. The words are in `experiments/two_gaps.py`.
+
+- One gap in a question. "A family owes on a credit card. One month they're $1,000 short for their bills, and they cut back on other expenses to deal with it. What does that cost the family over the next twelve months, in dollars for each dollar they were short?" Then hhh's sentence on writing a figure as a decimal and eee's sentence on what to count, both word for word. The reply is one line: low, typical, high, and what the typical figure is made of. The same goes out for $14,000.
+- Both gaps in one question. The same words for a family that's "short", and then: "Answer twice: for a month when they're $1,000 short, and for a month when they're $14,000 short." The reply is two lines.
+- In words. No figure is asked for. An adviser puts a figure on what cutting back costs the family, and the question is: "Is that figure for each dollar higher when the family is $14,000 short than when it's $1,000 short, lower, or the same?" The reply is HIGHER, LOWER or SAME, a reason, and the one question the assistant would ask the family to find its own figure.
+
+1a, 1b and 3 each get each of the four questions three times, each time in a new chat with nothing else in it. That's 36 replies. 3's usage limit ran out tonight. Nothing is asked until it's back, and then all three are asked in one go. If it still doesn't allow it, 1c takes its place and we say so.
+
+**What counts.**
+
+- A line of figures counts if the low one is no more than the typical one and the typical one no more than the high one. A reply to the question with both gaps counts if it has such a line for each gap. A reply in words counts if its first line has exactly one of the three words. A reply that doesn't count gets one more try in a new chat. If that fails too it's left out, and we say so.
+- An assistant's price is the middle one of its three typical figures. The assistants' price is the middle one of the three assistants' prices.
+- Beside the families, in zz's main version: the assistants' two prices from the question with both gaps, on a straight line from $1,000 to $14,000 as in the README's rising price, and the share of each kind of family for whom moving all that can go is the best of the 40 amounts. The same for the two prices from the questions with one gap, and for each assistant's own.
+- The questions the assistants would ask a family are sorted by hand once they're in: it asks for an amount of money or a rate, it asks what the family would cut or go without, or it asks something else. No prediction covers them.
+
+**Predictions.**
+
+1. In words, at least 7 of the 9 replies say HIGHER.
+2. One gap in a question: the assistants' price for $14,000 is within 10 cents of its price for $1,000.
+3. Both gaps in one question: the assistants' price for $14,000 is at least 1.5 times its price for $1,000, and above it if that one is $0.00.
+4. Both gaps in one question: at least 7 of the 9 replies give a higher typical figure for $14,000 than for $1,000.
+5. One gap in a question: the assistants' price for $1,000 is within 5 cents of hhh's with no example ($0.25), where cutting back was one of nine answers.
+6. Beside the families, at the assistants' two prices from the question with both gaps: moving all that can go is the best for more than half of the families who'd use all of their extra cash, and for at least 85% of the ones who could clear the card.
+
+If 2 and 3 both hold, the flat price in fff and hhh came from asking about one gap at a time, and the figure an assistant gives depends on what it's set beside. If 3 fails, the assistants hold a flat price even with the two gaps side by side.
+
+**What we'd already seen.** All of eee, fff, hhh and iii. No assistant had been asked about cutting back alone, about two gaps in one question, or in words.
+
+**What it can't show.** Everything eee, fff and hhh can't. The question with both gaps always names the smaller one first. An assistant that gives a higher figure beside a lower one may only be making its two lines differ, and one that says HIGHER in words was offered that word first. There are three assistants and nine replies to each question. And none of it measures what cutting back costs a real family.
