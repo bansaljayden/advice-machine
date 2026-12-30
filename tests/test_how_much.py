@@ -194,13 +194,22 @@ class BesideTheFamilies(unittest.TestCase):
         self.assertEqual([held for held, _ in H.predictions(self.y, self.x, H.counted())], [True, True, True, True, True, False])
 
     def test_what_was_looked_at_after(self):
-        for line in ("when the split is 1.69 times as hard", "worth $12.57 with 10% answering at random and $10.14 with 20%. It ties with a yes or no that everyone follows at 15%",
-                     "could clear the card: 76% to 94% of the families", "would use all of their extra cash: 13% to 73% of the families"):
+        for line in ("when the split is 1.69 times as hard. For a yes or no about half a month's income it's 1.23", "worth $12.57 with 10% answering at random and $10.14 with 20%. It ties with a yes or no that everyone follows at 15%",
+                     "$1.39, could clear the card: 76% to 94% of the families, and under half for 0 of the 15", "$1.39, would use all of their extra cash: 13% to 73% of the families",
+                     "$5.00, could clear the card: 45% to 87% of the families, and under half for 7 of the 15", "$5.00, would use all of their extra cash: 0% to 55% of the families"):
             self.assertIn(line, self.out.getvalue())
         words = section("README.md", "- **Letting them split it tells more than a yes or no.**", "\n- **It comes after the advice.**")
-        for text in ("21 of the 34 replies that count plan for a part of it", "the split gets 84% of what knowing the person would be worth to the second kind of family, and the yes or no 63%", "about 1.7 times as hard to answer, or until 15% of people answer it at random",
-                     "The middle answers of the four people are $0, $2,000, $1,000 and $3,000", "for 76% to 94% of the families who could clear the card, and for 13% to 73% of the ones who'd use all of their extra cash."):
+        for text in ("21 of the 34 replies that count plan for a part of it", "the split gets 84% of what knowing the person would be worth to the second kind of family, and the yes or no 63%", "about 1.7 times as hard to answer (1.2 times, against a yes or no about half a month's income), or until 15% of people answer it at random",
+                     "The middle answers of the four people are $0, $2,000, $1,000 and $3,000", "for 76% to 94% of the families who could clear the card, and for 13% to 73% of the ones who'd use all of their extra cash. If a dollar short could cost up to $5, the 76% to 94% would be 45% to 87%, and under half for 7 of the 15."):
             self.assertIn(text, words)
+
+    def test_two_yes_or_nos(self):
+        """60 cents first, then 30 cents after a no or $1.00 after a yes."""
+        costs = np.array([c for c, _ in H.O.when_cutting_hurts_more(self.y, self.saved, len(self.saved)).values()])
+        price = H.O.for_each_dollar_of(self.y, np.full(len(self.y.income), float(H.GAP)))
+        both = np.where(price > 0.6, 2 + (price > 1.0), price > 0.3)
+        lone = H.knowing_the_answer(costs, np.zeros((len(costs), costs.shape[2])))
+        self.assertEqual(f"{self.on(lone - H.knowing_the_answer(costs, both)) / self.on(lone):.0%}", "83%")
 
     def test_random_answers_by_hand(self):
         """Two kinds of person, two amounts and one family: moving nothing is right for the first kind and moving all of it for the second."""

@@ -178,13 +178,17 @@ def after_the_results(y, saved, x):
     steps = (np.round(plans_for(y) / 500)).astype(int)
     worth_of = lambda share: y.share(x["knowing the person"] - with_random_answers(costs, steps, GAP // 500 + 1, share), second)
     plain = y.share(x["yes or no"], second)
+    ties = lambda v: 1 + level(lambda t: y.share(after_asking(x[500], 1 + t), second), y.share(after_asking(v), second))
+    without, asked = O.sorted_by_answer(costs, O.for_each_dollar_of(y, np.maximum(100, y.income / 24)), O.NUMBER)
     print("\nNot in the rules, second kind")
-    print(f"  the split and the yes or no are worth the same after asking when the split is {level(lambda t: y.share(after_asking(x[500], 1 + t), second), y.share(after_asking(x['yes or no']), second)) + 1:.2f} times as hard")
+    print(f"  the split and the yes or no are worth the same after asking when the split is {ties(x['yes or no']):.2f} times as hard. For a yes or no about half a month's income it's {ties(without - asked):.2f}")
     print(f"  the split is worth ${worth_of(0.1):.2f} with 10% answering at random and ${worth_of(0.2):.2f} with 20%. It ties with a yes or no that everyone follows at {level(worth_of, plain):.0%}")
-    print("Not in the rules: moving all that can go beats keeping it all, for each of the 15 kinds of people")
-    for name, kind in zip(P.KINDS, (first, second)):
-        shares = [y.share((c[-1] < c[0]).astype(float), kind) for c in costs]
-        print(f"  {name}: {min(shares):.0%} to {max(shares):.0%} of the families")
+    print("Not in the rules: moving all that can go beats keeping it all, for each of the 15 kinds of people, by the most that a dollar short can cost")
+    for most in (S.PAYDAY, 5.0):
+        ends = [c for c, _ in O.when_cutting_hurts_more(y, saved[[0, -1]], 2, most).values()]
+        for name, kind in zip(P.KINDS, (first, second)):
+            shares = [y.share((c[-1] < c[0]).astype(float), kind) for c in ends]
+            print(f"  ${most:.2f}, {name}: {min(shares):.0%} to {max(shares):.0%} of the families, and under half for {sum(s < 0.5 for s in shares)} of the {len(shares)}")
 
 
 def main():

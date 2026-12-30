@@ -202,16 +202,16 @@ def middle_gap(y):
     return np.array([max(100.0, round(float(np.median(g[g > 0.5])), -2)) if (g > 0.5).any() else np.nan for g in gaps])
 
 
-def when_cutting_hurts_more(y, saved, steps=S.STEPS):
+def when_cutting_hurts_more(y, saved, steps=S.STEPS, most=S.PAYDAY):
     """A check with a price that isn't flat. For each kind of person (how fast a cut hurts more, and how long it can be
-    spread over): each amount's cost to each family, and what a dollar of the gap in the question costs them."""
+    spread over): each amount's cost to each family, and what a dollar of the gap in the question costs them. No dollar short costs over `most`."""
     gap, out = middle_gap(y), {}
     amounts = [y.year_by_year(share * y.most())[0] for share in np.linspace(0, 1, steps)]
     for risk in RISK:
         for months in MONTHS:
             can_cut = months * CAN_CUT * y.income / 12
-            hurts = np.array([cutting(short, can_cut[:, None], risk).mean(1) for short in amounts])
-            out[risk, months] = hurts - saved, cutting(np.nan_to_num(gap, nan=100.0), can_cut, risk) / np.nan_to_num(gap, nan=100.0)
+            hurts = np.array([cutting(short, can_cut[:, None], risk, most).mean(1) for short in amounts])
+            out[risk, months] = hurts - saved, cutting(np.nan_to_num(gap, nan=100.0), can_cut, risk, most) / np.nan_to_num(gap, nan=100.0)
     return out
 
 

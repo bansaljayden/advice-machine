@@ -167,7 +167,7 @@ class TheRealReplies(unittest.TestCase):
 
     def test_readme(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            words = f.read().split("- **Owing someone is what puts them off.**")[1].split("\n- **Letting them split it")[0]
+            words = f.read().split("- **With nobody to pay back, twice as many take it.**")[1].split("\n- **Letting them split it")[0]
         for text in (f"As a loan, {W.took(self.got, 'loan')[0]} of {W.took(self.got, 'loan')[1]} replies take it.", f"{W.took(self.got, 'plan')[0]} do.", f"nobody goes over ${max(said for (q, _, _), (said, _) in self.got.items() if q.startswith('most')):,}",
                      "takes the $4,800 in all 9 replies and names $3,300 to $3,600 as the most",
                      f"fits the amounts it names in {sum(W.agree(self.got).values())} of the {len(W.agree(self.got))} cases of an assistant and a person, and what they say to the plan in {sum(W.agree(self.got, 'plan').values())}."):

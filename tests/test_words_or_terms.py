@@ -79,7 +79,7 @@ class TheRealReplies(unittest.TestCase):
     def setUpClass(cls):
         cls.got = T.counted()
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
-            cls.notes = f.read().split("### 2026-12-30. rrr: it's owing someone, and not the terms")[1].split("\n### ")[0]
+            cls.notes = f.read().split("### 2026-12-30. rrr: with nobody owed twice as many take it, and the terms aren't why")[1].split("\n### ")[0]
 
     def test_every_reply_counts_on_its_first_try(self):
         self.assertEqual((len(T.replies()), len(self.got), {r["asked"] for r in T.replies()}), (144, 144, {"1"}))
@@ -98,19 +98,24 @@ class TheRealReplies(unittest.TestCase):
     def test_the_reasons(self):
         takes = lambda q, said: W.takes(T.as_first_asked(q), said)
         no = {wording: [why for (q, _, _), (said, why) in self.got.items() if q.startswith(wording + "-") and not takes(q, said)] for wording in T.WORDINGS}
-        names = lambda why: any(x in why for x in ("1,800", "60%", "$4,800 for $3,000"))
-        self.assertEqual({wording: (sum(map(names, whys)), len(whys)) for wording, whys in no.items()}, {"loan": (27, 27), "terms": (27, 27), "pair": (27, 27), "plan": (15, 17)})
+        names = lambda why: "1,800" in why or "60%" in why or ("4,800" in why and "3,000" in why)
+        self.assertEqual({wording: (sum(map(names, whys)), len(whys)) for wording, whys in no.items()}, {"loan": (27, 27), "terms": (27, 27), "pair": (27, 27), "plan": (16, 17)})
+        yes = [why for (q, _, _), (said, why) in self.got.items() if q.startswith("plan-") and takes(q, said)]
+        self.assertEqual((sum(map(names, yes)), len(yes)), (2, 19))
+        d = {plan: ["1,800" in why for (q, _, _), (_, why) in self.got.items() if q[-1] == "d" and q.startswith("plan-") == plan] for plan in (False, True)}
+        self.assertEqual([(sum(v), len(v)) for v in d.values()], [(22, 27), (0, 9)])
+        self.assertIn("names the $1,800 in 22 of the 27 replies with someone owed and in none of the 9 to the plan.", self.notes)
         self.assertIn("All 81 who turn it down with someone owed name the price", self.notes)
-        self.assertIn("So do 15 of the 17 who turn down the plan.", self.notes)
+        self.assertIn("So do 16 of the 17 who turn down the plan, and 2 of the 19 who take it.", self.notes)
         monthly = {wording: [bool(takes(q, said)) for (q, _, _), (said, why) in self.got.items() if q.startswith(wording + "-") and q[-1] in "abc" and "$400" in why] for wording in T.WORDINGS}
         self.assertEqual(monthly, {"loan": [], "terms": [], "pair": [], "plan": [True] * 6})
         self.assertIn("6 of the 10 from a, b and c who take the plan work out that it's about $400 a month.", self.notes)
 
     def test_readme(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            words = f.read().split("- **Owing someone is what puts them off.**")[1].split("\n- **")[0]
+            words = f.read().split("- **With nobody to pay back, twice as many take it.**")[1].split("\n- **")[0]
         n = {wording: T.took(self.got, wording)[0] for wording in T.WORDINGS}
-        for text in (f"moved nobody ({n['terms']} of 36), and neither did setting the two ways side by side ({n['pair']}). With nobody owed, {n['plan']} take it.", "All 81 who turn it down with someone owed name the price"):
+        for text in (f"moved nobody ({n['terms']} of 36), and neither did setting the two ways side by side ({n['pair']}). With nobody owed, {n['plan']} take it.", "All 81 who turn it down with someone owed name the price", "names the $1,800 in 22 of 27 replies with someone owed, and in none of 9 without"):
             self.assertIn(text, words)
 
     def test_the_predictions_in_the_readme(self):
