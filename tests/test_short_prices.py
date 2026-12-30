@@ -225,6 +225,21 @@ class BesideTheFamilies(unittest.TestCase):
         self.assertEqual(P.drawn_again(self.y, self.saved, self.parts, draws=2000), (ranges, more))
         self.assertNotEqual(P.drawn_again(self.y, self.saved, self.parts, draws=2000, seed=4)[0], ranges)
 
+    def test_the_families_drawn_again_one_draw_at_a_time(self):
+        y, p = self.y, P.prices()
+        best = [P.best_for(self.saved, self.parts, P.flat(p[k][1]))[0] for k in P.ANSWERS]
+        pick = np.random.default_rng(3).integers(0, len(y.weight), (2000, len(y.weight)))
+        ranges, counts = P.drawn_again(y, self.saved, self.parts, draws=2000)
+        for i, kind in enumerate(self.kinds):
+            lowest, more = [], []
+            for rows in pick:
+                w = y.weight[rows] * (kind & (y.most() > 0))[rows]
+                shares = [float((w * b[rows]).sum() / w.sum()) for b in best]
+                lowest.append(min(shares))
+                more.append(sum(x > 0.5 for x in shares))
+            np.testing.assert_allclose(ranges[i], np.quantile(lowest, (0.025, 0.975)), rtol=1e-12)
+        self.assertEqual(counts, {n: more.count(n) / len(more) for n in sorted(set(more))})
+
     def test_more_than_half_counts_the_versions(self):
         v = self.y, self.saved, self.parts
         self.assertEqual(P.more_than_half({1: v, 2: v}, P.flat(0.0)), [2, 2])
