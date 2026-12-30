@@ -120,11 +120,12 @@ def figures(both, gap):
 
 
 def prices(both):
-    """gap -> each assistant's price (the middle one of its three typical figures) and the assistants' price (the middle one of those)."""
+    """gap -> each assistant's price (the middle one of its three typical figures) and the assistants' price (the middle one of those).
+    An assistant with no reply that counts has no price (None), and then the assistants don't have one either."""
     out = {}
     for gap in SIZES:
-        each = [statistics.median(x) for x in figures(both, gap)]
-        out[gap] = each, statistics.median(each)
+        each = [statistics.median(x) if x else None for x in figures(both, gap)]
+        out[gap] = each, None if None in each else statistics.median(each)
     return out
 
 
@@ -157,35 +158,36 @@ def beside(y, saved, parts, both):
     the shares who do best to move all that can go, to move part and to keep it all."""
     p = prices(both)
     pairs = [("the assistants", p[SIZES[0]][1], p[SIZES[1]][1])] + [(a, p[SIZES[0]][0][i], p[SIZES[1]][0][i]) for i, a in enumerate(P.ASSISTANTS)]
-    return [(who, first, last, P.best_at(y, saved, parts, line(first, last))) for who, first, last in pairs]
+    return [(who, first, last, P.best_at(y, saved, parts, line(first, last))) for who, first, last in pairs if None not in (first, last)]
 
 
 def predictions(y, saved, parts):
-    """The six in NOTES.md (jjj): did each hold, and what was seen."""
+    """The six in NOTES.md (jjj): did each hold (None for no verdict), and what was seen."""
+    no_verdict = None, "an assistant has no reply that counts to a question this needs"
     words, _ = said()
     one, two = prices(False), prices(True)
     a1, a14 = one[SIZES[0]][1], one[SIZES[1]][1]
     b1, b14 = two[SIZES[0]][1], two[SIZES[1]][1]
     up, same, down = rose()
     was = E.prices("none", SIZES[0])[CUT][1]
-    clears, rest = P.best_at(y, saved, parts, line(b1, b14))
+    clears, rest = (None, None) if None in (b1, b14) else P.best_at(y, saved, parts, line(b1, b14))
     return [(words["HIGHER"] >= 7, f"in words, {words['HIGHER']} of the replies say HIGHER, {words['SAME']} SAME and {words['LOWER']} LOWER"),
-            (abs(a14 - a1) <= 0.10 + 1e-9, f"one gap in a question: ${a1:.2f} for $1,000 and ${a14:.2f} for $14,000"),
-            (b14 > b1 + 1e-9 and b14 >= 1.5 * b1 - 1e-9, f"both gaps in one question: ${b1:.2f} for $1,000 and ${b14:.2f} for $14,000"),
+            no_verdict if None in (a1, a14) else (abs(a14 - a1) <= 0.10 + 1e-9, f"one gap in a question: ${a1:.2f} for $1,000 and ${a14:.2f} for $14,000"),
+            no_verdict if None in (b1, b14) else (b14 > b1 + 1e-9 and b14 >= 1.5 * b1 - 1e-9, f"both gaps in one question: ${b1:.2f} for $1,000 and ${b14:.2f} for $14,000"),
             (up >= 7, f"{up} of the replies give a higher figure for the bigger gap, {same} the same one and {down} a lower one"),
-            (abs(a1 - was) <= 0.05 + 1e-9, f"${a1:.2f} when cutting back is asked about alone, ${was:.2f} when it was one of nine answers"),
-            (rest[0] > 0.5 and clears[0] >= 0.85 - 1e-9, f"{clears[0]:.0%} of the families who could clear the card and {rest[0]:.0%} of the ones who'd use all of their extra cash")]
+            no_verdict if a1 is None else (abs(a1 - was) <= 0.05 + 1e-9, f"${a1:.2f} when cutting back is asked about alone, ${was:.2f} when it was one of nine answers"),
+            no_verdict if rest is None else (rest[0] > 0.5 and clears[0] >= 0.85 - 1e-9, f"{clears[0]:.0%} of the families who could clear the card and {rest[0]:.0%} of the ones who'd use all of their extra cash")]
 
 
 def main():
-    usd = lambda xs: ", ".join(f"${x:.2f}" for x in xs)
+    usd = lambda xs: ", ".join("none" if x is None else f"${x:.2f}" for x in xs) or "none"
     pct = lambda xs: " ".join(f"{x:.0%}" for x in xs)
     print(f"{len(replies())} replies, {len(left_out())} that didn't count: {left_out()}")
     for both, name in ((False, "One gap in a question"), (True, "Both gaps in one question")):
         print(f"\n{name}: each assistant's three typical figures ({' | '.join(P.ASSISTANTS)}), its price, and the assistants' price")
         for gap in SIZES:
             each, price = prices(both)[gap]
-            print(f"  ${gap:,}: {' | '.join(usd(x) for x in figures(both, gap))} ; {usd(each)} ; ${price:.2f}")
+            print(f"  ${gap:,}: {' | '.join(usd(x) for x in figures(both, gap))} ; {usd(each)} ; {usd([price])}")
     up, same, down = rose()
     print(f"\nBoth gaps in one question: {up} replies give a higher typical figure for the bigger gap, {same} the same one, {down} a lower one")
     words, each = said()
@@ -198,7 +200,7 @@ def main():
     saved, parts = P.amounts(y)
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(y, saved, parts), 1):
-        print(f"  {n}. {'held' if held else 'WRONG'}: {saw}")
+        print(f"  {n}. {'no verdict' if held is None else 'held' if held else 'WRONG'}: {saw}")
     print(f"\nBeside the families, on the straight line between the two gaps: the shares who do best to move all that can go, to move part, to keep it all ({' | '.join(P.KINDS)})")
     for both, name in ((False, "One gap in a question"), (True, "Both gaps in one question")):
         print(f"  {name}")

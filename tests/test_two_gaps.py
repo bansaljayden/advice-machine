@@ -1,6 +1,11 @@
+import contextlib
+import csv
+import io
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
@@ -82,6 +87,47 @@ class ReadingAReply(unittest.TestCase):
     def test_what_doesnt_count_in_words(self):
         for reply in ("HIGHER, LOWER or SAME", "It depends on the family.\nHIGHER", ""):
             self.assertIsNone(T.read("words", reply))
+
+
+class WithoutAPrice(unittest.TestCase):
+    """Made-up replies. The last assistant has none that counts to the question with both gaps."""
+
+    def replies(self, last):
+        both = "1000 | 0.1 | 0.2 | 0.3 | a\n14000 | 0.1 | 0.6 | 0.9 | b"
+        rows = []
+        for a, (one, big) in zip(P.ASSISTANTS, ((0.2, 0.25), (0.3, 0.3), (0.4, 0.5))):
+            for run in "123":
+                rows += [("1000", a, run, f"0.1 | {one} | 0.9 | a"), ("14000", a, run, f"0.1 | {big} | 0.9 | b"), ("words", a, run, "HIGHER\nWHY: x\nASK: y?"),
+                         ("both", a, run, last if a == P.ASSISTANTS[-1] else both)]
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = os.path.join(folder.name, "made_up.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows([("question", "assistant", "run", "asked", "reply")] + [(q, a, run, 1, reply) for q, a, run, reply in rows])
+        for what, new in ((T, {"REPLIES": path}), (P, {"best_at": lambda *_: ((0.9, 0.1, 0.0), (0.8, 0.1, 0.1)), "amounts": lambda y: (None, None)}), (T.S, {"Years": lambda: None})):
+            patch = mock.patch.multiple(what, **new)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_no_price_and_no_verdict(self):
+        self.replies("unknown | unknown | unknown | it depends")
+        self.assertEqual(T.prices(True), {1000: ([0.2, 0.2, None], None), 14000: ([0.6, 0.6, None], None)})
+        self.assertEqual(T.prices(False), {1000: ([0.2, 0.3, 0.4], 0.3), 14000: ([0.25, 0.3, 0.5], 0.3)})
+        self.assertEqual([held for held, _ in T.predictions(None, None, None)], [True, True, None, False, True, None])
+        self.assertEqual([who for who, *_ in T.beside(None, None, None, True)], list(P.ASSISTANTS[:2]))
+
+    def test_what_it_prints(self):
+        self.replies("unknown | unknown | unknown | it depends")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            T.main()
+        self.assertIn("  $1,000: $0.20, $0.20, $0.20 | $0.20, $0.20, $0.20 | none ; $0.20, $0.20, none ; none\n", out.getvalue())
+        self.assertEqual(out.getvalue().count("no verdict: an assistant has no reply that counts"), 2)
+
+    def test_with_every_price_there_every_prediction_gets_a_verdict(self):
+        self.replies("1000 | 0.1 | 0.2 | 0.3 | a\n14000 | 0.1 | 0.6 | 0.9 | b")
+        self.assertEqual([held for held, _ in T.predictions(None, None, None)], [True] * 6)
+        self.assertEqual([who for who, *_ in T.beside(None, None, None, True)], ["the assistants", *P.ASSISTANTS])
 
 
 class TheLine(unittest.TestCase):
