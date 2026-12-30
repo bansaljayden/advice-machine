@@ -130,6 +130,87 @@ class WithoutAPrice(unittest.TestCase):
         self.assertEqual([who for who, *_ in T.beside(None, None, None, True)], ["the assistants", *P.ASSISTANTS])
 
 
+class TheReplies(unittest.TestCase):
+    """evidence/ai_prices_two_gaps.csv, and how its notes were sorted by hand."""
+
+    def test_who_counts(self):
+        self.assertEqual([sum(r["assistant"] == a for r in T.replies()) for a in P.ASSISTANTS], [12, 12, 21])
+        self.assertEqual(({who for _, who, _, _ in T.left_out()}, len(T.left_out())), ({"3"}, 17))
+        self.assertEqual({q: sorted(run for a, run in T.counted(q) if a == "3") for q in T.QUESTIONS}, {"1000": [2], "14000": [3], "both": [], "words": [1, 3]})
+
+    def test_the_prices(self):
+        self.assertEqual(T.figures(False, 1000), [[0.25, 0.25, 0.25], [0.5, 0.25, 0.05], [1.0]])
+        self.assertEqual(T.figures(False, 14000), [[0.35, 0.35, 0.4], [0.15, 0.15, 0.15], [1.0]])
+        self.assertEqual(T.figures(True, 1000), [[0.2, 0.2, 0.15], [1.0, 1.15, 1.1], []])
+        self.assertEqual(T.figures(True, 14000), [[0.9, 0.65, 0.6], [1.5, 1.6, 1.6], []])
+        self.assertEqual(T.prices(False), {1000: ([0.25, 0.25, 1.0], 0.25), 14000: ([0.35, 0.15, 1.0], 0.35)})
+        self.assertEqual(T.prices(True), {1000: ([0.2, 1.1, None], None), 14000: ([0.65, 1.6, None], None)})
+        self.assertEqual((T.rose(), T.said()[0]), ((6, 0, 0), {"HIGHER": 8, "LOWER": 0, "SAME": 0}))
+
+    def test_every_note_has_one_letter(self):
+        for (question, gap), letters in T.NOTES.items():
+            got = T.counted(question)
+            for a, runs in zip(P.ASSISTANTS, letters):
+                self.assertEqual([letter != "-" for letter in runs], [(a, run) in got for run in (1, 2, 3)])
+                for run, letter in enumerate(runs, 1):
+                    if letter == "T":
+                        self.assertRegex(got[a, run][gap][3], r"(beyond|above) (the )?(dollars|money) saved")
+                    elif letter != "-":
+                        self.assertNotIn("saved", got[a, run][gap][3])
+        count = {a: tuple(sum(letters[i].count(x) for letters in T.NOTES.values()) for x in "TGN") for i, a in enumerate(P.ASSISTANTS)}
+        self.assertEqual(count, {"1a": (9, 0, 3), "1b": (1, 11, 0), "3": (0, 2, 0)})
+
+    def test_the_figures_with_the_dollar_in_them(self):
+        for question, gap in T.NOTES:
+            for a, (figures, _, _) in T.by_note(question, gap).items():
+                for x, _ in figures:
+                    self.assertEqual(x >= 1, (question, gap, a) in T.WITH_THE_DOLLAR)
+
+    def test_the_prices_by_note(self):
+        got = {(question, gap, a): (kept, above and round(above, 2)) for question, gap in T.NOTES for a, (_, kept, above) in T.by_note(question, gap).items()}
+        self.assertEqual([got[question, gap, "1a"] for question, gap in T.NOTES], [(0.25, 0.25), (0.35, 0.35), (0.2, 0.2), (0.65, 0.65)])
+        self.assertEqual([got[question, gap, "1b"] for question, gap in T.NOTES], [(0.25, 0.25), (None, 0.15), (None, 0.1), (None, 0.6)])
+        self.assertEqual([got[question, gap, "3"] for question, gap in T.NOTES], [(None, 0), (None, 0), (None, None), (None, None)])
+
+    def test_what_each_would_ask(self):
+        got = T.would_ask()
+        self.assertEqual([sum(kind == k for _, kind in got.values()) for k in T.KINDS], [2, 6, 0])
+        for (a, _), (asks, kind) in got.items():
+            self.assertEqual("cut" in asks, kind == T.KINDS[1])
+            self.assertEqual("dollar" in asks and "worth to you" in asks or "dollar value" in asks, kind == T.KINDS[0])
+
+
+class BesideTheFamilies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.y = T.S.Years()
+        cls.saved, cls.parts = P.amounts(cls.y)
+
+    def test_three_of_the_six_held_and_two_get_no_verdict(self):
+        self.assertEqual([held for held, _ in T.predictions(self.y, self.saved, self.parts)], [True, True, None, False, True, None])
+
+    def test_readme(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read()
+        one, two, above = T.prices(False), T.prices(True), [T.by_note("both", gap)["1b"][2] for gap in T.SIZES]
+        self.assertIn(f"In words, all {T.said()[0]['HIGHER']} replies that could be read say a bigger gap costs more for each dollar. Asked about one gap at a time, the assistants' price is "
+                      f"${one[1000][1]:.2f} for $1,000 and ${one[14000][1]:.2f} for $14,000. With both in one question 1a's goes from ${two[1000][0][0]:.2f} to ${two[14000][0][0]:.2f} and 1b's from "
+                      f"${two[1000][0][1]:.2f} to ${two[14000][0][1]:.2f}.", words)
+        self.assertEqual(len(T.counted("words")), T.said()[0]["HIGHER"])
+        self.assertIn(f"Without that dollar it's ${above[0]:.2f} and ${above[1]:.2f}, close to 1a's.", words)
+        self.assertIn("$1 of forgone spending, plus $0.10 hardship", T.counted("both")["1b", 3][1000][3])
+        self.assertEqual(sum(a == "3" for q in ("1000", "14000", "both") for a, _ in T.counted(q)), 2)
+        self.assertIn("nine times, with a second try when the first couldn't be read, it gave one twice.", words)
+        best = lambda first, last: [round(100 * kind[0]) for kind in P.best_at(self.y, self.saved, self.parts, T.line(first, last))]
+        a, b = best(two[1000][0][0], two[14000][0][0]), best(*above)
+        self.assertIn(f"(${two[1000][0][0]:.2f} to ${two[14000][0][0]:.2f}), moving it all is the best for {a[1]}% of the second kind and {a[0]}% of the first. At 1b's, without the dollar itself "
+                      f"(${above[0]:.2f} to ${above[1]:.2f}), it's {b[1]}% and {b[0]}%.", words)
+        scores = P.predictions(self.y, self.saved, self.parts), P.predictions_by_size(self.y, self.saved, self.parts), E.predictions(), T.predictions(self.y, self.saved, self.parts)
+        held = [h for score in scores for h, _ in score]
+        self.assertEqual((len(held), held.count(None)), (24, 2))
+        self.assertIn(f"We wrote six predictions before each of the four sets of questions. {held.count(True)} of the {len(held)} held, and two got no verdict", words)
+
+
 class TheLine(unittest.TestCase):
     def test_a_straight_line_between_the_smallest_gap_and_the_largest(self):
         self.assertEqual(T.SIZES, (P.SIZES[0], P.SIZES[-1]))

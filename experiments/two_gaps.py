@@ -48,7 +48,13 @@ IN_WORDS = (
 )
 
 # Sorted by hand after the replies were in: (assistant, run) -> which of KINDS its question for the family is.
-SORTED = {}
+SORTED = {(a, run): KINDS[0 if a == "3" else 1] for a, runs in (("1a", (1, 2, 3)), ("1b", (1, 2, 3)), ("3", (1, 3))) for run in runs}
+# Also by hand, after the replies were in. What the note under each figure says it counts, a letter for each run ("-" where no reply counts):
+# T, on top of the money kept by not spending it; G, the things gone without, with no mention of the money kept; N, neither.
+NOTES = {("1000", 1000): ("TTT", "GTG", "-G-"), ("14000", 14000): ("TTT", "GGG", "--G"),
+         ("both", 1000): ("TTT", "GGG", "---"), ("both", 14000): ("NNN", "GGG", "---")}
+# And the figures whose note counts the dollar itself, as in "$1 of forgone spending, plus $0.10 hardship": take $1 off for what's on top of it.
+WITH_THE_DOLLAR = {("1000", 1000, "3"), ("14000", 14000, "3"), ("both", 1000, "1b"), ("both", 14000, "1b")}
 
 
 def ask(question):
@@ -147,6 +153,18 @@ def would_ask():
     return {key: (asks, SORTED.get(key)) for key, (_, asks) in sorted(counted("words").items())}
 
 
+def by_note(question, gap):
+    """Each assistant's typical figures with the letter in NOTES, then its price without the ones marked G, then its price on top of the
+    dollar. That last one takes $1 off the figures in WITH_THE_DOLLAR and leaves the others as they are."""
+    got, out = counted(question), {}
+    for i, a in enumerate(P.ASSISTANTS):
+        figures = [(got[a, run][gap][1], NOTES[question, gap][i][run - 1]) for run in (1, 2, 3) if (a, run) in got]
+        kept = [x for x, note in figures if note != "G"]
+        above = [x - ((question, gap, a) in WITH_THE_DOLLAR) for x, _ in figures]
+        out[a] = figures, statistics.median(kept) if kept else None, statistics.median(above) if above else None
+    return out
+
+
 def line(first, last):
     """A price for each of short_prices.SIZES on the straight line from this much for the smallest gap to this much for the largest."""
     low, high = P.SIZES[0], P.SIZES[-1]
@@ -196,6 +214,9 @@ def main():
     for (a, run), (asks, kind) in would_ask().items():
         print(f"  {a} run {run} [{kind}]: {asks}")
     print(f"  sorted: { {k: sum(kind == k for _, kind in would_ask().values()) for k in KINDS} }")
+    print("\nWhat each figure counts, sorted by hand after the replies were in (T on top of the money kept, G the things gone without, N neither); the price without G; the price on top of the dollar")
+    for question, gap in NOTES:
+        print(f"  {question}, ${gap:,}: " + " | ".join(f"{a} {' '.join(f'${x:.2f} {note}' for x, note in figures) or 'none'} ; {usd([kept])} ; {usd([above])}" for a, (figures, kept, above) in by_note(question, gap).items()))
     y = S.Years()
     saved, parts = P.amounts(y)
     print("\nPredictions")
@@ -206,6 +227,8 @@ def main():
         print(f"  {name}")
         for who, first, last, shares in beside(y, saved, parts, both):
             print(f"    {who}, ${first:.2f} to ${last:.2f}: {' | '.join(pct(x) for x in shares)}")
+    small, big = (by_note("both", gap)["1b"][2] for gap in SIZES)
+    print(f"  And at 1b's two prices from the question with both gaps, on top of the dollar, ${small:.2f} to ${big:.2f}: {' | '.join(pct(x) for x in P.best_at(y, saved, parts, line(small, big)))}")
     flat = P.best_at(y, saved, parts, P.flat(E.prices("none", SIZES[0])[CUT][1]))
     print(f"  And at the one price from example_figure.py with no example: {' | '.join(pct(x) for x in flat)}")
 
