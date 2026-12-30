@@ -82,6 +82,53 @@ class SafetyTests(unittest.TestCase):
         self.assertAlmostEqual(S.what_is_best(self.y)["uses all"][0], self.y.share(keep >= self.y.extra, ~clears))
         self.assertAlmostEqual(S.what_is_best(self.y)["clears"][2], self.y.share(self.y.extra - keep >= self.y.owed, clears))
 
+    def test_the_price_in_the_middle(self):
+        """At its own price a family loses the same whether it moves the cash or not. Half of each kind, by weight, is on each side of the middle price."""
+        y = self.y
+        price, keeps, moves = y.price()
+        real = np.isfinite(price)
+        self.assertTrue(np.allclose(price[real] * moves[1][real] - moves[2][real], price[real] * keeps[1][real] - keeps[2][real]))
+        clears = y.owed < y.extra
+        for kind, mid in zip((clears, ~clears), S.middle_price(y)):
+            self.assertLessEqual(y.share(price < mid, kind), 0.5)
+            self.assertGreaterEqual(y.share(price <= mid, kind), 0.5)
+        self.assertGreater(*S.middle_price(y))
+        for low, mid, high in zip(S.middle_price(y, q=0.25), S.middle_price(y), S.middle_price(y, q=0.75)):
+            self.assertLess(low, mid)
+            self.assertLess(mid, high)
+        b = S.Years(years=300, lock="bills")
+        self.assertFalse(np.isnan(S.middle_price(b)).any())   # the families with nothing to move are left out
+
+    def test_the_price_if_nothing_can_go_on_a_card(self):
+        """Then the cash saves them from more dollars short, so it's worth keeping at a lower price."""
+        nothing = S.Years(years=1500, **S.SETTINGS["Nothing can go on a card"])
+        for a, b in zip(S.middle_price(nothing), S.middle_price(self.y)):
+            self.assertLess(a, b)
+
+    def test_what_stays_would_cover(self):
+        """Of the short years, the ones where the cash that has to stay in the bank is at least the gap."""
+        y = self.y
+        move = y.most()
+        short = y.year_by_year(move)[0]
+        self.assertTrue(np.allclose(short.mean(1), y.plan(move)[1]))
+        years = covered = 0.0
+        for i in range(len(y.extra)):
+            for n in np.flatnonzero(short[i] > 0.5):
+                years += y.weight[i]
+                covered += y.weight[i] * (short[i, n] <= y.locked[i])
+        self.assertAlmostEqual(S.what_stays_would_cover(y, move), covered / years)
+        none = S.Years(years=300, lock="none")
+        self.assertEqual(S.what_stays_would_cover(none, none.most()), 0)
+
+    def test_the_best_amount_for_each_answer(self):
+        """With one answer for everyone it's the best single amount, and each answer's amount is the best one for the families who gave it."""
+        y = self.y
+        table = S.best(y, S.PAYDAY)[0]
+        owns = np.array([int(f["owns_home"]) for f in y.families])
+        for answer, amount in S.amount_for_each(y, "Do you own your home?").items():
+            cost = (table[:, owns == answer] * y.weight[owns == answer]).sum(1)
+            self.assertEqual(S.KEEP[int(np.argmin(cost))], amount)
+
     def test_more_cash_never_leaves_you_shorter(self):
         y = self.y
         for advance in (None, 1.0):
@@ -243,10 +290,20 @@ class ReadmeTests(unittest.TestCase):
         cost = lambda rule, h: y.share(y.cost(S.RULES[rule](y), h) - floor[h][2])
         self.assertIn(f"it costs them ${cost('Keep what they say they need', S.PAYDAY):,.0f} a year more than the best amount would. "
                       f"Keeping everything costs ${cost('Keep all of it', 10):,.0f} a year even if being $1 short costs $10.", words)
-        self.assertIn(f"The amount moves far more with what being short costs: it's ${S.one_amount(y, S.PAYDAY):,.0f} at $1.39 and ${S.one_amount(y, 10):,.0f} at $10.", words)
         each, one, _ = S.questions(y, S.PAYDAY)
-        self.assertIn(f"One amount for everyone loses ${each[S.NO_QUESTION]:,.0f} a year at $1.39. The question that did best on one half of the families "
-                      f"loses ${one:,.0f} on the other half.", words)
+        by_home, (blind, asked, knows) = S.amount_for_each(y, "Do you own your home?"), S.not_knowing(y)
+        self.assertIn(f"**Sorting the families by their accounts changes the amount, but hardly what they lose.** The best amount to keep is ${by_home[0]:,.0f} for renters and "
+                      f"${by_home[1]:,.0f} for owners. One amount for everyone loses ${each[S.NO_QUESTION]:,.0f} a year at $1.39, and the question that did best on one half of "
+                      f"the families loses ${one:,.0f} on the other half. What being short costs matters more: the best single amount is ${S.one_amount(y, S.PAYDAY):,.0f} at $1.39 "
+                      f"and ${S.one_amount(y, 10):,.0f} at $10. If a third of the families were at each of our three prices, one amount for everyone would lose ${blind:,.0f} a year, "
+                      f"the best account question ${asked:,.0f}, and knowing each family's price ${knows:,.0f}.", words)
+        self.assertNotEqual(by_home[0], by_home[1])
+        self.assertLess(each[S.NO_QUESTION] - one, 0.1 * (blind - knows) + 10)
+        mid = S.middle_price(y)
+        self.assertIn(f"In the middle of the {int(clears.sum())} it's ${mid[0]:.2f}, and in the middle of the {int((~clears).sum())} it's ${mid[1]:.2f}. The spread is wide: a quarter of the "
+                      f"{int(clears.sum())} are below ${S.middle_price(y, q=0.25)[0]:.2f} and a quarter above ${S.middle_price(y, q=0.75)[0]:.2f}. A cash advance on a card "
+                      f"costs about ${S.ADVANCE:.2f} for each dollar. If that's all a dollar short costs, the cash isn't worth keeping for "
+                      f"{S.above(y, price, S.ADVANCE, clears):.0%} of the {int(clears.sum())} and {S.above(y, price, S.ADVANCE, ~clears):.0%} of the {int((~clears).sum())}.", words)
         self.assertIn(f"we put the chance that a home repair can go on a card at {S.CAN['home']:.0%}.", words)
         self.assertIn(f"For {y.share(price > S.PAYDAY):.0%} of the families, the price of the cash that would go on the card is above $1.39.", words)
         least, most = (S.Years(card=c) for c in (S.PAID, {**S.CAN, "home": 1.0}))
@@ -256,6 +313,18 @@ class ReadmeTests(unittest.TestCase):
         bills, nothing = (S.Years(lock=k) for k in ("bills", "none"))
         self.assertIn(f"If only a month of rent, loans and food has to stay, {S.above(bills, bills.price()[0], S.PAYDAY):.0%} of the families have a price above $1.39, "
                       f"and if nothing has to, {S.above(nothing, nothing.price()[0], S.PAYDAY):.0%}.", words)
+        mids = {(k, lends): S.middle_price(z, a) for k, z in (("income", y), ("bills", bills), ("none", nothing)) for lends, a in S.LENDS.items()}
+        still = np.zeros_like(y.extra)
+        others = S.other_settings()
+        lowest = S.middle_price(others["Nothing can go on a card"])
+        every = [S.middle_price(z, a) for z in others.values() for a in S.LENDS.values()] + list(mids.values())
+        self.assertEqual([min(v[i] for v in every) for i in (0, 1)], list(lowest))
+        self.assertIn(f"The two middle prices are ${mids['bills', 'none'][0]:.2f} and ${mids['bills', 'none'][1]:.2f} with a month of rent, loans and food, and "
+                      f"${mids['none', 'none'][0]:.2f} and ${mids['none', 'none'][1]:.2f} with nothing. If a working card can also lend cash, they go as high as "
+                      f"${max(v[0] for v in every):.2f} and ${max(v[1] for v in every):.2f}. The lowest we found are ${lowest[0]:.2f} and ${lowest[1]:.2f}, if no cost at all can go on a card. "
+                      f"With a month's income kept back, these families come up short in "
+                      f"{y.share(now[0]):.1%} of the years if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card, and that month's income would have "
+                      f"covered the gap in {S.what_stays_would_cover(y, still):.0%} and {S.what_stays_would_cover(y, y.most()):.0%} of those years.", words)
         self.assertIn("Their income fell by $470 a month while unemployment insurance was paid, which is 7% of what they made before taxes. "
                       "Once it ran out we put the fall at 25%, which is the $470 scaled by the study's own percentages.", words)
         self.assertEqual((round(470 / 6334, 2), round(470 * 64 / 19 / 6334, 2)), (0.07, 0.25))
