@@ -160,15 +160,27 @@ def by_size():
     return {k: [p[k][1] for p in at] for k in ANSWERS}
 
 
+def extra_short(y):
+    """For each family and year: how short the family is once all that can go is on the card, and the extra dollars short
+    that moving it makes, times the family's weight."""
+    before, after = y.year_by_year(np.zeros_like(y.extra))[0], y.year_by_year(y.most())[0]
+    return after, y.weight[:, None] * (after - before)
+
+
 def gaps(y):
     """How big the gaps are that a family's price counts. Of the extra dollars short from moving all that can go on the card:
     the share in years when the family is short by no more than the smallest of SIZES, and how short the family is
     in the year a quarter, half and three quarters of the way up those dollars."""
-    before, after = y.year_by_year(np.zeros_like(y.extra))[0], y.year_by_year(y.most())[0]
-    extra = y.weight[:, None] * (after - before)
+    after, extra = extra_short(y)
     order = np.argsort(after, axis=None)
     size, up = after.ravel()[order], np.cumsum(extra.ravel()[order]) / extra.sum()
     return float(extra[after <= SIZES[0]].sum() / extra.sum()), [float(size[np.searchsorted(up, q)]) for q in (0.25, 0.5, 0.75)]
+
+
+def over(y, short=SIZES[-1]):
+    """Of those extra dollars short, the share in years when the family is short by more than this."""
+    after, extra = extra_short(y)
+    return float(extra[after > short].sum() / extra.sum())
 
 
 def amounts(y, advance=None, steps=S.STEPS):
@@ -184,10 +196,24 @@ def amounts(y, advance=None, steps=S.STEPS):
     return np.array(saved), np.array(parts)
 
 
+def past_the_largest(y, steps=S.STEPS):
+    """As amounts(), for a price that keeps rising with the gap past the largest of SIZES. For each amount and family: the interest
+    saved, the dollars short a year, and those dollars times how far the year's gap is above the smallest size, as a share of the
+    way from the smallest size to the largest. So keeps_rising()'s two figures, times these two parts, are what the gaps cost.
+    Under the smallest size the price is the smallest's, as in amounts()."""
+    saved, parts = [], []
+    for share in np.linspace(0, 1, steps):
+        move = share * y.most()
+        short = y.year_by_year(move)[0]
+        saved.append(y.plan(move)[2])
+        parts.append([short.mean(1), (short * np.maximum(0, short - SIZES[0])).mean(1) / (SIZES[-1] - SIZES[0])])
+    return np.array(saved), np.array(parts)
+
+
 def best_at(y, saved, parts, at):
     """For each kind of family, the shares who do best to move all that can go, to move part, and to keep it all,
-    when a dollar short costs this much in a gap of each of SIZES. A tie for the least cost goes to moving it all,
-    and then to keeping it all."""
+    when a dollar short costs this much in a gap of each of SIZES (with past_the_largest()'s parts: keeps_rising()'s
+    two figures). A tie for the least cost goes to moving it all, and then to keeping it all."""
     cost = np.tensordot(parts, np.asarray(at, float), axes=([1], [0])) - saved
     least = cost.min(0)
     everything = cost[-1] <= least + 1e-9
@@ -220,6 +246,12 @@ def rising(price, times):
     return [price * (1 + (times - 1) * (short - SIZES[0]) / (SIZES[-1] - SIZES[0])) for short in SIZES]
 
 
+def keeps_rising(price, times):
+    """rising()'s line going on past the largest of SIZES at the same slope, for past_the_largest()'s two parts:
+    the price for a gap of the smallest size, and what it rises by on the way to the largest."""
+    return [price, price * (times - 1)]
+
+
 def more_than_half(vs, at):
     """For each kind of family: in how many of the versions moving all that can go is the best for more than half."""
     return [sum(best_at(*v, at)[i][0] > 0.5 for v in vs.values()) for i in (0, 1)]
@@ -227,13 +259,15 @@ def more_than_half(vs, at):
 
 def other_draws(seeds=(1, 2, 3, 4, 5)):
     """Other draws of the made-up years, at the assistants' nine prices. For each draw: the lowest of the nine shares of the families
-    who could clear the card that do best to move all that can go, and for how many of the nine it's more than half of the other kind."""
+    who could clear the card that do best to move all that can go, for how many of the nine it's more than half of the other kind,
+    and that other kind's share when cutting back costs 2 and 3 times as much for each dollar at the largest of SIZES."""
     p, out = prices(), []
     for seed in seeds:
         y = S.Years(seed=seed)
         saved, parts = amounts(y)
         shares = [best_at(y, saved, parts, flat(p[k][1])) for k in ANSWERS]
-        out.append((min(s[0][0] for s in shares), sum(s[1][0] > 0.5 for s in shares)))
+        up = [best_at(y, saved, parts, rising(p["c"][1], times))[1][0] for times in (2, 3)]
+        out.append((min(s[0][0] for s in shares), sum(s[1][0] > 0.5 for s in shares), up))
     return out
 
 
@@ -300,9 +334,14 @@ def main():
     for times in (2, 3):
         up = best_at(y, saved, parts, rising(p["c"][1], times))
         print(f"If cutting back cost {times} times as much for each dollar at ${SIZES[-1]:,} as at ${SIZES[0]:,}, on a straight line from ${p['c'][1]:.2f}: {up[0][0]:.0%} and {up[1][0]:.0%}.")
+    further = past_the_largest(y)
+    print(f"That line is held flat past ${SIZES[-1]:,}, where {over(y):.1%} of the extra dollars short are. If it kept rising: "
+          + "; ".join("{} times, {:.0%} and {:.0%}".format(times, *(s[0] for s in best_at(y, *further, keeps_rising(p["c"][1], times)))) for times in (2, 3)) + ".")
     draws = other_draws()
-    print("\nIn five other draws of the made-up years, the lowest of the nine shares for the families who could clear the card: " + ", ".join(f"{low:.1%}" for low, _ in draws)
-          + ". More than half of the other kind for " + ", ".join(str(n) for _, n in draws) + " of the nine.")
+    print("\nIn five other draws of the made-up years, the lowest of the nine shares for the families who could clear the card: " + ", ".join(f"{low:.1%}" for low, _, _ in draws)
+          + ". More than half of the other kind for " + ", ".join(str(n) for _, n, _ in draws) + " of the nine.")
+    print("In those draws, the other kind when cutting back costs 2 times as much at the largest gap: " + ", ".join(f"{up[0]:.1%}" for _, _, up in draws)
+          + ". At 3 times: " + ", ".join(f"{up[1]:.1%}" for _, _, up in draws) + ".")
     rows = []
     for k, words in ANSWERS.items():
         most, same = the_same_by_size(vs, flat(p[k][1]))

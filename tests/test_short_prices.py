@@ -196,6 +196,26 @@ class BesideTheFamilies(unittest.TestCase):
         same, dearer = (P.best_at(self.y, self.saved, self.parts, at) for at in (P.flat(0.25), up))
         self.assertTrue(all(dearer[i][0] <= same[i][0] + 1e-12 for i in (0, 1)))
 
+    def test_a_price_that_keeps_rising_is_each_year_at_the_price_on_the_line(self):
+        y, (saved, parts) = self.y, P.past_the_largest(self.y)
+        np.testing.assert_array_equal(saved, self.saved)
+        for step in (0, 17, S.STEPS - 1):
+            short = y.year_by_year(np.linspace(0, 1, S.STEPS)[step] * y.most())[0]
+            for price, times in ((0.25, 2), (0.25, 3), (0.4, 1)):
+                each = price * (1 + (times - 1) * np.maximum(0, short - 1000) / 13000)
+                np.testing.assert_allclose(parts[step].T @ np.array(P.keeps_rising(price, times)), (short * each).mean(1), rtol=1e-12)
+        self.assertEqual(P.best_at(y, saved, parts, P.keeps_rising(0.25, 1)), self.best(P.flat(0.25)))
+        held, kept = self.best(P.rising(0.25, 2)), P.best_at(y, saved, parts, P.keeps_rising(0.25, 2))
+        self.assertTrue(all(kept[i][0] <= held[i][0] + 1e-12 for i in (0, 1)))
+        self.assertLess(kept[1][0], held[1][0])
+
+    def test_the_dollars_short_in_gaps_over_a_size(self):
+        y = self.y
+        self.assertEqual((P.over(y, 0), P.over(y, 1e12)), (1.0, 0.0))
+        self.assertAlmostEqual(1 - P.over(y, P.SIZES[0]), P.gaps(y)[0], places=12)
+        self.assertTrue(P.over(y, 1000) > P.over(y) > P.over(y, 50000) > 0)
+        self.assertAlmostEqual(P.over(y, P.gaps(y)[1][2]), 0.25, delta=0.002)
+
     def test_more_than_half_counts_the_versions(self):
         v = self.y, self.saved, self.parts
         self.assertEqual(P.more_than_half({1: v, 2: v}, P.flat(0.0)), [2, 2])
@@ -242,8 +262,8 @@ class ThePredictions(unittest.TestCase):
                       f"and for {loan[0]:.0%} at the price of another loan, where {loan[1]:.0%} do best to move part and {loan[2]:.0%} to keep it all.", words)
         self.assertEqual([k for k in P.ANSWERS if at_price[k][1][0] <= 0.5], ["h"])
         draws = P.other_draws()
-        self.assertEqual((len(draws), {n for _, n in draws}), (5, {sum(x > 0.5 for x in second)}))
-        self.assertIn(f"In five other draws of the made-up years the {min(first):.0%} is {min(low for low, _ in draws):.0%} to {max(low for low, _ in draws):.0%}, "
+        self.assertEqual((len(draws), {n for _, n, _ in draws}), (5, {sum(x > 0.5 for x in second)}))
+        self.assertIn(f"In five other draws of the made-up years the {min(first):.0%} is {min(low for low, _, _ in draws):.0%} to {max(low for low, _, _ in draws):.0%}, "
                       f"and it's {sum(x > 0.5 for x in second)} of the nine each time.", words)
         top = {k: best(P.flat(p[k][3])) for k in P.ANSWERS}
         first = [top[k][0][0] for k in P.ANSWERS]
@@ -253,9 +273,15 @@ class ThePredictions(unittest.TestCase):
         each = [best(P.flat(x))[1][0] for x in p["c"][0]]
         self.assertIn(f"At 1a's, 1b's and 3's own prices for cutting back (${p['c'][0][0]:.2f}, ${p['c'][0][1]:.2f} and ${p['c'][0][2]:.2f}) it's {each[0]:.0%}, {each[1]:.0%} and {each[2]:.0%}.", words)
         twice, thrice = (best(P.rising(p["c"][1], times)) for times in (2, 3))
-        self.assertIn(f"If cutting back cost twice as much for each dollar at ${P.SIZES[-1]:,} as at ${P.SIZES[0]:,}, rising on a straight line between, moving it all would be the best for "
-                      f"{twice[1][0]:.0%} of them where the flat ${p['c'][1]:.2f} gives {at_price['c'][1][0]:.0%}, and at three times as much for {thrice[1][0]:.0%}. "
-                      f"For the first kind it would be {twice[0][0]:.0%} and {thrice[0][0]:.0%}.", words)
+        ups, further = [up for _, _, up in draws], P.past_the_largest(y)
+        on, on3 = (P.best_at(y, *further, P.keeps_rising(p["c"][1], times)) for times in (2, 3))
+        self.assertIn(f"If cutting back cost twice as much for each dollar at ${P.SIZES[-1]:,} as at ${P.SIZES[0]:,}, rising on a straight line between and no higher after that, "
+                      f"moving it all would be the best for {twice[1][0]:.0%} of them where the flat ${p['c'][1]:.2f} gives {at_price['c'][1][0]:.0%}, and at three times as much for "
+                      f"{thrice[1][0]:.0%}. In five other draws of the made-up years that's {min(u[0] for u in ups):.0%} to {max(u[0] for u in ups):.0%} and "
+                      f"{min(u[1] for u in ups):.0%} to {max(u[1] for u in ups):.0%}. If the line kept rising past ${P.SIZES[-1]:,}, where {P.over(y):.0%} of the extra dollars short are, "
+                      f"it would be {on[1][0]:.0%} and {on3[1][0]:.0%}. For the first kind it would be {twice[0][0]:.0%} and {thrice[0][0]:.0%}, and {on[0][0]:.0%} and {on3[0][0]:.0%} "
+                      f"if the line kept rising.", words)
+        self.assertTrue(all(u[0] < twice[1][0] for u in ups))
         small, (_, half, _) = P.gaps(y)
         self.assertIn(f"Of the extra dollars short that a family's price counts, {small:.0%} come in years when the family is short by ${P.SIZES[0]:,} or less, and half in years when it's "
                       f"short by more than ${half:,.0f}. So the assistants priced the same nine answers for families short by ${P.SIZES[1]:,}, ${P.SIZES[2]:,} and ${P.SIZES[3]:,}. "
