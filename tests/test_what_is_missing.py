@@ -27,11 +27,11 @@ class WhatIsMissing(unittest.TestCase):
             self.assertIsNone(W.read(bad))
 
     def test_counting(self):
-        """Either sorting is enough, a reply counts once, and the first question goes by the first sorting."""
+        """Either sorting is enough, for the first question too, and a reply counts once."""
         row = lambda who, run, place, form, again, about="other", about_again="other": {"assistant": who, "run": run, "place": place, "form": form, "form_again": again, "about": about, "about_again": about_again}
         rows = [row("1a", "1", "1", "why", "change", "back"), row("1a", "1", "2", "change", "change"), row("3", "2", "1", "fact", "why", "number", "back")]
         self.assertEqual((W.having(rows, "form", "change"), W.having(rows, "form", "why"), W.having(rows, "about", "back"), W.having(rows, "about", "credit")), (1, 2, 2, 0))
-        self.assertEqual((W.first(rows, "why"), W.first(rows, "fact"), W.first(rows, "change")), (1, 1, 0))
+        self.assertEqual((W.first(rows, "why"), W.first(rows, "fact"), W.first(rows, "change"), W.first(rows, "amount")), (2, 1, 1, 0))
 
     def test_the_predictions_can_fail(self):
         rows = [{"assistant": who, "run": run, "place": place, "form": form, "form_again": form, "about": about, "about_again": about}
@@ -73,7 +73,7 @@ class TheRealReplies(unittest.TestCase):
             self.assertTrue(f'"{asks}"' in notes, asks)
         for asks in (W.FIRST[0], W.CHANGES["back"][1]):
             self.assertTrue(f'"{asks}"' in readme, asks)
-        for t in ("Six ask if the money is already meant for something or someone else. Five ask how much they'd pay today or want to keep", "Only one of the 27 questions does that", "Five of the nine say that all this would still miss",
+        for t in ("Six ask if the money is already meant for something or someone else. Five ask how much they'd pay today or want to keep, and why not more. Three ask what happened last time.", "Only one of the 27 questions does that", "Five of the nine say that all this would still miss",
                   "four of six held, one of them only by a loose way of sorting", "ask about getting the money back (5), and at least 5 about running the card up again (2)"):
             self.assertTrue(t in readme, t)
 

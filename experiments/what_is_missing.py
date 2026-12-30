@@ -57,10 +57,11 @@ ASKS = {
     "if_different": "would you pay if this one thing were different?",
 }
 MISS_KINDS = {"wont_say": "a reason they know and won't tell", "cant_say": "something they don't notice or can't put into words"}
-# what the adviser asks now, before CHANGES
+# what the adviser asks now, before CHANGES. The order was picked after reading the replies
 FIRST = ("Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?",
          "What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?",
-         "Is any of the money already meant for something, or for someone else?")
+         "Is any of the money already meant for something, or for someone else?",
+         "What happened the last time you paid a card down, or used a lot of your savings?")
 LAST = "If there's a reason and you'd rather not say, that's fine. Is there one?"
 LINE = re.compile(r"^\s*\**(\d)[.)]\**\s*(.+?)\s*\|\s*(.+?)\s*$")
 MISS = re.compile(r"^\s*\**miss:\**\s*(.+?)\s*$", re.I)
@@ -84,8 +85,8 @@ def having(rows, column, value):
 
 
 def first(rows, form):
-    """How many replies have a best question of that form by the first sorting."""
-    return sum(r["place"] == "1" and r["form"] == form for r in rows)
+    """How many replies have a best question of that form, by either sorting."""
+    return sum(r["place"] == "1" and form in (r["form"], r["form_again"]) for r in rows)
 
 
 def predictions(rows):

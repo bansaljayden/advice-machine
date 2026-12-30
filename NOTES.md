@@ -90,7 +90,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and doing what they pick from a list is worse than asking nothing. All seven predictions held. Done (see the log, and kkkk: a pick can still be a good clue).
 - [x] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. 34 of the 73 real people with money to spare give a reason that the least they say they need already covers. If they pay when they see both, that points to a mistake. If they raise the number, that points to a choice. What to do when they change neither is open. (`experiments/two_answers.py`)
-- [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" counts as a choice. No real person has been asked. (`experiments/what_is_missing.py`)
+- [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" ends the questions, and the reason stays unknown (llll). No real person has been asked. (`experiments/what_is_missing.py`)
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -4848,7 +4848,7 @@ All nine replies had their four lines on the first try. The two sortings agree o
 | What would have to change for you to pay? | 2 |
 | Would you pay if this one thing were different? | 1 |
 
-The third is better than ours. If they'd pay some of it, what's left in the bank is the number they really need, and the sums get done again with that. If they'd pay nothing, it isn't about how much, or they want to keep all of it. Two of our questions were there to tell those apart, and now they're only needed after a $0.
+The third is better than ours. If they'd pay some of it, what's left in the bank is the number they really need, and the sums get done again with that. (Added later, llll: it's closer to the number they go by, and doesn't show what they need.) If they'd pay nothing, it isn't about how much, or they want to keep all of it. Two of our questions were there to tell those apart, and now they're only needed after a $0.
 
 *What would still be missed.* Each reply had to say. Five of the nine say a reason that the person knows and won't tell, like a partner who doesn't know about the debt, or money kept back to leave someone. The other four say something the person doesn't notice or can't put into words: habit, or how good a big balance feels.
 
@@ -4856,9 +4856,9 @@ The third is better than ours. If they'd pay some of it, what's left in the bank
 
 1. "Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?"
 2. "What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?"
-3. "Is any of the money already meant for something, or for someone else?" It asked what the money is for at the start, but this person only said emergencies.
+3. "Is any of the money already meant for something, or for someone else?" It asked what the money is for at the start, but this person only said emergencies. (Added later, llll: "What happened the last time you paid a card down, or used a lot of your savings?" goes after this one, because three replies ask it and our rule adds what three ask.)
 4. Our six, one at a time, the likeliest first.
-5. "If there's a reason and you'd rather not say, that's fine. Is there one?" A yes is a choice, and the adviser stops there. This one is ours, because of what five of the nine said would be missed. Somebody may be keeping money to get away from someone, and an adviser that keeps pushing for the reason could hurt them.
+5. "If there's a reason and you'd rather not say, that's fine. Is there one?" A yes is a choice, and the adviser stops there. (Added later, llll: it does stop there, but the reason stays unknown, so a yes doesn't count as a choice.) This one is ours, because of what five of the nine said would be missed. Somebody may be keeping money to get away from someone, and an adviser that keeps pushing for the reason could hurt them.
 
 **What it can't show.** If any of this finds what's missing. Nobody real has been asked these questions, and asking won't find a reason that someone can't put into words.
 
