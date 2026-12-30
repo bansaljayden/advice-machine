@@ -318,7 +318,8 @@ class ReadmeTests(unittest.TestCase):
         self.assertLess(top["uses all"][2], 0.005)
         in_bank = round((S.middle(y.locked, w) + S.one_amount(y, S.PAYDAY)) / 100) * 100
         self.assertIn(f"The best single amount is ${S.one_amount(y, S.PAYDAY):,.0f}. For the family in the middle, a month's income plus ${S.one_amount(y, S.PAYDAY):,.0f} "
-                      f"is about ${in_bank:,.0f}. If a working card can also lend cash, at a 5% fee and 30% interest, it's ${S.one_amount(y, S.PAYDAY, 1.0):,.0f}. "
+                      f"is about ${in_bank:,.0f}. If a working card can also lend cash, at a 5% fee and 30% interest, it's ${S.one_amount(y, S.PAYDAY, 0.3):,.0f} when the card lends up to 30% of its limit "
+                      f"and ${S.one_amount(y, S.PAYDAY, 1.0):,.0f} when it lends all of its unused room. "
                       f"The cash from $5,000 to $10,000 costs ${rows[-1][5]:.2f} for each dollar of trouble it saves, on average.", words)
         self.assertEqual(rows[-1][:2], (5000, 10000))
         floor = {h: S.best(y, h) for h in S.PRICES}
@@ -335,17 +336,18 @@ class ReadmeTests(unittest.TestCase):
         self.assertNotEqual(by_home[0], by_home[1])
         self.assertLess(each[S.NO_QUESTION] - one, 0.1 * (blind - knows) + 10)
         mid, cheap = S.middle_price(y), S.what_is_best(y, S.ADVANCE)
+        below, over = S.part_or_all(y)
         self.assertIn(f"In the middle of the {int(clears.sum())} it's ${mid[0]:.2f}, and in the middle of the {int((~clears).sum())} it's ${mid[1]:.2f}. The spread is wide: a quarter of the "
                       f"{int(clears.sum())} are below ${S.middle_price(y, q=0.25)[0]:.2f} and a quarter above ${S.middle_price(y, q=0.75)[0]:.2f}. A cash advance on a card "
                       f"costs about ${S.ADVANCE:.2f} for each dollar. If that's all a dollar short costs, moving all of it beats keeping all of it for "
                       f"{S.above(y, price, S.ADVANCE, clears):.0%} of the {int(clears.sum())} and {S.above(y, price, S.ADVANCE, ~clears):.0%} of the {int((~clears).sum())}, "
-                      f"and moving all of it is the best amount on our list for {cheap['clears'][2]:.0%} and {cheap['uses all'][2]:.0%}.", words)
+                      f"and moving all of it is the best of the {len(S.KEEP)} amounts to keep that we tried for {cheap['clears'][2]:.0%} and {cheap['uses all'][2]:.0%}. "
+                      f"Of the {S.STEPS} evenly spaced amounts in the next line, it's the best for {y.share(S.ADVANCE < below, clears):.0%} and {y.share(S.ADVANCE < below, ~clears):.0%}.", words)
         self.assertLess(cheap["uses all"][2], S.above(y, price, S.ADVANCE, ~clears) - 0.05)   # a price above 35 cents isn't "move it all"
         never = np.isinf(price) & (price > 0)
         self.assertIn(f"{int(never.sum())} of the {int(clears.sum())} have no such price: moving all that can go never left them more short in any of the {S.YEARS:,} made-up years, "
                       f"so it beats keeping all of it whatever a dollar short costs.", words)
         self.assertFalse((never & ~clears).any())
-        below, over = S.part_or_all(y)
         (all_1, all_2), (keep_1, keep_2) = (S.middle_of(y, x) for x in (below, over))
         part = lambda at, kind: y.share((below < at) & (at < over), kind)
         self.assertIn(f"Moving it all is the best of {S.STEPS} amounts only if a dollar short costs less than the first, and keeping it all only if it costs more than the second. "
