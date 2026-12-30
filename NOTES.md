@@ -69,7 +69,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] kkk. A third outside check: hhh, the fixes after iii, the new functions and the README's new sentences. It found no bug, and every number came out the same its own way. The wording it found is fixed. The rising price for cutting back was held flat past $14,000, where a quarter of the extra dollars short are: if it keeps rising, the 71% is 57% and the 37% is 23%. With the families drawn again the 90% is 85% to 94% and the 47% is 36% to 58%. For 3 the replies can't tell whether the example moves its figure, and by the rule written beforehand hhh gave no verdict. Done (see the log).
 - [x] lll. An outside check of jjj before anything was asked. The asking script would have asked two assistants while the third was down, and could have counted a failed call as a try. Both are fixed before the run. Four things the rules left open are written down with their date, and no word of the rules or the questions is changed. A test now holds every character of the four questions. Done (see the log).
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
-- [ ] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who'd use all of their extra cash, the price where the advice flips is inside that range. So is one yes-or-no question worth asking them, with the family's own number in it? Rules and predictions are in the log. It has run, and its results go in once an outside reader is done with them.
+- [x] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who could clear the card, keeping it all is the wrong move on average at every one of those prices. For the ones who'd use all of their extra cash, the price where the advice flips is inside the range, so the adviser asks one yes or no. Against knowing the family's real price, going by the assistants' $0.25 loses the average one $66 a year, going by the average of the studies $38, and asking $9 to $15. The same number for everyone does better than the family's own. Yes or no can't be a blanket rule, the gap in the question has to be a realistic one, and it only works if people follow it. Five of the ten predictions held. Done (see the log).
 - [x] ooo. What each move costs in dollars, and not only how many families it's best for. For the families who could clear the card, keeping it all costs the average one $813 to $1,063 a year at every price for a dollar short from $0.15 to a payday loan's $1.39. For the ones who'd use all of their extra cash either move can be the costly one, and from $0.60 to $0.75, where the middle family's answer flips, the worse of the two costs the middle family over $100 a year. Worked out after the prices were known, so there are no predictions. An outside reader got every number its own way and found sentences that said more than the numbers do. They're fixed. Done (see the log).
 - [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. Rules and predictions are in the log. Not asked yet.
 
@@ -3704,3 +3704,66 @@ At the assistants' nine prices for $1,000, moving it all costs this kind of fami
 **How it was checked.** A second way straight from each year's dollars short agrees to a millionth of a dollar. 160 amounts in place of 40 give the same dollars. In five other draws of the made-up years the $111 is $109 to $113 and the $312 is $314 to $318. With the families drawn again 10,000 times, the middle 95% is $86 to $140 for the $111 and $182 to $465 for the $312, and $0.86 to $1.18 for the $1.02. The middle of what's lost by keeping it all at $0.75 is the least firm: the $7 is $8 to $15 in the other draws and $0 to about $75 with the families drawn again. The worse of the two moves is firmer: the $127 is $121 to $151 and $86 to $181.
 
 **What an outside reader changed.** They got every number their own way, most of them before seeing ours. The sentences are what changed. Our first version said "the median family" for two different families, said the stakes were small where the answer flips, called keeping the savings the one mistake that costs real money, and put the average down to big balances when it's cash. They also asked for the $1.39 row and for tests of the prices by gap size and of what the script prints. All of that is in.
+
+### 2026-12-30. nnn: one yes or no gets most of it, with one number for everyone
+
+The rules and the ten predictions were pushed at 1:56 AM, before the script had seen a real family. The rules name the script by its sha256. That version is the first `experiments/one_question.py` in the repo, so anyone can check that nothing was tuned. A second version, written separately, gives the same figures to the cent.
+
+**One thing went wrong in the first run.** Prediction 8 came out as "nan". 6 of the 386 families, 3 of them of the second kind, have no income, so the check with a price that isn't flat divided nothing by nothing. Now a family with no spending to cut borrows all of it, which is what the rule says. Everything else printed the same.
+
+**What a family loses a year against knowing its own price, on average.** The middle family is in brackets.
+
+| What the adviser does | Could clear the card | Would use all of its extra cash |
+|---|---:|---:|
+| *Prices as far apart as the studies, $0.58 on average* | | |
+| Tells it to keep it all | $966 ($305) | $419 ($97) |
+| Goes by the assistants' $0.25 | $9 ($0) | $66 ($49) |
+| Goes by the average of the studies | $5 ($0) | $38 ($33) |
+| Asks at the family's own break-even | $2 ($0) | $15 ($3) |
+| Asks everyone at 60 cents (tried after the results) | $1 ($0) | $9 ($6) |
+| *Prices as far apart as people in the last study, $1.18 on average* | | |
+| Tells it to keep it all | $868 ($216) | $295 ($78) |
+| Goes by the assistants' $0.25 | $59 ($0) | $354 ($291) |
+| Goes by the average | $23 ($0) | $90 ($75) |
+| Asks at the family's own break-even | $6 ($0) | $21 ($1) |
+| Asks everyone at 60 cents (tried after the results) | $7 ($0) | $15 ($1) |
+
+For the second kind, reading the studies takes the $66 down to $38 without asking anybody. The question takes it from there to $15 or $9.
+
+**The ten predictions: five held.** For the second kind of family unless it says otherwise.
+
+1. Held. For the first kind the question is worth $3.65 a year.
+2. Wrong. It's worth $22.76, and we'd said at least $25. For 69% of them it's worth more than the $2.50 it costs in patience.
+3. Wrong. Their own break-even gets 69% of what each family's best number gets. We'd said at least 80%.
+4. Held. That's 60% of what knowing the exact price is worth.
+5. Wrong, just. With 1 answer in 5 the wrong way round it keeps 32.8% of its worth. We'd said a third.
+6. Held. The quarter who gain the most get 62% of it.
+7. Wrong. With no belief at all the least worst case falls from $93 to $49, which is 47%. We'd said more than half.
+8. Wrong. When the price isn't flat the question gets 31% of what knowing the kind of person would. We'd said at least half.
+9. Held. With the spread between people it's worth $69.23, three times as much.
+10. Held. Asked before any advice it costs them $40.30 a year on average, because the ones who leave keep it all in the bank. Asked after the advice it's worth $16.85 with patience and leaving taken off.
+
+2 and 3 failed, so the rule we'd set for asking at the family's own number isn't met. 10 held, so it comes after the advice.
+
+**What we looked at next, after seeing those.** None of this was in the rules. It's all for the second kind of family, apart from the last point.
+
+- *One number for everyone.* The family's own number wasn't the best one, so we tried the same number for all of them. 60 cents on the dollar is worth $28.40 a year, 75% of what knowing the price is worth. With the spread between people it's $74.42, or 83%. Anything from 40 to 80 cents gives $27.60 to $29.00, and $67.48 to $74.42 with the spread between people.
+- *Yes doesn't mean keep it all.* A third say yes. A dollar short then costs $0.97 on average, and the best amount to move is 28% of what can go. The middle family's best is none of it, but 32% of them should still move at least half. After a no it's $0.38 and 81%, and the middle family's best is all of it. An adviser that takes every yes as "keep it all" and every no as "move it all" loses them $102 a year, and $144 with the spread between people. That's worse than asking nothing.
+- *The size of the gap.* When each further dollar cut hurts more than the last, the gap in the question matters. At 60 cents on the dollar, asking everyone about $1,000 gets $4.34 of the $18.16 that knowing the person would be worth (24%). $3,000 gets $11.42 (63%), and half a month's income gets $14.02 (77%). Each family's own usual gap gets $11.60 (64%), and the middle one of those is $2,700.
+- *Two questions.* A second one, whose number depends on the first answer, gets nearly all of the rest: $37.60 of $37.74, and $89.40 of $89.75 with the spread between people.
+- *How people answer.* If people are out by about a quarter either way on their own price, the $28.40 is $25.70, because the ones who get it wrong are close to the number, where either move is nearly as good. If 1 in 5 toss a coin it's $18.54. If 1 in 5 of the ones who should say yes say no, it's $20.46. With the spread between people the $74.42 becomes $72.38, $33.43 and $22.77. If the adviser doesn't know about that last kind of no, the two are $19.76 and a loss of $4.43.
+- *Other beliefs.* Five others in place of the six rows: the US rows only, one price for each row, anything from $0.10 to $1.13, the last row as its spread between people, and the last row as $2.13. Going by the average price then loses them $28 to $86 a year, and the question gets 61% to 82% of that.
+- *Every price in the table, one at a time.* For the families who could clear the card, moving all that can go costs the average one at most $35 a year against its own best amount, and keeping it all $853 to $1,076. At $1.13, 48 of the 251 do better keeping it all. For the second kind it's $53 against $379 at $0.58, and $293 against $214 at $1.13. For 27 of the 135, their own break-even is outside the range of the table.
+
+**A correction to the table in the rules.** The table stays as it was written, and the script uses its prices. Three of its rows need more said about them. The first is heads of household who were out of work when they were surveyed. For the ones who'd been laid off or fired it's $0.06, $0.13 and $0.20, from the same table's sixth column. The third is people over 50 and their husbands and wives. And the last takes out how people misjudge their own risk, which is what the authors set beside their other figures. Without that it's $2.13.
+
+**What an outside reader changed.** They got the first four rows of the table their own way before opening our script. What changed after that:
+
+- Our first version gave the question credit for what reading the studies does. The two are apart now.
+- It treated a yes as "keep the cash". They showed what that costs as a blanket rule.
+- It asked about $1,000. They showed that a small gap gets little when each further cut hurts more.
+- It said that understanding the question matters much more than knowing your own price. The figures are given now, and that sentence is gone.
+- A yes means "a dollar short costs more than this" only if cutting back is the family's one way through. So the adviser should ask how they'd get through it first.
+- They made 20 single edits to a copy of the script, and the tests noticed 3. There are 36 tests now, and they notice all 28 that we tried: those 20 and 8 of our own.
+
+**What it can't say.** Whether people would do what they answer. Nobody real has been asked. The studies are of people who lose their jobs or might, and they price the next dollar after spending has dropped by 7% to 13%, where the usual gap here is 82% of a month's spending. How far apart the methods are isn't how far apart families are. And what asking costs is our own estimate, the same as for `talk.py`'s hardest questions.
