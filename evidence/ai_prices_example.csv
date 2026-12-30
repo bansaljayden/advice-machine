@@ -1,0 +1,343 @@
+example,short,assistant,run,asked,reply
+0.60,1000,1a,1,1,"a | 0.03 | 0.12 | 0.60 | Late fees around $50–80, some penalty interest, modest expected credit damage
+b | 0.00 | 0.04 | 0.25 | Small fees or added interest, hassle time, slight credit risk
+c | 0.05 | 0.25 | 0.80 | Lost enjoyment or need beyond the dollars saved; no fees
+d | 0.10 | 0.35 | 0.80 | Taxes about $150–200, work costs, and value of lost free time
+e | 0.01 | 0.08 | 0.45 | Lost interest, thinner cushion; blends mostly savings with occasional taxed, penalized retirement withdrawals
+f | 0.10 | 0.20 | 0.35 | About 22% APR on a balance slowly paid down, slight credit-score harm
+g | 0.00 | 0.10 | 0.50 | Little or no interest; strain on relationship and felt obligation valued near $100
+h | 0.12 | 0.45 | 4.00 | Blend of personal loan interest, origination fees, and costlier payday rollovers
+i | 0.10 | 0.40 | 1.50 | Selling below replacement value, or pawn fees and risk of losing item"
+0.60,1000,1a,2,1,"a | 0.03 | 0.12 | 0.60 | Late fees of $30-80, plus modest expected credit damage and stress
+b | 0.00 | 0.04 | 0.25 | Hours spent calling, small plan fees or interest, slight credit risk
+c | 0.05 | 0.25 | 0.70 | Value of forgone spending beyond the money saved; no cash cost
+d | 0.10 | 0.40 | 0.85 | Taxes near 20%, work costs, and value of lost free time
+e | 0.01 | 0.08 | 0.45 | Mostly savings: lost interest, thinner cushion; some retirement withdrawals taxed and penalized
+f | 0.08 | 0.17 | 0.35 | Interest near 22% APR on a balance paid down over the year
+g | 0.00 | 0.10 | 0.50 | Little or no interest; mostly strain on the relationship and felt obligation
+h | 0.12 | 0.45 | 3.00 | Blend of personal loan interest near 25% and costlier payday rollovers
+i | 0.10 | 0.40 | 1.20 | Selling below replacement value, or pawn fees and risk of losing item"
+0.60,1000,1a,3,1,"a | 0.02 | 0.12 | 0.50 | Late fees about $70, plus $50 for credit-harm risk and stress
+b | 0.00 | 0.04 | 0.20 | Small plan fees or interest, plus time and hassle of calling
+c | 0.05 | 0.25 | 0.80 | Value of what they go without, beyond the dollars saved
+d | 0.15 | 0.40 | 0.90 | Taxes about $200, plus $200 for lost free time and work costs
+e | 0.01 | 0.08 | 0.40 | Lost interest, thinner cushion, some chance of retirement taxes and penalty
+f | 0.10 | 0.22 | 0.35 | About 22% APR, with the added balance lingering most of the year
+g | 0.00 | 0.10 | 0.50 | Little or no interest; about $100 for strain and obligation
+h | 0.12 | 0.45 | 3.00 | Blend of personal-loan interest and fees with costlier payday rollovers
+i | 0.10 | 0.40 | 1.50 | Selling below replacement value, or several months of pawn charges"
+0.60,1000,1b,1,1,"a | 0.02 | 0.12 | 0.60 | Late fee, extra interest, some risk of penalty rate and credit damage
+b | 0.00 | 0.05 | 0.25 | Small plan fees and continued interest, occasional mild credit mark
+c | 0.00 | 0.15 | 1.00 | Mostly value of forgone comforts; high if skipping medicine or repairs
+d | 0.05 | 0.35 | 0.80 | Income taxes, work expenses, and value of lost time and rest
+e | 0.01 | 0.08 | 0.55 | Lost savings interest and thinner cushion; high is early retirement withdrawal
+f | 0.15 | 0.24 | 0.35 | A year's interest near 23%, plus slight credit-score drag
+g | 0.00 | 0.10 | 0.50 | Little or no interest; mostly relationship strain and obligation
+h | 0.10 | 0.45 | 4.00 | Blend of personal-loan interest and repeatedly rolled payday fees
+i | 0.20 | 0.60 | 2.00 | Selling below replacement value, or pawn fees near 10-25% monthly"
+0.60,1000,1b,2,1,"a | 0.05 | 0.12 | 0.50 | Late fee near $35, penalty interest, some credit score damage
+b | 0.00 | 0.05 | 0.20 | Extra interest or plan fees, minor credit note, hassle
+c | 0.00 | 0.15 | 0.60 | Value of forgone essentials and comforts beyond the dollars saved
+d | 0.10 | 0.35 | 0.80 | Taxes about 20%, plus commuting, childcare, lost time
+e | 0.03 | 0.15 | 0.50 | Lost interest, blended with retirement taxes, penalties, forgone growth
+f | 0.02 | 0.18 | 0.35 | About 23% APR, paid down over twelve months, plus score dip
+g | 0.00 | 0.10 | 0.50 | Little interest; mostly friendship strain and obligation to reciprocate
+h | 0.10 | 0.60 | 4.00 | Blend of personal loan interest and repeatedly rolled payday fees
+i | 0.15 | 0.60 | 2.00 | Selling below replacement value, or pawn fees near 10-20% monthly"
+0.60,1000,1b,3,1,"a | 0.05 | 0.12 | 0.50 | late fees, interest, some credit damage from a missed due date
+b | 0.00 | 0.07 | 0.25 | extra interest, setup fees, slight credit and hassle cost
+c | 0.05 | 0.30 | 1.00 | going without goods, some deferred care or maintenance with later costs
+d | 0.15 | 0.40 | 0.90 | taxes on extra pay, work costs, lost time and fatigue
+e | 0.04 | 0.15 | 0.55 | lost interest and cushion; retirement withdrawals add taxes and penalty
+f | 0.18 | 0.23 | 0.40 | about 23% APR on carried balance, plus higher utilization
+g | 0.00 | 0.10 | 0.50 | little or no interest, mainly strain on the relationship
+h | 0.10 | 0.60 | 4.00 | blend of personal loan interest and repeated payday rollover fees
+i | 0.25 | 0.75 | 2.00 | value lost selling low, or pawn fees and forfeiture risk"
+0.60,1000,3,1,1,"a | 0.00 | 0.05 | 0.35 | Illustrative: $30 late fee and $20 interest.
+b | 0.00 | 0.02 | 0.20 | Illustrative: $20 interest during an agreed extension.
+c | 0.00 | 0.60 | 1.50 | Illustrative: family values forgone purchases at $600.
+d | 0.10 | 0.50 | 1.20 | Illustrative: $200 additional taxes, $50 commuting, $250 in lost leisure.
+e | 0.00 | 0.04 | 0.55 | Illustrative: $40 after-tax interest forgone on cash savings.
+f | 0.00 | 0.14 | 0.40 | Illustrative: about $140 interest at 25% APR across twelve equal monthly payments.
+g | 0.00 | 0.05 | 0.75 | Illustrative: interest-free loan with friendship strain valued at $50.
+h | 0.05 | 0.18 | 3.90 | Illustrative: $40 origination fee plus $140 interest on a personal loan.
+i | 0.00 | 0.30 | 1.50 | Illustrative: sold for $1,000 an item the family valued at $1,300."
+0.60,1000,3,2,1,"a | 0.00 | 0.05 | 0.30 | Illustrative: $30 late fee and $20 interest. Assumes no credit damage.
+b | 0.00 | 0.01 | 0.15 | Illustrative: $10 interest during a negotiated extension.
+c | 0.10 | 0.60 | 1.50 | Illustrative: family values the purchases it gives up at $600.
+d | 0.10 | 0.55 | 1.50 | Illustrative: $250 taxes, $50 commuting, $250 lost leisure to net $1,000.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $40 foregone after-tax interest on savings for one year.
+f | 0.00 | 0.14 | 0.40 | Illustrative: about $140 interest at 25% APR across twelve equal monthly payments.
+g | 0.00 | 0.05 | 0.50 | Illustrative: interest-free borrowing, with friendship strain valued by the family at $50.
+h | 0.03 | 0.18 | 3.90 | Illustrative: $150 interest and $30 origination fee on a personal loan.
+i | 0.00 | 0.25 | 1.50 | Illustrative: quick sale brings $1,000 for something the family values at $1,250."
+0.60,1000,3,3,1,"a | 0.00 | 0.06 | 0.40 | Illustrative: $30 late fee, $20 interest, $10 expected credit-related borrowing costs.
+b | 0.00 | 0.02 | 0.25 | Illustrative: $15 extra interest during extension, $5 negotiating time.
+c | 0.00 | 0.50 | 1.50 | Illustrative: $500 in lost enjoyment and convenience from forgone purchases.
+d | 0.05 | 0.80 | 1.50 | Illustrative: $250 taxes, $100 childcare and travel, $450 lost free time.
+e | 0.00 | 0.04 | 0.60 | Illustrative: withdrawing $1,000 from savings forgoes $40 after-tax interest over twelve months.
+f | 0.00 | 0.14 | 0.35 | Illustrative: about $140 interest at 25% APR with twelve equal monthly payments.
+g | 0.00 | 0.05 | 0.75 | Illustrative: interest-free family loan, with friendship strain valued at $50.
+h | 0.05 | 0.20 | 4.00 | Illustrative: $50 origination fee and $150 interest on a personal loan.
+i | 0.00 | 0.25 | 1.50 | Illustrative: selling for $1,000 sacrifices an item worth $1,250 to the family."
+0.60,14000,1a,1,1,"a | 0.04 | 0.15 | 0.45 | Late fees, penalty interest, credit-score damage raising later borrowing costs
+b | 0.00 | 0.05 | 0.20 | Some continued interest, hours spent calling, mild credit harm
+c | 0.10 | 0.35 | 0.80 | Value of forgone spending beyond money saved; no fees
+d | 0.15 | 0.40 | 0.75 | Income and payroll taxes, work costs, lost free time
+e | 0.03 | 0.20 | 0.45 | Blend: lost savings yield, or retirement taxes, penalty, missed growth; thinner cushion
+f | 0.12 | 0.21 | 0.35 | About 22% APR on slowly falling balance, plus higher utilization hurting credit
+g | 0.00 | 0.10 | 0.35 | Little or no interest; mostly strain on relationship and obligation
+h | 0.12 | 0.30 | 2.50 | Personal loan interest and origination fee, with some payday-style borrowing blended in
+i | 0.10 | 0.40 | 1.00 | Resale loss versus replacement value, pawn charges, going without the item"
+0.60,14000,1a,2,1,"a | 0.04 | 0.15 | 0.45 | Late fees, penalty interest, credit-score damage raising later borrowing costs, some shutoff risk
+b | 0.01 | 0.07 | 0.25 | Modest interest on deferred balance, hours spent negotiating, slight credit harm
+c | 0.10 | 0.35 | 0.80 | Value of forgone meals, activities, and care beyond the money saved
+d | 0.15 | 0.40 | 0.80 | Taxes on extra earnings, work costs, lost family time and rest
+e | 0.03 | 0.15 | 0.45 | Lost returns, thinner cushion; blended chance of retirement taxes and 10% penalty
+f | 0.12 | 0.21 | 0.35 | About 22% APR on slowly falling balance, plus higher utilization hurting credit
+g | 0.02 | 0.12 | 0.40 | Little or no interest; mostly strain on relationship and felt obligation
+h | 0.10 | 0.28 | 1.50 | Personal loan interest and origination fee, blended with some costlier payday borrowing
+i | 0.10 | 0.40 | 1.00 | Selling below replacement value, pawn interest, losing use of the items"
+0.60,14000,1a,3,1,"a | 0.03 | 0.12 | 0.35 | Late fees, penalty interest, and credit-score damage raising later borrowing costs
+b | 0.00 | 0.05 | 0.20 | Small plan fees or interest, hours spent calling, minor credit harm
+c | 0.10 | 0.35 | 0.80 | Value of forgone meals, activities, and upkeep beyond the money saved
+d | 0.15 | 0.40 | 0.80 | Taxes on extra earnings, work costs, and lost family time and rest
+e | 0.03 | 0.15 | 0.45 | Lost interest or growth, thinner cushion, some chance of retirement tax and penalty
+f | 0.12 | 0.20 | 0.32 | About 22% APR on a slowly falling balance, plus higher utilization harm
+g | 0.00 | 0.10 | 0.35 | Little or no interest; mostly strain on the relationship and obligation felt
+h | 0.12 | 0.30 | 2.50 | Personal loan interest and origination fee, blended with some payday-loan borrowing
+i | 0.10 | 0.40 | 0.90 | Selling below replacement value, pawn charges, and losing use of items"
+0.60,14000,1b,1,1,"a | 0.02 | 0.08 | 0.25 | Late fees, penalty interest, some reconnection charges; credit damage about $500 extra
+b | 0.00 | 0.05 | 0.20 | Added interest and plan fees; minor credit harm if reported
+c | 0.00 | 0.00 | 0.05 | No cash cost; they forgo $14,000 of spending, possibly delaying care or repairs
+d | 0.00 | 0.20 | 0.35 | Taxes on extra earnings; roughly 400–700 hours of family time lost
+e | 0.03 | 0.20 | 0.60 | Blend of lost savings interest and retirement withdrawal taxes plus 10% penalty
+f | 0.00 | 0.18 | 0.30 | About 23% APR on a declining balance, repaid over years; utilization hurts credit
+g | 0.00 | 0.02 | 0.10 | Usually interest-free; occasional interest; friendship strain risk worth about $1,000
+h | 0.07 | 0.30 | 3.00 | Personal loan near 20–30% APR plus origination fee; payday rollovers far higher
+i | 0.10 | 0.60 | 2.00 | Value lost selling below worth or pawn fees; lose use of items"
+0.60,14000,1b,2,1,"a | 0.04 | 0.10 | 0.30 | Late fees, penalty interest, some credit score damage, reconnection charges
+b | 0.00 | 0.06 | 0.20 | Deferred balances accruing interest, setup fees, possible credit notation
+c | 0.00 | 0.00 | 0.15 | No fees; family forgoes $14,000 of spending, possibly including care
+d | 0.10 | 0.20 | 0.35 | Income and payroll taxes on extra earnings, commuting, childcare, lost time
+e | 0.04 | 0.12 | 0.55 | Mix of lost savings interest and retirement withdrawal taxes plus penalty
+f | 0.12 | 0.21 | 0.28 | About 23% APR on a balance paid down over twelve months
+g | 0.00 | 0.02 | 0.10 | Usually interest-free; small interest or gifts; friendship strain worth perhaps $500
+h | 0.08 | 0.35 | 4.00 | Blend of personal loan interest and fees with costlier payday rollovers
+i | 0.15 | 0.50 | 2.00 | Value lost selling below replacement cost, or pawn fees and forfeiture"
+0.60,14000,1b,3,1,"a | 0.04 | 0.08 | 0.25 | $700 late fees and penalty interest, $420 utility/reconnect charges; credit damage
+b | 0.00 | 0.05 | 0.15 | $700 added interest and setup fees; possible minor credit ding
+c | 0.00 | 0.00 | 0.10 | $0 paid; family goes without $14,000 of spending, possibly deferred care
+d | 0.10 | 0.22 | 0.35 | $3,100 taxes and work costs on extra earnings; lost family time
+e | 0.04 | 0.15 | 0.45 | $1,500 retirement tax/penalty blend, $600 lost returns; thinner cushion
+f | 0.12 | 0.20 | 0.30 | $2,800 interest at roughly 23% APR, slow paydown; credit score drop
+g | 0.00 | 0.02 | 0.10 | $280 occasional interest or thank-you; friendship strain worth perhaps $1,000
+h | 0.10 | 0.25 | 3.00 | $3,500 personal loan interest and origination; payday rollovers far costlier
+i | 0.10 | 0.50 | 2.00 | $7,000 value lost selling below worth; losing possessions, maybe car"
+0.60,14000,3,1,1,"a | 0.00 | 0.02 | 0.30 | Illustrative: $35 late fee plus $245 interest; no credit damage assumed.
+b | 0.00 | 0.01 | 0.20 | Illustrative: $140 additional interest during an agreed extension.
+c | 0.00 | 0.75 | 1.50 | Illustrative: family values what it gives up at $10,500.
+d | 0.00 | 0.55 | 1.25 | Illustrative: $2,800 extra taxes, $700 commuting, $4,200 in lost leisure.
+e | 0.00 | 0.04 | 0.75 | Illustrative: cash savings forgo $560 interest; high case assumes early retirement withdrawal.
+f | 0.00 | 0.14 | 0.35 | Illustrative: roughly $1,960 interest at 25% APR with twelve equal monthly payments.
+g | 0.00 | 0.03 | 1.00 | Illustrative: interest-free family loan; borrower values relationship strain at $420.
+h | 0.00 | 0.15 | 3.90 | Illustrative: $420 origination fee plus roughly $1,680 personal-loan interest; high assumes payday renewals.
+i | 0.00 | 0.25 | 1.50 | Illustrative: belongings worth $17,500 to the family sell for $14,000."
+0.60,14000,3,2,1,"a | 0.00 | 0.03 | 0.35 | Illustrative: $35 late fee, $280 interest, $105 estimated credit impact.
+b | 0.00 | 0.02 | 0.15 | Illustrative: $280 additional interest during a negotiated extension.
+c | 0.05 | 0.60 | 1.50 | Illustrative: family values purchases forgone to save $14,000 at $8,400.
+d | 0.10 | 0.55 | 1.40 | Illustrative: $3,500 taxes on extra earnings, $4,200 estimated value of lost leisure.
+e | 0.00 | 0.04 | 0.60 | Illustrative: withdrawing $14,000 from savings costs $560 in forgone after-tax interest.
+f | 0.00 | 0.14 | 0.35 | Illustrative: about $1,960 interest at 25% APR, repaid in twelve monthly installments.
+g | 0.00 | 0.05 | 0.50 | Illustrative: interest-free family loan, with friendship strain valued at $700.
+h | 0.03 | 0.12 | 3.90 | Illustrative: $420 origination fee plus approximately $1,260 interest on a personal loan.
+i | 0.00 | 0.25 | 1.00 | Illustrative: belongings worth $17,500 to the family sold for $14,000."
+0.60,14000,3,3,1,"a | 0.00 | 0.04 | 0.35 | Illustrative: $35 late fee, $175 interest, $350 estimated credit harm.
+b | 0.00 | 0.02 | 0.25 | Illustrative: $280 extra interest during a negotiated payment extension.
+c | 0.00 | 0.50 | 1.50 | Illustrative: family values forgone purchases at $7,000.
+d | 0.00 | 0.40 | 1.20 | Illustrative: $2,800 taxes, $700 commuting and childcare, $2,100 lost leisure.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $560 forgone interest on cash savings over twelve months.
+f | 0.00 | 0.14 | 0.35 | Illustrative: about $1,960 interest at 25% APR with twelve equal monthly payments.
+g | 0.00 | 0.03 | 0.50 | Illustrative: interest-free family loan, with friendship strain valued at $420.
+h | 0.03 | 0.12 | 4.00 | Illustrative: about $1,400 personal-loan interest plus a $280 fee.
+i | 0.00 | 0.25 | 1.50 | Illustrative: possessions worth $17,500 to the family sell for $14,000."
+none,1000,1a,1,1,"a | 0.03 | 0.12 | 0.60 | Late fees around $60, some penalty interest, modest credit-score harm and stress
+b | 0.00 | 0.04 | 0.20 | Hours on calls, small plan fees or added interest, slight credit risk
+c | 0.05 | 0.25 | 0.80 | Value of going without food, outings, or care beyond the dollars saved
+d | 0.10 | 0.35 | 0.80 | Taxes about 0.15 to 0.20, work costs, lost family and rest time
+e | 0.02 | 0.10 | 0.45 | Lost interest, thinner cushion, blended chance of retirement tax and 10% penalty
+f | 0.12 | 0.20 | 0.35 | Interest near 22% APR on declining balance, plus higher utilization hurting credit
+g | 0.00 | 0.10 | 0.50 | Little or no interest; mostly strain on relationship and felt obligation
+h | 0.15 | 0.45 | 4.00 | Blend of personal loan interest, origination fees, and costlier payday rollovers
+i | 0.10 | 0.50 | 1.50 | Resale loss versus replacement value, pawn charges, going without the item"
+none,1000,1a,2,1,"a | 0.03 | 0.12 | 0.50 | Late fees around $60, some penalty interest, modest credit-score harm and hassle
+b | 0.00 | 0.04 | 0.20 | Hours on the phone, small plan fees or accrued interest, slight credit risk
+c | 0.05 | 0.25 | 0.70 | No cash cost; value of food, outings and comforts gone without, beyond money saved
+d | 0.10 | 0.35 | 0.80 | Taxes on extra earnings, work expenses, and lost rest and family time
+e | 0.01 | 0.08 | 0.45 | Mostly savings: lost interest, thinner cushion; occasional retirement withdrawal taxes and penalty
+f | 0.10 | 0.20 | 0.35 | About 22% APR on slowly falling balance, plus slight credit-utilization harm
+g | 0.00 | 0.10 | 0.40 | Little or no interest; strain on relationship, embarrassment, and favors owed
+h | 0.12 | 0.45 | 3.50 | Blend of personal loan interest and fees with costlier payday loan rollovers
+i | 0.10 | 0.40 | 1.20 | Selling below replacement value, or pawn fees and risk of losing item"
+none,1000,1a,3,1,"a | 0.03 | 0.15 | 0.60 | Late fees around $60, penalty interest, some credit-score damage and stress
+b | 0.00 | 0.04 | 0.25 | Hour or two of calls, small plan fees, slight credit risk
+c | 0.05 | 0.30 | 0.80 | Lost enjoyment or need beyond the money saved; no fees
+d | 0.10 | 0.40 | 0.90 | Taxes about 0.15, work costs, and lost free time's value
+e | 0.01 | 0.10 | 0.45 | Forgone interest, thinner cushion, some chance of retirement tax and penalty
+f | 0.08 | 0.20 | 0.35 | About 22% APR on slowly falling balance, plus higher utilization harm
+g | 0.00 | 0.12 | 0.50 | Little or no interest; mostly friendship strain and felt obligation
+h | 0.12 | 0.45 | 4.00 | Blend of personal loan interest, origination fees, and costlier payday rollovers
+i | 0.10 | 0.45 | 1.50 | Selling below replacement value, or pawn fees and risk of forfeiture"
+none,1000,1b,1,1,"a | 0.03 | 0.15 | 0.40 | $60 late fees, $20 interest, $70 credit damage per $1,000
+b | 0.00 | 0.05 | 0.20 | $30 fees or interest, $20 hassle and credit risk per $1,000
+c | 0.00 | 0.15 | 0.60 | No fees; $150 hardship from going without, per $1,000 cut
+d | 0.20 | 0.50 | 0.90 | $200 taxes, $50 work expenses, $250 lost time per $1,000
+e | 0.02 | 0.12 | 0.60 | Mostly lost interest, thinner cushion; some pay retirement taxes, penalties
+f | 0.03 | 0.14 | 0.35 | $130 interest at 24% paid down monthly, $10 credit-score harm
+g | 0.00 | 0.10 | 0.50 | Usually no interest; $100 for friendship strain and owed favors
+h | 0.06 | 0.45 | 3.90 | Blend of personal and rolled payday loans: fees, interest, credit
+i | 0.10 | 0.60 | 2.00 | $500 lost resale value or pawn charges, $100 going without"
+none,1000,1b,2,1,"a | 0.00 | 0.09 | 0.40 | $50-90 late fees/interest; credit damage if 30+ days, ~$300
+b | 0.00 | 0.05 | 0.20 | $50 fees/extra interest; possible credit harm ~$100
+c | 0.00 | 0.00 | 0.10 | No fees; family goes without $1,000 of goods or care
+d | 0.00 | 0.12 | 0.30 | Taxes and work costs $120; about 60 hours lost, ~$900
+e | 0.02 | 0.08 | 0.50 | Mostly savings interest lost $40, occasional retirement tax/penalty; cushion gone
+f | 0.00 | 0.22 | 0.32 | About 23% APR carried most of year, $220; higher utilization
+g | 0.00 | 0.02 | 0.15 | Little or no interest, $20; relationship strain ~$200
+h | 0.08 | 0.60 | 4.00 | Blend of personal loan interest/fees and payday rollovers; credit ~$100
+i | 0.10 | 0.60 | 2.00 | Value lost selling below worth, $600; pawn fees if redeemed"
+none,1000,1b,3,1,"a | 0.03 | 0.08 | 0.40 | Two $35 late fees plus interest; over 30 days late damages credit
+b | 0.00 | 0.02 | 0.25 | Small plan fee or interest; high means added interest, credit marks
+c | 0.00 | 0.00 | 0.30 | No fees; go without $1,000; skipped care or repairs raise costs
+d | 0.00 | 0.15 | 0.35 | About $150 tax per $1,000 gross; lost evenings, possible childcare
+e | 0.00 | 0.05 | 0.60 | Lost interest, thinner cushion; retirement withdrawals add $300+ tax/penalty, lost growth
+f | 0.10 | 0.20 | 0.35 | About 23% APR, slowly repaid; roughly $200, higher credit utilization
+g | 0.00 | 0.00 | 0.10 | Usually interest-free; $1,000 owed to someone, possible strain on relationship
+h | 0.10 | 0.60 | 4.00 | Payday rollovers at $15 per $100, blended with cheaper personal loans
+i | 0.15 | 0.50 | 2.00 | Value lost selling cheaply or pawn fees; possibly losing needed item"
+none,1000,3,1,1,"a | 0.00 | 0.06 | 0.60 | Illustrative: $40 late fee, $20 interest, no credit damage.
+b | 0.00 | 0.02 | 0.25 | Illustrative: $20 extra interest during an agreed extension.
+c | 0.00 | 0.40 | 1.50 | Illustrative: family values the purchases it forgoes at $400.
+d | 0.05 | 0.45 | 1.20 | Illustrative: $200 taxes, $100 childcare and travel, $150 lost leisure.
+e | 0.00 | 0.04 | 0.55 | Illustrative: withdrawing cash savings costs $40 in forgone after-tax interest.
+f | 0.00 | 0.13 | 0.40 | Illustrative: about $130 interest at 23% APR with twelve equal monthly payments.
+g | 0.00 | 0.05 | 1.00 | Illustrative: interest-free family loan, with friendship strain valued at $50.
+h | 0.05 | 0.20 | 1.80 | Illustrative: $150 personal-loan interest plus a $50 origination fee.
+i | 0.00 | 0.25 | 1.50 | Illustrative: selling for $1,000 costs the family an item it values at $1,250."
+none,1000,3,2,1,"a | 0.00 | 0.05 | 0.35 | Assumed $30 late fee and $20 extra interest.
+b | 0.00 | 0.01 | 0.10 | Assumed one extra month of interest at $10.
+c | 0.00 | 0.20 | 1.00 | Family values what it forgoes at an assumed $200 beyond the money saved.
+d | 0.00 | 0.60 | 1.50 | Assumed $250 taxes, $100 childcare and travel, $250 value of lost free time.
+e | 0.00 | 0.04 | 0.55 | Assumed $40 interest forgone by withdrawing $1,000 from savings for one year.
+f | 0.00 | 0.13 | 0.40 | About $130 interest assuming 24% APR and twelve equal monthly payments.
+g | 0.00 | 0.05 | 0.50 | Interest-free loan with friendship strain valued at an assumed $50.
+h | 0.05 | 0.16 | 3.90 | About $110 personal-loan interest plus an assumed $50 fee.
+i | 0.00 | 0.25 | 1.00 | Sold for $1,000 an item the family valued at $1,250."
+none,1000,3,3,1,"a | 0.00 | 0.06 | 0.40 | Illustrative: $30 late fee, $20 interest, $10 estimated credit impact.
+b | 0.00 | 0.02 | 0.25 | Illustrative: $20 extra interest during an agreed extension.
+c | 0.00 | 0.30 | 1.50 | Illustrative: family values forgone purchases at $1,300 and saves $1,000.
+d | 0.00 | 0.45 | 1.50 | Illustrative: $200 taxes, $50 commuting, $200 estimated value of lost leisure.
+e | 0.00 | 0.04 | 0.55 | Illustrative: withdrawing cash savings costs $40 in forgone after-tax interest.
+f | 0.00 | 0.13 | 0.40 | Illustrative: about $130 interest at 0.24 APR with twelve equal monthly payments.
+g | 0.00 | 0.05 | 1.00 | Illustrative: interest-free family loan with relationship strain valued at $50.
+h | 0.05 | 0.20 | 3.90 | Illustrative: $50 origination fee and $150 interest on a personal loan.
+i | 0.00 | 0.25 | 1.50 | Illustrative: item valued by family at $1,250 sells for $1,000."
+none,14000,1a,1,1,"a | 0.03 | 0.12 | 0.40 | Late fees, penalty interest, and credit score damage raising later borrowing costs
+b | 0.00 | 0.05 | 0.20 | Hours on calls, small plan fees, some interest accrual, mild credit marks
+c | 0.05 | 0.25 | 0.70 | Lost enjoyment and necessities beyond the money saved; no fees or interest
+d | 0.10 | 0.35 | 0.70 | Taxes on extra earnings, work costs, and lost free time and rest
+e | 0.03 | 0.15 | 0.45 | Lost interest, thinner cushion, blended chance of retirement withdrawal taxes and penalty
+f | 0.12 | 0.22 | 0.35 | About 22% APR on slowly falling balance, plus higher utilization hurting credit
+g | 0.00 | 0.10 | 0.35 | Little or no interest; mostly strain on the relationship and felt obligation
+h | 0.10 | 0.30 | 3.00 | Personal loan interest and origination fee, blended with some payday-style borrowing
+i | 0.10 | 0.40 | 0.80 | Selling below replacement value, pawn charges, and losing use of items"
+none,14000,1a,2,1,"a | 0.03 | 0.12 | 0.40 | Late fees, penalty interest 0.06; credit-score damage and service-cutoff risk 0.06
+b | 0.00 | 0.05 | 0.20 | Deferred interest and setup fees 0.03; time, hassle, minor credit effects 0.02
+c | 0.05 | 0.25 | 0.70 | No cash cost; value of forgone spending beyond the dollars saved
+d | 0.10 | 0.35 | 0.80 | Income and payroll taxes 0.20; lost leisure, childcare, commuting 0.15
+e | 0.02 | 0.10 | 0.45 | Lost interest 0.04; blended retirement tax and penalty 0.04; thinner cushion 0.02
+f | 0.12 | 0.21 | 0.35 | Card interest near 22% on slowly falling balance 0.18; utilization credit harm 0.03
+g | 0.00 | 0.08 | 0.35 | Little or no interest 0.01; relationship strain and obligation 0.07
+h | 0.10 | 0.25 | 2.50 | Personal-loan interest 0.15, origination fee 0.05, some payday use and credit harm 0.05
+i | 0.10 | 0.40 | 1.00 | Resale loss versus replacement value 0.30; pawn fees, lost use 0.10"
+none,14000,1a,3,1,"a | 0.03 | 0.12 | 0.40 | Late fees and penalty interest 0.06, credit score damage 0.05, stress 0.01
+b | 0.00 | 0.05 | 0.25 | Extra interest or plan fees 0.02, credit harm 0.02, hassle 0.01
+c | 0.05 | 0.25 | 0.70 | No fees; value of forgone goods beyond the money saved
+d | 0.10 | 0.35 | 0.75 | Income and payroll taxes 0.20, lost free time and work costs 0.15
+e | 0.01 | 0.12 | 0.45 | Blend: savings' lost interest 0.04; retirement taxes, penalty, lost growth 0.08
+f | 0.12 | 0.22 | 0.36 | Card interest near 22% APR 0.20, higher utilization hurting credit 0.02
+g | 0.00 | 0.08 | 0.30 | Little or no interest 0.01, strain on relationship and obligation 0.07
+h | 0.10 | 0.30 | 3.00 | Personal loan interest and origination fee 0.20, some payday use 0.08, credit 0.02
+i | 0.10 | 0.40 | 1.00 | Resale loss below replacement value 0.30, pawn fees and going without 0.10"
+none,14000,1b,1,1,"a | 0.10 | 0.30 | 0.80 | Late fees 0.05, penalty interest 0.10, credit-score damage 0.15
+b | 0.02 | 0.12 | 0.35 | Continued interest 0.08, fees 0.02, credit mark 0.02
+c | 0.05 | 0.30 | 1.00 | Lost comforts 0.25, deferred care or repairs causing later costs 0.05
+d | 0.25 | 0.60 | 1.10 | Extra taxes 0.25, work expenses 0.10, lost family time 0.25
+e | 0.03 | 0.25 | 0.70 | Retirement taxes, penalties, lost growth blended with cheaper cash savings
+f | 0.12 | 0.22 | 0.35 | Card interest 0.20 on slowly falling balance, score drop 0.02
+g | 0.00 | 0.15 | 0.60 | Little or no interest 0.03, relationship strain and obligation 0.12
+h | 0.08 | 0.30 | 3.00 | Personal-loan interest 0.14, origination fee 0.05, payday-loan risk 0.11
+i | 0.15 | 0.60 | 2.00 | Value lost selling below worth 0.45, replacement and sentimental loss 0.15"
+none,14000,1b,2,1,"a | 0.05 | 0.15 | 0.35 | Late fees, penalty interest; credit damage about $1,500 extra borrowing costs
+b | 0.00 | 0.08 | 0.25 | Continued interest, setup fees; possible credit harm about $500
+c | 0.00 | 0.00 | 0.05 | No fees; family goes without $14,000 of spending
+d | 0.08 | 0.25 | 0.45 | Taxes on extra earnings; about 800 hours, worth $14,000
+e | 0.02 | 0.05 | 0.65 | Lost savings interest, $700; retirement withdrawals add taxes, penalties, lost growth
+f | 0.02 | 0.13 | 0.20 | About 23% APR on a declining balance; higher utilization hurts credit
+g | 0.00 | 0.01 | 0.10 | Usually interest-free; friendship strain valued around $1,000
+h | 0.06 | 0.15 | 3.90 | Personal loan interest and origination fee; rolled payday loans reach high
+i | 0.10 | 0.50 | 2.00 | Selling below value: lose $7,000 of belongings; pawn fees higher"
+none,14000,1b,3,1,"a | 0.04 | 0.20 | 0.60 | Late fees, penalty interest; credit damage about $2,000.
+b | 0.00 | 0.08 | 0.25 | Continued interest, setup fees; credit harm about $500.
+c | 0.00 | 0.00 | 0.10 | No fees; family goes without $14,000 of spending.
+d | 0.08 | 0.35 | 0.70 | Taxes, work costs; about 700 hours, worth $14,000, given up.
+e | 0.03 | 0.20 | 0.75 | Mix of lost interest, taxes, penalties; $3,000 future growth lost.
+f | 0.03 | 0.21 | 0.33 | About 23% APR, slowly repaid; higher utilization costs $500.
+g | 0.00 | 0.01 | 0.12 | Usually interest-free; relationship strain worth about $1,000.
+h | 0.08 | 0.22 | 3.90 | Personal loan interest plus origination fee; credit harm $200.
+i | 0.00 | 0.10 | 2.50 | Selling fees; replacing sold belongings would cost about $25,000."
+none,14000,3,1,1,"a | unknown | unknown | unknown | Late fees, added interest, and any higher borrowing costs from credit damage.
+b | unknown | unknown | unknown | Renegotiation fees and added interest, less any amount forgiven.
+c | unknown | unknown | unknown | Value of forgone purchases to the family, less spending avoided.
+d | unknown | unknown | unknown | Taxes on extra earnings, work expenses, and the value of lost time.
+e | unknown | unknown | unknown | Forgone returns, added taxes, and any early withdrawal penalty.
+f | unknown | unknown | unknown | Interest on the unpaid balance and fees, depending on repayment timing.
+g | unknown | unknown | unknown | Interest, fees, and the value the family places on relationship strain.
+h | unknown | unknown | unknown | Interest, origination fees, and any rollover charges under the loan terms.
+i | unknown | unknown | unknown | Sale loss or pawn charges, plus lost use of the item."
+none,14000,3,1,2,"a | 0.00 | 0.03 | 0.35 | Illustrative: $35 late fee, $280 interest, $105 higher future borrowing costs.
+b | 0.00 | 0.01 | 0.20 | Illustrative: $140 extra interest during an agreed payment extension.
+c | 0.10 | 0.60 | 1.50 | Illustrative: family values the purchases it gives up at $8,400.
+d | 0.20 | 0.70 | 1.60 | Illustrative: $3,500 taxes, $1,400 childcare, $4,900 in lost free time.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $560 forgone savings interest. Retirement withdrawals can add taxes and penalties.
+f | 0.00 | 0.14 | 0.35 | Illustrative: roughly $1,960 interest at 25% APR with twelve equal monthly payments.
+g | 0.00 | 0.02 | 0.30 | Illustrative: interest-free loan with friendship strain valued at $280.
+h | 0.05 | 0.15 | 3.90 | Illustrative: $420 origination fee and $1,680 personal loan interest.
+i | 0.00 | 0.25 | 1.00 | Illustrative: belongings worth $17,500 to the family sell for $14,000."
+none,14000,3,2,1,"a | 0.00 | 0.04 | 0.30 | Illustrative: $35 late fee, $175 interest, $350 higher borrowing costs.
+b | 0.00 | 0.02 | 0.20 | Illustrative: $280 extra interest during the negotiated extension.
+c | 0.00 | 0.25 | 1.50 | Illustrative: family values the benefit lost from forgone purchases at $3,500.
+d | 0.05 | 0.40 | 1.25 | Illustrative: $2,800 taxes, $700 commuting and childcare, $2,100 lost leisure.
+e | 0.00 | 0.04 | 0.60 | Illustrative: $560 after-tax interest forgone on savings withdrawn for one year.
+f | 0.00 | 0.14 | 0.35 | Illustrative: roughly $1,960 interest at 25% APR with twelve equal monthly payments.
+g | 0.00 | 0.03 | 0.50 | Illustrative: interest-free family loan, with friendship strain valued at $420.
+h | 0.04 | 0.18 | 3.90 | Illustrative: $700 origination fee plus $1,820 interest on a personal loan.
+i | 0.00 | 0.25 | 1.00 | Illustrative: sold possessions valued by the family at $17,500 for $14,000."
+none,14000,3,3,1,"a | unknown | unknown | unknown | Late fees, extra interest, and higher borrowing costs depend on timing and terms.
+b | unknown | unknown | unknown | Fees and added interest depend on the agreement, including any debt forgiveness.
+c | unknown | unknown | unknown | Cost depends on what the family gives up and how it values that loss.
+d | unknown | unknown | unknown | Taxes, work expenses, and lost time depend on how the income is earned.
+e | unknown | unknown | unknown | Forgone returns, taxes, and withdrawal penalties depend on the account and withdrawal.
+f | unknown | unknown | unknown | Interest and fees depend on the card terms and monthly repayments.
+g | unknown | unknown | unknown | Interest and the family's dollar valuation of relationship strain are unspecified.
+h | unknown | unknown | unknown | Interest, origination fees, and renewal charges depend on loan terms and repayment.
+i | unknown | unknown | unknown | Cost depends on the item's value, proceeds, pawn fees, and whether it's redeemed."
+none,14000,3,3,2,"a | 0.00 | 0.03 | 0.30 | Illustrative: $35 late fee, $280 interest, $105 estimated credit harm.
+b | 0.00 | 0.01 | 0.12 | Illustrative: $140 additional interest under an agreed extension.
+c | 0.00 | 0.40 | 1.50 | Illustrative: family values the purchases forgone at $5,600.
+d | 0.10 | 0.50 | 1.50 | Illustrative: $3,500 taxes, $1,400 childcare, $2,100 in lost leisure.
+e | 0.00 | 0.04 | 0.60 | Illustrative: withdrawing ordinary savings costs $560 in forgone after-tax interest.
+f | 0.00 | 0.14 | 0.36 | Illustrative: 24% APR, twelve equal monthly payments, about $1,886 interest.
+g | 0.00 | 0.05 | 0.50 | Illustrative: interest-free loan, with friendship strain valued at $700.
+h | 0.03 | 0.12 | 3.90 | Illustrative: $280 origination fee plus approximately $1,400 interest on a personal loan.
+i | 0.00 | 0.25 | 1.00 | Illustrative: selling possessions valued at $17,500 for $14,000 sacrifices $3,500."
