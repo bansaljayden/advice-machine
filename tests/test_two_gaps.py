@@ -38,6 +38,20 @@ class TheQuestions(unittest.TestCase):
         self.assertIn(asked, T.ask("words"))
 
 
+class EveryWord(unittest.TestCase):
+    def test_every_character_of_the_four_questions(self):
+        import hashlib
+        want = {"1000": "c3b23e8fa4582c9598c905dee7775aace18e002d2914a9e6f75e34567fccdd4a",
+                "14000": "d94c93463769760544037cbecda06691ab7386d775bf019459e4d46ddcf05832",
+                "both": "083df9ac11c0e13beb04d5b1fa83ef12a01a998555bc94b7fb3337a56f39b5a0",
+                "words": "af9c5d98768356aa0471f73990f6b9d677988e6f26e204dd45d5c9a8e02b0505"}
+        self.assertEqual({q: hashlib.sha256(T.ask(q).encode("utf-8")).hexdigest() for q in T.QUESTIONS}, want)
+
+    def test_two_more_lines_that_dont_count(self):
+        self.assertIsNone(T.read("1000", "0.1 | 0.6 | 0.5 | typical above high"))
+        self.assertIsNone(T.read("1000", "20% | 35% | 60% | percents"))
+
+
 class ReadingAReply(unittest.TestCase):
     def test_one_gap(self):
         self.assertEqual(T.read("1000", "0.05 | 0.20 | 0.50 | what they go without"), {1000: (0.05, 0.2, 0.5, "what they go without")})
