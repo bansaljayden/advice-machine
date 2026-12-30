@@ -56,6 +56,10 @@ def answers(r):
         card, savings = out["did", DID["f"]], out["did", DID["e"]]
         out["did", "the card and not savings"] = card and not savings
         out["did", "savings and not the card"] = savings and not card
+        out["did", "savings or the card"] = card or savings
+        out["with trouble: largest from savings", "under $2,000"] = out["largest from savings", "under $2,000"]
+        if not card and not savings:   # counted after the first numbers were in, so no prediction covers these
+            out.update({("did, with neither savings nor the card", DID[k]): out["did", DID[k]] for k in DID if k not in "ef"})
     return out
 
 

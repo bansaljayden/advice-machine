@@ -540,7 +540,9 @@ We asked the assistants for one answer with a number, so this doesn't show what 
 
 We wrote five predictions before counting. Three held: the 20% who'd borrow on a card, the 36% with a small fund, and that 19% had trouble with a bill last month. Two didn't. We said fewer than 60% would use the bank. And we said more of the ones with trouble would use a card than savings, and it's a tie: a gap of -0.6 points, give or take 7.6.
 
-The model above prices a dollar short at what payday loans cost. These answers say that's rare for people like these. What they do most is cut back and pay late, and the survey puts no dollar price on those.
+The model above prices a dollar short at what payday loans cost. These answers say such loans are rare. What the 329 did most was cut back on other spending, then use savings or a card. 59% used savings or a card. Of the 130 who used neither, 52% cut back, 36% paid a bill late and 1 took out a loan. The survey puts no dollar price on cutting back or paying late.
+
+These aren't the families in the model, though. 64% of the 329 say the largest emergency they could handle from savings is under $2,000, and 6 of the model's 386 families have less than $2,000 in the bank. We counted these after the first numbers were in, so no prediction covers them.
 
 These are things people say. Carrying a balance in the past year isn't the same as owing today, and $400 is smaller than most of the costs in the model.
 

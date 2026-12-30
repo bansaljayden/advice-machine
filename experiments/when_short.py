@@ -18,6 +18,9 @@ GROUPS = ("both", "card debt, no fund", "fund, no card debt", "everyone")
 OVER_TIME, BANK = "card, paid off over time", "money in the bank, or cash"
 CARD, SAVINGS = "used a credit card, to pay off over time", "used savings or a retirement account"
 ONLY_CARD, ONLY_SAVINGS = "the card and not savings", "savings and not the card"
+EITHER, NEITHER = "savings or the card", "did, with neither savings nor the card"
+SMALL_FUND = ("with trouble: largest from savings", "under $2,000")
+LATE, CUT_BACK, LOAN = "paid a bill late", "cut back on other expenses", "took out another loan, such as a payday or personal loan"
 
 
 def read():
@@ -58,6 +61,8 @@ def main():
             continue
         if question != last and question == "did":
             print("| Of the ones with trouble: | " + " | ".join(f"{rows[g, 'did', CARD][2]:,} people" for g in GROUPS) + " |")
+        if question != last and question == NEITHER:
+            print("| Of the ones who used neither: | " + " | ".join(f"{rows[g, NEITHER, LATE][2]:,} people" for g in GROUPS) + " |")
         last = question
         print(f"| {question}: {answer} | " + " | ".join(f"{rows[g, question, answer][0]:.0%}" for g in GROUPS) + " |")
     for said, held, number in predictions(rows):

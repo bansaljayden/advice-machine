@@ -46,6 +46,19 @@ class CountingTests(unittest.TestCase):
         self.assertEqual((both("did", W.CARD), both("did", W.SAVINGS)), (round(2 / 3, 4), round(1 / 3, 4)))
         self.assertEqual((both("did", W.ONLY_CARD), both("did", W.ONLY_SAVINGS)), (round(1 / 3, 4), 0))
 
+    def test_the_ones_who_used_neither_savings_nor_a_card(self):
+        """Four people with trouble: one used savings, one a card, two neither. Of those two, one paid late and one cut back."""
+        out = counted([person(hard="Yes", did="e", most="$500 to $999"), person(hard="Yes", did="fa"), person(hard="Yes", did="a", most="Under $100"),
+                       person(hard="Yes", did="c"), person()])
+        both = lambda q, a: out["both", q, a]
+        self.assertEqual((both("did", W.EITHER)["share"], both("did", W.EITHER)["people"]), (0.5, 4))
+        self.assertEqual((both(W.NEITHER, W.LATE)["share"], both(W.NEITHER, W.LATE)["people"], both(W.NEITHER, W.LATE)["ticked"]), (0.5, 2, 1))
+        self.assertEqual(both(W.NEITHER, W.CUT_BACK)["share"], 0.5)
+        self.assertEqual(both(W.NEITHER, W.LOAN)["ticked"], 0)
+        self.assertEqual((both(*W.SMALL_FUND)["share"], both(*W.SMALL_FUND)["people"]), (0.5, 4))   # of the four with trouble
+        self.assertEqual(both("largest from savings", "under $2,000")["share"], 0.4)                # of all five
+        self.assertNotIn(("both", W.NEITHER, W.SAVINGS), out)
+
     def test_people_with_a_balance_once_are_in_neither_group(self):
         out = counted([person(carried="Once"), person()])
         self.assertEqual(out["both", "group", "of all adults"]["ticked"], 1)
@@ -75,6 +88,8 @@ class FileTests(unittest.TestCase):
             trouble = rows[g, "last month", "had trouble with a bill"]
             self.assertEqual({rows[g, "did", a][2] for _, q, a in rows if q == "did"}, {trouble[3]})   # only they were asked what they did
             self.assertEqual(rows[g, "$400", W.BANK][2], rows[g, "group", "of all adults"][3])
+            self.assertEqual(rows[g, W.NEITHER, W.LATE][2], trouble[3] - rows[g, "did", W.EITHER][3])   # the ones who used neither are the rest
+            self.assertEqual(rows[(g,) + W.SMALL_FUND][2], trouble[3])
         self.assertEqual(rows["everyone", "group", "of all adults"][0], 1)
         self.assertEqual(rows["everyone", "$400", W.BANK][2], 12932)
 
@@ -120,6 +135,17 @@ class ReadmeTests(unittest.TestCase):
         diff, error = W.gap(rows)
         self.assertIn(f"a gap of {100 * diff:+.1f} points, give or take {100 * 1.96 * error:.1f}", words)
         self.assertIn(f"{trouble[0]:.0%} had trouble with a bill last month", words)
+        neither = rows["both", W.NEITHER, W.LATE]
+        self.assertIn(f"What the {trouble[3]} did most was cut back on other spending, then use savings or a card. {both('did', W.EITHER)} used savings or a card. "
+                      f"Of the {neither[2]} who used neither, {both(W.NEITHER, W.CUT_BACK)} cut back, {neither[0]:.0%} paid a bill late and "
+                      f"{rows['both', W.NEITHER, W.LOAN][3]} took out a loan.", words)
+        did = sorted((rows["both", "did", a][0], a) for a in C.DID.values())
+        self.assertEqual({a for _, a in did[-3:]}, {W.CUT_BACK, W.SAVINGS, W.CARD})   # the three they did most
+        self.assertEqual(did[-1][1], W.CUT_BACK)
+        import safety
+        families = [f for f in safety.FAMILIES if f["cash"] > f["income"] / 12]
+        self.assertIn(f"{both(*W.SMALL_FUND)} of the {trouble[3]} say the largest emergency they could handle from savings is under $2,000, and "
+                      f"{sum(f['cash'] < 2000 for f in families)} of the model's {len(families)} families have less than $2,000 in the bank.", words)
 
 
 if __name__ == "__main__":
