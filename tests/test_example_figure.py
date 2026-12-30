@@ -132,8 +132,12 @@ class BesideTheFamilies(unittest.TestCase):
         tables = [P.prices(short) for short in P.SIZES]
         ours = sum(min(abs(own - price) for own in each[:2]) < 1e-9 for table in tables for each, price, *_ in table.values())
         self.assertEqual((P.ASSISTANTS[:2], E.whose(tables)["3"]), (("1a", "1b"), 0))
-        self.assertIn(f"The assistants' price is 1a's own or 1b's in all {ours} of the prices above (1a's in {E.whose(tables)['1a']}) and never 3's, so it's always the figure of one of the "
-                      f"two assistants from one company, and 3 only decides which of the two.", words)
+        here = [E.prices(example, short) for example in E.EXAMPLES for short in E.SIZES]
+        alone = [k for table in here for k, (each, price) in table.items() if min(abs(own - price) for own in each[:2]) >= 1e-9]
+        self.assertEqual((set(alone), "friends or family" in P.ANSWERS["g"]), ({"g"}, True))
+        self.assertIn(f"At the four gap sizes the assistants' price is 1a's own or 1b's in all {ours} prices (1a's in {E.whose(tables)['1a']}) and never 3's, so there it's always the figure of "
+                      f"one of the two assistants from one company, and 3 only decides which of the two. In this test's own {len(here) * len(P.ANSWERS)} prices it's 1a's or 1b's in "
+                      f"{len(here) * len(P.ANSWERS) - len(alone)}, and 3's alone in {len(alone)}, all for friends or family.", words)
         self.assertEqual(ours, len(P.SIZES) * len(P.ANSWERS))
         more = [sum(self.at[short, k][1][0] > 0.5 for k in P.ANSWERS) for short in E.SIZES]
         self.assertIn(f"With no example, moving it all is the best for more than half of the second kind of family at {more[0]} of the nine prices for $1,000, where selling or pawning is "
