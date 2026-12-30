@@ -86,6 +86,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, neither their number nor their plans explain keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
 - [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, their plans and the new money all say pay for one in ten. (`experiments/new_money.py`)
 - [x] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? No: 46% of the ones who could clear the card put money aside every month, and it's no more common among those. But it's a fix for people who want to keep their cash: send that money to the card until it's paid. (`experiments/new_money.py`)
+- [ ] ffff. Why would families with more than they need add to it? We don't know, so today's assistants give their reasons and the survey checks the ones it can. (`experiments/ask_why.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4460,3 +4461,35 @@ The rules went up at 6:20 AM and the script ran at 6:21. Two of the five held (1
 *What's left open.* The survey doesn't say how much they put aside or where. If some goes to a retirement plan that an employer adds to, that part should stay there.
 
 *Checked a second way.* Counted again from the survey's raw file with none of our own functions, every figure here comes out the same.
+
+### 2026-12-30. Rules for ffff, written before anything was asked or opened
+
+*The question.* The families that have more than they say they need are the ones who'd put new money in the bank and none on debt (dddd, 30% against 12%). It isn't a big expense and it isn't the habit of saving (eeee). We don't know what it is. So we ask the assistants for reasons, and then check the ones that the survey asks about.
+
+*What gets asked.* 1a, 1b and 3 get the finding and give the five likeliest reasons, with what a survey would show if each is right, and the one question they'd ask the family. Three times each, so 9 replies and 45 reasons. The question is in `experiments/ask_why.py`, and its sha256 is `0ad48aeb6a34e7a10e8a63d42844d7fede84007f66514abe58836144e7874848`. A reply that doesn't have the five lines and the question gets asked once more. Nobody reads a reply before all nine are in.
+
+*How a reason is matched.* The script has 19 things that the survey asks, each as a yes or no with its cut-off (`CHECKS`). One of us gives every reason the letter of the one that comes closest, y if it was held fixed already, or z if the survey doesn't ask. Another assistant (1c) does the same without seeing the first matching. Both are done before the families' answers to these questions are opened. A check counts as named if either matching gives it.
+
+*What it counts* (`experiments/ask_why.py`), by survey weight:
+
+1. For the 251 who could clear the card, the gap of 18 points with each named reason held fixed, one at a time and then all of them together.
+2. For the 111 of those who'd still have their number after paying, how closely each reason goes with putting the bank first, and how often shuffled answers give a link as close as the closest one.
+3. For the families who owe on a card and aren't in either kind (687 of them), how much more often the ones with their number in the bank now would put the bank first. dddd's gap was found by looking. This is a check on families we haven't looked at.
+
+*Predictions.*
+
+1. At least 6 of the 9 replies give a reason that the card isn't what new money is for: it's small, cheap, or gets paid from their income anyway.
+2. At least 6 of the 9 say that people keep savings and debts apart in their heads.
+3. At least 15 of the 45 reasons are ones that the survey doesn't ask about, by the first matching.
+4. No named reason takes the gap from 18 points to 12 or less on its own.
+5. For the 111, shuffled answers give a link as close as the closest one more than 5% of the time.
+6. In the other 687 families, the ones with their number in the bank would put the bank first at least 5 points more often than the ones without it.
+
+*How we'll read it.*
+
+- If 4 fails, that reason goes into the adviser as the next question.
+- If 5 fails, the closest one is what tells apart the families to leave alone, and the adviser asks about it. It would still need checking on other families.
+- If 4 and 5 both hold, the assistants can list what might be missing and the survey can't say which it is. Then only the person can, and the adviser has to ask what the money is for with no list of answers, and know these reasons when it hears one.
+- If 6 fails, dddd's gap may be chance, or something about these families only, and what dddd says about it gets weaker.
+
+*What it can't show.* 251 families are few, and a reason that holds for one in ten of them wouldn't show up. "Not explained" means by these questions with these cut-offs.
