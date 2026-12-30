@@ -1,0 +1,82 @@
+"""They keep the savings because a lender might say no when they need money. What does the adviser ask them, what does it
+tell them, and what if they're right?
+
+evidence/if_they_asked.csv has what people guessed and what they got when they asked. Then the made-up years run again
+with no card at all, to see what paying does for a family that can't count on one. evidence/reasons.csv says who was
+turned down for credit in the past year, got less than they asked for, or didn't ask because they expected a no.
+NOTES.md (wwww) has the rules and what came after them. All of this came after.
+
+The adviser asks ASK, says tell_them(), and asks once more. If it's still under 50, it does the sums with no card.
+
+Run: python experiments/no_card.py     (needs numpy, a few seconds)
+"""
+
+import csv
+import os
+
+import numpy as np
+
+import number_or_price as N
+import safety as S
+import spoken_for as F
+
+EVIDENCE = os.path.join(S.ROOT, "evidence")
+ASK = "If you asked for a new credit card this year, what's the chance they'd say yes, from 0 to 100?"
+HOW_SURE = {"said under 50%": (0, "gave it less than 50"), "said 50% to 79%": (50, "gave it 50 to 79"), "said 80% or more": (80, "gave it 80 or more")}
+NO_CARD = dict(lose=1.0)     # the card is gone from the first day, so everything has to come out of the bank
+
+
+def they_got(name):
+    """The average guess of people who owe on a card, and how many of 100 got one when they asked."""
+    with open(os.path.join(EVIDENCE, "if_they_asked.csv"), encoding="utf-8", newline="") as f:
+        rows = {r["what"]: float(r["value"]) for r in csv.DictReader(f)
+                if r["part"] == "after the results: asked for a new card" and r["who"] == "owes $1,000 or more, " + name}
+    return round(100 * rows["the average guess"]), round(100 * rows["got all or part of it"])
+
+
+def tell_them(guess):
+    name = max((k for k in HOW_SURE if guess >= HOW_SURE[k][0]), key=lambda k: HOW_SURE[k][0])
+    guessed, got = they_got(name)
+    return (f"In a survey, people who owed on their cards were asked that too. The ones who {HOW_SURE[name][1]} said {guessed} on average. "
+            f"When they asked for a card, {got} out of 100 got one. What would you say now?")
+
+
+def might_be_turned_down(y):
+    """Who was turned down in the past year, got less than they asked for, or didn't ask because they expected a no."""
+    with open(os.path.join(EVIDENCE, "reasons.csv"), encoding="utf-8", newline="") as f:
+        said = [r["might_be_turned_down"] == "1" for r in csv.DictReader(f)]     # the same families as safety_families.csv, in the same order
+    at = {id(f): i for i, f in enumerate(S.FAMILIES)}
+    return np.array([said[at[id(f)]] for f in y.families])
+
+
+def what_paying_does(y, among):
+    """The share of years they come up short if they keep it all and if they pay, and how many do better paying at each price of a dollar short."""
+    cash, move = np.maximum(0, y.cash - F.spoken_for(y)[F.SPOKEN_FOR[1]]), y.most()
+    years = [y.share(y.plan(m, cash=np.maximum(0, cash - m))[0], among) for m in (np.zeros_like(move), move)]
+    return *years, *(y.share(N.price_says_pay(y, price), among) for price in (N.PRICE, N.BEFORE))
+
+
+def main():
+    print(ASK)
+    for guess in (10, 60, 90):
+        print(f"  {guess}: {tell_them(guess)}")
+    ways = {"with a card": S.Years(), "with no card at all": S.Years(**NO_CARD)}
+    y = ways["with a card"]
+    clears, says, no = y.extra >= y.owed, N.number_says_pay(y), might_be_turned_down(y)
+    groups = {"could clear the card": clears, "would use all of their extra cash": ~clears, "could clear it, and their own number says pay": clears & says}
+    print("\nTurned down in the past year, or didn't ask because they expected a no: " + ", ".join(f"{name} {y.share(no, g):.0%} of {g.sum()}" for name, g in groups.items()) + f", all of them {y.share(no):.0%} of {len(no)}")
+    print("Everyone who carries a balance: {:.0%} of {}".format(*everyone()))
+    print("\nShort years if they keep it and if they pay, and who does better paying at $1.13 and at $2.13 for a dollar short")
+    for name, g in groups.items():
+        for way, years in ways.items():
+            print("  {}, {}: {:.1%} and {:.1%}, {:.0%} and {:.0%}".format(name, way, *what_paying_does(years, g)))
+
+
+def everyone():
+    with open(os.path.join(EVIDENCE, "reasons.csv"), encoding="utf-8", newline="") as f:
+        said = np.array([r["might_be_turned_down"] == "1" for r in csv.DictReader(f)])
+    return np.average(said, weights=[f["weight"] for f in S.FAMILIES]), len(said)
+
+
+if __name__ == "__main__":
+    main()

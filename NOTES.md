@@ -103,7 +103,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] tttt. What if the families in the cash model had paid their card just before the crash of 2008? 12 in 100 of the ones who could clear it would have had to put some of it back on the card two years later, and 21 in 100 of the others. Our made-up years aren't too mild. Three of six predictions held.
 - [x] uuuu. Does the number people say they need know something about what's coming? No: a family that says twice as much was under 1 point more likely to run into trouble. So the adviser says what the odds were and asks for the number again. All three predictions held.
 - [x] vvvv. A third outside check, of qqqq, rrrr and the way pppp is scored. The counts hold. One figure of ours is likely too low: what paying saves in the second and third year. And three sentences said too much.
-- [ ] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000?
+- [x] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000? For a new card they guess too low: 75% on average, and 87% got one. The ones who said under 50% guessed 15%, and 64% got one. They were still turned down much more often than the others. People who paid a card down don't say that money got harder to find. All seven predictions held.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5696,3 +5696,72 @@ The steps ask what the money is for and what could go wrong. They never ask what
 *What it can't show.* One model wrote the people and another played them. The player was told to notice as soon as anything got at it, so every version looks better here than it would with real people. And 12 things aren't many.
 
 *What's next.* The steps get a question for what they missed. That can't be tried on these people, so it gets new ones.
+
+### 2026-12-30. wwww: people who think a lender would say no usually guess too low, and some are right
+
+**In short.** People who owed on their cards gave themselves a 75% chance of getting a new one. When they asked, 87% got one. Nearly all of that gap comes from the people who weren't sure. The ones who said under 50% guessed 15% on average, and 64% got one. They were still turned down far more often than the ones who were sure (36% against 4%), so they know something. After people pay a card down, they don't say that it's harder to find $2,000. All seven predictions held. Nobody outside has checked this yet.
+
+*Part 1. People who owe $1,000 or more, and asked within a year of their guess.*
+
+| | People | Guessed | Got all or part | Got all | Guess less what they got |
+|---|---:|---:|---:|---:|---:|
+| A new card | 532 | 75% | 87% | 82% | -12 points (-15 to -8) |
+| A higher limit | 305 | 61% | 66% | 59% | -5 points (-12 to 1) |
+| Either | 837 | 70% | 79% | 73% | -9 points (-13 to -6) |
+
+| Turned down | Said under 50% | 50% to 79% | 80% or more |
+|---|---:|---:|---:|
+| A new card | 36% of 90 | 23% of 83 | 4% of 359 |
+| A higher limit | 59% of 79 | 39% of 88 | 12% of 138 |
+| Either | 47% of 169 | 31% of 171 | 6% of 497 |
+
+- For either one, the ones who said under 50% were turned down 41 points more often than the ones who said 80% or more (31 to 51).
+- For everybody, whatever they owe, it's much the same. For a new card they guessed 73% and 83% got one (1,055 people). For a higher limit it's 64% and 69% (398).
+- *Asked or not.* 5,822 people who owe gave a guess about a new card, 73% on average. Of the people who asked, 86% got one when their scores are mixed the same way. For a higher limit it's 63% and 74% (4,554 people).
+
+*Part 2. Four months after paying it down by half or more (2,224 people), against others made alike (6,250).*
+
+| | Paid it down | The others | Gap |
+|---|---:|---:|---:|
+| Chance of finding $2,000, change in points | 3.0 | 0.4 | 2.6 (0.7 to 4.4) |
+| Chance of needing it, change in points | -1.8 | -1.0 | -0.8 (-2.6 to 0.8) |
+| Chance of finding it fell by 10 points or more | 17% | 21% | -4 (-6 to -1) |
+| Was at least 90% sure and still is | 85% | 82% | 3 (-1 to 6) |
+
+In the four months before, the ones who paid hadn't felt better than the others (-0.8 points, -4.0 to 2.2). Eight months after the first interview the gap is 2.7 (-0.2 to 5.6).
+
+*Predictions.* All seven held. The higher limit only just did (5.4 points too low, and we'd said at least 5), and its range includes 0.
+
+*How the rules read it.*
+
+- For a new card the worry is bigger than what happens. So the adviser says what happened to people who asked.
+- For a higher limit we can't tell.
+- People know something about their own case. So the adviser asks for their guess, and it doesn't count on a card for someone who says under 50%.
+- People who paid don't say that it got harder, and the adviser can tell a person that.
+
+*Counted after the results.*
+
+- *The gap is in the ones who weren't sure.* The ones who said 80% or more guessed 97% for a new card, and 96% got one. The ones who said under 50% guessed 15%, and 64% (52 to 76) got one. For a higher limit those guessed 16%, and 41% (27 to 55) got one.
+- *They asked, so they may have had a reason to.* But 1,001 people who owe said under 50% for a new card, whether they asked or not. They guessed 13%, and 69% (66 to 72) of the people with the same scores who asked got one.
+- *Their credit score knows most of what they know.* When a guess is 10 points higher, 4.8 points fewer are turned down. For people with the same score it's 2.1 (1.0 to 3.4).
+- *Who feels better after paying.* The gap in finding $2,000 is 5.3 points for people who owed under $3,000 and 2.6 for the ones up to $10,000. For $10,000 and over it's -1.0 (-4.9 to 2.8). For the ones who paid all of it, it's 3.3.
+- 305 of the others have no card amount at the second interview, so we can't see if they paid. Without them the gap is the same.
+
+*If they're right.* `experiments/no_card.py` runs the made-up years again with no card at all. It's the strictest way to take it, because the card they pay off is still there unless the lender cuts it.
+
+| | Short years, keep and pay | Better paying at $1.13 | At $2.13 |
+|---|---:|---:|---:|
+| Could clear the card (251) | 7.1% and 10.2% | 89% | 73% |
+| The same, with no card | 11.6% and 17.9% | 68% | 46% |
+| Would use all of their extra cash (135) | 20.4% and 28.9% | 53% | 22% |
+| The same, with no card | 33.1% and 49.2% | 11% | 4% |
+| Could clear it, and their own number says pay (111) | 2.6% and 3.2% | 99% | 94% |
+| The same, with no card | 4.3% and 5.8% | 91% | 71% |
+
+19% of the 386 families were turned down in the past year, got less than they asked for, or didn't ask because they expected a no. It's 17% of the ones who could clear the card and 24% of the others. Of everyone who carries a balance it's 28%.
+
+*What the adviser does with it.* When someone's worry is that the money wouldn't be there, it asks: "If you asked for a new credit card this year, what's the chance they'd say yes, from 0 to 100?" It tells them what happened to people who guessed like them, and asks once more. If it's still under 50, it does the sums with no card. Then someone who'd use all of their extra cash should nearly always keep it, and someone who could clear the card and has their own number left should mostly still pay. Telling them and asking again is our own idea, from after the results. A guess that goes up right after they hear it could be politeness.
+
+*Checked.* A second count, written separately, gives the same people and the same figures. It didn't redo the ranges.
+
+*What it can't show.* Only people who might ask give a guess, and only the ones who ask find out. A new card isn't the same as borrowing again on the one they have, and nobody was asked how likely it is that a lender cuts that. Nobody told the ones in part 2 to pay, and we can't see if the money came from savings. No real person has heard any of this from the adviser.

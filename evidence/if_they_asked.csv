@@ -1,0 +1,110 @@
+part,who,what,people,others,value,low,high
+asked for a new card,"owes $1,000 or more",the average guess,532,,0.75388,0.71738,0.78875
+asked for a new card,"owes $1,000 or more",got all or part of it,532,,0.86963,0.83299,0.90427
+asked for a new card,"owes $1,000 or more",got all of it,532,,0.81828,0.77516,0.8568
+asked for a new card,"owes $1,000 or more",the guess less the share who got all or part,532,,-0.11575,-0.15468,-0.07662
+asked for a new card,"owes $1,000 or more, said under 50%",turned down,90,,0.35642,0.23768,0.48116
+asked for a new card,"owes $1,000 or more, said 50% to 79%",turned down,83,,0.22503,0.12423,0.34511
+asked for a new card,"owes $1,000 or more, said 80% or more",turned down,359,,0.03946,0.01731,0.0665
+asked for a new card,"owes $1,000 or more","turned down, under 50% less 80% or more",532,,0.31697,0.2008,0.43468
+asked for a new card,everybody,the average guess,1055,,0.73027,0.70151,0.75884
+asked for a new card,everybody,got all or part of it,1055,,0.83073,0.79773,0.86368
+asked for a new card,everybody,got all of it,1055,,0.78889,0.75378,0.82257
+asked for a new card,everybody,the guess less the share who got all or part,1055,,-0.10046,-0.13221,-0.07032
+asked for a new card,"everybody, said under 50%",turned down,190,,0.42564,0.33419,0.52109
+asked for a new card,"everybody, said 50% to 79%",turned down,143,,0.30118,0.19948,0.4117
+asked for a new card,"everybody, said 80% or more",turned down,722,,0.04776,0.02834,0.07014
+asked for a new card,everybody,"turned down, under 50% less 80% or more",1055,,0.37788,0.28668,0.47228
+asked for a higher limit,"owes $1,000 or more",the average guess,305,,0.60966,0.56028,0.65735
+asked for a higher limit,"owes $1,000 or more",got all or part of it,305,,0.66335,0.59246,0.73584
+asked for a higher limit,"owes $1,000 or more",got all of it,305,,0.58745,0.51442,0.66069
+asked for a higher limit,"owes $1,000 or more",the guess less the share who got all or part,305,,-0.05368,-0.11692,0.01061
+asked for a higher limit,"owes $1,000 or more, said under 50%",turned down,79,,0.59341,0.44563,0.73232
+asked for a higher limit,"owes $1,000 or more, said 50% to 79%",turned down,88,,0.38816,0.2543,0.52232
+asked for a higher limit,"owes $1,000 or more, said 80% or more",turned down,138,,0.11821,0.05599,0.20366
+asked for a higher limit,"owes $1,000 or more","turned down, under 50% less 80% or more",305,,0.47521,0.30976,0.62839
+asked for a higher limit,everybody,the average guess,398,,0.6374,0.59381,0.67897
+asked for a higher limit,everybody,got all or part of it,398,,0.69409,0.63381,0.75257
+asked for a higher limit,everybody,got all of it,398,,0.61988,0.55898,0.68053
+asked for a higher limit,everybody,the guess less the share who got all or part,398,,-0.05669,-0.11373,0.00195
+asked for a higher limit,"everybody, said under 50%",turned down,95,,0.54234,0.41795,0.67065
+asked for a higher limit,"everybody, said 50% to 79%",turned down,111,,0.37345,0.25327,0.49495
+asked for a higher limit,"everybody, said 80% or more",turned down,192,,0.1243,0.06743,0.18711
+asked for a higher limit,everybody,"turned down, under 50% less 80% or more",398,,0.41804,0.26746,0.55597
+asked for either,"owes $1,000 or more",the average guess,837,,0.69967,0.66773,0.73093
+asked for either,"owes $1,000 or more",got all or part of it,837,,0.79209,0.75196,0.83036
+asked for either,"owes $1,000 or more",got all of it,837,,0.73151,0.69024,0.77178
+asked for either,"owes $1,000 or more",the guess less the share who got all or part,837,,-0.09242,-0.12892,-0.0581
+asked for either,"owes $1,000 or more, said under 50%",turned down,169,,0.47382,0.37491,0.57413
+asked for either,"owes $1,000 or more, said 50% to 79%",turned down,171,,0.3052,0.21659,0.39876
+asked for either,"owes $1,000 or more, said 80% or more",turned down,497,,0.06161,0.0365,0.09104
+asked for either,"owes $1,000 or more","turned down, under 50% less 80% or more",837,,0.41221,0.30797,0.50985
+asked for either,everybody,the average guess,1453,,0.70468,0.68109,0.729
+asked for either,everybody,got all or part of it,1453,,0.79307,0.76353,0.82174
+asked for either,everybody,got all of it,1453,,0.7423,0.71167,0.77209
+asked for either,everybody,the guess less the share who got all or part,1453,,-0.0884,-0.11725,-0.06042
+asked for either,"everybody, said under 50%",turned down,285,,0.46342,0.38787,0.5409
+asked for either,"everybody, said 50% to 79%",turned down,254,,0.32975,0.24894,0.40784
+asked for either,"everybody, said 80% or more",turned down,914,,0.06426,0.04352,0.0867
+asked for either,everybody,"turned down, under 50% less 80% or more",1453,,0.39916,0.31682,0.4786
+"asked or not, a new card","owes $1,000 or more",the average guess,5822,4279,0.7332,0.72113,0.7452
+"asked or not, a new card","owes $1,000 or more",what people with the same score got,5822,4279,0.86158,0.84913,0.87445
+"asked or not, a new card","owes $1,000 or more",the guess less what they got,5822,4279,-0.12838,-0.14205,-0.11495
+"asked or not, a higher limit","owes $1,000 or more",the average guess,4554,1965,0.62591,0.61229,0.63952
+"asked or not, a higher limit","owes $1,000 or more",what people with the same score got,4554,1965,0.73735,0.71544,0.76045
+"asked or not, a higher limit","owes $1,000 or more",the guess less what they got,4554,1965,-0.11144,-0.13474,-0.08864
+four months later,paid it down,"change in the chance of finding $2,000",2224,6250,3.0235,1.30018,4.84489
+four months later,the others,"change in the chance of finding $2,000",2224,6250,0.43516,-0.53608,1.36765
+four months later,the gap,"change in the chance of finding $2,000",2224,6250,2.58835,0.74856,4.4422
+four months later,paid it down,"change in the chance of needing $2,000",2224,6252,-1.83118,-3.60788,-0.12473
+four months later,the others,"change in the chance of needing $2,000",2224,6252,-1.00003,-2.11731,0.12419
+four months later,the gap,"change in the chance of needing $2,000",2224,6252,-0.83115,-2.59415,0.82918
+four months later,paid it down,the chance of finding it fell by 10 points or more,2224,6250,0.17036,0.15119,0.1916
+four months later,the others,the chance of finding it fell by 10 points or more,2224,6250,0.20567,0.19219,0.21856
+four months later,the gap,the chance of finding it fell by 10 points or more,2224,6250,-0.03531,-0.05792,-0.01176
+four months later,paid it down,was at least 90% sure and still is,1280,3167,0.84821,0.82171,0.87373
+four months later,the others,was at least 90% sure and still is,1280,3167,0.82226,0.8031,0.84022
+four months later,the gap,was at least 90% sure and still is,1280,3167,0.02595,-0.00531,0.05707
+the four months before,paid it down,"change in the chance of finding $2,000",772,2275,0.24419,-2.70692,3.1499
+the four months before,the others,"change in the chance of finding $2,000",772,2275,1.09161,-0.86331,2.95455
+the four months before,the gap,"change in the chance of finding $2,000",772,2275,-0.84741,-3.97531,2.24775
+eight months later,paid it down,"change in the chance of finding $2,000",876,2294,4.55487,2.04168,7.4217
+eight months later,the others,"change in the chance of finding $2,000",876,2294,1.90048,-0.04564,3.85546
+eight months later,the gap,"change in the chance of finding $2,000",876,2294,2.65439,-0.18555,5.62258
+after the results: asked for a new card,"owes $1,000 or more, said under 50%",the average guess,90,,0.15366,0.12266,0.18351
+after the results: asked for a new card,"owes $1,000 or more, said under 50%",got all or part of it,90,,0.64358,0.51884,0.76232
+after the results: asked for a new card,"owes $1,000 or more, said 50% to 79%",the average guess,83,,0.589,0.56118,0.61942
+after the results: asked for a new card,"owes $1,000 or more, said 50% to 79%",got all or part of it,83,,0.77497,0.65489,0.87577
+after the results: asked for a new card,"owes $1,000 or more, said 80% or more",the average guess,359,,0.97066,0.96301,0.97723
+after the results: asked for a new card,"owes $1,000 or more, said 80% or more",got all or part of it,359,,0.96054,0.9335,0.98269
+after the results: asked for a higher limit,"owes $1,000 or more, said under 50%",the average guess,79,,0.15812,0.12315,0.19283
+after the results: asked for a higher limit,"owes $1,000 or more, said under 50%",got all or part of it,79,,0.40659,0.26768,0.55437
+after the results: asked for a higher limit,"owes $1,000 or more, said 50% to 79%",the average guess,88,,0.58814,0.56017,0.61851
+after the results: asked for a higher limit,"owes $1,000 or more, said 50% to 79%",got all or part of it,88,,0.61184,0.47768,0.7457
+after the results: asked for a higher limit,"owes $1,000 or more, said 80% or more",the average guess,138,,0.94529,0.92942,0.95974
+after the results: asked for a higher limit,"owes $1,000 or more, said 80% or more",got all or part of it,138,,0.88179,0.79634,0.94401
+after the results: asked for either,"owes $1,000 or more, said under 50%",the average guess,169,,0.15587,0.13012,0.18198
+after the results: asked for either,"owes $1,000 or more, said under 50%",got all or part of it,169,,0.52618,0.42587,0.62509
+after the results: asked for either,"owes $1,000 or more, said 50% to 79%",the average guess,171,,0.58858,0.56781,0.6106
+after the results: asked for either,"owes $1,000 or more, said 50% to 79%",got all or part of it,171,,0.6948,0.60124,0.78341
+after the results: asked for either,"owes $1,000 or more, said 80% or more",the average guess,497,,0.96353,0.95558,0.97087
+after the results: asked for either,"owes $1,000 or more, said 80% or more",got all or part of it,497,,0.93839,0.90896,0.9635
+"after the results: asked or not, a new card","owes $1,000 or more, said under 50%",the average guess,1001,4279,0.12531,0.11612,0.13437
+"after the results: asked or not, a new card","owes $1,000 or more, said under 50%",what people with the same score got,1001,4279,0.69039,0.65928,0.71904
+"after the results: asked or not, a new card","owes $1,000 or more, said 50% to 79%",the average guess,883,4279,0.60087,0.59166,0.61038
+"after the results: asked or not, a new card","owes $1,000 or more, said 50% to 79%",what people with the same score got,883,4279,0.7979,0.77531,0.81999
+"after the results: asked or not, a new card","owes $1,000 or more, said 80% or more",the average guess,3938,4279,0.96835,0.96594,0.97069
+"after the results: asked or not, a new card","owes $1,000 or more, said 80% or more",what people with the same score got,3938,4279,0.93478,0.9256,0.94397
+"after the results: asked or not, a higher limit","owes $1,000 or more, said under 50%",the average guess,1104,1965,0.12544,0.11703,0.13408
+"after the results: asked or not, a higher limit","owes $1,000 or more, said under 50%",what people with the same score got,1104,1965,0.60206,0.56985,0.63756
+"after the results: asked or not, a higher limit","owes $1,000 or more, said 50% to 79%",the average guess,1179,1965,0.58475,0.57744,0.59172
+"after the results: asked or not, a higher limit","owes $1,000 or more, said 50% to 79%",what people with the same score got,1179,1965,0.71786,0.69237,0.74455
+"after the results: asked or not, a higher limit","owes $1,000 or more, said 80% or more",the average guess,2271,1965,0.94743,0.94339,0.95114
+"after the results: asked or not, a higher limit","owes $1,000 or more, said 80% or more",what people with the same score got,2271,1965,0.82888,0.80586,0.85165
+after the results: asked for either,"owes $1,000 or more","turned down, for 10 points more in the guess",812,,-0.04763,-0.05852,-0.03566
+after the results: asked for either,"owes $1,000 or more","the same, with the same credit score",812,,-0.02125,-0.03365,-0.00959
+after the results: four months later,"the gap, second amount known","change in the chance of finding $2,000",2224,5945,2.59258,0.80168,4.37524
+after the results: four months later,"the gap, paid all of it","change in the chance of finding $2,000",895,6250,3.29262,0.75241,5.83745
+after the results: four months later,"the gap, owes under $3,000","change in the chance of finding $2,000",834,1814,5.33283,2.70828,7.90337
+after the results: four months later,"the gap, owes $3,000 to $10,000","change in the chance of finding $2,000",774,2337,2.55782,-0.61468,5.77051
+after the results: four months later,"the gap, owes $10,000 or more","change in the chance of finding $2,000",616,2099,-1.02884,-4.92966,2.7565
