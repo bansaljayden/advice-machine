@@ -7,7 +7,7 @@ among the ones it's shown, at its own price for a dollar short. This counts what
 amount, how many choices it needs to see, and what's left when people misread the chances or when the
 adviser's own count of bad years is wrong.
 
-Run: python experiments/show_them.py   (about a minute, needs numpy)
+Run: python experiments/show_them.py   (about two and a half minutes, needs numpy)
 """
 
 from itertools import combinations

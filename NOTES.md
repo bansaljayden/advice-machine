@@ -82,13 +82,13 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] yyy. What did the same families tell the survey? Asked what they'd do if they couldn't pay all their bills, using savings is their most common answer, so letting them use that month's money fits them better than never touching it. By their own spending, paying the card beats keeping the cash at $1.13 for 89% and 53%. And 63% of the first kind could pay off the card and still have what they say they need for emergencies, or 44% once this month's bills are set aside. Worked out after the rest, so there are no predictions. Done (see the log).
 - [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? With its own number in the bank the typical family would still need more in 5 to 10 years out of 100. That's about what comes out when the numbers are dealt out at random, so it can't show that a family's number fits its risks, or that it doesn't. Three of the seven predictions held. Done (see the log, and gggg for what we had to take back).
 - [x] bbbb. A fourth outside check, of uuu, www, xxx, yyy and the rules for ttt and vvv. Every main number came out the same. The yes or no about bills was coded wrong, 63% is 44% once this month's bills are set aside, their own numbers don't back up the model, and what the bills are is worth about half of what the price is. Done (see the log).
-- [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, but people can misjudge that too, and which one they misjudge more is the thing to find out from real people. Four of the seven predictions held. Done (see the log, and gggg).
+- [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, but people can misjudge that too (hhhh has how much). Four of the seven predictions held. Done (see the log, and gggg).
 - [x] cccc. A family's own number and the price of a dollar short are two ways to tell a mistake. How often do they agree, and where they don't, does what the family is saving for explain it? Both say pay for 44% of the ones who could clear the card. 42% of those are saving for a big expense, and for the rest, one in four of all, neither their number nor their plans explain keeping the cash. Where the two disagree, saving for something big doesn't explain it. (`experiments/number_or_price.py`)
 - [x] dddd. These families keep old savings next to card debt. Would they do the same with new money? The survey asks what they'd do with an extra month's income. Of the ones who could clear the card 47% would put the card first and 20% the bank first. The ones with more than they need would put the card first less often, so having more than its number isn't enough to call it a mistake. Their number, their plans and the new money all say pay for one in ten. (`experiments/new_money.py`)
 - [x] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? No: 46% of the ones who could clear the card put money aside every month, and it's no more common among those. But it's a fix for people who want to keep their cash: send that money to the card until it's paid. (`experiments/new_money.py`)
 - [ ] ffff. Why would families with more than they need add to it? We don't know, so today's assistants give their reasons and the survey checks the ones it can. (`experiments/ask_why.py`)
-- [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more. The main counts hold with all five of the survey's copies. Done (see the log).
-- [ ] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. Which is better with those? (`experiments/how_far_off.py`)
+- [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
+- [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4281,7 +4281,7 @@ So with small errors showing is better, and with bigger ones asking is.
 
 *What it changes.*
 
-- Which one is better depends on which one people misjudge more, and that has to come from real people. Until then the order is: the advice by the numbers, then the made-up trade, then the sums again, and then what that advice does to the chance of coming up short and to the interest. The family can take it or keep it all. If it picks its own amount from a list at the end, the question was for nothing. (We'd written that the adviser asks first and shows afterwards, as if that was settled.)
+- Which one is better depends on which one people misjudge more. (hhhh puts in errors measured for other people, and with those it's asking.) The order is: the advice by the numbers, then the made-up trade, then the sums again, and then what that advice does to the chance of coming up short and to the interest. The family can take it or keep it all. If it picks its own amount from a list at the end, the question was for nothing. (We'd written that the adviser asks first and shows afterwards, as if that was settled.)
 - For the families who could clear the card this is all small. No question loses the average one $2.01 a year, so the adviser can go straight to the advice.
 - If the family agrees with its answer but not with the advice, the two don't fit. That could be how it weighs the chance, or something the question left out. Nielsen and Rehbeck (2022) asked 110 people, mostly students, which rules they wanted their choices to follow, and showed them the choices that broke one. In 47% of the cases people changed the choice, in 13% they dropped the rule, and in 37% they left both as they were. The adviser can do the same, and show both and let the family settle it. We don't know what it should do when they leave both.
 - Weighing a small chance for more than its size doesn't have to be a mistake. We count what a family loses at its own price for a dollar short, and it may really mind the chance that much.
@@ -4531,7 +4531,7 @@ A fifth outside reader went through yyy, zzz, bbbb, aaaa and seven of the README
 
 - *"Has made a choice."* zzz said that someone who has seen the chances and would still keep the cash has made a choice. By aaaa that doesn't follow. Say a family can only keep it all or move all that can go. If it weighs the chances by the curve for losses, it picks the one that's worse at its own price 4% of the time if it could clear the card, and 13% if it's one of the others. If it takes the differences as twice as big it's 8% and 23%.
 - *"Fits the risks."* The typical number would be enough in about 19 years out of 20. But the same numbers dealt out at random give 4.6% and 5.6% where the real ones give 5.4% and 6.7%, so that says nothing about any one family. 27% of the ones who could clear the card need more in under 1 year of 100, and 27% in over 10.
-- *Ask first, show afterwards.* aaaa had tried big errors on the trade and on the chances, and then went by the chances alone. With the same error on both, showing five amounts is better for small errors and asking for bigger ones (the table is in aaaa). Careless answers speak for asking. Nobody has measured which one people misjudge more.
+- *Ask first, show afterwards.* aaaa had tried big errors on the trade and on the chances, and then went by the chances alone. With the same error on both, showing five amounts is better for small errors and asking for bigger ones (the table is in aaaa). Careless answers speak for asking. (hhhh puts in errors that have been measured.)
 - *Before or after the advice.* The README's figures for that came from the version where a month's income is never touched, and the ones beside them from the families' own bills. By their own bills, at the studies' prices, the yes or no costs the average one of the second kind $73.76 a year before the advice and is worth $4.31 after it. With prices as far apart as people were it's $25.23 and $26.57. For the ones who could clear the card it costs $134.56 to $152.72 before, and after it's between -$1.38 and $4.19.
 - *The question about bills.* We'd called it the one to ask first. As a yes or no it's worth $2.22 a year to the second kind, and -$0.61 once patience and the ones who leave are taken off. The one about the price is worth $9.47 and $5.55.
 - *What people expect in a year.* Fulford and Low's averages are close to what happened, and we'd left out that they conclude the opposite: without the ones who say over 80%, people underestimate.
@@ -4583,3 +4583,41 @@ The parts of the script were tried on made-up numbers. It hasn't been run on the
 - If the clue beats the split, the adviser can show, as long as it does the sums itself.
 
 **What it can't show.** The people in the draft are older, have a lot more money, and were asked about the end of life and not about a short month. Its error says how much a person's answers wobble, and not if they're all off in the same direction. The curve is one curve for everybody, from choices between made-up bets. And someone who minds a small chance more than its size may mean it, and then showing isn't wrong.
+
+### 2026-12-30. hhhh: with errors like the ones that have been measured, asking is better than showing
+
+The rules went up at 7:04 AM and the script first ran right after. All seven held.
+
+| With this month's bills set aside: the part of what knowing the kind of person would be worth | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|
+| Knowing the kind of person, a year | $1.28 | $6.35 |
+| The split, nobody off | 92% | 92% |
+| Off by 8%, like the middle person | 87% | 86% |
+| Off by 14%, the same with the close fit allowed for | 80% | 80% |
+| Off by 20%, like the worst of 95% of people | 70% | 71% |
+| Off by 35%, the same with the close fit allowed for | 46% | 46% |
+| Shown five amounts, the chances read as they are | -1% | 54% |
+| Shown five, the curve for losses | -716% | -519% |
+| The same picks, taken as a clue | 28% | 17% |
+
+Under zero means worse than asking nothing. With a month's income never touched the split off by 14% gets 75% and 72%, and showing with the curve for losses -411% and -618%.
+
+1. Held, with 86%.
+2. Held, with 80%.
+3. Held, with 46%.
+4. Held, and by more than we thought. It isn't under 40%, it's far under zero.
+5. Held, for both.
+6. Held. 17% is better than -519% and worse than 80%.
+7. Held.
+
+*Why showing does so badly here.* By the curve a chance of 3 in 100 counts like 8 in 100, 6 like 12, and 15 like 22. (3 and 6 are the middle of the list for the families that could clear the card, before and after paying.) So people keep much more than they'd want if they read the chances as they are. In aaaa everyone had one price for every dollar, 58 cents on average. Here each further dollar hurts more, up to what a payday loan costs, and a dollar short costs about $1 on average. So misreading the chance costs more too.
+
+*Not in the rules.*
+
+- *Better amounts to show.* Five evenly spaced amounts could be unfair to showing. So we tried showing only the amounts that the adviser would move after each answer to the split, which all make sense for the family. If people read the chances as they are, that gets 96%, and it beats the split. With the curve for losses it's -163% and -223%. The curve has to be nearly flat for it to work: at 0.95, where 1 is no curve at all, showing gets 88% and 83%, and at 0.9 it's 50% and 47%.
+- *Everybody off in the same direction.* The error in the draft can't tell. If everyone also plans for 20% of the $3,000 too much or too little, and the adviser doesn't know, the split off by 14% still gets 57% to 64%. At a third it's 14% to 37%, and at half it's no better than nothing.
+- *An adviser that's wrong about the error.* If people are off by 35% and it thinks 14%, the split gets 34% and 38%.
+
+*What it changes.* By our rules the adviser asks about the trade. The order from gggg stays: the advice, the trade, the sums again, and then what that advice does, to take or to leave. It's still a small thing next to the advice itself. Knowing the kind of person is worth $6.35 a year to the average family of the second kind, and paying saves it $785 in interest.
+
+*Checked a second way.* One family at a time, with the cost of a cut worked out by its own formula and people's answers drawn at random in place of the exact chances, every figure in the table comes out the same, within a point. With three other sets of made-up years the first six come out the same.

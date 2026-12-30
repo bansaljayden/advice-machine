@@ -26,6 +26,8 @@ import spoken_for as F
 ERRORS = {"the middle person": 0.08, "the middle person, allowing for the close fit": 0.14, "all but 1 in 20": 0.20, "all but 1 in 20, allowing for the close fit": 0.35}   # of the whole amount
 STEP = 500
 SHOWN = 5
+FLATTER = (0.95, 0.9, 0.8)
+LEANS = (-0.5, -0.33, -0.2, -0.1, 0.1, 0.2, 0.33, 0.5)
 BELOW = np.vectorize(NormalDist().cdf, otypes=[float])
 
 
@@ -64,15 +66,35 @@ def knowing_what_it_says(costs, chance):
 
 
 def picks(hurts, saved, often, menu, curve=1.0):
-    """The amount each kind of person picks from the menu when it weighs its chance of coming up short by that curve."""
+    """The amount each kind of person picks from the menu when it weighs its chance of coming up short by that curve.
+    menu: the amounts, the same for every family or a column for each."""
     counts = np.where(often > 0, T.weighs(often, curve) / np.where(often > 0, often, 1), 0)
-    return np.asarray(menu)[(hurts * counts - saved)[:, menu].argmin(1)]
+    n, menu = np.arange(saved.shape[1]), np.asarray(menu)
+    menu = np.repeat(menu[:, None], len(n), 1) if menu.ndim == 1 else menu
+    return menu[(hurts * counts - saved)[:, menu, n].argmin(1), n]
 
 
 def loses(costs, amount):
     """What each family loses against knowing the kind of person, when each kind moves this amount. amount: kind of person by family."""
     kind, n = np.arange(len(costs))[:, None], np.arange(costs.shape[2])
     return (costs[kind, amount, n] - costs.min(1)).mean(0)
+
+
+def after_each_answer(costs, plans):
+    """The amounts the adviser would move after each answer to the split, nobody off. If no kind of person gives an answer, the best amount for everyone."""
+    answers, n = np.round(plans / STEP), range(costs.shape[2])
+    pick = lambda a, f: costs[answers[:, f] == a, :, f] if (answers[:, f] == a).any() else costs[:, :, f]
+    return np.array([[pick(a, f).sum(0).argmin() for f in n] for a in range(M.GAP // STEP + 1)])
+
+
+def leaning(costs, plans, lean, error, thinks):
+    """What each family loses when everybody plans for this much more of the gap than they'd want, on top of the error, and the adviser doesn't know.
+    thinks: the error it goes by."""
+    least, n, total = costs.min(1), np.arange(costs.shape[2]), np.zeros(costs.shape[2])
+    for real, expected in zip(says(plans + lean * M.GAP, error), says(plans, thinks)):
+        amount = (costs * expected[:, None]).sum(0).argmin(0)
+        total += ((costs[:, amount, n] - least) * real).sum(0)
+    return total / len(costs)
 
 
 def compared(y, spoken=None):
@@ -91,6 +113,20 @@ def compared(y, spoken=None):
     return out
 
 
+def after_the_results(y, spoken):
+    """Not in the rules: showing only amounts that make sense for the family, how flat the curve has to be, and answers that all lean one way."""
+    hurts, saved, often = what_it_costs(y, spoken)
+    costs, plans, kinds = hurts - saved, M.plans_for(y), D.kinds(y)
+    whole = M.knowing_the_answer(costs, np.zeros(plans.shape))
+    part = lambda x: " | ".join(f"{1 - y.share(x, kind) / y.share(whole, kind):.0%}" for kind in kinds)
+    menu = after_each_answer(costs, plans)
+    print("\nNot in the rules, this month's bills set aside: the part of what knowing the person would be worth")
+    print("  shown only the amounts the adviser would move after each answer to the split, by how flat the curve is (1 is no curve): "
+          + "; ".join(f"{curve} {part(loses(costs, picks(hurts, saved, often, menu, curve)))}" for curve in (1, *FLATTER, *T.CURVES.values())))
+    print("  the split off by 14%, when everybody also leans the same way and the adviser doesn't know: " + "; ".join(f"{lean:+.0%} {part(leaning(costs, plans, lean, 0.14, 0.14))}" for lean in LEANS))
+    print(f"  the split off by 35% when the adviser thinks it's 14%: {part(leaning(costs, plans, 0, 0.35, 0.14))}")
+
+
 def main():
     y = S.Years()
     kinds = D.kinds(y)
@@ -100,6 +136,7 @@ def main():
         print(f"{title}: the average loss a year, and the part of what knowing the person would be worth: " + " | ".join(P.KINDS))
         for name, x in found.items():
             print(f"  {name}: " + " | ".join(f"${y.share(x, kind):.2f}, {1 - y.share(x, kind) / all_of_it:.0%}" for kind, all_of_it in zip(kinds, whole)))
+    after_the_results(y, F.spoken_for(y)[F.SPOKEN_FOR[1]])
 
 
 if __name__ == "__main__":
