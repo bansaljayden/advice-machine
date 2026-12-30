@@ -217,15 +217,16 @@ def other_draws(seeds=(1, 2, 3, 4, 5)):
     return [(*middle_price(y), middle_price(y, q=0.75)[0]) for y in (Years(seed=seed) for seed in seeds)]
 
 
-def middle_drawn_again(y, draws=2000, seed=3):
-    """The two middle prices with the families drawn again, with replacement: the middle 95% of each."""
+def middle_drawn_again(y, draws=2000, seed=3, q=0.5):
+    """The two middle prices with the families drawn again, with replacement and with their weights: the middle 95% of each.
+    q=0.75 gives the price a quarter of each kind are above. It isn't the survey's own margin of error."""
     rng = np.random.default_rng(seed)
     price, clears, w = y.price()[0], y.owed < y.extra, y.weight
     has, found = ~np.isnan(price), ([], [])
     for pick in rng.integers(0, len(w), (draws, len(w))):
         for kind, out in zip((clears, ~clears), found):
             m = (kind & has)[pick]
-            out.append(middle(price[pick][m], w[pick][m]))
+            out.append(middle(price[pick][m], w[pick][m], q))
     return tuple(tuple(float(x) for x in np.quantile(out, (0.025, 0.975))) for out in found)
 
 
@@ -469,6 +470,7 @@ def main():
     print("Five other draws of the made-up years. The two middle prices, and the price a quarter of the ones who could clear are above: "
           + "; ".join(f"${a:.2f}, ${b:.2f}, ${c:.2f}" for a, b, c in other_draws()))
     print("The families drawn again, the middle 95% of the two middle prices: " + " and ".join(f"${a:.2f} to ${b:.2f}" for a, b in middle_drawn_again(y)))
+    print("And of the price a quarter of the ones who could clear the card are above: ${:.2f} to ${:.2f}".format(*middle_drawn_again(y, q=0.75)[0]))
     nothing = np.zeros_like(y.extra)
     print(f"A short year, all of the families: {y.share(now[0]):.1%} if they move nothing and {y.share(then[0]):.1%} if they move what can go on the card. "
           f"The month's income that stays in the bank would have covered {what_stays_would_cover(y, nothing):.0%} and {what_stays_would_cover(y, y.most()):.0%} of those years.")

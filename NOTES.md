@@ -2847,7 +2847,7 @@ Between a family's own two prices, moving part does best. So at 35 cents, "the c
 | The draw we use | $3.54 | $0.66 | $24.47 |
 | Five other draws | $3.58 to $3.85 | $0.65 to $0.67 | $24.72 to $39.03 |
 
-For the first group, ours is the lowest of the six. With 20,000 or 40,000 years in place of 4,000 (four runs), the middle prices come to $3.50 to $3.63 and $0.65, and the last column to $30.77 to $38.07. With the families drawn again, the middle 95% is $2.73 to $5.11 and $0.56 to $0.73. So "about $3.50" and "about 65 cents" is as much as these carry, and the price that a quarter of the first group are above is somewhere from $25 to $40.
+For the first group, ours is the lowest of the six. With 20,000 or 40,000 years in place of 4,000 (four runs), the middle prices come to $3.50 to $3.63 and $0.65, and the last column to $30.77 to $38.07. With the families drawn again, the middle 95% is $2.73 to $5.11 and $0.56 to $0.73. So "about $3.50" and "about 65 cents" is as much as these carry, and the price that a quarter of the first group are above is $25 to $40 over these draws of the years. With the families drawn again it's $13 to $72.
 
 The best amount for the lowest third of card rates isn't firm either. $10,000 beats $7,500 by 27 cents a year, and $7,500 is the best under three of the five other draws. Renters' $2,000, owners' $5,000 and the single amounts ($4,000, $15,000 and $20,000) are the same under all six.
 
@@ -2892,7 +2892,7 @@ So ccc was wrong that at the payday price the risk shows up for those families "
 - The assistants' advice beats doing nothing, on average, below about $2.40. For the families who'd use all of their extra cash it's $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. So "pay the card down" is the risky advice for the families with the least cash, even at the yardstick we started with.
 - The question for the person is the same: "What would you do if you came up $1,000 short?"
 
-**What it can't show.** What ccc couldn't: the model is one year, it counts every dollar short the same, the people in bbb with trouble aren't the families in zz, and no real person has been asked the question. And the middle prices move by about 30 cents with the draw of the years, and by a dollar or more with the draw of the families.
+**What it can't show.** What ccc couldn't: the model is one year, it counts every dollar short the same, the people in bbb with trouble aren't the families in zz, and no real person has been asked the question. And for the families who could clear the card, the middle price moves by about 30 cents with the draw of the years and by a dollar or more with the draw of the families. For the ones who'd use all of their extra cash it's a cent or two, and up to 10 cents.
 
 ### 2026-12-29. Rules for eee, written before any of it ran
 

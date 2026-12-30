@@ -361,6 +361,10 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f"Five other draws of the made-up years put the two middle prices at {ends(0)} and {ends(1)}, and the price that a quarter of the {int(clears.sum())} are above "
                       f"at {ends(2)}. With the families drawn again, the middle 95% is ${again[0][0]:.2f} to ${again[0][1]:.2f} and ${again[1][0]:.2f} to ${again[1][1]:.2f}.", words)
         self.assertEqual(len(draws), 5)
+        quarter = S.middle_drawn_again(y, q=0.75)[0]
+        self.assertIn(f"The price that a quarter of the {int(clears.sum())} are above is much less firm: with the families drawn again it's ${quarter[0]:.2f} to ${quarter[1]:.2f}. "
+                      f"Drawing again means picking {len(y.families)} of the families with replacement and keeping their weights, which isn't the survey's own margin of error.", words)
+        self.assertGreater(quarter[1] - quarter[0], 10 * (again[0][1] - again[0][0]))
         self.assertTrue(again[0][0] < mid[0] < again[0][1] and again[1][0] < mid[1] < again[1][1])
         self.assertIn(f"we put the chance that a home repair can go on a card at {S.CAN['home']:.0%}.", words)
         self.assertIn(f"For {y.share(price > S.PAYDAY):.0%} of the families, the price of the cash that would go on the card is above $1.39.", words)
