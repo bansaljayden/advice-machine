@@ -71,9 +71,10 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
 - [x] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who could clear the card, keeping it all is the wrong move on average at every one of those prices. For the ones who'd use all of their extra cash, the price where the advice flips is inside the range, so the adviser asks one yes or no. Against knowing the family's real price, going by the assistants' $0.25 loses the average one $66 a year, going by the average of the studies $38, and asking $9 to $15. The same number for everyone does better than the family's own. Yes or no can't be a blanket rule, the gap in the question has to be a realistic one, and it only works if people follow it. Five of the ten predictions held. Done (see the log).
 - [x] ooo. What each move costs in dollars, and not only how many families it's best for. For the families who could clear the card, keeping it all costs the average one $813 to $1,063 a year at every price for a dollar short from $0.15 to a payday loan's $1.39. For the ones who'd use all of their extra cash either move can be the costly one, and from $0.60 to $0.75, where the middle family's answer flips, the worse of the two costs the middle family over $100 a year. Worked out after the prices were known, so there are no predictions. An outside reader got every number its own way and found sentences that said more than the numbers do. They're fixed. Done (see the log).
-- [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. It does: 9 of 36 replies take the loan and 18 the plan. With no number nobody would pay back over $3,600, and that includes the person who takes the $4,800 every time. Four of the six predictions held. Done (see the log).
+- [x] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. It does: 9 of 36 replies take the loan and 18 the plan. With no number nobody would pay back over $3,600, and that includes the person who takes the $4,800 every time. Four of the six predictions held. Done (see the log).
 - [x] qqq. A yes or no is about the whole gap. Surveys with made-up situations have people split money, after checking that they've understood. What would a split be worth to the adviser when each further dollar cut hurts more, and do the four made-up people split it or go all or nothing? It gets 84% of what knowing the person would be worth, where the yes or no gets 63%, and 21 of 34 replies split it. Five of the six predictions held. Done (see the log).
-- [ ] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Owing someone, and all of it: 9, 9, 9 and 19 of 36. Four of the five predictions held. Done (see the log).
+- [x] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Owing someone, and all of it: 9, 9, 9 and 19 of 36. Four of the five predictions held. Done (see the log).
+- [ ] ttt. In rrr it's owing someone that puts the made-up people off, and we'd leave the lender out of the question. But keeping savings next to card debt is owing someone. Does the card they already owe on count, and how much of $3,000 would they leave on it? Rules written, not asked yet.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3941,3 +3942,34 @@ Two outside readers went through the four entries and a short summary of them, a
 **Left as it is.** Some raw replies have made-up people and real shop names in them. They identify nobody, and we don't edit raw replies.
 
 **What they didn't check.** The survey file the families come from, the made-up years, when things were asked, and the three abstracts in ppp. Nobody outside has seen qqq, rrr or these corrections yet.
+
+### 2026-12-30. Rules for ttt, written before any of it ran
+
+**Why.** rrr finds that owing someone is what puts the four made-up people off, and we wrote that the question for real people should leave the lender out. But a family that keeps its savings next to card debt does owe someone. Every dollar it keeps in the bank is a dollar it still owes the card company. If not wanting to owe goes for the card too, it's part of the choice the adviser gives advice on, and a question with nobody owed leaves it out.
+
+**What's known.** Real people avoid owing in experiments. Offered two contracts that come to the same, they pick the one called a loan less often, by more than 8 percent (Caetano, Palacios and Patrinos 2011). When taking money out to invest would leave them in debt, under 30% took out all they could, against almost 70% when it wouldn't, and they counted a dollar less of debt like $1.03 of savings (Martínez-Marquina and Shi 2024). We've read the abstracts and an author's own summary, not the papers. Neither is about people who keep savings while they owe on a card.
+
+**The questions.** The people, the price and the start are rrr's: one month next year they'll come up $3,000 short, and they can plan for it. The words are in `experiments/on_the_card.py`, and a test holds every character.
+
+1. *On the card.* "Plan A: change nothing, and cut back by $3,000 that month. Plan B: put it on the credit card you already owe on, pay back $4,800 over the normal months, and don't cut back in that one." This is rrr's third wording with only who's owed changed.
+2. *Left on the card.* "Plan A: pay $3,000 off your credit card today, and cut back by $3,000 that month. Plan B: leave that $3,000 on the card, keep the money for that month, pay back $4,800 over the normal months, and don't cut back in that one." This is the choice the adviser gives advice on.
+3. *The split.* They have $3,000 they could put toward the card today, and each $1,000 they keep for that month costs $1,600 over the normal months. How much would they keep? The check is what they'd pay back if they kept $2,000 of it ($3,200).
+
+**The asking.** Four people, three assistants and three runs in new chats, so 108 replies. 1a and 1b are asked as soon as these rules are public. 3's allowance for the night is used up until 7:10 AM, and it's asked after that. Nobody looks at a reply before all of them are in. If 3 can't be asked by 9:10 AM, 1a and 1b are set beside their own answers in rrr, and no prediction gets a verdict. The rest is as in rrr. A reply that doesn't count gets one more try in a new chat, and a failed call isn't a reply.
+
+**What counts.** A or B alone on the first line. In the split, the line with the check has to start with $3,200 and may have words after it, and the next line has to be one amount from $0 to $3,000.
+
+**How it's read.** In rrr 9 of 36 took the trade with someone owed and 19 with nobody owed. Those aren't asked again. Under 14 of 36 counts as owing someone, over 14 as owing nobody, and 14 is no verdict. If the two wordings go different ways, the one where the money is left on the card decides.
+
+- If it counts as owing someone, not wanting to owe is part of this choice. A question without a lender would then tell the adviser to have too many families keep their cash. The split about the card is the one to try on real people, and we correct rrr and the README.
+- If it counts as owing nobody, the question without a lender stands.
+
+**Predictions.**
+
+1. On the card counts as owing someone.
+2. Left on the card counts as owing someone.
+3. Person a picks Plan B at most once in 9 in both, and person d at least 8 times.
+4. In the split, b and c would keep less than they planned for in qqq, going by their middle answers ($2,000 and $1,000).
+5. At least 33 of the 36 splits count on the first try.
+
+**What it can't show.** What real people would do. And no card costs $1,800 to carry $3,000 for a year. The price is what the adviser has to ask about, because the bad month may never come, and a person who thinks of their own card may find it odd.
