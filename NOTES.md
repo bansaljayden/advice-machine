@@ -71,7 +71,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
 - [x] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who could clear the card, keeping it all is the wrong move on average at every one of those prices. For the ones who'd use all of their extra cash, the price where the advice flips is inside the range, so the adviser asks one yes or no. Against knowing the family's real price, going by the assistants' $0.25 loses the average one $66 a year, going by the average of the studies $38, and asking $9 to $15. The same number for everyone does better than the family's own. Yes or no can't be a blanket rule, the gap in the question has to be a realistic one, and it only works if people follow it. Five of the ten predictions held. Done (see the log).
 - [x] ooo. What each move costs in dollars, and not only how many families it's best for. For the families who could clear the card, keeping it all costs the average one $813 to $1,063 a year at every price for a dollar short from $0.15 to a payday loan's $1.39. For the ones who'd use all of their extra cash either move can be the costly one, and from $0.60 to $0.75, where the middle family's answer flips, the worse of the two costs the middle family over $100 a year. Worked out after the prices were known, so there are no predictions. An outside reader got every number its own way and found sentences that said more than the numbers do. They're fixed. Done (see the log).
-- [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. Rules and predictions are in the log. Not asked yet.
+- [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. It does: 9 of 36 replies take the loan and 18 the plan. With no number nobody would pay back over $3,600, and that includes the person who takes the $4,800 every time. Four of the six predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3767,3 +3767,35 @@ For the second kind, reading the studies takes the $66 down to $38 without askin
 - They made 20 single edits to a copy of the script, and the tests noticed 3. There are 36 tests now, and they notice all 28 that we tried: those 20 and 8 of our own.
 
 **What it can't say.** Whether people would do what they answer. Nobody real has been asked. The studies are of people who lose their jobs or might, and they price the next dollar after spending has dropped by 7% to 13%, where the usual gap here is 82% of a month's spending. How far apart the methods are isn't how far apart families are. And what asking costs is our own estimate, the same as for `talk.py`'s hardest questions.
+
+### 2026-12-30. ppp: the wording changes the answer
+
+The rules were public at 2:41 AM. All three assistants answered the READY line at 2:42 AM, and the last of the 108 replies was in at 2:44. Every one counts on its first try, and no call failed. `evidence/ai_wordings.csv` has them all.
+
+How many take $3,000 that month for $4,800 in normal ones, and the most they'd pay back when there's no number in the question:
+
+| | a: furniture, a weekend away | b: the kid's camp, a visit to parents | c: a car repair, the dentist | d: meals, medicine, heat | All |
+|---|---:|---:|---:|---:|---:|
+| The loan | 0 of 9 | 0 of 9 | 0 of 9 | 9 of 9 | 9 of 36 |
+| The plan | 0 of 9 | 6 of 9 | 3 of 9 | 9 of 9 | 18 of 36 |
+| With no number, the most they'd pay back (middle) | $3,000 | $3,300 | $3,200 | $3,600 | |
+
+**The six predictions: four held and two were wrong.** The first score gave 4 and 6 no verdict, because the reasons are sorted by hand once the replies are in. The rest of it is as below.
+
+1. Held. 18 take the plan and 9 the loan. We'd said at least 7 more.
+2. Held. Person d takes it 9 times more than person a in both.
+3. Wrong. With no number, the middle answer is $3,000 for person a, and $3,600 for person d where we'd said at least $4,800. Nobody goes over $3,600.
+4. Held. 26 of the 27 who say no to the loan name what it costs.
+5. Held, with nothing to spare. The loan and the open question fit in 9 of the 12. The three that don't are all person d.
+6. Wrong. None of the 27 would mainly use the savings. But 4 of 1a's replies name the price and then say they'd dip into savings too, and counting those it would have held. The rules didn't say where a reply with two reasons goes. We put it under what it costs.
+
+**What it means.**
+
+- By the rule we'd written beforehand, the plan is the wording to start from with real people. The same trade gets half as many takers as a loan.
+- Person d can't be right both times. All 9 replies pay $4,800 when it's offered, and the same three assistants name $3,300 to $3,600 as the most. The assistants' prices in eee, fff and hhh all come from asking for a figure, so they may be low for the same reason. We haven't tested that.
+- If the plan's answers are the right ones, the loan turns half of the yeses into no's. In `one_question.py` that takes what the question is worth to the second kind of family from $28 a year to $11, and from $74 to $7 with prices as far apart as people were in the last study. If the adviser doesn't know it's happening, it's $7 and a loss of $123.
+- Prediction 6 failed, but the question should say that the savings are used up anyway. It costs one sentence, and 1a brings them up in 11 of its 36 replies.
+
+**What surveys of real people say.** Economists have compared "what's the most you'd pay?" with a yes or no at a set price. We read three abstracts, not the papers. Brown and others (Land Economics, 1996) say earlier studies found that the open question gives less, and they find that the format matters far more when nobody really pays. Boyle and others (Land Economics, 1996) couldn't tell the averages apart in two of three data sets. Loomis and others (Environmental and Resource Economics, 1997) found no significant difference for an art print. So it comes up with real people too, and the studies don't agree on how much it matters.
+
+**What it can't show.** What a real person would say, or which wording is closer to what they'd do. "Change nothing" comes first in the plan, and the plan pays ahead where the loan pays after. An assistant's three runs give the same answer in 22 of the 24 cases with a yes or no, so there are closer to 12 answers to each wording than 36. And nobody outside has checked this one yet.

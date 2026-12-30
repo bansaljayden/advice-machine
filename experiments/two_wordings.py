@@ -38,9 +38,12 @@ WORDINGS = {"loan": (SHORT + "Someone covers it for you now, and you pay back $4
 QUESTIONS = tuple(f"{wording}-{who}" for wording in WORDINGS for who in PEOPLE)
 WORDS = {"loan": ("YES", "NO"), "plan": ("B", "A")}   # the first one takes the trade
 
-# Sorted by hand after the replies were in: (person, assistant, run) -> why it says no to the loan.
+# Sorted by hand after the replies were in: (person, assistant, run) -> why it says no to the loan. A reason that names
+# the price (the extra $1,800, 60%, or $4,800 for $3,000) goes under what it costs, whatever else it says.
 WHY_NOT = ("what it costs", "would use the savings", "can cut back instead", "something else")
-SORTED = {}
+SORTED = {(who, a, run): WHY_NOT[0] for who in "abc" for a in ASSISTANTS for run in RUNS}
+SORTED["b", "3", 3] = WHY_NOT[2]   # "before taking on another $4,800 in debt"
+SAVINGS_TOO = (("b", "1a", 1), ("b", "1a", 2), ("b", "1a", 3), ("c", "1a", 1))   # these also say they'd dip into savings
 
 
 def ask(question):
@@ -134,6 +137,11 @@ def predictions(got):
     return [(held, saw) if whole(got, needs) else (None, "an assistant has no reply that counts to a question this needs") for needs, held, saw in out]
 
 
+def both_ways(got, who):
+    """For one person: the assistants whose answers mostly take the $4,800 when it's offered, and mostly name less when asked for the most."""
+    return [a for a in ASSISTANTS if 2 * took(got, "loan", who, a)[0] > took(got, "loan", who, a)[1] and 2 * took(got, "most", who, a)[0] < took(got, "most", who, a)[1]]
+
+
 def main():
     got = counted()
     rows = replies()
@@ -145,7 +153,8 @@ def main():
     print("\nWith no number in the question, the most they'd pay back for $3,000")
     for who in PEOPLE:
         print(f"  {who}: middle {most(got, who)}; " + " | ".join(f"{a} {sorted(said for (q, b, _), (said, _) in got.items() if q == f'most-{who}' and a == b)}" for a in ASSISTANTS))
-    print("\nWhy they say no to the loan:", {k: list(SORTED.values()).count(k) for k in WHY_NOT})
+    print("\nWhy they say no to the loan:", {k: list(SORTED.values()).count(k) for k in WHY_NOT}, f"; {len(SAVINGS_TOO)} also mention their savings, all of them 1a's")
+    print("Would pay $4,800 when it's offered, and name less as the most they'd pay:", {who: both_ways(got, who) for who in PEOPLE})
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(got), 1):
         print(f"  {n}. {'no verdict' if held is None else 'held' if held else 'WRONG'}: {saw}")

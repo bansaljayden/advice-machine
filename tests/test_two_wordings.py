@@ -57,7 +57,12 @@ class Reading(unittest.TestCase):
 
 
 class Scoring(unittest.TestCase):
-    """Made-up replies."""
+    """Made-up replies, with no reasons sorted."""
+
+    def setUp(self):
+        patched = mock.patch.object(W, "SORTED", {})
+        patched.start()
+        self.addCleanup(patched.stop)
 
     def got(self, loan, plan, most):
         """For each person, how many of 3 runs take the loan and the plan, and the most they'd pay back."""
@@ -105,6 +110,63 @@ class Scoring(unittest.TestCase):
             kinds = [W.WHY_NOT[0]] * costs + [W.WHY_NOT[1]] * 3 + [W.WHY_NOT[3]] * 18
             with mock.patch.object(W, "SORTED", dict(zip(no, kinds))):
                 self.assertEqual([W.predictions(got)[i][0] for i in (3, 5)], [held, True])
+
+
+class TheRealReplies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.got = W.counted()
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            cls.notes = f.read().split("### 2026-12-30. ppp: the wording changes the answer")[1].split("\n### ")[0]
+
+    def test_every_reply_counts_on_its_first_try(self):
+        self.assertEqual((len(W.replies()), len(self.got), {r["asked"] for r in W.replies()}), (108, 108, {"1"}))
+
+    def test_how_many_take_the_trade(self):
+        by_person = lambda wording: [W.took(self.got, wording, who)[0] for who in W.PEOPLE]
+        self.assertEqual([by_person(wording) for wording in W.WORDINGS], [[0, 0, 0, 9], [0, 6, 3, 9], [0, 0, 0, 0]])
+        self.assertEqual([[W.took(self.got, wording, assistant=a)[0] for a in W.ASSISTANTS] for wording in W.WORDINGS], [[3, 3, 3], [4, 6, 8], [0, 0, 0]])
+        self.assertEqual([W.most(self.got, who) for who in W.PEOPLE], [3000, 3300, 3200, 3600])
+        said = [said for (q, _, _), (said, _) in self.got.items() if q.startswith("most")]
+        self.assertEqual((min(said), max(said)), (3000, 3600))
+        for name, row in (("The loan", by_person("loan")), ("The plan", by_person("plan"))):
+            self.assertIn(f"| {name} | " + " | ".join(f"{n} of 9" for n in row) + f" | {sum(row)} of 36 |", self.notes)
+        self.assertIn("| With no number, the most they'd pay back (middle) | " + " | ".join(f"${W.most(self.got, who):,.0f}" for who in W.PEOPLE) + " | |", self.notes)
+
+    def test_nobody_takes_the_loan_and_not_the_plan(self):
+        for who in W.PEOPLE:
+            for a in W.ASSISTANTS:
+                self.assertLessEqual(W.took(self.got, "loan", who, a)[0], W.took(self.got, "plan", who, a)[0])
+
+    def test_person_d_takes_4800_and_names_less(self):
+        self.assertEqual({who: W.both_ways(self.got, who) for who in W.PEOPLE}, {"a": [], "b": [], "c": [], "d": ["1a", "1b", "3"]})
+
+    def test_the_hand_sort_covers_every_no(self):
+        no = {(q.split("-")[1], a, run): why for (q, a, run), (said, why) in self.got.items() if q.startswith("loan") and said == "NO"}
+        self.assertEqual(set(no), set(W.SORTED))
+        names_the_price = {key for key, why in no.items() if any(x in why for x in ("1,800", "60%", "$4,800 for $3,000"))}
+        self.assertEqual({key for key, kind in W.SORTED.items() if kind == W.WHY_NOT[0]}, names_the_price)
+        self.assertEqual({key for key, why in no.items() if "into savings" in why}, set(W.SAVINGS_TOO))
+        self.assertIn("4 of 1a's replies name the price and then say they'd dip into savings too", self.notes)
+        self.assertEqual({a: sum("saving" in why and "saving $1,800" not in why for (_, b, _), (_, why) in self.got.items() if a == b) for a in W.ASSISTANTS}, {"1a": 11, "1b": 0, "3": 0})
+        self.assertIn("1a brings them up in 11 of its 36 replies", self.notes)
+
+    def test_three_runs_mostly_agree(self):
+        cells = [{said for (q, a, _), (said, _) in self.got.items() if (q, a) == cell} for cell in {(q, a) for q, a, _ in self.got if not q.startswith("most")}]
+        self.assertIn(f"in {sum(len(said) == 1 for said in cells)} of the {len(cells)} cases", self.notes)
+
+    def test_predictions(self):
+        self.assertEqual([held for held, _ in W.predictions(self.got)], [True, True, False, True, True, False])
+        self.assertEqual(sum(W.agree(self.got).values()), 9)
+        self.assertEqual({who for (_, who), fits in W.agree(self.got).items() if not fits}, {"d"})
+
+    def test_readme(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            words = f.read().split("- **The wording changes the answer.**")[1].split("\n- **")[0]
+        for text in (f"As a loan, {W.took(self.got, 'loan')[0]} of {W.took(self.got, 'loan')[1]} replies take it.", f"{W.took(self.got, 'plan')[0]} do.", f"nobody goes over ${max(said for (q, _, _), (said, _) in self.got.items() if q.startswith('most')):,}",
+                     "takes the $4,800 in all 9 replies and names $3,300 to $3,600 as the most", "Four of six predictions held."):
+            self.assertIn(text, words)
+        self.assertEqual({said for (q, _, _), (said, _) in self.got.items() if q == "most-d"} - set(range(3300, 3601)), set())
 
 
 if __name__ == "__main__":

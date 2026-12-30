@@ -388,6 +388,9 @@ class OnTheRealFamilies(unittest.TestCase):
         has(f"because it sounds like an expensive loan for example, it's {usd(worth(s, studies, shy=0.2))}.")
         has(f"the {usd(worth(p, people))} becomes {usd(worth(p, people, off=0.25))}, {usd(worth(p, people, guess=0.2))} and {usd(worth(p, people, shy=0.2))}.")
         has(f"there the question loses them {usd(-worth(p, people, shy=0.2, trusts=True))}.")
+        has(f"the {usd(worth(s, studies))} falls to {usd(worth(s, studies, shy=0.5))} and the {usd(worth(p, people))} to {usd(worth(p, people, shy=0.5))}.")
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            self.assertIn(f"it's {usd(worth(s, studies, shy=0.5, trusts=True))} and a loss of {usd(-worth(p, people, shy=0.5, trusts=True))}.", f.read())
         has(f"the question costs the average one {usd(-mean(s['before']))} a year")
         has(f"Asked after, it's worth {usd(mean(s['after']))} with")
         got = O.predictions(self.y, self.r)
