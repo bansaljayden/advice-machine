@@ -4,8 +4,8 @@ CHANGES is our own list, written before anyone was asked. Each question changes 
 what it takes to get a yes says what was missing. Three assistants then get the situation and give their best three
 questions, three times each, to see if they'd do the same and what our list leaves out.
 
-evidence/ai_missing.csv has the replies and how each question was sorted, twice. NOTES.md (jjjj) has the rules, written
-before anything was asked. No real person has been asked any of these.
+evidence/ai_missing.csv has the replies and how each question was sorted, twice, and once more after they were read
+(ASKS). NOTES.md (jjjj) has the rules, written before anything was asked. No real person has been asked any of these.
 
 Run: python experiments/what_is_missing.py     (a second)
 """
@@ -47,6 +47,21 @@ FORMS = {
     "amount": "asks for a number or how much",
     "fact": "asks about something that can be looked up or that has happened",
 }
+# what the 27 questions turned out to ask, sorted by one of us after reading them
+ASKS = {
+    "picture": "picture that it's paid: what would worry you?",
+    "meant_for": "is any of the money meant for something, or for someone else?",
+    "how_much": "how much would you pay today, or want to keep, and why not more?",
+    "last_time": "what happened last time?",
+    "what_would_change": "what would have to change for you to pay?",
+    "if_different": "would you pay if this one thing were different?",
+}
+MISS_KINDS = {"wont_say": "a reason they know and won't tell", "cant_say": "something they don't notice or can't put into words"}
+# what the adviser asks now, before CHANGES
+FIRST = ("Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?",
+         "What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?",
+         "Is any of the money already meant for something, or for someone else?")
+LAST = "If there's a reason and you'd rather not say, that's fine. Is there one?"
 LINE = re.compile(r"^\s*\**(\d)[.)]\**\s*(.+?)\s*\|\s*(.+?)\s*$")
 MISS = re.compile(r"^\s*\**miss:\**\s*(.+?)\s*$", re.I)
 
@@ -99,6 +114,13 @@ def main():
     print("\nOur list. A yes shows what was missing:")
     for what, asks in CHANGES.values():
         print(f"  {asks} ({what})")
+    print("\nAfter reading them: how many replies ask it, and how many questions do")
+    for kind, text in ASKS.items():
+        mine = [r for r in rows if r["asks"] == kind]
+        print(f"  {text} {len({(r['assistant'], r['run']) for r in mine})}, {len(mine)}")
+    print("What their own last line says the three would still miss, in replies")
+    for kind, text in MISS_KINDS.items():
+        print(f"  {text}: {len({(r['assistant'], r['run']) for r in rows if r['miss_kind'] == kind})}")
 
 
 if __name__ == "__main__":

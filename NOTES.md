@@ -90,7 +90,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more (see hhhh). The main counts hold with all five of the survey's copies. Done (see the log).
 - [x] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. With those errors the split gets 80% to 87% of what knowing the person would be worth for the middle person and 46% to 71% for the ones furthest off, and showing is worse than asking nothing. All seven predictions held. Done (see the log).
 - [x] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. 34 of the 73 real people with money to spare give a reason that the least they say they need already covers. If they pay when they see both, it was a mistake. If they raise the number, it was a choice. What to do when they change neither is open. (`experiments/two_answers.py`)
-- [ ] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Our idea is to change one thing at a time until they'd pay. Would today's assistants do the same, and what does our list leave out? (`experiments/what_is_missing.py`)
+- [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" counts as a choice. No real person has been asked. (`experiments/what_is_missing.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4779,7 +4779,7 @@ By our own rules: for most of the 34 the two answers don't fit even by the bigge
 - The money is spoken for: how much of it? Then the sums again without that part.
 - It's a rule not to touch savings: leave them alone, and send the monthly saving to the card (eeee).
 
-That makes the first one a test of mistake or choice for one person. If they pay, it was a mistake. If they raise the number, it was a choice. If they change neither, something is missing, and the adviser has only that one person to find it out from. We don't have a way to do that.
+That makes the first one a test of mistake or choice for one person. If they pay, it was a mistake. If they raise the number, it was a choice. If they change neither, something is missing, and the adviser has only that one person to find it out from. We don't have a way to do that. (Added later: jjjj has something to try.)
 
 *Checked a second way.* Counted again from the file with separate code, every number in the table comes out the same.
 
@@ -4820,3 +4820,43 @@ If none of them gets a yes, then as far as the adviser can tell it's a choice.
 - What real people say goes before what the assistants say. If 5 holds, credit scores stay on the list anyway, because 6 of the 73 gave that or rewards as their reason.
 
 *What it can't show.* Whether these questions find what's missing. People may not know what would change their mind, or may say yes to a made-up situation and still not pay in the real one. Only real people can show that.
+
+### 2026-12-30. jjjj: have them picture it paid first, and change one thing at a time last
+
+All nine replies had their four lines on the first try. The two sortings agree on the form of 18 of the 27 questions and on what 11 of them are about, so counting either one is loose.
+
+*Predictions.* Four of the six held.
+
+1. Held, with 6 of 9 and nothing to spare. See below, because it doesn't show what we said it would.
+2. Held, with 8 of 9.
+3. Wrong. 5 of the 9 ask about getting the money back, and we said 6.
+4. Wrong. 2 of the 9 ask about running the card up again, and we said 5.
+5. Held, with 0 of 9.
+6. Held, with 9 of 9, but too easily. An open question counts as something that isn't on our list, and all nine start with one.
+
+*Why 1 doesn't count for much.* Three of the six are in only because the second sorting took "Suppose you paid the card off this morning" or "If you could choose the amount" for a change. Two ask what would have to change. Only one of the 27 questions does what ours do: "If you could undo the payment and have the full $2,000 back in your bank any time you asked, would you pay the card off today?" By the rule, our idea becomes the adviser's next step. We're putting it last, after the questions that more of them ask.
+
+*What the 27 questions ask, counted by one of us after reading them.*
+
+| The question | Replies |
+|---|---:|
+| Picture that it's paid and you have $2,000 left. What's the first thing that would worry you? | 9, always first |
+| Is any of the money already meant for something, or for someone else? | 6 |
+| How much would you pay today, or want to keep, and why not more? | 5 |
+| What happened last time? | 3 |
+| What would have to change for you to pay? | 2 |
+| Would you pay if this one thing were different? | 1 |
+
+The third is better than ours. If they'd pay some of it, what's left in the bank is the number they really need, and the sums get done again with that. If they'd pay nothing, it isn't about how much, or they want to keep all of it. Two of our questions were there to tell those apart, and now they're only needed after a $0.
+
+*What would still be missed.* Each reply had to say. Five of the nine say a reason that the person knows and won't tell, like a partner who doesn't know about the debt, or money kept back to leave someone. The other four say something the person doesn't notice or can't put into words: habit, or how good a big balance feels.
+
+*What changes.* When someone changes neither answer, the adviser goes in this order and stops as soon as it has the reason:
+
+1. "Say you paid it this morning and the bank says $2,000. What's the first thing that would worry you?"
+2. "What's the most you'd put on the card today, even if it's nothing? And what would go wrong if it were $100 more?"
+3. "Is any of the money already meant for something, or for someone else?" It asked what the money is for at the start, but this person only said emergencies.
+4. Our six, one at a time, the likeliest first.
+5. "If there's a reason and you'd rather not say, that's fine. Is there one?" A yes is a choice, and the adviser stops there. This one is ours, because of what five of the nine said would be missed. Somebody may be keeping money to get away from someone, and an adviser that keeps pushing for the reason could hurt them.
+
+**What it can't show.** If any of this finds what's missing. Nobody real has been asked these questions, and asking won't find a reason that someone can't put into words.

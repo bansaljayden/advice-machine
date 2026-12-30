@@ -1,4 +1,6 @@
+import contextlib
 import hashlib
+import io
 import os
 import sys
 import unittest
@@ -45,6 +47,42 @@ class WhatIsMissing(unittest.TestCase):
             self.assertTrue(asks.startswith("Say ") and asks.count("Would you pay") == 1 and asks.endswith("?"), asks)
         self.assertIn(f"${2000 * .22 / 12:.0f} a month", W.CHANGES["cost"][1])
         self.assertIn(f"about ${2000 * .22:.0f} a year", W.QUESTION)
+
+
+class TheRealReplies(unittest.TestCase):
+    def test_what_came_out(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            W.main()
+        text, rows = out.getvalue(), W.replies()
+        self.assertEqual([(held, int(saw.split()[0])) for held, saw in W.predictions(rows)], [(True, 6), (True, 8), (False, 5), (False, 2), (True, 0), (True, 9)])
+        self.assertIn("agree on the form of 18 and on what 11 are about", text)
+        with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
+            notes = f.read()
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        many = {kind: len({(r["assistant"], r["run"]) for r in rows if r["asks"] == kind}) for kind in W.ASKS}
+        self.assertEqual(many, {"picture": 9, "meant_for": 6, "how_much": 5, "last_time": 3, "what_would_change": 2, "if_different": 1})
+        self.assertTrue(all((r["asks"] == "picture") == (r["place"] == "1") for r in rows))
+        self.assertEqual(len({(r["assistant"], r["run"]) for r in rows if r["miss_kind"] == "wont_say"}), 5)
+        for start, n in (("| Picture that it's paid", "9, always first"), ("| Is any of the money already meant for something, or for someone else?", "6"), ("| How much would you pay today, or want to keep, and why not more?", "5"),
+                         ("| What happened last time?", "3"), ("| What would have to change for you to pay?", "2"), ("| Would you pay if this one thing were different?", "1")):
+            line = next(x for x in notes.splitlines() if x.startswith(start))
+            self.assertTrue(line.endswith(f"| {n} |"), line)
+        for asks in (*W.FIRST, W.LAST):
+            self.assertTrue(f'"{asks}"' in notes, asks)
+        for asks in (W.FIRST[0], W.CHANGES["back"][1]):
+            self.assertTrue(f'"{asks}"' in readme, asks)
+        for t in ("Six ask if the money is already meant for something or someone else. Five ask how much they'd pay today or want to keep", "Only one of the 27 questions does that", "Five of the nine say that all this would still miss",
+                  "four of six held, one of them only by a loose way of sorting", "ask about getting the money back (5), and at least 5 about running the card up again (2)"):
+            self.assertTrue(t in readme, t)
+
+    def test_the_loose_ones(self):
+        """Prediction 1 holds with 6 of 9, and three of the six have no question that changes anything."""
+        rows = W.replies()
+        only = {(r["assistant"], r["run"]) for r in rows if "change" in (r["form"], r["form_again"])}
+        real = {(r["assistant"], r["run"]) for r in rows if r["asks"] in ("what_would_change", "if_different")}
+        self.assertEqual((len(only), len(only & real), len(only - real)), (6, 3, 3))
 
 
 if __name__ == "__main__":
