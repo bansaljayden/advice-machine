@@ -214,6 +214,12 @@ def flat(price):
     return [price] * len(SIZES)
 
 
+def rising(price, times):
+    """A price that rises with the gap along a straight line: this much for a gap of the smallest of SIZES,
+    and this many times as much for one of the largest."""
+    return [price * (1 + (times - 1) * (short - SIZES[0]) / (SIZES[-1] - SIZES[0])) for short in SIZES]
+
+
 def other_draws(seeds=(1, 2, 3, 4, 5)):
     """Other draws of the made-up years, at the assistants' nine prices. For each draw: the lowest of the nine shares of the families
     who could clear the card that do best to move all that can go, and for how many of the nine it's more than half of the other kind."""
@@ -286,6 +292,9 @@ def main():
     own = [best_at(y, saved, parts, flat(x)) for x in p["c"][0]]
     print("\nAt each assistant's own price for cutting back, moving all that can go is the best for: "
           + "; ".join(f"{a} (${x:.2f}) {s[0][0]:.0%} and {s[1][0]:.0%}" for a, x, s in zip(ASSISTANTS, p["c"][0], own)) + " of the two kinds of family.")
+    for times in (2, 3):
+        up = best_at(y, saved, parts, rising(p["c"][1], times))
+        print(f"If cutting back cost {times} times as much for each dollar at ${SIZES[-1]:,} as at ${SIZES[0]:,}, on a straight line from ${p['c'][1]:.2f}: {up[0][0]:.0%} and {up[1][0]:.0%}.")
     draws = other_draws()
     print("\nIn five other draws of the made-up years, the lowest of the nine shares for the families who could clear the card: " + ", ".join(f"{low:.1%}" for low, _ in draws)
           + ". More than half of the other kind for " + ", ".join(str(n) for _, n in draws) + " of the nine.")

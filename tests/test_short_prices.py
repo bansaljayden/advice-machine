@@ -189,6 +189,13 @@ class BesideTheFamilies(unittest.TestCase):
         self.assertEqual(float(np.interp(50000, P.SIZES, at)), 1.5)    # over the largest, its price
         self.assertAlmostEqual(float(np.interp(2000, P.SIZES, at)), 0.2)
 
+    def test_a_rising_price_starts_at_the_price_and_ends_at_so_many_times_it(self):
+        up = P.rising(0.25, 2)
+        self.assertEqual((up[0], up[-1], P.rising(0.25, 1)), (0.25, 0.5, P.flat(0.25)))
+        self.assertTrue(all(abs(x - 0.25 * (1 + (short - 1000) / 13000)) < 1e-12 for x, short in zip(up, P.SIZES)))
+        same, dearer = (P.best_at(self.y, self.saved, self.parts, at) for at in (P.flat(0.25), up))
+        self.assertTrue(all(dearer[i][0] <= same[i][0] + 1e-12 for i in (0, 1)))
+
     def test_the_most_common_best_move(self):
         v = self.y, self.saved, self.parts
         self.assertEqual(P.the_same_by_size({(P.MAIN, "none"): v, ("other", "none"): v}, P.flat(0.04)), ([0, 0], [2, 2]))
@@ -240,6 +247,10 @@ class ThePredictions(unittest.TestCase):
                       f"and for {top['i'][1][0]:.0%} at the highest for selling or pawning.", words)
         each = [best(P.flat(x))[1][0] for x in p["c"][0]]
         self.assertIn(f"At 1a's, 1b's and 3's own prices for cutting back (${p['c'][0][0]:.2f}, ${p['c'][0][1]:.2f} and ${p['c'][0][2]:.2f}) it's {each[0]:.0%}, {each[1]:.0%} and {each[2]:.0%}.", words)
+        twice, thrice = (best(P.rising(p["c"][1], times)) for times in (2, 3))
+        self.assertIn(f"If cutting back cost twice as much for each dollar at ${P.SIZES[-1]:,} as at ${P.SIZES[0]:,}, rising on a straight line between, moving it all would be the best for "
+                      f"{twice[1][0]:.0%} of them where the flat ${p['c'][1]:.2f} gives {at_price['c'][1][0]:.0%}, and at three times as much for {thrice[1][0]:.0%}. "
+                      f"For the first kind it would be {twice[0][0]:.0%} and {thrice[0][0]:.0%}.", words)
         small, (_, half, _) = P.gaps(y)
         self.assertIn(f"Of the extra dollars short that a family's price counts, {small:.0%} come in years when the family is short by ${P.SIZES[0]:,} or less, and half in years when it's "
                       f"short by more than ${half:,.0f}. So the assistants priced the same nine answers for families short by ${P.SIZES[1]:,}, ${P.SIZES[2]:,} and ${P.SIZES[3]:,}. "
