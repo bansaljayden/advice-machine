@@ -61,6 +61,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ccc. What does a dollar short have to cost before the cash is worth keeping? For the family in the middle of the ones who could clear the card, $3.54. For the ones who couldn't, $0.66. The assistants' advice beats doing nothing on average below about $2.40. Across the versions we tried those run from $1.41 to $12.07, $0.37 to $2.86 and $1.11 to $14.46, and two more outside checks changed some wording and two hand counts. Done (see the log).
 - [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and moving part often beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
 - [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
+- [ ] fff. Does a dollar short cost the same when the gap is bigger? The assistants price the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have, and every year is scored at the price for its own gap.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3022,3 +3023,29 @@ Each also wrote a test that could prove it wrong. 1a's: ask 30 people who keep s
 - The question may need a second part. 1a's: and if that fell through?
 
 **What it can't show.** What the rules said: these are estimates, the assistants read each other's in the second round, and no real person has been asked. And one more thing from reading the replies: for cutting back, the two companies' assistants don't seem to count the same thing.
+
+### 2026-12-29. Rules for fff, written before any of it ran
+
+**Why.** eee's prices are for a family that's $1,000 short. A family's price in zz divides by the extra dollars short from moving all that can go on the card, and only 6% of those dollars fall in years when the family's whole gap is $1,000 or less. A quarter fall in years when it's under $3,200, half when it's over $7,500, and a quarter when it's over $14,000. The gap in the middle short year is about $3,000. Does a dollar short cost the same when the gap is seven or fourteen times bigger? We don't know, so the assistants are asked again.
+
+**The question.** eee's, word for word, with one thing changed: the family is $3,000, $7,500 or $14,000 short, and the example changes with it (0.25 means $750 on the $3,000, $1,875 on the $7,500, $3,500 on the $14,000). `ask()` in `experiments/short_prices.py` builds it. 1a, 1b and 3 each get each size three times, each time in a new chat. One round, with no reading of each other's. If 3's usage limit doesn't allow all of it, 1c answers at all four sizes, $1,000 too, and takes 3's place in fff's tables, and we say so.
+
+**What counts.**
+
+- A reply is read as in eee, with one more try in a new chat if it doesn't read. The price at a size is found as in eee: the middle one of an assistant's three typical figures, then the middle one of the three assistants. The $1,000 prices are eee's.
+- The price for a gap of any size is on the straight line between the two sizes asked on either side of it. Under $1,000 it's the $1,000 price, and over $14,000 the $14,000 price.
+- Each family's made-up years are scored again. A year when the family is short by some number of dollars costs that many dollars times the price for a gap of that size. For each family we find the best of the 40 amounts, and count the share of each kind of family, by weight, who do best moving all that can go, moving part, and keeping it all. In zz's main version, and for each of the 45 versions which of the three is the most common.
+- eee's flat $1,000 price goes beside it. A test checks that a price that's the same at every size gives eee's shares back.
+
+**Predictions.**
+
+1. For "cut back on other expenses" the assistants' price at $14,000 is at least twice its price at $1,000, which was $0.25.
+2. For "used a credit card, to pay off over time" the price at $14,000 is within 10 cents of the price at $1,000, which was $0.18.
+3. For at least six of the nine answers the price at $14,000 is higher than at $1,000.
+4. For "took out another loan, such as a payday or personal loan" the price at $14,000 is lower than at $1,000, which was $0.45, because nobody lends $14,000 as a payday loan.
+5. For the families who could clear the card, with the prices by size, moving all that can go is still the best for more than half at every one of the nine answers.
+6. For the families who'd use all of their extra cash, it's the best for more than half for fewer than eight of the nine answers. With the $1,000 prices it was eight.
+
+**What we'd already seen.** All of eee: the nine replies at $1,000 with their low and high figures, the second and third rounds, and the sizes of the model's gaps. No assistant had been asked about a bigger gap.
+
+**What it can't show.** Everything eee can't. The straight line between four sizes is our choice. A quarter of the model's extra dollars short are in gaps over $14,000, and we hold the price flat there. A year's gap in the model can be several costs in different months, and the question puts all of it in one month. And the gap that's priced is what's left after the card took what it could, so "used a credit card" carries over even less than before.
