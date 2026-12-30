@@ -23,6 +23,7 @@ import short_prices as P
 import spoken_for as F
 
 PRICE = 1.13
+BEFORE = 2.13   # that figure before it's adjusted for how people misjudge their own risk
 GROUPS = ("both say pay", "only the price does", "only the number does", "neither does")
 
 
@@ -105,6 +106,7 @@ def main():
     for title, z in (("", y), (", with the bigger bills", S.Years(top=H.stretched()))):
         for name, group in groups(z).items():
             print(f"  {name}{title}: {both(group)} ({' and '.join(str((group & kind).sum()) for kind in kinds)} families)")
+        print(f"  the price says pay at ${BEFORE}{title}: {both(price_says_pay(z, BEFORE))}")
     found = groups(y)
     print("\nSaving now for a big expense:", both(purpose))
     for name, group in found.items():
