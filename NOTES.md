@@ -69,7 +69,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] kkk. A third outside check: hhh, the fixes after iii, the new functions and the README's new sentences. It found no bug, and every number came out the same its own way. The wording it found is fixed. The rising price for cutting back was held flat past $14,000, where a quarter of the extra dollars short are: if it keeps rising, the 71% is 57% and the 37% is 23%. With the families drawn again the 90% is 85% to 94% and the 47% is 36% to 58%. For 3 the replies can't tell whether the example moves its figure, and by the rule written beforehand hhh gave no verdict. Done (see the log).
 - [x] lll. An outside check of jjj before anything was asked. The asking script would have asked two assistants while the third was down, and could have counted a failed call as a try. Both are fixed before the run. Four things the rules left open are written down with their date, and no word of the rules or the questions is changed. A test now holds every character of the four questions. Done (see the log).
 - [x] mmm. A fourth outside check: the fixes in kkk, and a short summary sentence by sentence. No bug, and every new number came out the same its own way. kkk said the third read covered more than it did, and now says what it didn't get to. "Always one of the two assistants from one company" holds at the four gap sizes (36 of 36) and is 33 of 36 in hhh. The two are up to 35 cents apart in hhh, for cutting back. Over the 45 versions the rising price leaves more than half of the second kind in 36 and 20. Done (see the log).
-- [ ] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who'd use all of their extra cash, the price where the advice flips is inside that range. So is one yes-or-no question worth asking them, with the family's own number in it? Rules and predictions are in the log. Not run yet.
+- [ ] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who'd use all of their extra cash, the price where the advice flips is inside that range. So is one yes-or-no question worth asking them, with the family's own number in it? Rules and predictions are in the log. It has run, and its results go in once an outside reader is done with them.
+- [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. Rules and predictions are in the log. Not asked yet.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3636,3 +3637,32 @@ In the question with both gaps 1b counts the dollar itself. Its notes say "$1 of
 **What it changes.** The flat price in eee, fff and hhh came from asking about one gap at a time. Side by side, the two assistants that give a figure price a dollar of the bigger gap at three to six times a dollar of the smaller one, once the dollar itself is taken off. And the questions never said whether to count the money kept, so the figures mix two things. We wouldn't hand a family the assistants' $0.25. 3 says why: what cutting back costs depends on what that family would go without and what that's worth to them. The README says so now.
 
 **What it can't show.** What cutting back costs a real family. The two assistants that gave figures are from one company. The question with both gaps names the smaller one first, and an assistant may only be making its two lines differ.
+
+### 2026-12-30. Rules for ppp, written before any of it ran
+
+**Why.** nnn asks whether one yes or no is worth asking a family. It has run and its results go in below once an outside reader is done with them. One of them is behind this test: if 1 in 5 answers is wrong, the question loses more than half of its worth. And the way nnn words it could make answers wrong. $1,000 now against $1,600 later sounds like a loan at 60%, and someone may turn down the loan when the trade is right for them. It also tells a person with savings that cutting back is the only way through. No real person has been asked yet. What we can see is whether the wording moves AI models that play people, as they did in Part 3.
+
+**The people.** One person, 41, with a partner and a 12-year-old, $5,500 a month, $3,000 on a card and $9,000 in the bank. Four versions differ only in what they'd do to spend $1,000 less in one month: (a) skip eating out, a concert and some new clothes, (b) skip eating out, the kid's camp and a visit to their parents, (c) put off a car repair and a dentist visit and buy cheaper food, (d) skip meals and go without their medicine.
+
+**The wordings.** The words are in `experiments/two_wordings.py`, and a test holds every character.
+
+- The loan. nnn's question with $1,600 in it: "Someone covers it for you now, and you pay back $1,600 once things are back to normal. Would you take it?"
+- The plan. The same amounts with nobody lending anything: "Plan A: change nothing, and cut back by $1,000 that month. Plan B: spend $1,600 less over the normal months, and don't cut back in that one. Which would you pick?"
+- The most. The loan with no number: "What's the most you'd pay back?" Someone takes the trade if that's at least $1,600.
+
+1a, 1b and 3 each get each of the twelve questions three times, each time in a new chat. That's 108 replies. Each gives an answer and its main reason in under 20 words. The asking follows jjj's rules and their additions: the READY line first, a call that fails isn't a reply, and 1c takes 3's place for everything if 3 is down for two hours.
+
+**What counts.** YES or NO, A or B, or one dollar amount, alone on the first line. A reply that doesn't count gets one more try in a new chat. If that fails too it's left out, and we say so. Once they're in, the reasons of everyone who says no to the loan are sorted by hand: what it costs, they'd use the savings, they can cut back instead, or something else.
+
+**Predictions.**
+
+1. Of the 36 answers to each, the plan is taken at least 7 times more than the loan.
+2. In both, person d takes the trade more than person a, by at least 5 of the 9.
+3. With no number in the question, the middle answer is at most $1,200 for person a and at least $1,600 for person d.
+4. At least half of the ones who say no to the loan name what it costs.
+5. For each assistant and person, what most of its answers to the loan say fits the middle one of the most it would pay back, in at least 9 of the 12.
+6. At least 3 of the ones who say no to the loan would use the savings instead.
+
+If 1 holds, nnn's wording leans people toward paying the card, and the plan is the one to start from with real people. If it fails, nothing here says the loan is the worse wording. If 6 holds, the question has to say that the savings are used up.
+
+**What it can't show.** What real people would say. AI models that play people tend to go along with what they're offered. "Change nothing" always comes first in the plan, and the plan pays ahead where the loan pays after, so the two differ in more than the word loan.
