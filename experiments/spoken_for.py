@@ -23,6 +23,7 @@ import short_prices as P
 SPOKEN_FOR = ("all of it", "rent, loans and all their other spending", "rent, loans and food", "none of it")
 AT = (0.58, 1.13, S.PAYDAY)   # close to the studies' average, their highest figure, and a payday loan
 MOST = (S.PAYDAY, 5.0)
+CASES = 20
 WOULD = {2: "use savings or investments", 5: "work more", 1: "borrow", 3: "put off paying bills", 4: "cut back"}   # the survey's codes
 DID = {2: "used savings or investments", 1: "borrowed, and that includes using a card"}
 
@@ -58,23 +59,36 @@ def goes_by(saved, short, believed):
     return O.on_average(saved, short, O.go_by(saved, believed, (prices * chance).sum()), prices, chance)
 
 
-def which_to_ask(saved, shorts):
-    """With each of these as likely as the next, and the studies' prices: what each family loses when the adviser knows
-    neither the bills nor the price, and what each answer takes off that. An answer sorts the cases into groups, and the
-    adviser goes by the average of the group."""
+def like_the_others(y, cases=CASES):
+    """If a family's bills could take the same part of that month's income as anybody else's: the part in each of these cases,
+    each as likely, and the dollars short a year in each, by amount and family."""
+    has = y.locked > 0
+    part, weight = spoken_for(y)[SPOKEN_FOR[1]][has] / y.locked[has], y.weight[has]
+    order = np.argsort(part)
+    at = np.cumsum(weight[order]) / weight.sum()
+    parts = part[order][np.searchsorted(at, (np.arange(cases) + 0.5) / cases)]
+    gaps = (y.year_by_year(share * y.most())[0] for share in np.linspace(0, 1, S.STEPS))
+    short = np.array([[left(gap, y, p * y.locked).mean(1) for p in parts] for gap in gaps]).swapaxes(0, 1)
+    return np.repeat(parts[:, None], len(y.locked), 1), short
+
+
+def which_to_ask(saved, shorts, parts):
+    """With each of these cases as likely as the next, and the studies' prices: what each family loses when the adviser knows
+    neither the bills nor the price, and what each answer takes off that. parts: for each case and family, the part of that
+    month's income that's for bills. An answer sorts the cases into groups, and the adviser goes by the average of the group."""
     prices, chance = O.belief()
     dollars = np.array([[p * short - saved for p in prices] for short in shorts])   # bills, price, amount, family
-    weight = np.outer(np.full(len(shorts), 1 / len(shorts)), chance)
-    best = (weight[..., None] * dollars.min(2)).sum((0, 1))
-    bills, price = np.indices(weight.shape)
-    above = prices[price] > O.NUMBER
-    loses = lambda groups: sum(np.einsum("bp,bpaf->af", weight * (groups == g), dollars).min(0) for g in np.unique(groups)) - best
+    weight = np.outer(np.full(len(shorts), 1 / len(shorts)), chance)[..., None] * np.ones(dollars.shape[-1])
+    best = (weight * dollars.min(2)).sum((0, 1))
+    bills, price, _ = np.indices(weight.shape)
+    half, above = (np.asarray(parts) > 0.5)[:, None], prices[price] > O.NUMBER
+    loses = lambda groups: sum(np.einsum("bpf,bpaf->af", weight * (groups == g), dollars).min(0) for g in np.unique(groups)) - best
     nothing = loses(np.zeros_like(bills))
     return nothing, {"what the bills are": nothing - loses(bills),
                      "what the price is": nothing - loses(price),
-                     "yes or no: do the bills take over half of it?": nothing - loses(1 * (bills < 2)),
+                     "yes or no: do the bills take over half of it?": nothing - loses(half * np.ones_like(bills)),
                      "yes or no: is the price over 60 cents?": nothing - loses(1 * above),
-                     "both of those": nothing - loses(2 * (bills < 2) + above)}
+                     "both of those": nothing - loses(2 * half + above)}
 
 
 def when_cutting_hurts_more(y, spoken, most):
@@ -94,6 +108,22 @@ def by_their_own_number(y):
     return {"pay all of it": y.cash - y.owed >= y.says,
             "pay all of it with a month's income on top": y.extra - y.owed >= y.says,
             "pay some of it": y.cash > y.says}
+
+
+def with_the_bills_aside(y):
+    """Who could pay the whole card and still have what they say they need, with the money for this month's bills on top."""
+    return y.cash - y.owed - spoken_for(y)[SPOKEN_FOR[1]] >= y.says
+
+
+def dealt_out(y, draws=2000, seed=4):
+    """The same share for each kind of family when the numbers they gave are dealt out among them at random, so that nobody
+    has their own. What's left of a difference between the kinds comes from how they're sorted."""
+    rng, (first, second), says = np.random.default_rng(seed), D.kinds(y), y.says.copy()
+    who, out = np.flatnonzero(first | second), []
+    for _ in range(draws):
+        says[who] = y.says[rng.permutation(who)]
+        out.append([y.share((y.cash - y.owed >= says).astype(float), kind) for kind in (first, second)])
+    return np.array(out)
 
 
 def answers(y, column):
@@ -120,13 +150,21 @@ def main():
             print(f"  the same with a price that rises to at most ${most:.2f}: " + " | ".join(f"{w.min():.0%} to {w.max():.0%}, under half for {(w < 0.5).sum()} of {len(w)}" for w in wins.T))
         print(f"  not knowing the price loses {both(without)}, and the yes or no is worth {both(worth)}. After patience and leaving {both((1 - O.LEAVE) * worth - O.EFFORT)}")
         print("  an adviser who goes by this loses, when it's really", "; ".join(f"{true}: {both(goes_by(saved, short[true], short[name]))}" for true in SPOKEN_FOR))
-    nothing, worth = which_to_ask(saved, [short[name] for name in SPOKEN_FOR])
-    print(f"\nWith each of the four as likely, knowing neither the bills nor the price loses {both(nothing)}. What an answer takes off that:")
-    for name, x in worth.items():
-        print(f"  {name}: {both(x)}")
+    four = [short[name] for name in SPOKEN_FOR], [spoken[name] / np.maximum(y.locked, 1) for name in SPOKEN_FOR]
+    parts, shorts = like_the_others(y)
+    for case, (s, p) in {"With each of the four as likely": four, "With bills like any of the other families'": (shorts, parts)}.items():
+        nothing, worth = which_to_ask(saved, s, p)
+        print(f"\n{case}, knowing neither the bills nor the price loses {both(nothing)}. What an answer takes off that:")
+        for name, x in worth.items():
+            print(f"  {name}: {both(x)}")
     print("\nWho could do this and still have what they say they need for emergencies:")
     for name, can in by_their_own_number(y).items():
         print(f"  {name}: " + " | ".join(f"{y.share(can.astype(float), kind):.0%} ({can[kind].sum()} of {kind.sum()})" for kind in kinds))
+    can = with_the_bills_aside(y)
+    print("  pay all of it with this month's bills set aside: " + " | ".join(f"{y.share(can.astype(float), kind):.0%} ({can[kind].sum()} of {kind.sum()})" for kind in kinds))
+    dealt = dealt_out(y)
+    low, high = np.percentile(dealt[:, 0] - dealt[:, 1], [2.5, 97.5])
+    print(f"  pay all of it, with the numbers dealt out among them at random: {dealt[:, 0].mean():.0%} | {dealt[:, 1].mean():.0%}, a gap of {(dealt[:, 0] - dealt[:, 1]).mean():.0%} ({low:.0%} to {high:.0%})")
     can = by_their_own_number(y)["pay all of it"]
     for name in SPOKEN_FOR[:2]:
         wins = O.moving_wins(saved, short[name], AT[1]).astype(float)

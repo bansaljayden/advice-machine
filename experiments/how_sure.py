@@ -89,10 +89,11 @@ def by_what_they_have(y):
     return {"would still have their number": D.kinds(y)[0] & ~under, "have it now but wouldn't after": under & (y.cash >= y.says), "don't have it now": under & (y.cash < y.says)}
 
 
-def what_paying_does(y):
-    """Everything in the bank can go to emergencies. The share of years a family needs more than that if it keeps it all
-    and if it pays off the card, and the interest that paying saves in a year."""
-    keep, pay = y.plan(np.zeros_like(y.owed), cash=y.cash), y.plan(y.owed, cash=np.maximum(0, y.cash - y.owed))
+def what_paying_does(y, bills=0):
+    """The share of years a family comes up short if it keeps it all and if it moves all that can go, and the interest that
+    moving it saves in a year. bills: what's set aside for this month's bills. The rest of the bank can go to emergencies."""
+    moves = np.zeros_like(y.owed), np.minimum(y.owed, y.extra)
+    keep, pay = (y.plan(move, cash=np.maximum(0, y.cash - bills - move)) for move in moves)
     return keep[0], pay[0], pay[2] - keep[2]
 
 
@@ -181,6 +182,10 @@ def main():
             print(f"  {who} ({among.sum()}): the middle one needs more than it has in {D.middle(y, keep, among):.1%} of years if it keeps it all and {D.middle(y, pay, among):.1%} if it pays off the card, "
                   f"and paying saves it ${D.middle(y, saves, among):,.0f} a year")
         spoken = F.spoken_for(y)
+        keep, pay, saves = what_paying_does(y, spoken[F.SPOKEN_FOR[1]])
+        for who, among in ((f"the {first.sum()} who could clear the card", first), (f"the {second.sum()} who'd use all of it", second)):
+            print(f"  with this month's bills set aside, the middle one of {who} comes up short in {D.middle(y, keep, among):.1%} of years if it keeps it all and {D.middle(y, pay, among):.1%} "
+                  f"if it moves all that can go, and that saves it ${D.middle(y, saves, among):,.0f} a year")
         for which in F.SPOKEN_FOR[:2]:
             saved, short = ends(y, spoken[which])
             at = O.break_even(saved, short)

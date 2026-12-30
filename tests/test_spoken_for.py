@@ -50,9 +50,10 @@ class MadeUp(unittest.TestCase):
                 inside = [case for case in cases if group(*case) == g]
                 total += min(sum(chance[p] / 4 * loss(f, amount, s, p) for s, p in inside) for amount in range(3))
             return total
-        nothing, worth = F.which_to_ask(saved, shorts)
-        groups = (lambda s, p: s, lambda s, p: prices[p], lambda s, p: s < 2, lambda s, p: prices[p] > 0.6, lambda s, p: (s < 2, prices[p] > 0.6))
+        parts = np.array([[1.0, 1.0], [0.7, 0.4], [0.3, 0.2], [0.0, 0.0]])   # the second family's bills take over half of it in one case only
+        nothing, worth = F.which_to_ask(saved, shorts, parts)
         for f in range(2):
+            groups = (lambda s, p: s, lambda s, p: prices[p], lambda s, p: parts[s, f] > 0.5, lambda s, p: prices[p] > 0.6, lambda s, p: (parts[s, f] > 0.5, prices[p] > 0.6))
             self.assertAlmostEqual(nothing[f], loses(f, lambda s, p: 0))
             for (name, x), group in zip(worth.items(), groups):
                 self.assertAlmostEqual(x[f], nothing[f] - loses(f, group), msg=name)
@@ -107,19 +108,46 @@ class TheFamilies(unittest.TestCase):
                      "at most $5.00: 52% to 90%, under half for 0 of 15",
                      "loses $2.01 | $11.88, and the yes or no is worth $1.40 | $8.53. After patience and leaving $-1.31 | $4.75",
                      "knowing neither the bills nor the price loses $2.88 | $22.38",
-                     "what the bills are: $0.87 | $8.63", "what the price is: $1.24 | $9.32", "both of those: $1.81 | $14.74",
+                     "what the bills are: $0.87 | $8.63", "what the price is: $1.24 | $9.32", "take over half of it?: $0.77 | $6.08", "both of those: $2.08 | $16.96",
+                     "knowing neither the bills nor the price loses $2.82 | $22.17. What an answer takes off that:\n  what the bills are: $0.60 | $6.69\n  what the price is: $1.67 | $12.75",
+                     "with this month's bills set aside: 44% (111 of 251) | 2% (3 of 135)", "dealt out among them at random: 56% | 10%, a gap of 46% (38% to 54%)",
+                     "69% of the rest | 8% of the ones who could pay all of it and 20% of the rest",
                      "pay all of it: 63% (158 of 251) | 12% (20 of 135)", "with a month's income on top: 38% (97 of 251) | 0% (0 of 135)", "pay some of it: 74% (182 of 251) | 40% (60 of 135)",
                      "when bills take all of it: 87% of the ones who could pay all of it and 69% of the rest", "reasons for saving: 49% | 38%",
                      "of the 207 | 96 who were asked:\n  use savings or investments: 53% | 37%\n  work more: 33% | 29%\n  borrow: 8% | 24%\n  put off paying bills: 6% | 6%\n  cut back: 1% | 5%",
                      "of the 44 | 39 who were asked:\n  used savings or investments: 73% | 51%\n  borrowed, and that includes using a card: 25% | 42%"):
-            self.assertIn(line, self.out)
+            self.assertTrue(line in self.out, line)
+
+    def test_the_parts_come_from_the_other_families(self):
+        """Each case is the part of some family, and a twentieth of the weight lies between one case and the next."""
+        y, (parts, shorts) = self.y, F.like_the_others(self.y, 4)
+        own = F.spoken_for(y)["rent, loans and all their other spending"]
+        part, w = own[y.locked > 0] / y.locked[y.locked > 0], y.weight[y.locked > 0]
+        for i, p in enumerate(parts[:, 0]):
+            self.assertIn(p, part)
+            self.assertLess(w[part < p].sum() / w.sum(), (i + 0.5) / 4)
+            self.assertGreaterEqual(w[part <= p].sum() / w.sum(), (i + 0.5) / 4)
+        np.testing.assert_allclose(shorts[1], F.amounts(y, parts[1] * y.locked))
+
+    def test_the_margins(self):
+        """The families drawn again with replacement: the middle prices, and the share who do better paying at $1.13."""
+        y, kinds = self.y, D.kinds(self.y)
+        saved, short = P.amounts(y)[0], F.amounts(y, F.spoken_for(y)["rent, loans and all their other spending"])
+        at, wins = O.break_even(saved, short), O.moving_wins(saved, short, 1.13).astype(float)
+        rng, got = np.random.default_rng(5), []
+        for _ in range(4000):
+            j = rng.integers(0, len(at), len(at))
+            got.append([f(j, kind[j]) for kind in kinds for f in (lambda j, k: S.middle(at[j][k], y.weight[j][k]), lambda j, k: np.average(wins[j][k], weights=y.weight[j][k]))])
+        low, high = np.percentile(got, [2.5, 97.5], axis=0)
+        self.assertEqual([f"{a:.2f} {b:.2f}" for a, b in zip(low, high)], ["3.88 9.16", "0.84 0.93", "0.98 1.48", "0.42 0.63"])
 
     def test_the_readme_says_so(self):
-        for text in ("- **How much of the money is already spoken for matters as much as the price.**", "a bit under a third of it on average isn't", "$5.07 and $1.27 in place of $3.54 and $0.66",
+        for text in ("- **How much of the money is already spoken for matters too.**", "a bit under a third of it on average isn't", "$5.07 and $1.27 in place of $3.54 and $0.66",
                      "(53% of the first kind and 37% of the second), and 73% and 51% of the ones who spent more than they made in the past year did",
-                     "for 89% and 53% of the two kinds of family, where it was 80% and 19%", "from $28 a year to $9", "worth about $9 a year to the second kind of family, and so is knowing the price",
-                     "158 of the 251 (63%) could pay off the card and still have that much in the bank", "it's 20 (12%), and 60 (40%) could pay some of it", "it's 38% and none", "beats keeping for 69% of them", "49% and 38% of them give the survey"):
-            self.assertIn(text, self.words)
+                     "for 89% and 53% of the two kinds of family, where it was 80% and 19%", "from $28 a year to $9", "$3.88 to $9.16 and $0.98 to $1.48, and the 53% is 42% to 63%",
+                     "knowing them is worth about $7 a year to the second kind of family, and knowing the price $13", "158 of the 251 (63%) could pay off the card and still have that much in the bank",
+                     "set aside first it's 111 (44%), and with a whole month's income set aside 97 (38%)", "it's 20 (12%), and 3 with the bills set aside", "at random it's 56% and 10%", "49% and 38% of them give the survey"):
+            self.assertTrue(text in self.words, text)
 
 
 if __name__ == "__main__":

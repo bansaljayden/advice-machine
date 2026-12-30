@@ -122,13 +122,15 @@ class TheFamilies(unittest.TestCase):
     printed = ("needs more in 5.4% of years (1 year in 18)", "needs more in 1.1% of years (1 year in 95)", "needs more in 9.5% of years (1 year in 11)", "needs more in 5.3% of years (1 year in 19)",
                "all who could clear the card (251): the middle one needs more than it has in 5.9% of years if it keeps it all and 8.0% if it pays off the card, and paying saves it $492 a year",
                "all who could clear the card (251): the middle one needs more than it has in 1.1% of years if it keeps it all and 3.0% if it pays off the card, and paying saves it $500 a year",
+               "comes up short in 2.9% of years if it keeps it all and 6.3% if it moves all that can go, and that saves it $487 a year", "comes up short in 7.6% of years if it keeps it all and 10.3% if it moves all that can go, and that saves it $482 a year",
+               "comes up short in 15.3% of years if it keeps it all and 24.3% if it moves all that can go, and that saves it $401 a year", "comes up short in 20.4% of years if it keeps it all and 27.2% if it moves all that can go, and that saves it $400 a year",
                "owning a home, with the same income: +26% (+4% to +51%)", "someone out of work in the past year, with the same income: +30% (+2% to +71%)",
                "the middle prices $2.99 | $0.66; do better moving all that can go at $0.58 91% | 60%; at $1.13 78% | 17%",
                "the middle prices $3.60 | $1.26; do better moving all that can go at $0.58 95% | 77%; at $1.13 87% | 53%")
     in_notes = ("Three of the seven held (3, 6 and 7), and 1, 2, 4 and 5 were wrong.", "| The 251 who could clear the card | 5.4% | 9.5% |", "| The 93 of them who'd have less than their number after paying | 1.1% | 5.3% |",
                 "| The 135 who'd use all of their extra cash | 6.7% | 11.3% |", "| The 158 who'd still have their number | 1, 5 | 1, 6 | $475 |", "| The 25 who have it now and wouldn't after | 1, 5 | 6, 9 | $1,517, $1,482 |",
                 "| The 68 who don't have it now | 6, 10 | 8, 11 | $341 |", "| All 251 | 1, 6 | 3, 8 | $500, $492 |")
-    in_readme = ("would still need more in 5 years out of 100", "With those it's 9 or 10 years out of 100.", "moves the years it would run out from 1 in 100 to 3, or from 6 to 8 with the bigger bills, and saves it about $500 a year in interest",
+    in_readme = ("would still need more in 5 years out of 100", "With those it's 9 or 10 years out of 100.", "moves the years it would come up short from 3 in 100 to 6, or from 8 to 10 with the bigger bills, and saves it about $490 a year in interest", "takes it from 15 in 100 to 24, or from 20 to 27, and saves $400",
                  "for 87% and 53% of the two kinds of family, by their own spending, where it was 89% and 53%. The middle price for the first kind falls from $5.07 to $3.60.",
                  "and 68 of them have less already", "The middle answer is 30% for people with card debt, and by our count it's about 3%.")
 
