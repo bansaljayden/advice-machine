@@ -3518,3 +3518,18 @@ Another reader went through copies of the asking script and of the script that k
 **The first score.** None is kept while a question still has no reply that counts and no second try, or while replies from both 3 and 1c are in the folder that's scored. If an assistant has no reply that counts for a question, the rule above gives it no price and gives no verdict to a prediction that needs the assistants' price. `two_gaps.py` as pushed stops with an error there and prints nothing. If it comes to that, the first score is made with the smallest change that prints "no verdict" for those predictions and scores the others as written, and we show the change.
 
 **What nobody outside has checked.** These changes. They were made after the reader finished.
+
+### 2026-12-30. Added a fourth time to the rules for jjj, before anything was asked
+
+The reader went through the changed scripts again, with a stand-in for the assistants: 320 made-up runs with failures at random, up to three starts each. No assistant was sent a question without answering the READY line first, no reply was asked for twice, and a start said "done" only when nothing was left to ask. In one of the 320, six more questions went out between a limit message and the stop, because the stand-in answers at once. Real calls take seconds. The asking script isn't changed after this.
+
+**Four sentences in the entry above say more than the scripts do.**
+
+- The new test for the tool's own message is in the asking script. The helper that makes the call has an older one: a reply with "usage limit" in its first 300 characters is a failed call, however long it is, and the helper tries once more. A real answer that starts that way would be lost with no trace.
+- Until the helper's second attempt has failed, all three assistants go on being asked, the one whose call is failing too.
+- If an assistant has no reply that counts, `two_gaps.py` prints a line of counts and a heading before it stops with the error.
+- If 1c takes 3's place, the script that keeps the first score stops until it's changed to expect 1c. We'd show that change too.
+
+**What a figure for cutting back counts.** Another reader, checking what the prices come to in dollars, saw something the rules leave out. The model needs what a dollar short costs on top of the dollar: a family that goes without $1,000 of things has also kept the $1,000. 1a and 1b mostly say their figure is beyond the money saved. 3 mostly writes that the family "values forgone purchases at $750" and doesn't mention the $1,000. If that's all the purchases are worth to them, going without costs the family nothing on top, and $0.75 isn't the price. The question doesn't say which of the two it wants. It stays as it is, and every figure is used as written, as the rules say.
+
+After the first score we'll sort the notes in the counted replies to the three questions with figures by hand: the note says the figure is on top of the money kept, it values the things gone without and doesn't mention the money kept, or neither. We'll give the counts for each assistant, and the prices again without the second group. There's no prediction for this.
