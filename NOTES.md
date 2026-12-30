@@ -92,6 +92,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] iiii. If only the person can say why they keep the money, what does the adviser do with the answer? It can put it beside another answer of theirs. 34 of the 73 real people with money to spare give a reason that the least they say they need already covers. If they pay when they see both, that points to a mistake. If they raise the number, that points to a choice. What to do when they change neither is open. (`experiments/two_answers.py`)
 - [x] jjjj. Someone sees two of their own answers that don't fit and changes neither. What does an adviser ask one person then? Have them picture that it's paid, ask how much they'd pay today, ask if the money is meant for something or someone, and only then change one thing at a time. "I'd rather not say" ends the questions, and the reason stays unknown (llll). No real person has been asked. (`experiments/what_is_missing.py`)
 - [x] kkkk. Two last outside checks, of cccc to iiii, ttt and vvv. Almost every figure came out the same. Four things were wrong: the measured curve went on one chance only, "already saved for it" counted as no plan, one share was for the wrong group, and "a price they'd missed" isn't what the replies show. The other corrections are sentences that said too much. Done (see the log).
+- [x] llll. One more outside check, of kkkk's corrections and jjjj. Every figure came out the same. One label in the README was wrong (telling everybody to pay in full loses $4 and not $2), jjjj had left out a question that its own rule adds, and "I'd rather not say" doesn't count as a choice. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4924,4 +4925,20 @@ Two outside readers went through the newest work at commit dad2f78. One had hhhh
 
 In a test with real people some should see two answers that do fit. Whoever changes one of those anyway shows how much of it is the nudge.
 
-**What nobody outside has checked.** jjjj, and what's new in this entry. And nobody real has been asked any of it.
+**What nobody outside has checked.** jjjj, and what's new in this entry. (Added later: llll is that check.) And nobody real has been asked any of it.
+
+### 2026-12-30. llll: the corrections checked too
+
+An outside reader went through kkkk, jjjj and the corrected code at commit aff4b33. It worked out the main figures its own way: what each way to find out loses with the curve on every year, the four counts of who has enough, the 2.6% and 3.2%, the 23%, 9% and 15%, and jjjj's six counts. All of them came out the same. We checked what it found with our own code, and these are the changes.
+
+- *"Telling everybody to pay loses $2."* The README had the wrong label on that. $2.01 is what the adviser loses with no question, when it goes by the average of the studies' prices and picks an amount for each family. Telling all the ones who could clear the card to pay in full loses $4.34. For the others it's $25.08.
+- *A rule of ours that we didn't follow.* By jjjj's rules anything new that at least three replies ask goes on the list. Three ask what happened last time, and we'd left it off. Now it's there: "What happened the last time you paid a card down, or used a lot of your savings?" It comes after the question about what the money is meant for. We picked that order after reading the replies.
+- *"I'd rather not say" isn't a choice.* It ends the questions, and the reason stays unknown. In the same way, what someone would leave in the bank is closer to the number they go by, and doesn't show what they need.
+- *"Their plans all say pay."* 16 of cccc's 52 expect a big expense and aren't saving for it, so their plans don't say pay. What we can say is that their number and the price do, and that they aren't saving for anything big. The titles say that now.
+- *A rounding slip.* The first gap in kkkk's second table is 2.5 points, so it's 3 and not 2.
+- *How often isn't how bad.* When the 111 families pay, the dollars they're short go from $191 to $234 a year on average. For the other 140 it's $717 to $974.
+- *A simpler count of new money.* 66% of the 111 would put any of it on debts, against 87% of the other 140 (20 points fewer, 7 to 33). That's mostly the 18-point gap seen from the other side, so it depends in the same way on how you count who has enough.
+- *Two ways to use what the bills leave.* In aaaa, hhhh and kkkk's first table a bad year goes on the card first, and then what the bills leave of the month's income covers what's still missing. In the count of short years when they pay (7 to 10 in 100) and the README's example, that money is used before the card. The second way everywhere would give $1.99 and $11.55 with no question, where it's $2.01 and $11.88. Shown five amounts and given what they pick it would be $3.72 and $8.97, where it's $4.18 and $9.36. Nothing changes places.
+- *What a loss is here.* All of these are measured against the best amount if every year counts the same. Someone who wants bad years to count for more isn't wrong to pick a different one.
+
+It also said that no study measures what a big shortfall costs these families, that the 13 reasons were checked against saving new money and not against keeping old savings, and that saying you'd pay isn't paying. The README has the first already. The other two are for the test with real people.
