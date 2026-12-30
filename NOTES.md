@@ -82,7 +82,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] yyy. What did the same families tell the survey? Asked what they'd do if they couldn't pay all their bills, using savings is their most common answer, so letting them use that month's money fits them better than never touching it. By their own spending, paying the card beats keeping the cash at $1.13 for 89% and 53%. And 63% of the first kind could pay off the card and still have what they say they need for emergencies, or 44% once this month's bills are set aside. Worked out after the rest, so there are no predictions. Done (see the log).
 - [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? The numbers fit the risks better than we'd guessed: with its own number in the bank the typical family would still run out in 5 to 10 years out of 100. So the adviser takes the number as it is, shows what paying does to the chance of running out and what it saves, and asks. Three of the seven predictions held. Done (see the log).
 - [x] bbbb. A fourth outside check, of uuu, www, xxx, yyy and the rules for ttt and vvv. Every main number came out the same. The yes or no about bills was coded wrong, 63% is 44% once this month's bills are set aside, their own numbers don't back up the model, and what the bills are is worth about half of what the price is. Done (see the log).
-- [ ] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? How many choices does it have to show, and what if people misread the chances or our count of bad years is off? (`experiments/show_them.py`)
+- [x] aaaa. Should the adviser ask about a made-up trade and do the sums, or show the family what each choice does and let it pick? Picking is better only if people read the chances as they are. If they weigh them the way people did in Tversky and Kahneman's experiments, it's no better than asking nothing. The trade has no chance in it, so the adviser asks that first and shows what its advice does afterwards. Four of the seven predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4160,7 +4160,7 @@ That has this month's bills paid out of the same money. With each family's own b
 *What it changes.*
 
 - The adviser takes a family's own number as it is. If the family would still have it after this month's bills and paying the card, keeping the cash is a mistake by its own standard, unless the money is for something else.
-- If it wouldn't, the adviser shows what each choice does, in years out of 100 and in dollars, and asks. Someone who'd pay once they've seen it had made a mistake, and someone who'd still keep the cash has made a choice. That's a question about their own money, with no loan in it and no plan to picture.
+- If it wouldn't, the adviser shows what each choice does, in years out of 100 and in dollars, and asks. Someone who'd pay once they've seen it had made a mistake, and someone who'd still keep the cash has made a choice. That's a question about their own money, with no loan in it and no plan to picture. (aaaa found that doing what they pick only works if they read the chances right, so the adviser should ask first and show afterwards.)
 - yyy said that these families "may think bad years are more common or cost more than our data says". This gives no reason to think that most of them do, and that sentence now points here.
 - What this leaves out: one year at a time is a short view, and somebody who has to save the money up again may want it to last through more than one bad year. The bills are drawn for people like the family and not for the family itself. And the numbers go with income and with these risks on average, which doesn't say that any one family worked its own out.
 
@@ -4225,3 +4225,43 @@ A fourth outside reader went through uuu, www, xxx, yyy and the rules for ttt an
 - *Advice to a stranger.* Answers that don't say either way were counted as not using the savings, and uuu didn't mention it. Without them it's 87% and 60%.
 
 It hasn't checked zzz, and it used our made-up years and not its own.
+
+### 2026-12-30. aaaa: showing only works if they read the chances right
+
+The rules went up at 5:11 AM and the script first ran at 5:25. Four of the seven held (2, 3, 4 and 7), and 1, 5 and 6 were wrong. By our own rules that means the made-up trade stays in.
+
+| What the average family loses a year against knowing its price | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|
+| No question | $2.01 | $11.88 |
+| The yes or no at 60 cents | $0.61 | $3.35 |
+| Shown two amounts, nothing and all that can go | $1.07 | $5.34 |
+| Shown three | $0.65 | $2.72 |
+| Shown five | $0.35 | $1.03 |
+| Shown three picked for it | $0.02 | $0.13 |
+| Shown five, and they take the differences as half as big | $1.86 | $12.01 |
+| Shown five, and they take the differences as twice as big | $10.27 | $34.88 |
+
+1. Wrong. For the second kind two amounts are better than no question. In nnn all or nothing was worse, but there that month's income was never touched.
+2. Held. If they read the chances right, five amounts beat the yes or no for both kinds.
+3. Held.
+4. Held. Two amounts lose the ones who could clear the card $0.72 a year more than five.
+5. Wrong. With the price that rises five amounts get 80% of what knowing the person would be worth, and the split 84%. Two amounts are far worse than no question there.
+6. Wrong, and by a lot. If they take the differences as half as big, picking is no better than not being asked. If they take them as twice as big, it's three times as bad.
+7. Held. If every year has the bad luck of two, five amounts lose $55.33 and the yes or no $62.32.
+
+*How people do weigh chances.* Half and twice were our guesses, so after the results we put in a curve that was measured. In Tversky and Kahneman's experiments (1992) small chances counted for more than their size and large ones for less. We have their two figures, 0.69 for losses and 0.61 for gains, from a later tutorial and not from the paper. We take what a family is shown as one chance, of being short by the average amount. A family that weighs that chance like they did and picks from five amounts loses $11.99 or $15.42 a year if it's the second kind, and $3.11 or $3.88 if it's the first. No question loses $11.88 and $2.01. So showing the chances and doing what they pick is no better than asking nothing.
+
+*Why the trade does better.* It has no chance in it. "One month next year you'll come up $3,000 short" is sure to happen, so the family only has to say what being short is worth to it, and the adviser puts in how likely it is. Showing puts the chance in front of the family. The trade isn't safe from everything. A family that answers as if a dollar short cost half or twice what it does loses $16.64 or $12.25, which is no better than asking nothing either. So this rests on people being closer to right about the trade than about the chances, and nobody has measured that here.
+
+*Or take the pick as a clue.* The adviser doesn't have to do what the family picks. It can take the pick as a clue to the price and do the sums itself. With five amounts and the curve for losses, the second kind then loses $10.07 if the adviser thinks they read the chances right, and $7.29 if it knows the curve. That's better than doing what they pick, and still twice what the yes or no loses.
+
+*A smaller menu.* If the adviser shows only the two amounts it would move after a yes and after a no, the second kind loses $2.12 when it reads the chances right, and $9.49 to $12.21 in the other cases. So that one is never much worse than no question.
+
+*What it changes.*
+
+- The adviser asks first, about a trade with no chance in it, and does the sums. Then it shows what its advice does to the chance of coming up short and to the interest, to see if the family agrees. zzz had it showing first.
+- For the families who could clear the card this is all small. No question loses the average one $2.01 a year, so the adviser can go straight to the advice.
+- If the family agrees with its answer but not with the advice, the two don't fit. That could be how it weighs the chance, or something the question left out. Nielsen and Rehbeck (2022) asked 110 people, mostly students, which rules they wanted their choices to follow, and showed them the choices that broke one. In 47% of the cases people changed the choice, in 13% they dropped the rule, and in 37% they left both as they were. The adviser can do the same, and show both and let the family settle it. We don't know what it should do when they leave both.
+- Weighing a small chance for more than its size doesn't have to be a mistake. We count what a family loses at its own price for a dollar short, and it may really mind the chance that much.
+
+*Checked a second way.* Going through every family and price one by one in plain Python gives the same $2.01, $0.61, $0.35 and $3.11 for the first kind and $11.88, $3.35, $1.03 and $11.99 for the second (no question, the yes or no, five amounts, and five with the curve for losses). With three other sets of made-up years the seven predictions come out the same.
