@@ -95,7 +95,7 @@ class TheRealReplies(unittest.TestCase):
     def setUpClass(cls):
         cls.got = N.counted()
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "README.md"), encoding="utf-8") as g:
-            cls.notes, cls.readme = f.read().split("### 2026-12-30. ttt and vvv: it was a price they'd missed")[1].split("\n### ")[0], g.read()
+            cls.notes, cls.readme = f.read().split("### 2026-12-30. ttt and vvv: with its price named, fewer take the plan")[1].split("\n### ")[0], g.read()
 
     def test_every_reply_counts_on_its_first_try(self):
         self.assertEqual((len(N.replies()), len(self.got), {r["asked"] for r in N.replies()}), (72, 72, {"1"}))
@@ -128,8 +128,14 @@ class TheRealReplies(unittest.TestCase):
 
     def test_the_readme(self):
         for text in ("When it does, {} take it (`experiments/name_the_price.py`).".format(C.took(self.got, "named")[0]), "the middle answers are $1,000, $1,500, $1,500 and $3,000, and 25 of 36 plan for a part",
-                     "by {1:.0%} of the gap for the same assistant and person where the yes or no moves by {0:.0%}".format(*N.moves(self.got))):
+                     "The average goes up from $1,441 to $1,750, where the yes or no goes down from 19 of 36 to 11."):
             self.assertTrue(text in self.readme, text)
+
+    def test_the_total_was_seen(self):
+        """What the 19 who took the plan with no price named said about it."""
+        why = [why for (q, _, _), (said, why) in T.counted().items() if q.startswith("plan") and said == "B"]
+        self.assertEqual((len(why), sum("4,800" in w or "$400" in w for w in why), sum("1,800" in w for w in why)), (19, 13, 1))
+        self.assertIn("Of the 19, 13 had mentioned the $4,800 or the $400 a month, so they'd seen the total, but only 1 named the extra $1,800.", self.readme)
 
 
 if __name__ == "__main__":

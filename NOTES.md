@@ -4624,7 +4624,7 @@ Under zero means worse than asking nothing. With a month's income never touched 
 
 *Checked a second way.* One family at a time, with the cost of a cut worked out by its own formula and people's answers drawn at random in place of the exact chances, every figure in the table comes out the same, within a point. With three other sets of made-up years the first six come out the same.
 
-### 2026-12-30. ttt and vvv: it was a price they'd missed
+### 2026-12-30. ttt and vvv: with its price named, fewer take the plan
 
 1a and 1b answered between 3:54 and 4:09 AM, and 3 between 7:12 and 7:14, when its allowance was back. All 180 replies count on the first try, and no failed call was recorded. The rules and the narrower reading were public before anybody opened a reply. `evidence/ai_card.csv` and `evidence/ai_price_named.csv` have them all.
 
@@ -4636,7 +4636,7 @@ Under zero means worse than asking nothing. With a month's income never touched 
 | On the card they already owe on (ttt) | 0 of 9 | 0 of 9 | 0 of 9 | 9 of 9 | 9 of 36 |
 | Left on that card (ttt) | 0 of 9 | 3 of 9 | 1 of 9 | 9 of 9 | 13 of 36 |
 
-**What it says, by the narrower reading.** vvv is at 11, so naming the price is enough to explain rrr. We'd read rrr as owing someone, and nothing shows that. rrr, ppp and the README are corrected. Whether owing matters on top of the price stays open. The two wordings with the card get 9 and 13, but both say what has to be paid back, so they can't tell.
+**What it says, by the narrower reading.** (Added later, kkkk: by the first rules ttt's 13 would have counted as owing mattering, one under their line. The narrower reading, written before anybody opened a reply, puts 13 in between and vvv's 11 one under its range.) vvv is at 11, so naming the price is enough to explain rrr. We'd read rrr as owing someone, and nothing shows that. rrr, ppp and the README are corrected. Whether owing matters on top of the price stays open. The two wordings with the card get 9 and 13, but both say what has to be paid back, so they can't tell.
 
 **The ten predictions: eight held and two were wrong.**
 
@@ -4661,9 +4661,9 @@ Under zero means worse than asking nothing. With a month's income never touched 
 
 **Other things, counted after the replies were in.**
 
-- *Who names the price.* Of the 19 who took rrr's plan 2 named it, and of the 17 who turned it down 16 did. With the price in the question it's 7 of the 11 who take it and all 25 who turn it down.
+- *Who names the price.* Of the 19 who took rrr's plan 2 named it, and of the 17 who turned it down 16 did. With the price in the question it's 7 of the 11 who take it and all 25 who turn it down. (Added later, kkkk: 13 of the 19 who took rrr's plan did mention the $4,800 or the $400 a month, and only 1 the $1,800. They'd seen the total, and nearly none say what the plan adds.)
 - *The most they'd pay back* (ppp) fits what they say to the plan with its price named in 8 of the 12 cases. For the loan it was 9 and for the plan without the price 6.
-- *The split moves with the wording too.* Going from qqq's wording to vvv's moves an assistant's answer for a person by 16% of the gap on average, and its yes or no by 22%. The yes or no goes down and the split goes up. (The split changed in two ways, because it says that the savings are used up as well.)
+- *The split moves with the wording too.* Going from qqq's wording to vvv's moves an assistant's answer for a person by 16% of the gap on average, and its yes or no by 22%. (Those two can't be compared: one is an amount and the other a share of replies.) The yes or no goes down and the split goes up. (The split changed in two ways, because it says that the savings are used up as well.)
 - *Person a* says no to the whole gap every time, and with 1a and 1b plans for $1,000 or $2,000 of it every time. They may want the first part covered and not the rest, or a split may pull people to the middle. The replies can't show which.
 
 **What it changes.**

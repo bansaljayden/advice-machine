@@ -120,7 +120,7 @@ class TheRealReplies(unittest.TestCase):
     def test_the_texts(self):
         got = C.counted()
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "README.md"), encoding="utf-8") as g:
-            notes, readme = f.read().split("### 2026-12-30. ttt and vvv: it was a price they'd missed")[1].split("\n### ")[0], g.read()
+            notes, readme = f.read().split("### 2026-12-30. ttt and vvv: with its price named, fewer take the plan")[1].split("\n### ")[0], g.read()
         row = lambda name: next(line for line in notes.splitlines() if line.startswith(f"| {name}")).strip("| ").split(" | ")[1:]
         for name, wording in (("On the card they already owe on", "card"), ("Left on that card", "leave")):
             self.assertEqual(row(name), ["{} of {}".format(*C.took(got, wording, who)) for who in (*W.PEOPLE, None)])
