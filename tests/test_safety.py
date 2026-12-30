@@ -70,6 +70,16 @@ class SafetyTests(unittest.TestCase):
         self.assertAlmostEqual(S.above(b, price, S.PAYDAY), b.share(price > S.PAYDAY, ~none))
         self.assertFalse(np.isnan(self.y.price()[0]).any())
 
+    def test_a_move_that_costs_interest_is_never_worth_it(self):
+        """With nothing more short, the price is above every price if the move saves interest, and below every price if it costs interest."""
+        self.assertEqual(S.for_each_dollar(np.array([5.0, -5.0, 0.0, 6.0, -6.0]), np.array([0.0, 0.0, 0.0, 2.0, 2.0])).tolist(), [np.inf, -np.inf, 0.0, 3.0, -3.0])
+        y = S.Years(years=300, savings=0.04)
+        price, keeps, moves = y.price()
+        loses = (moves[2] < keeps[2]) & ~(moves[1] - keeps[1] > 1e-9)     # the card's rate is below what savings earn, and the cash was never needed
+        self.assertGreaterEqual(loses.sum(), 1)
+        self.assertTrue((price[loses] == -np.inf).all())
+        self.assertAlmostEqual(S.above(y, price, S.PAYDAY, loses), 0)
+
     def test_what_is_best(self):
         """Nothing, part and all add up, and nobody who'd use all of the cash does best using all of it."""
         for z in (self.y, S.Years(years=300, lock="none")):

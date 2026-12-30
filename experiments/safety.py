@@ -62,6 +62,13 @@ def group(income):
     return int(np.searchsorted(INCOMES, income, side="right"))
 
 
+def for_each_dollar(saved, short):
+    """Interest saved for each extra dollar short. With nothing more short there's no number: it's
+    above every price if the move saves interest, and below every price if it costs interest."""
+    never = np.where(saved > 0, np.inf, np.where(saved < 0, -np.inf, 0.0))
+    return np.where(short > 1e-9, saved / np.maximum(short, 1e-9), never)
+
+
 class Years:
     """The same made-up years for every plan, so plans can be compared."""
 
@@ -146,9 +153,7 @@ class Years:
         """Interest saved for each extra dollar short, if they move what can go on the card.
         NaN for a family with nothing to move."""
         a, b = self.plan(np.zeros_like(self.extra), advance), self.plan(self.most(), advance)
-        with np.errstate(divide="ignore"):
-            price = np.where(b[1] - a[1] > 1e-9, (b[2] - a[2]) / np.maximum(b[1] - a[1], 1e-9), np.inf)
-        return np.where(self.most() > 0, price, np.nan), a, b
+        return np.where(self.most() > 0, for_each_dollar(b[2] - a[2], b[1] - a[1]), np.nan), a, b
 
     def cost(self, keep, hurts, advance=None):
         """Dollars a year a family loses by keeping this much extra cash:
