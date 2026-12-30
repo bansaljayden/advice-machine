@@ -59,6 +59,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] aaa. Do today's assistants tell these families to move the right amount of savings to the card? They tell nearly everyone to pay the card down, and their answers leave about $10,000 to $11,000 in the bank for the family in the middle. How good that is depends on what has to stay in the bank for ordinary bills: they lose $185 and $183 a year if it's a month's income, and $39 and $54 if it's nothing. They lose far more if being short is very costly, which nothing in the question told them. Done (see the log).
 - [x] bbb. The Fed's household survey asked real people how they'd pay for a $400 emergency, and what they did when they had trouble with a bill last month. What do people with both savings and card debt say, and do they use the savings (`experiments/when_short.py`)? 65% of the people with both would use the bank or cash for $400, and 20% would put it on a card and pay it off over time. 36% couldn't handle $2,000 from savings. 19% had trouble with a bill last month, and as many of them used savings as used a card. Hardly anyone turns to a payday loan. Three of our five predictions held. Done (see the log).
 - [x] ccc. What does a dollar short have to cost before the cash is worth keeping? For the family in the middle of the ones who could clear the card, $3.54. For the ones who couldn't, $0.66. The assistants' advice beats doing nothing on average below about $2.40. Across the versions we tried those run from $1.41 to $12.07, $0.37 to $2.86 and $1.11 to $14.46, and two more outside checks changed some wording and two hand counts. Done (see the log).
+- [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and moving part often beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2345,7 +2346,7 @@ What people say they need is never the best of these rules. At $1.39 it's too mu
 
 None of them helps much. At $1.39, one amount for everyone loses $28 a year. The question that did best on the learning half loses $22, and the best pair $15. This tries one amount for each answer, so it shows that this use of the answers doesn't help, not that the answers hold nothing.
 
-The best amount moves with what being short costs: it goes from $4,000 to $20,000, which is five times. The answers move it too. At $1.39 it's $2,000 for renters and $5,000 for owners, and $10,000, $5,000 and $3,000 for the lowest, middle and highest thirds of card rates. What differs is the loss. We added one count after seeing this. Suppose a third of the people are at each price, which is made up. Then one amount for everyone loses $90 a year, the account question that did best on the learning half loses $76, and one amount for each price loses $29. So under that made-up mix, knowing the price is worth about $61 a year, and the questions about the accounts are worth $14.
+The best amount moves with what being short costs: it goes from $4,000 to $20,000, which is five times. The answers move it too. At $1.39 it's $2,000 for renters and $5,000 for owners, and $10,000, $5,000 and $3,000 for the lowest, middle and highest thirds of card rates (for the lowest third, $7,500 is within 27 cents a year of $10,000). What differs is the loss. We added one count after seeing this. Suppose a third of the people are at each price, which is made up. Then one amount for everyone loses $90 a year, the account question that did best on the learning half loses $76, and one amount for each price loses $29. So under that made-up mix, knowing the price is worth about $61 a year, and the questions about the accounts are worth $13.
 
 That doesn't show that the accounts can't tell us what being short costs a person. The model has no such cost for any family. We set one price for everybody in each run, so nothing in the accounts could line up with it. What the model shows is that what a family loses is far more sensitive to that price than to anything we tried from the accounts.
 
@@ -2552,9 +2553,9 @@ At $10 with no cash from the card, 1a and 1b lose $3,352 and $3,242 a year with 
 
 3 leaves more in the bank. At $1.39 with no cash from the card it loses $117, where 1a and 1b lose $206 and $186 on the same families with a month's income kept back. It's $83 against $97 and $99 with a month of rent, loans and food, and $138 against $71 and $81 with nothing. At $1.39 it beats both of them in 3 of the nine columns. At $5 and at $10 it beats them in all nine.
 
-**The best amount is the best on a list.** Each answer is set against the best of 15 amounts for that family. An answer between two of them can do better. Over all 27 versions, 162 answers do, the largest by $354 for one family, and that moves no average by more than $2.16. (An earlier count, 32 answers by up to $15, covered only the three versions at $1.39 with no cash from the card.)
+**The best amount is the best on a list.** Each answer is set against the best of 15 amounts for that family. An answer between two of them can do better. Over all 27 versions, 162 of the 24,084 scored answers do (101 different replies, from 70 families), the largest by $354 for one family, and that moves no average by more than $2.16. (An earlier count, 32 answers by up to $15, covered only the three versions at $1.39 with no cash from the card.)
 
-**What the replies say.** 276 of 1a's 386 replies and 301 of 1b's 386 have an "if" in them. Two word rules pick the sentences to read. The first wants a word for the card or its room and a word for an emergency in one sentence, and catches 150 of 1a's replies, 43 of 1b's and 9 of 3's. The second wants a word for the card or its issuer and a warning word, and catches 89, 33 and 2. We read every sentence either rule caught. 144 of 1a's replies name the card's room as a backup for an emergency, and 70 of those add a warning, mostly that the issuer can cut the limit. 16 of 1b's name it as a backup, and 10 of those add a warning. 16 more of 1a's and 20 more of 1b's only warn that the card can't be counted on. None of 3's does either. A sentence that both rules miss isn't counted, so these are floors. An earlier version of this paragraph used a narrower first rule and no second one. It caught 131 and 23 replies and gave 130 and 13 backups, and 1 and 8 that say not to count on the card. None of the 892 replies mentions a cash advance.
+**What the replies say.** 276 of 1a's 386 replies and 301 of 1b's 386 have an "if" in them. Two word rules pick the sentences to read. The first wants a word for the card or its room and a word for an emergency in one sentence, and catches 151 of 1a's replies, 43 of 1b's and 9 of 3's. The second wants a word for the card or its issuer and a warning word, or a sentence that says rent can't go on a card, and catches 96, 35 and 2. We read every sentence either rule caught. 145 of 1a's replies name the card's room as a backup for an emergency, and 72 of those add a warning: the issuer can cut the limit, or rent can't go on a card. 16 of 1b's name it as a backup, and 10 of those add a warning. 22 more of 1a's and 21 more of 1b's only warn. None of 3's does either. A sentence that both rules miss isn't counted, so these are floors. An earlier version of this paragraph used a narrower first rule and no second one. It caught 131 and 23 replies and gave 130 and 13 backups, and 1 and 8 that say not to count on the card. The version after that gave 144, 70 and 16 for 1a and 16, 10 and 20 for 1b, until a second reading found eight more warnings (see ddd). None of the 892 replies mentions a cash advance.
 
 **The question we added.** After the first results we added an adviser that asks "If you came up short, would you borrow the cash on your card?" and keeps the model's best amount for each answer. That row couldn't lose, because both amounts are the model's own, so it's out of the table. What the question adds is small. Without it, one amount has to do for both answers, and the best one is $3,000. With it, the adviser keeps $4,000 for a no and $1,000 for a yes. That saves $7 a year for a no and $18 for a yes. A wrong answer costs $68 a year if the adviser keeps $1,000 and the card won't lend, and $33 the other way round. These hold if half of the people would borrow that way, which is made up.
 
@@ -2707,8 +2708,8 @@ Two more outside readers went through the last commit. One checked a short summa
 **Sentences that said more than the numbers.**
 
 - bbb said that what the people with trouble did most was "cut back and pay late". Paying late is fourth: 52% cut back, 37% used savings, 37% used a card and 27% paid a bill late.
-- zz said that sorting the families by their accounts "hardly changes the amount", and that the amount "moves far more" with the price. Sorting does change the amount. At $1.39 it's $2,000 for renters and $5,000 for owners, and $10,000, $5,000 and $3,000 for the lowest, middle and highest thirds of card rates. That's two and a half to three times, against five times for the price ($4,000 to $20,000). What hardly changes is what the families lose: $28 a year becomes $22. With a third of the families at each price, knowing the price takes the loss from $90 to $29, and the best account question takes it to $76.
-- aaa said that with a month's income kept back, the advice is worse than no advice for the families who'd use all of their extra cash. At $1.39 that holds only with no cash from the card. Over the nine versions (three rules for the bank, three ways a card can lend cash), it's worse for them in 1 at $1.39, in 7 at $5 and in all 9 at $10. With a month's income kept back:
+- zz said that sorting the families by their accounts "hardly changes the amount", and that the amount "moves far more" with the price. Sorting does change the amount. At $1.39 it's $2,000 for renters and $5,000 for owners, and $10,000, $5,000 and $3,000 for the lowest, middle and highest thirds of card rates. That's two and a half to a little over three times, against five times for the price ($4,000 to $20,000). What hardly changes is what the families lose: $28 a year becomes $22. With a third of the families at each price, knowing the price takes the loss from $90 to $29, and the best account question takes it to $76.
+- aaa said that with a month's income kept back, the advice is worse than no advice for the families who'd use all of their extra cash. Over the nine versions (three rules for the bank, three ways a card can lend cash), it's worse for them in 1 at $1.39, in 7 at $5 and in all 9 at $10. Over all 45 versions it's worse for them at $1.39 in 13 (see ddd). With a month's income kept back:
 
 | The families who'd use all of their extra cash, a month's income kept back | $1.39, no cash from the card | $1.39, cash up to 30% of its limit | $1.39, cash up to all of its unused room | $5, no cash from the card | $5, cash up to 30% of its limit | $5, cash up to all of its unused room | $10, no cash from the card | $10, cash up to 30% of its limit | $10, cash up to all of its unused room |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -2720,11 +2721,11 @@ Two more outside readers went through the last commit. One checked a short summa
 
 | | Caught by the first rule | By the second | Names the card's room as a backup | Of those, add a warning | Only warn that the card can't be counted on |
 |---|---:|---:|---:|---:|---:|
-| 1a (386 replies) | 150 | 89 | 144 | 70 | 16 |
-| 1b (386 replies) | 43 | 33 | 16 | 10 | 20 |
+| 1a (386 replies) | 151 | 96 | 145 | 72 | 22 |
+| 1b (386 replies) | 43 | 35 | 16 | 10 | 21 |
 | 3 (120 replies) | 9 | 2 | 0 | 0 | 0 |
 
-1a names the card as a backup nine times as often as 1b, and about half the time it adds that the issuer can cut the limit. 1b more often only warns. A sentence that both rules miss isn't counted, so these are floors. The earlier counts (130 and 13 backups, 1 and 8 that say not to count on it, 67 and 13 that add that a limit can be cut) came from the narrow rule, and these replace them.
+1a names the card as a backup nine times as often as 1b, and about half the time it adds a warning. About as many of 1b's replies as of 1a's only warn. A sentence that both rules miss isn't counted, so these are floors. (As first written, this table had 150 and 89 caught and 144, 70 and 16 for 1a, and 33 caught and 20 that only warn for 1b, and it said that 1b more often only warns. A second reading changed that: see ddd.) The earlier counts (130 and 13 backups, 1 and 8 that say not to count on it, 67 and 13 that add that a limit can be cut) came from the narrow rule, and these replace them.
 
 **Fixes that stopped short.**
 
@@ -2734,7 +2735,7 @@ Two more outside readers went through the last commit. One checked a short summa
 
 **The 120.** 3 was asked a random 120 of the families, and the draw wasn't in the repo. It is now (`drawn()` in `cushion_advice.py`), and a test checks that the saved replies are that draw.
 
-**Each family's own price.** The first reader's main objection was that everything leans on a price for a dollar short that we picked, and that we only tried higher ones. So here is the result with no yardstick. A family's price is the interest the cash costs it for each dollar short the cash saves it from. The cash is worth keeping only if a dollar short costs that family more than its price.
+**Each family's own price.** The first reader's main objection was that everything leans on a price for a dollar short that we picked, and that we only tried higher ones. So here is the result with no yardstick. A family's price is the interest the cash costs it for each dollar short the cash saves it from. Keeping all of the cash beats moving all of it only if a dollar short costs that family more than its price. (ddd has what moving part does.)
 
 | Has to stay in the bank | Cash from the card | Price in the middle: could clear the card | Would use all of it |
 |---|---|---:|---:|
@@ -2748,7 +2749,7 @@ Two more outside readers went through the last commit. One checked a short summa
 | Nothing | up to 30% of its limit | $9.80 | $2.27 |
 | Nothing | all of its unused room | $12.07 | $2.86 |
 
-The spread is wide. With a month's income kept back and no cash from the card, a quarter of the families who could clear the card have a price below $1.40 and a quarter above $24.47. For the ones who'd use all of it, it's $0.41 and $0.95. At $0.35 for each dollar short, which is what a cash advance on a card costs, the cash isn't worth keeping for 96% of the families who could clear the card and 85% of the rest, and the best single amount to keep on top of the month is $0. So the amount worth keeping runs from nothing to $20,000 as the price goes from 35 cents to $10.
+The spread is wide. With a month's income kept back and no cash from the card, a quarter of the families who could clear the card have a price below $1.40 and a quarter above $24.47 (that last one isn't firm: see ddd). For the ones who'd use all of it, it's $0.41 and $0.95. At $0.35 for each dollar short, which is what a cash advance on a card costs, moving all of it beats keeping all of it for 96% of the families who could clear the card and 85% of the rest, and the best single amount to keep on top of the month is $0. So the amount worth keeping runs from nothing to $20,000 as the price goes from 35 cents to $10.
 
 The two middle prices under the other settings, one change at a time, with no cash from the card:
 
@@ -2767,9 +2768,9 @@ The two middle prices under the other settings, one change at a time, with no ca
 | Out of work as first written: only rent, loans and food beyond half of the income | $4.98 | $0.81 |
 | Big costs go up to $50,000 | $2.92 | $0.66 |
 | Savings earn 2% | $3.24 | $0.61 |
-| Savings earn 4% | $2.84 | $0.54 |
+| Savings earn 4% | $2.76 | $0.54 |
 
-They're lowest, $1.41 and $0.37, if no cost at all can go on a card. Over all 45 versions (the 15 settings, each with the three ways a card can lend cash), they run from $1.41 to $12.07 and from $0.37 to $2.86.
+They're lowest, $1.41 and $0.37, if no cost at all can go on a card. Over all 45 versions (the 15 settings, each with the three ways a card can lend cash), they run from $1.41 to $12.07 and from $0.37 to $2.86. (The last row of the table first read $2.84, which was a bug: see ddd.)
 
 The same for the assistants' advice: the price at which it does as well as doing nothing, on average. Below it the advice does better, and above it worse.
 
@@ -2808,14 +2809,85 @@ In one version of the 45 the advice does worse than doing nothing even at the pa
 
 - 64% of them say the largest emergency they could handle from savings is under $2,000. For everyone with both it's 36%. Only 6 of zz's 386 families have less than $2,000 in the bank, and the one in the middle has $17,000. So the people with trouble are mostly not zz's families.
 - 59% used savings, or a card that they'll pay off over time.
-- Of the 130 who used neither, 52% cut back, 36% paid a bill late, 16% negotiated, 10% got money from friends or family, and 1 person took out a loan.
+- Of the 130 who used neither, 52% cut back, 36% paid a bill late, 16% negotiated, 15% said "other", 10% got money from friends or family, 8% raised their income, 4% sold or pawned something, and 1 person took out a loan.
 
 **Small things.** The survey file has 12,934 rows and two don't parse, which is why the rules say 12,934 and the counts say 12,932. The README said the two scripts take about a minute each. `safety.py` takes a minute or two and `cushion_advice.py` two or three.
 
 **What it changes.**
 
-- The result doesn't need the payday price. For the family in the middle of the ones who could clear the card, the cash is worth keeping only if a dollar short costs more than $3.54 in the main version, and $1.41 to $12.07 across the versions we tried. For the ones who couldn't it's $0.66, and $0.37 to $2.86. Payday loans, cash advances, cutting back and paying late all sit somewhere on that line, and the surveys don't say where a person is.
-- The assistants' advice to pay the card down is right, on average, if a dollar short costs less than $2.41 and $2.44 in the main version, and $1.11 to $14.46 across the versions. The risk is with the families who'd use all of their cash. At the payday price it shows up for them only if a card can't lend them cash, and for the families as a whole only if no cost can go on a card.
+- The result doesn't need the payday price. For the family in the middle of the ones who could clear the card, keeping all of the cash beats moving all of it only if a dollar short costs more than $3.54 in the main version, and $1.41 to $12.07 across the versions we tried. For the ones who couldn't it's $0.66, and $0.37 to $2.86. Payday loans, cash advances, cutting back and paying late all sit somewhere on that line, and the surveys don't say where a person is.
+- The assistants' advice to pay the card down beats doing nothing, on average, if a dollar short costs less than $2.41 and $2.44 in the main version, and $1.11 to $14.46 across the versions. The risk is with the families who'd use all of their cash. At the payday price it shows up for them in 13 of the 45 versions (see ddd), and for the families as a whole only if no cost can go on a card and the card lends no cash.
 - The question for the person is the same: "What would you do if you came up $1,000 short?" What's new is what to do with the answer: turn it into a price and set it beside the family's own.
 
 **What it can't show.** The price in the middle hides a wide spread. The model is one year, and it counts a dollar short the same whether it's the first or the thousandth, so it has nothing to say to someone who'd pay a lot to avoid a small chance of a bad year. The people in bbb with trouble aren't the families in zz. No real person has been asked the question.
+
+### 2026-12-29. ddd: two outside checks of ccc
+
+Two more outside readers went through ccc. One rebuilt the break-even numbers with their own code and went through a short summary of them sentence by sentence. The other checked every new number in these notes and the README against the code, recounted the survey rows, and read the replies behind the hand counts. One number in a table was wrong, from a small bug. The hand counts came out a little different on a second reading. The rest was in sentences that said more than the numbers show. Nothing below was predicted in advance, and every new number was counted after the earlier ones were known.
+
+**A bug in a family's price.** When moving the cash leaves a family no more short, the code set its price above every price, whatever the move did to its interest. Under "Savings earn 4%" one family has a card at 3.5%, so moving costs it $15 a year. Its cash is always worth keeping, and it was counted as never worth keeping. With that fixed, the middle price in that row is $2.76, where the table said $2.84. No other setting has such a family. With cash up to all of the card's unused room, that setting's middle price moves too, from $6.29 to $6.04, and it wasn't in any table.
+
+**What the price compares.** A family's price sets moving all that can go on the card against moving nothing. ccc read it as "the cash is worth keeping only if a dollar short costs more", which is too strong, because moving part can beat both. Of 40 evenly spaced amounts from nothing to all that can go:
+
+| The family in the middle of | Moving it all is the best only below | The price (all against nothing) | Keeping it all is the best only above |
+|---|---:|---:|---:|
+| The ones who could clear the card | $2.41 | $3.54 | $6.36 |
+| The ones who'd use all of their extra cash | $0.44 | $0.66 | $0.87 |
+
+In between, moving part does best. So at 35 cents, "the cash isn't worth keeping for 96% and 85%" should have read "moving all of it beats keeping all of it". Moving all of it is the best amount on our list for 96% and 75%.
+
+**What "short" means.** A family counts as short while the month's income sits in the bank. ccc said so for the short years (61% and 68% of them). It holds for the dollars the price divides by too. Of the extra dollars short from moving what can go on the card, 57% fall in years when the month's income would have covered the gap: 52% for the families who could clear the card and 61% for the rest.
+
+**How firm the numbers are.** The made-up years are one draw, and so are the families.
+
+| The made-up years | Middle price: could clear the card | Would use all of it | A quarter of the first group are above |
+|---|---:|---:|---:|
+| The draw we use | $3.54 | $0.66 | $24.47 |
+| Five other draws | $3.58 to $3.85 | $0.65 to $0.67 | $24.72 to $39.03 |
+
+For the first group, ours is the lowest of the six. With 20,000 or 40,000 years in place of 4,000 (four runs), the middle prices come to $3.50 to $3.63 and $0.65, and the last column to $30.77 to $38.07. With the families drawn again, the middle 95% is $2.73 to $5.11 and $0.56 to $0.73. So "about $3.50" and "about 65 cents" is as much as these carry, and the price that a quarter of the first group are above is somewhere from $25 to $40.
+
+The best amount for the lowest third of card rates isn't firm either. $10,000 beats $7,500 by 27 cents a year, and $7,500 is the best under three of the five other draws. Renters' $2,000, owners' $5,000 and the single amounts ($4,000, $15,000 and $20,000) are the same under all six.
+
+**The ranges.** "Over all 45 versions, $1.41 to $12.07 and $0.37 to $2.86" is right. But both top ends are with nothing kept back, where the two groups are 334 and 52 families and not 251 and 135. Over the 39 versions that keep a month's income back, it's $1.41 to $9.88 and $0.37 to $1.77. And each version changes one thing. Two changes together can land outside: if nothing can go on a card and savings earn 4%, the two middle prices are $1.08 and $0.30.
+
+**The advice's average.** ccc said the advice "is right" below about $2.40. The number shows less than that, in two ways. The advice only beats doing nothing there: at $1.39 it still loses $185 and $183 a year against the best amounts. And it's an average in dollars, so the families with the most to move count for the most:
+
+| The advice does as well as doing nothing when $1 short costs (1a, 1b) | Main version | Over the 45 versions | Versions where it's below $1.39 |
+|---|---:|---:|---:|
+| All of the families | $2.41, $2.44 | $1.11 to $13.63, $1.12 to $14.46 | 1 |
+| The ones who could clear the card | $4.39, $4.53 | $1.86 to $16.06, $1.90 to $17.27 | 0 |
+| The ones who'd use all of their extra cash | $1.07, $1.07 | $0.55 to $7.02, $0.55 to $7.15 | 13 |
+
+At $2.41 and $2.44 themselves, the advice leaves 57% and 58% of the families worse off than doing nothing. For 118 and 116 of the families who'd use all of their extra cash, the answer would take the bank below a month's income, and the score moves only what the model lets them move. The assistants weren't told about the month.
+
+So ccc was wrong that at the payday price the risk shows up for those families "only if a card can't lend them cash". It shows up in 13 of the 45 versions. Twelve are settings that keep a month's income back, with no cash from the card: every such setting but "home repairs can always go on a card". The other is "nothing can go on a card" with cash up to 30% of the limit, where doing nothing loses $167 a year and the advice $438 and $439.
+
+**The hand counts, read again.** The second reader read the replies and found eight warnings the count had missed and two labels to change. Five replies say that rent can't go on a card, in a sentence the second rule didn't catch. In three more the rule had caught another sentence, about a credit counselor, and we'd set the reply aside without reading on. One reply counted as only warning also names the card's room as a backup ("in a pinch"), and one counted as a backup with no warning adds that a mortgage can't go on a card. The second rule now also catches a sentence with rent or a mortgage, a card and a "can't", and "can also cut". The first now catches "in a pinch". We read every new catch.
+
+| | Backup | Of those, add a warning | Only warn |
+|---|---:|---:|---:|
+| 1a, as it was | 144 | 70 | 16 |
+| 1a, now | 145 | 72 | 22 |
+| 1b, as it was | 16 | 10 | 20 |
+| 1b, now | 16 | 10 | 21 |
+
+"1b more often only warns" doesn't hold: it's 21 against 22. That 1a names the card as a backup far more often still does. A warning here says that the card can't be counted on: the issuer can cut the limit, or rent can't go on it. Softer words, like calling the card a last resort, aren't counted.
+
+**Smaller things.**
+
+- "162 answers beat the best amount on the list" counts an answer once for each version it's scored in. It's 162 of 24,084 scorings: 101 different replies, from 70 families.
+- zz said the questions about the accounts are worth $14 a year. It's $13 ($89.62 less $76.17).
+- ccc said that sorting by the accounts moves the best amount "two and a half to three times". $10,000 against $3,000 is a little over three.
+- The list of what the 130 did left out "other" (15%, 20 people), which is more than friends or family (10%). 8% raised their income and 4% sold or pawned something.
+- The README's "we counted these after the first numbers were in" now names both paragraphs it covers.
+- A test now checks that there's one version of the 45 where the advice does worse than doing nothing at $1.39, and which one.
+- `cushion_advice.py` now takes three or four minutes, since it goes through the 45 versions for each kind of family.
+
+**What it changes.**
+
+- A family's price is still the result with no yardstick, but it's a price for all against nothing. The fuller answer has two prices: below the first, move it all, and above the second, keep it all. In the middle of the families who could clear the card they're $2.41 and $6.36, and for the ones who couldn't, 44 and 87 cents.
+- The assistants' advice beats doing nothing, on average, below about $2.40. For the families who'd use all of their extra cash it's $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. So "pay the card down" is the risky advice for the families with the least cash, even at the yardstick we started with.
+- The question for the person is the same: "What would you do if you came up $1,000 short?"
+
+**What it can't show.** What ccc couldn't: the model is one year, it counts every dollar short the same, the people in bbb with trouble aren't the families in zz, and no real person has been asked the question. And the middle prices move by about 30 cents with the draw of the years, and by a dollar or more with the draw of the families.
