@@ -3500,3 +3500,21 @@ Two more things about the asking, written down while no reply exists. No word of
 **The READY line.** An answer to it counts when it's under 200 characters, has READY as a word of its own, and isn't one of the messages above. The script had looked for the letters anywhere, and "already" has them.
 
 **One READY line has been sent.** At 12:48 AM the READY line went once to 1a and once to 1b, by hand, to check that the tool still answered. Both said READY. Nothing else has been sent to any assistant.
+
+### 2026-12-30. Added a third time to the rules for jjj, before anything was asked
+
+Another reader went through copies of the asking script and of the script that keeps the first score, with a stand-in that asks nobody. It asked no assistant anything, and no question has gone to any assistant yet. We tried each point below ourselves on the stand-in before changing anything. No word of the rules for jjj or of the four questions is changed.
+
+**An error in the asking script is a failed call too.** If the script itself breaks around a call, for example on a file it can't write, that call has failed, and nothing more is sent to anyone until all three answer the READY line again. As it stood the run ended in an error there, and questions already handed out still went: the other 35 in the reader's try, 3 in ours. An error around the READY line counts as no answer.
+
+**The tool's own message, again.** The words in the addition above turn up in real answers about credit cards too, as in "the card limit reached its cap". A real answer that didn't count could have been set aside as the tool's message and asked for a third time. So a reply is now taken for the tool's message only if it's also one line, under 400 characters, with fewer than three "|" in it. And "hit your" and "limit" may have up to 30 characters between them, so "hit your 5-hour limit" is caught. The tools may word a limit in ways this still misses. Every reply that doesn't count will be shown, and if one is plainly the tool's message we'll say so.
+
+**An assistant with nothing left to be asked isn't waited for.** The READY line goes only to the assistants that still have a question coming. So if 3 has given all twelve of its replies and then stops answering, 1c doesn't take its place.
+
+**If 1c takes 3's place, it keeps it.** A later start of the script would have gone back to 3. It now leaves 1c there.
+
+**When a call has failed.** Only after the helper's second attempt. Until then the other two assistants go on being asked. And the 280 seconds don't cut a call short on this computer: a call that runs over is a failed call, but the script learns of it only when the tool itself ends. In our try a 2-second limit came back after 9 seconds.
+
+**The first score.** None is kept while a question still has no reply that counts and no second try, or while replies from both 3 and 1c are in the folder that's scored. If an assistant has no reply that counts for a question, the rule above gives it no price and gives no verdict to a prediction that needs the assistants' price. `two_gaps.py` as pushed stops with an error there and prints nothing. If it comes to that, the first score is made with the smallest change that prints "no verdict" for those predictions and scores the others as written, and we show the change.
+
+**What nobody outside has checked.** These changes. They were made after the reader finished.
