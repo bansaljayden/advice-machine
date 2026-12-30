@@ -4898,7 +4898,7 @@ Two outside readers went through the newest work at commit dad2f78. One had hhhh
 
 | Has its number | Families | With it | Without | The gap |
 |---|---:|---:|---:|---:|
-| In the bank now | 183 | 21% | 18% | 2 (-12 to +15) |
+| In the bank now | 183 | 21% | 18% | 3 (-12 to +15) |
 | After paying the card | 158 | 23% | 15% | 8 (-4 to +20) |
 | With this month's bills set aside too | 111 | 30% | 12% | 18 (5 to 31) |
 | With a whole month's income set aside | 97 | 33% | 13% | 20 (6 to 33) |

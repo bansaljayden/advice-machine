@@ -217,6 +217,11 @@ def after_the_check(first, asked):
     (keep, pay, saves), sometimes = H.what_paying_does(y, bills), asked["e"]
     print("  they come up short in this part of the years if they keep it and if they pay: " + "; ".join(f"{name} {share(keep, first & who):.1%} and {share(pay, first & who):.1%}, and it saves ${D.middle(y, saves, first & who):,.0f} in the middle"
           for name, who in (("the ones with their number", has), ("the rest", ~has))))
+    dollars = [y.plan(move, cash=np.maximum(0, y.cash - bills - move))[1] for move in (np.zeros_like(y.owed), np.minimum(y.owed, y.extra))]
+    print("  the dollars they're short a year: " + "; ".join(f"{name} ${share(dollars[0], first & who):,.0f} and ${share(dollars[1], first & who):,.0f}" for name, who in (("the ones with their number", has), ("the rest", ~has))))
+    any_of_it = found["the card first"] | found["some of each"]
+    print(f"  would put any of an extra month's income on debts: {share(any_of_it, first & has):.0%} and {share(any_of_it, first & ~has):.0%}, "
+          + "{:+.1%} ({:+.0%} to {:+.0%})".format(*difference(any_of_it[first], has[first], y.weight[first])))
     all_bills = M.column(y.families, "home_and_loans") + M.column(y.families, "other_spending")
     print(f"  bills count up to one month's income. With all of them {(first & (y.cash - y.most() - all_bills >= y.says)).sum()} have their number")
     half = np.where(sometimes, saves / 2, saves)
