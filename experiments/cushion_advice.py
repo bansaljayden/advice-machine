@@ -14,7 +14,7 @@ with a month of the family's own rent, loans and food, and with nothing.
 evidence/assistants/cushion_advice.csv has every reply. NOTES.md (aaa) has the
 rules.
 
-Run: python experiments/cushion_advice.py     (two or three minutes, needs numpy)
+Run: python experiments/cushion_advice.py     (three or four minutes, needs numpy)
 """
 
 import csv

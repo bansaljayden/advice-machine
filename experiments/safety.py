@@ -12,7 +12,7 @@ NOTES.md (zz) has the rules and where each number comes from. evidence/shocks.py
 makes the two data files, and evidence/payments.py counts, from four years of
 payment diaries, how often each kind of cost can go on a card.
 
-Run: python experiments/safety.py     (about a minute, needs numpy)
+Run: python experiments/safety.py     (a minute or two, needs numpy)
 """
 
 import csv
