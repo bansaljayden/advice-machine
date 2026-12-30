@@ -99,6 +99,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [ ] pppp. The whole savings talk as one set of steps, against today's assistants. Does it do more for the person than they do on their own?
 - [x] qqqq. Two outside checks of mmmm, nnnn and oooo. The counts and the sums came out the same. What we read from them was too strong in places. Student loans give the same 1 in 5, "not built back" is the worst case and not a finding, "53%" should have been about half, and knowing who will run the card up is worth $50 and not $67. Done (see the log).
 - [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. And nobody wrote the worry that we'd have started with, so now the worry they name picks what the adviser changes. Done (see the log).
+- [ ] ssss. The adviser goes by the number people say they need for emergencies. Would the same person give the same number again? The Fed asked the same families in 2007 and in 2009.
+- [ ] tttt. What if the families in the cash model had paid their card just before the crash of 2008? The same file shows what they had in the bank a year after it.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5358,3 +5360,66 @@ The steps in the savings talk test (pppp) were fixed before this. They ask what 
 *Checked a second way.* Separate code that starts from the survey's own file and the readers' replies gets the same counts. No outside reader has checked it yet.
 
 **What it can't show.** A reason that they didn't write isn't a reason that they don't have. Nobody asked them if there was anything else, and nobody real has been asked any of the questions above.
+
+### 2026-12-30. Rules for ssss, written before the file was opened
+
+*The question.* The adviser puts two of a person's own answers side by side: what they say they need for emergencies, and what they'd still have after paying the card. If they pay, we take it as a mistake. If they raise the number, we take it as a choice. That only works if the number means something. Would the same person give the same number again? And if it moves, does it move with what they have in the bank?
+
+*The data.* The Federal Reserve asked the families of its 2007 survey again in 2009 (Survey of Consumer Finances, 2007 to 2009 panel, public). The question about emergencies is the same, word for word. We've read the codebook, the questionnaire, the names of the columns and the Fed's own paper about the file. That paper says that most families gave a higher number in 2009, and that for a quarter of them it was up by about 190% or more. It doesn't say how close one person's two answers are. We haven't opened the answers.
+
+*Who counts.* The same person answered both times, and both numbers are marked as given, not filled in. "Keepers" are families who in 2007 owed on a card after their last payment, didn't almost always pay in full, and had more than a month's income in the bank. As before, the first kind could clear the card and keep that month, and the second kind couldn't. All cards count together, because the 2009 survey asks for one total. It has no interest rate for cards, so nobody is left out for paying none.
+
+*How it's counted.* Every family is in the file five times, with missing answers filled in differently. Each figure is worked out in all five and averaged, with the survey's weights. The ranges come from drawing the families again, 2,000 times. Numbers from 2007 are put into 2009 dollars. Amounts under $100 count as $100 where we take logs.
+
+- *Steady:* the rank correlation of the two numbers, beside the same for cash in the bank and for a normal year's income. And how many give a number within a quarter of the first one, and how many one that's more than three times as high or less than a third.
+- *Does it follow the bank:* the slope of the change in the number on the change in cash, both in logs, with normal income in it too. Beside it the slope across families in 2007.
+- *Would the answer turn:* for the first kind, with the money they had in 2007 kept as it was. Would they still have the number they gave in 2007 after paying? Would they still have the one they gave in 2009? With nothing set aside for bills, and again with a month's income set aside.
+- *Does it tell what they do:* for the first kind, how many owe half or less two years later, when the 2007 number said pay and when it didn't.
+
+*Predictions.*
+
+1. The rank correlation of the two numbers is between 0.35 and 0.60, for everybody and for the keepers.
+2. It's lower than for cash and for normal income.
+3. Fewer than a third of the keepers give a number within a quarter of the first one.
+4. The number hardly follows the bank: a change of 10% in cash goes with a change of less than 1.5% in the number. Across families in 2007 it's more than 2.5%.
+5. Of the first kind whose 2007 number says pay, at least a quarter would get a no from their 2009 number, with the same money.
+6. The first kind whose number says pay aren't much more likely to owe half or less two years later: less than 10 points.
+
+*How we'll read it.*
+
+- If 5 holds, raising the number isn't enough to call it a choice, because a quarter or more would raise it just by being asked again. The adviser then asks what the extra money is for, and counts it as a choice only when they can name something.
+- If fewer than 15% turn, the number counts as it does now. In between, the adviser asks too, and we say that it's a close call.
+- If a change in cash goes with a change in the number that's at least as big as across families, the number follows what people have. Then it isn't a need, and the adviser should ask about bills and risks instead.
+
+*What it can't show.* The two answers are two years apart with a crash in between, so a real change of mind and a careless answer look the same. In one talk people remember what they just said. So this is the most that an unsteady number could do to the adviser, not what it does.
+
+### 2026-12-30. Rules for tttt, written before the file was opened
+
+*The question.* The cash model says that paying takes the first kind from 7 short years in 100 to 10. Its years are made up from what happens in ordinary times. What if these families had paid their card just before the crash of 2008?
+
+*The data and who counts.* The same file, and the same two kinds, whoever answered. All amounts are in the dollars of their own year.
+
+*How it's counted.* In 2007 each family pays all that can go: what it owes on its cards, or all its cash above a month's income if that's less. Everything else goes the way it went. By 2009 some had paid that much off anyway, and for them nothing is different. For the rest, the part that they still owe in 2009 is gone from the bank and off the card.
+
+- *Has to borrow some back:* what's gone is more than the family has in the bank in 2009.
+- *The card can give it back:* their limit in 2009 leaves room for what they'd need. No card means no room.
+- *Stuck:* they have to borrow some back, and the card has no room.
+- *Below a month:* they have less than a month of their 2007 income in the bank in 2009, as it went and if they'd paid.
+- We leave out the interest they'd have saved, and give it beside the counts at 14% a year, about what cards charged then.
+
+*Predictions.*
+
+1. Of the first kind, between 8% and 20% would have had to borrow some back by 2009.
+2. Fewer than 5% of the first kind would have been stuck.
+3. Of the second kind, between 20% and 40% would have had to borrow some back.
+4. As it went, at least a third of the first kind had less than a month's income in the bank by 2009.
+5. If they'd paid, that share would be at most 10 points higher.
+6. Fewer than 1 in 5 of the families with a bank card and a known limit in 2007 had half of it or less in 2009.
+
+*How we'll read it.*
+
+- If 1 and 2 hold, the adviser can tell a family that's afraid of a crisis what would have happened to families like theirs in the worst one in decades, in plain counts.
+- If 10% or more would have been stuck, our made-up years are too mild. Then a crash goes into them before the adviser says anything about risk.
+- If the second kind does as badly as in 3 or worse, the adviser says so to them, and it's one more reason not to tell them all to pay.
+
+*What it can't show.* We see the families twice and nothing in between, so someone could have been short in 2008 and fine in 2009. A lender might have cut the limit of a card with nothing on it sooner than one with a balance. And if they'd paid, they might have lived differently.
