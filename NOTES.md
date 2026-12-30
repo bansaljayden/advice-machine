@@ -80,7 +80,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] www. A third outside check, of qqq, rrr and sss. No number was wrong. The sentences that said more than the numbers show are fixed: rrr's plan hides its price, so vvv asks again; the price in qqq's check stops at $1.39, and if it could reach $5 the main finding would be much weaker. Done (see the log).
 - [x] xxx. Every number so far leaves a month's income in the bank and never lets a family use it, not even once they're short. What if they use the part that isn't for bills? Paying the card then beats keeping the cash at $1.13 for 91% and 57% of the two kinds of family, where it was 80% and 19%, and knowing what the bills are is worth about as much to the adviser as knowing the price. Worked out after the rest, so there are no predictions. Done (see the log, and yyy, which has each family's own spending in place of an average).
 - [x] yyy. What did the same families tell the survey? Asked what they'd do if they couldn't pay all their bills, using savings is their most common answer, so letting them use that month's money fits them better than never touching it. By their own spending, paying the card beats keeping the cash at $1.13 for 89% and 53%. And with no price for a dollar short at all, 63% of the first kind and 12% of the second could pay off the card and still have what they say they need for emergencies. Worked out after the rest, so there are no predictions. Done (see the log).
-- [ ] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is that number a belief about how often bad years come, which can be wrong, or a wish to be that sure, which is theirs to choose? What would the adviser have to show them to find out? (`experiments/how_sure.py`)
+- [x] zzz. Some families would go under their own number for emergencies if they paid the card, and the model still says pay. Is the number a wrong belief about how often bad years come, or a wish to be that sure? The numbers fit the risks better than we'd guessed: with its own number in the bank the typical family would still run out in 5 to 10 years out of 100. So the adviser takes the number as it is, shows what paying does to the chance of running out and what it saves, and asks. Three of the seven predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4080,7 +4080,7 @@ The other 44 and 39 had spent more than they made in the past year, big purchase
 | Pay some of it | 74% (182) | 40% (60) |
 
 - It goes the same way as the model. By their own count, most of the first kind don't need the money for emergencies, and most of the second kind do. With the families drawn again 2,000 times the 63% is 55% to 70%, and the 12% is 6% to 18%.
-- It isn't the same check twice. Among the first kind, at $1.13 and with that month's income never touched, paying is better for 87% of the ones who could pay the card and still have their number, and for 69% of the ones who'd go under it. For that 69% the model and their own number disagree. They may think bad years are more common or cost more than our data says, or they may just want the money there. The first is a belief and the second a wish, and an adviser would have to ask which.
+- It isn't the same check twice. Among the first kind, at $1.13 and with that month's income never touched, paying is better for 87% of the ones who could pay the card and still have their number, and for 69% of the ones who'd go under it. For that 69% the model and their own number disagree. They may think bad years are more common or cost more than our data says, or they may just want the money there. The first is a belief and the second a wish, and an adviser would have to ask which. (zzz looked into it. 68 of these 93 don't have their number even before paying, and the numbers fit the risks about as well as our own count does.)
 - Emergencies, illness, losing a job or having cash on hand is among the reasons for saving that 49% and 38% of them give. That question is about saving in general, so it can't say what the money next to the card is for. It does say not to take emergencies for granted.
 - `evidence/safety_families.csv` has four new columns for this. It was built again from the survey's own files, and every other number in it and in `evidence/shocks.csv` came out the same.
 - Nobody helped the families work their number out. The cash here is what's in checking, savings and money market accounts and on prepaid cards, and a family could have more somewhere else.
@@ -4116,3 +4116,45 @@ The other 44 and 39 had spent more than they made in the past year, big purchase
 - If 7 holds, an adviser who asks about the next month will take people for more worried than they are, and has to ask about a year.
 
 One year at a time is a short view. Someone who needs years to save the money again may want it to last through more than one bad year, and this doesn't count that.
+
+### 2026-12-30. zzz: what they say they need fits the risks
+
+The rules went up at 5:00 AM and the script first ran at 5:02. Three of the seven held (3, 6 and 7), and 1, 2, 4 and 5 were wrong. We expected the families' numbers to be more careful than they need to be. By our own rules, 1 and 2 being wrong means the numbers fit the risks, and keeping the cash isn't a mistake for the 93 just because the model says so.
+
+*How sure their number makes them.* With their own number in the bank for emergencies, the typical family would still need more in this share of the years. The bigger bills are the ones stretched to the study's averages, with top sizes between $33,000 and $82,000 in place of $20,000.
+
+| | Our bill sizes | The bigger bills |
+|---|---:|---:|
+| The 251 who could clear the card | 5.4% | 9.5% |
+| The 93 of them who'd have less than their number after paying | 1.1% | 5.3% |
+| The 135 who'd use all of their extra cash | 6.7% | 11.3% |
+
+1. Wrong. We said under 5% for the 251, and it's 5.4%. The part about the 93 held (1.1%, and we said under 3%).
+2. Wrong. We said under 5% for the 93 with the bigger bills, and it's 5.3%.
+3. Held. With the bigger bills, and that month's income never touched, moving all that can go beats keeping it all at $1.13 for 78% of the families who could clear the card (it was 80%).
+4. Wrong. Owners say they need 26% more than renters with the same income, and we said under 25%. The other half held: by our count the bills that need cash cost owners 117% more.
+5. Wrong. The families who had someone out of work in the past year say they need 30% more with the same income, and we said under 10%. The range is wide, 2% to 71%.
+6. Held. Five amounts are 55% of the numbers: $10,000 (21%), $5,000 (16%), $20,000 (8%), $15,000 (6%) and $2,000 (5%).
+7. Held. The middle answer about the next month is 30%, for people with card debt and for the ones who are sure they could come up with the $2,000. By our count it's 3.4%.
+
+*A hole in the rules.* They set a family's number against what's left after paying the card. But 68 of the 93 don't have their number in the bank even now. Paying the card doesn't put them under it, and "keep your number" isn't a choice they have. What every family can choose is to keep all it has or to pay the card. So this was worked out after the results, with everything in the bank there to use. The first figure in each cell has our bill sizes and the second the bigger bills.
+
+| The typical family | Runs out in this many years of 100 if it keeps it all | If it pays off the card | Paying saves it, a year |
+|---|---:|---:|---:|
+| The 158 who'd still have their number | 1, 5 | 1, 6 | $475 |
+| The 25 who have it now and wouldn't after | 1, 5 | 6, 9 | $1,517, $1,482 |
+| The 68 who don't have it now | 6, 10 | 8, 11 | $341 |
+| All 251 | 1, 6 | 3, 8 | $500, $492 |
+
+*Bigger bills.* The main finding stays. By the families' own spending the middle prices are $3.60 and $1.26, where they were $5.07 and $1.27, and at $1.13 moving all that can go is better for 87% and 53% (89% and 53%). With that month's income never touched they're $2.99 and $0.66 ($3.54 and $0.66), and 78% and 17% (80% and 19%). So for the families who could clear the card the price is somewhere between $3 and $5, and it was too exact to say $3.54 or $5.07.
+
+*How wrong they'd have to be.* If every year had the bad luck of two years, moving all that can go would still win at $1.13 for 56% of the families who could clear the card, or 67% by their own spending. With three years' worth it's 40% and 46%. So bad years would have to come more than twice as often as our data says before keeping it all is better for most of them. For the ones who'd use all of their cash twice as often is enough (2% and 7%).
+
+*The next month.* An answer of 30% is about nine times our count for a month. Asked for a year, people in the other survey are close to right on average. We think most people answer about what could happen some time, and don't cut it down for a single month, but nobody asked them that. Either way the adviser shouldn't ask about a month.
+
+*What it changes.*
+
+- The adviser takes a family's own number as it is. If the family would still have it after paying the card, keeping the cash is a mistake by its own standard, unless the money is for something else.
+- If it wouldn't, the adviser shows what each choice does, in years out of 100 and in dollars, and asks. Someone who'd pay once they've seen it had made a mistake, and someone who'd still keep the cash has made a choice. That's a question about their own money, with no loan in it and no plan to picture.
+- yyy said that these families "may think bad years are more common or cost more than our data says". This gives no reason to think that most of them do, and that sentence now points here.
+- What this leaves out: one year at a time is a short view, and somebody who has to save the money up again may want it to last through more than one bad year. The bills are drawn for people like the family and not for the family itself. And the numbers go with income and with these risks on average, which doesn't say that any one family worked its own out.
