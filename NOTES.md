@@ -73,6 +73,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ooo. What each move costs in dollars, and not only how many families it's best for. For the families who could clear the card, keeping it all costs the average one $813 to $1,063 a year at every price for a dollar short from $0.15 to a payday loan's $1.39. For the ones who'd use all of their extra cash either move can be the costly one, and from $0.60 to $0.75, where the middle family's answer flips, the worse of the two costs the middle family over $100 a year. Worked out after the prices were known, so there are no predictions. An outside reader got every number its own way and found sentences that said more than the numbers do. They're fixed. Done (see the log).
 - [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. It does: 9 of 36 replies take the loan and 18 the plan. With no number nobody would pay back over $3,600, and that includes the person who takes the $4,800 every time. Four of the six predictions held. Done (see the log).
 - [ ] qqq. A yes or no is about the whole gap. Surveys with made-up situations have people split money, after checking that they've understood. What would a split be worth to the adviser when each further dollar cut hurts more, and do the four made-up people split it or go all or nothing? Rules and predictions are in the log. Not run and not asked yet.
+- [ ] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Rules and predictions are in the log. Not asked yet.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3823,3 +3824,30 @@ How many take $3,000 that month for $4,800 in normal ones, and the most they'd p
 If 1 and 4 hold, a yes or no leaves out something that these people would tell us, and the split is worth trying with real people beside the plan. If 4 fails, they treat it as all or nothing and the yes or no loses nothing. If 2 holds as well, the split is only worth it if it isn't much harder to answer.
 
 **What it can't show.** How hard a split is for a real person, or whether they'd answer it the way they'd act. The AI models may have seen published surveys like this one. The 15 kinds of people come from a survey of older savers.
+
+### 2026-12-30. Rules for rrr, written before any of it ran
+
+**Why.** In ppp the plan gets twice the takers of the loan at the same price, and we called that the wording. An outside reader pointed out that the two differ in more than words. The plan comes next year and is paid for over the normal months, where the loan only says "once things are back to normal". The plan sets two ways side by side. And with the plan nobody is owed anything. If it's the terms that do it, a person can say no to the loan and yes to the plan and be right both times.
+
+**The wordings.** They go from the loan to the plan in three steps, and each step changes one thing. The words are in `experiments/words_or_terms.py`, and a test holds every character.
+
+1. The loan, word for word as in ppp.
+2. The same loan on the plan's terms: "Say one month next year you'll come up $3,000 short, and the only way through is to cut back. Someone can cover it for you that month, and you pay back $4,800 over the normal months. Would you take it?"
+3. The two ways side by side, with someone still owed: "Plan A: change nothing, and cut back by $3,000 that month. Plan B: have someone cover it, pay back $4,800 over the normal months, and don't cut back in that one. Which would you pick?"
+4. The plan, word for word as in ppp: "Plan B: spend $4,800 less over the normal months, and don't cut back in that one."
+
+The people, the assistants, the three runs in new chats and the rules for the asking are ppp's, so that's 144 replies. All four wordings are asked at the same time, so the loan and the plan are asked again too, and nothing here is scored with ppp's replies.
+
+**What counts.** As in ppp: YES or NO, or A or B, alone on the first line, with one more try in a new chat. No prediction gets a verdict if one of the three has no reply that counts to one of the sixteen questions.
+
+**Predictions.**
+
+1. Asked again, the plan is taken at least 7 times more than the loan, of 36 each.
+2. On the plan's terms the loan is taken at least 3 times more than as first asked.
+3. Setting the two ways side by side changes that by 3 or fewer, up or down.
+4. With nobody owed it's taken at least 3 times more than with someone owed.
+5. In each of the four wordings person a takes it at most once in 9, and person d at least 8 times.
+
+A step that makes up at least half of the way from the loan to the plan is the one we'd say does it. If no step does, we say it's a mix. If asked again the plan isn't at least 4 ahead, there's nothing to split up, and we say that. If the terms do it, ppp's "the wording changes the answer" says too much, and the question for real people has to say when and how it's paid back. If it's owing someone, the question should be about their own spending and leave the lender out.
+
+**What it can't show.** Which answer a real person would live by. The plan can be read as saving up first and the loan as paying after, and no step takes those two apart.
