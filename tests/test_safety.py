@@ -407,5 +407,24 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn(f'For a family near the middle: "{S.example(y)}"', words)
 
 
+class NothingToCompare(unittest.TestCase):
+    def test_a_move_that_changes_neither_has_no_price_of_its_own(self):
+        saved, short = np.array([5.0, -5.0, 0.0, 6.0]), np.array([0.0, 0.0, 0.0, 2.0])
+        self.assertEqual(S.for_each_dollar(saved, short).tolist(), [np.inf, -np.inf, 0.0, 3.0])
+        self.assertEqual(S.for_each_dollar(saved, short, np.inf).tolist(), [np.inf, -np.inf, np.inf, 3.0])
+
+    def test_amounts_that_all_do_the_same_are_not_rivals(self):
+        class Same:
+            def most(self):
+                return np.array([1000.0, 0.0])
+
+            def plan(self, move, advance=None):
+                return np.zeros(2), np.zeros(2), np.zeros(2)
+
+        below, above = S.part_or_all(Same())
+        self.assertEqual((below[0], above[0]), (np.inf, -np.inf))   # every amount is the best at every price
+        self.assertTrue(np.isnan(below[1]) and np.isnan(above[1]))   # nothing to move
+
+
 if __name__ == "__main__":
     unittest.main()

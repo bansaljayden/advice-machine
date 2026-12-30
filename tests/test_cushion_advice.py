@@ -346,5 +346,17 @@ class ReadmeTests(unittest.TestCase):
         self.assertTrue(families <= different <= many)
 
 
+class NoExtraDollarsShort(unittest.TestCase):
+    def test_advice_that_brings_no_dollars_short_has_no_cutoff(self):
+        y = S.Years(years=400)
+        short, interest, there = A.against_nothing(y, "1a")
+        nothing, free = there & (np.abs(short) < 1e-12) & (interest == 0), there & (np.abs(short) < 1e-12) & (interest > 0)
+        self.assertTrue(nothing.any() and free.any())
+        self.assertTrue(np.isnan(A.evens_out(y, "1a", among=nothing)))        # told to move nothing
+        self.assertEqual(A.evens_out(y, "1a", among=free), np.inf)            # saves interest and is never more short
+        self.assertTrue(np.isnan(A.evens_out(y, "1a", among=np.zeros(len(there), bool))))
+        self.assertAlmostEqual(A.evens_out(y, "1a"), y.share(interest, there) / y.share(short, there))
+
+
 if __name__ == "__main__":
     unittest.main()

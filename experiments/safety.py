@@ -63,10 +63,11 @@ def group(income):
     return int(np.searchsorted(INCOMES, income, side="right"))
 
 
-def for_each_dollar(saved, short):
+def for_each_dollar(saved, short, same=0.0):
     """Interest saved for each extra dollar short. With nothing more short there's no number: it's
-    above every price if the move saves interest, and below every price if it costs interest."""
-    never = np.where(saved > 0, np.inf, np.where(saved < 0, -np.inf, 0.0))
+    above every price if the move saves interest, and below every price if it costs interest.
+    same: what to give when the move changes neither."""
+    never = np.where(saved > 0, np.inf, np.where(saved < 0, -np.inf, same))
     return np.where(short > 1e-9, saved / np.maximum(short, 1e-9), never)
 
 
@@ -200,8 +201,8 @@ def part_or_all(y, advance=None, steps=STEPS):
     it all stops being the best, and what it has to cost before keeping it all becomes the best."""
     plans = [y.plan(share * y.most(), advance) for share in np.linspace(0, 1, steps)]
     short, saved = (np.array([p[i] for p in plans]) for i in (1, 2))
-    below = for_each_dollar(saved[-1] - saved[:-1], short[-1] - short[:-1]).min(0)
-    above = for_each_dollar(saved[1:] - saved[0], short[1:] - short[0]).max(0)
+    below = for_each_dollar(saved[-1] - saved[:-1], short[-1] - short[:-1], np.inf).min(0)   # an amount that does exactly the same is no rival
+    above = for_each_dollar(saved[1:] - saved[0], short[1:] - short[0], -np.inf).max(0)
     return np.where(y.most() > 0, below, np.nan), np.where(y.most() > 0, above, np.nan)
 
 

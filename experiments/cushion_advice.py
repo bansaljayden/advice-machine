@@ -159,10 +159,13 @@ def two_groups(y):
 
 def evens_out(y, assistant, advance=None, among=None):
     """What a dollar short has to cost for an assistant's advice to do no better than doing nothing.
-    It's the interest the advice saves over the extra dollars short it brings, both totalled over the families."""
+    It's the interest the advice saves over the extra dollars short it brings, both totalled over the families.
+    If it brings no extra dollars short there's no number: above every price if it saves interest, and nan if it changes nothing."""
     short, interest, there = against_nothing(y, assistant, advance)
     there = there if among is None else there & among
-    return y.share(interest, there) / y.share(short, there)
+    if not there.any():
+        return float("nan")
+    return float(S.for_each_dollar(np.float64(y.share(interest, there)), np.float64(y.share(short, there)), np.nan))
 
 
 def falls_on(y, assistant, among, advance=None):
