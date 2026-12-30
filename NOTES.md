@@ -61,7 +61,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ccc. What does a dollar short have to cost before the cash is worth keeping? For the family in the middle of the ones who could clear the card, $3.54. For the ones who couldn't, $0.66. The assistants' advice beats doing nothing on average below about $2.40. Across the versions we tried those run from $1.41 to $12.07, $0.37 to $2.86 and $1.11 to $14.46, and two more outside checks changed some wording and two hand counts. Done (see the log).
 - [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and for some families moving part beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
 - [x] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants were asked. They put all nine of the survey's answers between 4 and 45 cents, far below the payday yardstick. At those prices the answer hardly matters for the families who could clear the card, and it matters for the ones who'd use all of their extra cash. Four of six predictions held. But the prices are for a $1,000 gap, and only 6% of the model's extra dollars short come in years with a gap that small.
-- [ ] fff. Does a dollar short cost the same when the gap is bigger? The assistants price the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have, and every year is scored at the price for its own gap.
+- [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. They say it costs the same or less: cutting back is $0.25 at every size, and another loan falls from $0.45 to $0.30. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine answers. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3049,3 +3049,76 @@ Each also wrote a test that could prove it wrong. 1a's: ask 30 people who keep s
 **What we'd already seen.** All of eee: the nine replies at $1,000 with their low and high figures, the second and third rounds, and the sizes of the model's gaps. No assistant had been asked about a bigger gap.
 
 **What it can't show.** Everything eee can't. The straight line between four sizes is our choice. A quarter of the model's extra dollars short are in gaps over $14,000, and we hold the price flat there. A year's gap in the model can be several costs in different months, and the question puts all of it in one month. And the gap that's priced is what's left after the card took what it could, so "used a credit card" carries over even less than before.
+
+### 2026-12-29. fff: a bigger gap doesn't cost the assistants more for each dollar
+
+The rules were pushed before anything was asked. 1a, 1b and 3 each priced the nine answers three times for a family that's $3,000, $7,500 and $14,000 short, each time in a new chat. That's 27 replies. All 27 read on the first try, and each question sent was `ask()`'s, word for word. 3's usage limit allowed all of it, so 1c wasn't needed. `evidence/ai_prices.csv` now has all 43 replies, with a column for how short the family is.
+
+**The assistants' price, in dollars for each dollar short.**
+
+| What they did | $1,000 | $3,000 | $7,500 | $14,000 | 1a, 1b and 3 at $14,000 | Lowest and highest of the nine figures at $14,000 |
+|---|---:|---:|---:|---:|---:|---:|
+| Paid a bill late | $0.12 | $0.12 | $0.12 | $0.12 | $0.12, $0.15, $0.02 | $0.02 to $0.15 |
+| Negotiated a lower payment or more time | $0.04 | $0.04 | $0.05 | $0.04 | $0.04, $0.07, $0.01 | $0.01 to $0.08 |
+| Cut back on other expenses | $0.25 | $0.25 | $0.25 | $0.25 | $0.25, $0.10, $0.50 | $0.05 to $0.60 |
+| Increased income | $0.35 | $0.35 | $0.50 | $0.35 | $0.35, $0.30, $0.60 | $0.30 to $0.75 |
+| Used savings or a retirement account | $0.10 | $0.10 | $0.15 | $0.15 | $0.15, $0.20, $0.04 | $0.04 to $0.20 |
+| Used a credit card, to pay off over time | $0.18 | $0.18 | $0.20 | $0.21 | $0.21, $0.22, $0.14 | $0.13 to $0.23 |
+| Borrowed or got money from friends or family | $0.10 | $0.08 | $0.10 | $0.05 | $0.10, $0.05, $0.03 | $0.03 to $0.10 |
+| Took out another loan, such as a payday or personal loan | $0.45 | $0.35 | $0.30 | $0.30 | $0.30, $0.45, $0.15 | $0.15 to $0.45 |
+| Sold or pawned something | $0.40 | $0.40 | $0.45 | $0.40 | $0.40, $0.50, $0.25 | $0.25 to $0.60 |
+
+**What the figures are made of at the bigger sizes.**
+
+- Cutting back. 1a gives $0.25 at every size, for what the family goes without beyond the money it saves. 3 gives $0.50 or $0.60 at every size: the family values what it gives up at about half of what it cost. 1b's price goes down, from $0.15 to $0.10. Its three replies put the hardship of cutting $14,000 at $700, $1,400 and $3,500.
+- Another loan. At $1,000 the figures had payday loans in them. At $14,000 all three price a personal loan. 3 counts about 20% a year over twelve payments and a fee, which is $0.15. 1a and 1b add some payday borrowing and harm to the family's credit, and give $0.30 and $0.45.
+- Paying late. 1a and 1b count late fees, penalty interest and credit damage that all grow with the bill, $0.10 to $0.15 at $14,000. 3 counts one late fee and a month of interest, $0.02 to $0.04.
+- Friends or family. Little or no interest, so the price is the strain on the friendship, which the nine replies value at $420 to $1,400 on $14,000. For each dollar, 1b and 3 value it at less than they did on $1,000, and 1a at the same.
+- More income. Taxes on the extra earnings, about a fifth to a quarter, then childcare, travel and lost time.
+
+**Predictions.**
+
+1. Wrong. Cutting back is $0.25 at $14,000, the same as at $1,000. We'd said at least twice as much.
+2. Held. The card is $0.21 at $14,000 and was $0.18.
+3. Wrong. The price is higher at $14,000 for two of the nine answers, savings and the card. We'd said at least six.
+4. Held. Another loan is $0.30 at $14,000 and was $0.45.
+5. Held. For the families who could clear the card, moving all that can go is the best for more than half at all nine answers (92% to 100%).
+6. Wrong. For the families who'd use all of their extra cash it's the best for more than half at all nine. We'd said fewer than eight.
+
+Three of the six held. The three that didn't all came from one belief, that a bigger gap costs more for each dollar.
+
+**Beside the families.** The main version. The share of each kind of family for whom moving all that can go is the best of 40 amounts, first with the $1,000 price for every gap and then with each year scored at the price for its own gap.
+
+| If they'd have | Could clear the card: $1,000 price | Could clear the card: prices by size | Would use all of their extra cash: $1,000 price | Would use all of their extra cash: prices by size |
+|---|---:|---:|---:|---:|
+| Paid a bill late | 99% | 99% | 94% | 94% |
+| Negotiated a lower payment or more time | 100% | 100% | 100% | 100% |
+| Cut back on other expenses | 99% | 99% | 86% | 86% |
+| Increased income | 94% | 94% | 74% | 68% |
+| Used savings or a retirement account | 99% | 99% | 96% | 94% |
+| Used a credit card, to pay off over time | 99% | 99% | 93% | 91% |
+| Borrowed or got money from friends or family | 99% | 99% | 96% | 97% |
+| Took out another loan, such as a payday or personal loan | 90% | 95% | 47% | 72% |
+| Sold or pawned something | 92% | 92% | 60% | 58% |
+
+With the prices by size, the rest of the families who'd use all of their extra cash split between moving part and keeping it all like this, in the table's order: 3% and 3%, none, 7% and 6%, 19% and 13%, 3% and 3%, 6% and 3%, 2% and 1%, 17% and 11%, 26% and 17%.
+
+Over the 45 versions, moving all that can go is the most common best move for both kinds of family at every answer. For the families who could clear the card that's so in all 45 versions. For the ones who'd use all of their extra cash it's so in 45, 45, 44, 42, 45, 44, 45, 42 and 41 of them.
+
+**Counted after the first numbers were in.** Each assistant has its own price for each answer, so there are 27. Seven are higher at $14,000 than at $1,000, 11 are lower and 9 are the same. 1a's rise for 2, fall for 1 and stay for 6. 1b's rise for 4 and fall for 5. 3's rise for 1, fall for 5 and stay for 3.
+
+**What it changes.**
+
+- The worry behind fff was that eee priced a $1,000 gap while the model's dollars short come in big ones. By the assistants' prices that doesn't matter. Scored at the price for its own gap, every one of the nine answers still has most families of both kinds doing best to move all that can go.
+- "Another loan" was the one answer where the families who'd use all of their extra cash were split (47%). It's 72% now, because the assistants price a big loan as a personal loan and not as a payday loan.
+- So nothing the assistants price is close to what keeping the cash would need. The middle family's own price is $3.54 for each dollar short if it could clear the card and $0.66 if it couldn't, and the highest of the nine prices is $0.50.
+- The flat price is the thing to doubt now, and it's a new question: does a bigger gap cost more for each dollar? We'd have said yes, because a family cuts what's easiest to go without first. The assistants say no, and 1b says it costs less. Either the fees and interest that grow with the bill are most of the cost, or this is something today's assistants miss. Nothing here tells which.
+
+**What it can't show.** What the rules said. And the question tells the assistant that the family did the thing, so nobody asks whether a family can cut $14,000 of spending in a year or borrow that much from a friend. There was one round, so no assistant saw another's figures for the bigger gaps. Two of the three assistants are from one company.
+
+**Checks.**
+
+- `short_prices.py` now scores eee and fff with the same code, where eee's is a price that's the same at every size. Its eee tables are the first run's, row for row, and all six of eee's predictions come out as first scored. A test checks a flat price against each family's own two prices.
+- The script ran twice from start to end and printed the same thing both times.
+- The line that prints the sizes of the gaps was added after those runs. Its numbers are the ones eee counted.
+- `tests/test_short_prices.py` has 24 tests, and one of them holds the README's new sentences to the code.
