@@ -145,7 +145,8 @@ class ReadmeTests(unittest.TestCase):
         import safety
         families = [f for f in safety.FAMILIES if f["cash"] > f["income"] / 12]
         self.assertIn(f"{both(*W.SMALL_FUND)} of the {trouble[3]} say the largest emergency they could handle from savings is under $2,000, and "
-                      f"{sum(f['cash'] < 2000 for f in families)} of the model's {len(families)} families have less than $2,000 in the bank.", words)
+                      f"{sum(f['cash'] < 2000 for f in families)} of the model's {len(families)} families have less than $2,000 in the bank. "
+                      f"{sum(f['cash'] - f['income'] / 12 < 2000 for f in families)} of them have less than $2,000 above the month's income the model keeps back.", words)
 
 
 if __name__ == "__main__":
