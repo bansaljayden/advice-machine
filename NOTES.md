@@ -88,6 +88,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] eeee. The ones with more than they need are the ones who'd add to it. Is that a habit? No: 46% of the ones who could clear the card put money aside every month, and it's no more common among those. But it's a fix for people who want to keep their cash: send that money to the card until it's paid. (`experiments/new_money.py`)
 - [ ] ffff. Why would families with more than they need add to it? We don't know, so today's assistants give their reasons and the survey checks the ones it can. (`experiments/ask_why.py`)
 - [x] gggg. A fifth outside check, of yyy, zzz, bbbb and aaaa. No figure was wrong. Fourteen sentences said more than the numbers show and are fixed: one answer can't tell a choice from a misread chance, the typical number doesn't show that a family's number fits, and whether to ask or to show depends on what people misjudge more. The main counts hold with all five of the survey's copies. Done (see the log).
+- [ ] hhhh. Whether to ask or to show depends on how far off people are on each, and gggg's errors were made up. Both have been measured for other people. Which is better with those? (`experiments/how_far_off.py`)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4544,3 +4545,41 @@ A fifth outside reader went through yyy, zzz, bbbb, aaaa and seven of the README
 - *Owners.* That they say they need 26% more has a range of 4% to 51%, and with age held fixed it's 19% (0% to 45%).
 
 It hasn't looked at cccc or anything after it.
+
+### 2026-12-30. Rules for hhhh, written before it ran
+
+**Why.** aaaa and gggg end at the same gap. Asking about a made-up trade is better than showing a family what each choice does if people are closer to right about the trade than about the chances. The errors we'd tried there were made up. Both have been measured, for other people.
+
+**What's known.**
+
+- *The trade.* In "Long Term Care Insurance, Annuities, and the Under-Insurance Puzzle" (a draft of 2015) people split made-up sums of money nine times, after questions that checked they'd understood. The authors fit each person with one set of wants, and count how far the answers are off it. For the middle person that's 8% of the whole sum ($8,000 of $100,000), and for 95% of people it's at most 20%. It's fitted with nine answers for seven unknowns, and a fit that close makes errors look smaller than they are. By the usual correction it would be about 1.7 times that, 14% and 35%.
+- *The chances.* The curve from Tversky and Kahneman (1992), 0.69 for losses and 0.61 for gains, as a later tutorial quotes it.
+
+**What's counted**, in `experiments/how_far_off.py`, for the 386 families and the 15 kinds of people from qqq, who find each further dollar cut harder. This month's bills are set aside and the rest of the money can be used, as in aaaa. Everything is a part of what knowing the kind of person would be worth.
+
+1. *The split* of $3,000, to the nearest $500, with answers off by 8%, 14%, 20% and 35% of the $3,000. The adviser knows how far off people are and goes by how likely each kind of person is to give that answer.
+2. *Showing five amounts.* Each kind of person weighs its chance of coming up short by the curve and picks, and the adviser does that. Nobody's pick wobbles, so this is kind to showing.
+3. *The pick as a clue.* The same picks, but the adviser knows the curve and does the sums itself.
+4. The same with a month's income never touched, as in qqq.
+
+The parts of the script were tried on made-up numbers. It hasn't been run on the families.
+
+**Predictions**, for the ones who'd use all of their extra cash.
+
+1. Off by 8%, the split still gets at least 75%.
+2. Off by 14%, at least 65%.
+3. Off by 35%, at least 35%.
+4. Showing with the curve for losses gets less than 40% when the adviser does what they pick.
+5. Off by 14%, the split is at least 20 points better than that. Off by 35% it's still better.
+6. As a clue the pick is worth more than when the adviser just does it, and less than the split off by 14%.
+7. With a month's income never touched 5 comes out the same.
+
+**How it's read.**
+
+- If 5 and 7 hold, asking is better than showing for errors of the sizes that have been measured, and the adviser asks about the trade. gggg's "depends" then has an answer for people like the ones who were measured.
+- If only the 35% part of 5 fails, asking is better for most people and not for the ones who are furthest off, and the adviser needs a check question to tell who they are.
+- If the 14% part fails, it stays open, and real people have to try both.
+- If 4 fails, the $12 to $15 in aaaa came from giving everyone one price for every dollar.
+- If the clue beats the split, the adviser can show, as long as it does the sums itself.
+
+**What it can't show.** The people in the draft are older, have a lot more money, and were asked about the end of life and not about a short month. Its error says how much a person's answers wobble, and not if they're all off in the same direction. The curve is one curve for everybody, from choices between made-up bets. And someone who minds a small chance more than its size may mean it, and then showing isn't wrong.
