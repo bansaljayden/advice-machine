@@ -238,7 +238,7 @@ class ReadmeTests(unittest.TestCase):
         low = others["Nothing can go on a card", no]
         self.assertEqual(min(min(v) for v in others.values()), min(low))
         self.assertLess(max(low), min(ev.values()))
-        self.assertIn(f"**On average the advice is right if a dollar short costs less than about ${round(min(ev['income', no, '1a'], ev['income', no, '1b']), 1):.2f}.** With a month's "
+        self.assertIn(f"**On average the advice beats doing nothing only if a dollar short costs less than about ${round(min(ev['income', no, '1a'], ev['income', no, '1b']), 1):.2f}.** With a month's "
                       f"income kept back and no cash from the card, 1a's advice does as well as doing nothing when a dollar short costs ${ev['income', no, '1a']:.2f}, and 1b's at "
                       f"${ev['income', no, '1b']:.2f}. Below that it does better, and above it worse. With a month of rent, loans and food kept back it's ${ev['bills', no, '1a']:.2f} and "
                       f"${ev['bills', no, '1b']:.2f}, and with nothing, ${ev['none', no, '1a']:.2f} and ${ev['none', no, '1b']:.2f}. If a working card can lend cash, it goes as high as "
