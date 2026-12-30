@@ -403,7 +403,6 @@ class OnTheRealFamilies(unittest.TestCase):
         has(f"because it sounds like an expensive loan for example, it's {usd(worth(s, studies, shy=0.2))}.")
         has(f"the {usd(worth(p, people))} becomes {usd(worth(p, people, off=0.25))}, {usd(worth(p, people, guess=0.2))} and {usd(worth(p, people, shy=0.2))}.")
         has(f"there the question loses them {usd(-worth(p, people, shy=0.2, trusts=True))}.")
-        has(f"the {usd(worth(s, studies))} falls to {usd(worth(s, studies, shy=0.5))} and the {usd(worth(p, people))} to {usd(worth(p, people, shy=0.5))}.")
         left = {}
         for name, belief, r in (("s", studies, s), ("p", people, p)):
             for highest in (True, False):
@@ -411,6 +410,7 @@ class OnTheRealFamilies(unittest.TestCase):
                 left[name, highest] = [mean(r["without"] - O.by_answer(self.saved, self.short, *belief, yes, held)) for held in (yes, belief[1] * (belief[0] > O.NUMBER))]
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
             notes = f.read()
+        self.assertIn(f"from {usd(worth(s, studies))} a year to {usd(worth(s, studies, shy=0.5))}, and from {usd(worth(p, people))} to {usd(worth(p, people, shy=0.5))} with prices as far apart as people were in the last study.", notes)
         self.assertIn(f"it's {usd(worth(s, studies, shy=0.5, trusts=True))} and a loss of {usd(-worth(p, people, shy=0.5, trusts=True))}.", notes)
         self.assertIn(f"If only the ones with the highest prices do, the {usd(worth(s, studies))} falls to {usd(left['s', True][0])} and the {usd(worth(p, people))} to {usd(left['p', True][0])}, or to losses of {usd(-left['s', True][1])} and {usd(-left['p', True][1])} if the adviser doesn't know. "
                       f"If only the ones just over 60 cents do, it's {usd(left['s', False][0])} and {usd(left['p', False][0])}, or {usd(left['s', False][1])} and a loss of {usd(-left['p', False][1])}.", notes)
