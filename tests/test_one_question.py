@@ -257,6 +257,19 @@ class TheCheck(unittest.TestCase):
         self.assertEqual(got[2], 100)
 
 
+class LostYeses(unittest.TestCase):
+    def test_by_hand(self):
+        prices, chance = np.array([0.2, 0.7, 0.9, 2.0]), np.array([0.4, 0.3, 0.2, 0.1])
+        for share, highest, left in ((0.5, True, [0, 0.3, 0, 0]), (0.5, False, [0, 0, 0.2, 0.1]), (0.25, True, [0, 0.3, 0.15, 0]), (0.0, True, [0, 0.3, 0.2, 0.1])):
+            np.testing.assert_allclose(O.yeses_left(prices, chance, 0.6, share, highest), left, atol=1e-12)
+        np.testing.assert_allclose(chance, [0.4, 0.3, 0.2, 0.1])   # not changed
+
+    def test_moving_wins(self):
+        saved, short = np.array([[0.0, 0.0], [100.0, 100.0]]), np.array([[0.0, 0.0], [50.0, 200.0]])
+        self.assertEqual(O.moving_wins(saved, short, 1.0).tolist(), [True, False])
+        self.assertEqual(O.moving_wins(saved, short, 2.0).tolist(), [False, False])   # a tie isn't a win
+
+
 class OnTheRealFamilies(unittest.TestCase):
     """Dollars a year. The first kind of family could clear the card, and the second would use all of its extra cash."""
 
@@ -371,9 +384,11 @@ class OnTheRealFamilies(unittest.TestCase):
         every = [D.at_a_price(self.y, self.saved, self.parts, P.flat(p))[0] for values in O.STUDIES.values() for p in values]
         has(f"costs the average one {usd(max(move for (move, _), *_ in every))} a year or less against its own best amount, and keeping it all {usd(min(keep for _, (keep, _), *_ in every))} or more.")
         lost = lambda price, amount: D.lost(self.saved, self.parts, P.flat(price), amount)
-        better = (lost(1.13, D.NONE) < lost(1.13, D.ALL) - 1e-9) & self.kinds[0]
-        has(f"At $1.13, {better.sum()} of the {self.kinds[0].sum()} do better keeping it all.")
-        has(f"At $0.58, the average when every row counts the same, moving it all costs the average one {usd(mean(lost(0.58, D.ALL)))} a year and keeping it all {usd(mean(lost(0.58, D.NONE)))}. "
+        wins = {price: O.moving_wins(self.saved, self.short, price) for price in (0.13, 1.13, S.PAYDAY)}
+        first = {price: self.y.share(x.astype(float), self.kinds[0]) for price, x in wins.items()}
+        self.assertTrue(first[0.13] > first[1.13] > first[S.PAYDAY])
+        has(f"At $1.13 it does for {wins[1.13][self.kinds[0]].sum()} of the {self.kinds[0].sum()}, which is {first[1.13]:.0%} by their weight in the survey, and at the lower prices for more of them. At a payday loan's $1.39 it's still {first[S.PAYDAY]:.0%}.")
+        has(f"At $0.58, close to the average when every row counts the same, moving it all costs the average one {usd(mean(lost(0.58, D.ALL)))} a year and keeping it all {usd(mean(lost(0.58, D.NONE)))}. "
             f"At $1.13 it's {usd(mean(lost(1.13, D.ALL)))} and {usd(mean(lost(1.13, D.NONE)))}.")
         self.assertEqual(round(self.r["studies"]["mean"], 2), 0.58)
         s, p = self.r["studies"], self.r["people"]
@@ -389,8 +404,18 @@ class OnTheRealFamilies(unittest.TestCase):
         has(f"the {usd(worth(p, people))} becomes {usd(worth(p, people, off=0.25))}, {usd(worth(p, people, guess=0.2))} and {usd(worth(p, people, shy=0.2))}.")
         has(f"there the question loses them {usd(-worth(p, people, shy=0.2, trusts=True))}.")
         has(f"the {usd(worth(s, studies))} falls to {usd(worth(s, studies, shy=0.5))} and the {usd(worth(p, people))} to {usd(worth(p, people, shy=0.5))}.")
+        left = {}
+        for name, belief, r in (("s", studies, s), ("p", people, p)):
+            for highest in (True, False):
+                yes = O.yeses_left(*belief, O.NUMBER, 0.5, highest)
+                left[name, highest] = [mean(r["without"] - O.by_answer(self.saved, self.short, *belief, yes, held)) for held in (yes, belief[1] * (belief[0] > O.NUMBER))]
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
-            self.assertIn(f"it's {usd(worth(s, studies, shy=0.5, trusts=True))} and a loss of {usd(-worth(p, people, shy=0.5, trusts=True))}.", f.read())
+            notes = f.read()
+        self.assertIn(f"it's {usd(worth(s, studies, shy=0.5, trusts=True))} and a loss of {usd(-worth(p, people, shy=0.5, trusts=True))}.", notes)
+        self.assertIn(f"If only the ones with the highest prices do, the {usd(worth(s, studies))} falls to {usd(left['s', True][0])} and the {usd(worth(p, people))} to {usd(left['p', True][0])}, or to losses of {usd(-left['s', True][1])} and {usd(-left['p', True][1])} if the adviser doesn't know. "
+                      f"If only the ones just over 60 cents do, it's {usd(left['s', False][0])} and {usd(left['p', False][0])}, or {usd(left['s', False][1])} and a loss of {usd(-left['p', False][1])}.", notes)
+        kept = {w: mean(s["without"] - x) / mean(s["without"] - s["asked"]) for w, x in s["wrong"].items()}
+        self.assertIn(f"With 1 in 10 wrong it keeps {kept[0.1]:.0%} and with 3 in 10 {kept[0.3]:.0%}. With 2 in 10 wrong and an adviser who doesn't know it, it's worth ${mean(s['without'] - s['trusts']):.2f} a year.", notes)
         has(f"the question costs the average one {usd(-mean(s['before']))} a year")
         has(f"Asked after, it's worth {usd(mean(s['after']))} with")
         got = O.predictions(self.y, self.r)
@@ -400,9 +425,12 @@ class OnTheRealFamilies(unittest.TestCase):
             has(text)
         gap = O.middle_gap(self.y)
         month = O.CAN_CUT * self.y.income / 12
-        among = self.kinds[1] & (month > 0)
-        self.assertFalse(np.isnan(gap[among]).any())
-        has(f"The usual gap here is {D.middle(self.y, np.nan_to_num(gap) / np.where(month > 0, month, 1), among):.0%} of a month's spending.")
+        never = np.isnan(gap)
+        self.assertFalse((never & self.kinds[1]).any())
+        usual = [D.middle(self.y, np.nan_to_num(gap) / np.where(month > 0, month, 1), kind & (month > 0) & ~never) for kind in self.kinds]
+        words_for = f"{usual[1]:.0%} of a month's spending for the second kind of family, and {usual[0]:.0%} for the ones of the first kind that ever come up short"
+        has(f"The usual gap here is {words_for}.")
+        self.assertIn(f"where the usual gap here is {words_for} ({(never & self.kinds[0]).sum()} of the {self.kinds[0].sum()} never do).", notes)
         rows = [(mean(O.on_average(self.saved, self.short, O.go_by(self.saved, self.short, (b[0] * b[1]).sum()), *b)), asks(b)) for b in O.other_beliefs().values()]
         self.assertEqual(len(rows), 5)
         has(f"loses the average one {usd(min(a for a, _ in rows))} to {usd(max(a for a, _ in rows))} a year, and the question leaves {usd(min(b for _, b in rows))} to {usd(max(b for _, b in rows))} of that.")

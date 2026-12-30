@@ -24,7 +24,7 @@ import short_prices as P
 # What a dollar is worth to someone out of work, over what it's worth when they work, less the dollar.
 STUDIES = {"US, food spending when the head of the household is out of work": (0.098, 0.204, 0.319),
            "US, food spending the year before that": (0.29, 0.58, 0.87),
-           "US, over 50: a husband or wife starting work when a job may go": (0.31, 0.62, 0.94),
+           "US, over 50 and their spouses: a husband or wife starting work when a job may go": (0.31, 0.62, 0.94),
            "Sweden, spending after losing a job": (0.13, 0.51),
            "Sweden, how much of extra money gets spent, out of work and in it": (0.59,),
            "Sweden, who buys extra unemployment insurance": (1.13,)}
@@ -146,14 +146,34 @@ def asked_people(saved, short, prices, chance, number, off=0.0, guess=0.0, shy=0
     """What each family loses on average with one number for everyone, when people answer like that. The adviser knows
     how they answer, unless it trusts every answer to be right."""
     yes = chance * says_yes(prices, number, off, guess, shy)
-    held = chance * says_yes(prices, number) if trusts else yes
+    return by_answer(saved, short, prices, chance, yes, chance * says_yes(prices, number) if trusts else yes)
+
+
+def by_answer(saved, short, prices, chance, yes, held):
+    """What each family loses on average. yes: the chance of each price with a yes. held: what the adviser takes that to be."""
     return sum(on_average(saved, short, go_by(saved, short, (prices * b).sum() / b.sum() if b.sum() > 0 else (prices * chance).sum()), prices, c)
                for c, b in ((yes, held), (chance - yes, chance - held)) if c.sum() > 0)
+
+
+def yeses_left(prices, chance, number, share, highest):
+    """The chance of each price with a yes once this share of the yeses has turned into no's, the highest prices first or the lowest."""
+    yes = chance * (prices > number)
+    gone = share * yes.sum()
+    for i in np.argsort(-prices if highest else prices, kind="stable"):
+        take = min(gone, yes[i])
+        yes[i], gone = yes[i] - take, gone - take
+    return yes
 
 
 def blanket(saved, short, prices, chance, number):
     """What each family loses if a yes always means keep it all and a no always means move it all."""
     return sum(c * lost(saved, short, np.full(saved.shape[1], 0 if p > number else len(saved) - 1), p) for p, c in zip(prices, chance))
+
+
+def moving_wins(saved, short, price):
+    """Whether moving all that can go costs each family less than keeping it all."""
+    c = cost(saved, short, price)
+    return c[-1] < c[0] - 1e-9
 
 
 def worst(saved, short, low, high):
@@ -279,6 +299,10 @@ def after_the_results(y, saved, short, r):
         for shy in SHY:
             left = [y.share(r[name]["without"] - asked_people(saved, short, prices, chance, NUMBER, shy=shy, trusts=t), second) for t in (False, True)]
             print(f"  ${NUMBER:.2f}, {shy:.0%} of the ones who should say yes say no: ${left[0]:.2f}, and ${left[1]:.2f} if nobody knows it")
+        for highest in (True, False):
+            yes, right = yeses_left(prices, chance, NUMBER, SHY[-1], highest), chance * (prices > NUMBER)
+            left = [y.share(r[name]["without"] - by_answer(saved, short, prices, chance, yes, held), second) for held in (yes, right)]
+            print(f"  ${NUMBER:.2f}, {SHY[-1]:.0%} of them, the {'highest' if highest else 'lowest'} prices first: ${left[0]:.2f}, and ${left[1]:.2f} if nobody knows it")
         print(f"  two questions, each family's best numbers: " + " | ".join(f"${y.share(r[name]['without'] - two_questions(saved, short, prices, chance), k):.2f}" for k in (first, second)))
         for yes, c in zip((True, False), after_answer(prices, chance, same(NUMBER))):
             c = c[:, 0]
@@ -286,6 +310,9 @@ def after_the_results(y, saved, short, r):
             part = go_by(saved, short, mean) / (len(saved) - 1)
             print(f"  ${NUMBER:.2f}, {'yes' if yes else 'no'} ({c.sum():.0%} of the time): a dollar short then costs ${mean:.2f} on average, and the best amount is {y.share(part, second):.0%} of what can go, middle {D.middle(y, part, second):.0%}")
         print(f"  ${NUMBER:.2f} as a blanket rule, yes keeps it all and no moves it all: loses ${y.share(blanket(saved, short, prices, chance, NUMBER), second):.2f}")
+    print("\nMoving all that can go beats keeping it all, share of the families: " + " | ".join(P.KINDS))
+    for price in (*belief()[0][[0, -1]], S.PAYDAY, UNADJUSTED):
+        print(f"  a dollar short costs ${price:.2f}: " + " | ".join(f"{y.share(moving_wins(saved, short, price).astype(float), k):.0%}, {moving_wins(saved, short, price)[k].sum()} of the {k.sum()}" for k in (first, second)))
     print("\nOther beliefs, second kind: loses going by $0.25 | going by the average | what the question at $0.60 is worth, and its share of the average's loss | loses when asked")
     for name, (prices, chance) in other_beliefs().items():
         by_models, without = (y.share(on_average(saved, short, go_by(saved, short, p), prices, chance), second) for p in (MODELS, (prices * chance).sum()))

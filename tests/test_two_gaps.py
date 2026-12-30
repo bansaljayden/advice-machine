@@ -193,7 +193,11 @@ class BesideTheFamilies(unittest.TestCase):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             words = f.read()
         one, two, above = T.prices(False), T.prices(True), [T.by_note("both", gap)["1b"][2] for gap in T.SIZES]
-        self.assertIn(f"In words, all {T.said()[0]['HIGHER']} replies that could be read say a bigger gap costs more for each dollar. Asked about one gap at a time, the assistants' price is "
+        self.assertEqual({a: words_said for a, words_said in T.said()[1].items()}, {"1a": ["HIGHER"] * 3, "1b": ["HIGHER"] * 3, "3": ["HIGHER"] * 2})
+        in_words = [(r["run"], r["asked"], r["reply"].splitlines()[0], " if " in r["reply"].lower().replace("\n", " ")) for r in T.replies() if (r["question"], r["assistant"]) == ("words", "3")]
+        self.assertEqual(in_words, [("1", "1", "CANNOT DETERMINE", True), ("1", "2", "HIGHER", True), ("2", "1", "CANNOT DETERMINE", True), ("2", "2", "HIGHER, LOWER or SAME", False), ("3", "1", "HIGHER", True)])
+        self.assertIn("In words, all 6 of 1a's and 1b's replies say a bigger gap costs more for each dollar. 3 says so twice, with an \"if\" both times and once only on a second try, and once that it can't tell. "
+                      "Asked about one gap at a time, the assistants' price is "
                       f"${one[1000][1]:.2f} for $1,000 and ${one[14000][1]:.2f} for $14,000. With both in one question 1a's goes from ${two[1000][0][0]:.2f} to ${two[14000][0][0]:.2f} and 1b's from "
                       f"${two[1000][0][1]:.2f} to ${two[14000][0][1]:.2f}.", words)
         self.assertEqual(len(T.counted("words")), T.said()[0]["HIGHER"])
