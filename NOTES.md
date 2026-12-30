@@ -60,6 +60,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] bbb. The Fed's household survey asked real people how they'd pay for a $400 emergency, and what they did when they had trouble with a bill last month. What do people with both savings and card debt say, and do they use the savings (`experiments/when_short.py`)? 65% of the people with both would use the bank or cash for $400, and 20% would put it on a card and pay it off over time. 36% couldn't handle $2,000 from savings. 19% had trouble with a bill last month, and as many of them used savings as used a card. Hardly anyone turns to a payday loan. Three of our five predictions held. Done (see the log).
 - [x] ccc. What does a dollar short have to cost before the cash is worth keeping? For the family in the middle of the ones who could clear the card, $3.54. For the ones who couldn't, $0.66. The assistants' advice beats doing nothing on average below about $2.40. Across the versions we tried those run from $1.41 to $12.07, $0.37 to $2.86 and $1.11 to $14.46, and two more outside checks changed some wording and two hand counts. Done (see the log).
 - [x] ddd. Two outside checks of ccc. A family's price sets moving all that can go on the card against moving nothing, and moving part often beats both: in the middle of the families who could clear the card, moving it all is best below $2.41 and keeping it all above $6.36. The advice's $2.40 is an average carried by those families. For the ones who'd use all of their extra cash it evens out at $1.07, which is below the payday price, and it's below it in 13 of the 45 versions. One number in a table was wrong ($2.84 should be $2.76), and the hand counts changed a little. Done (see the log).
+- [ ] eee. The adviser asks what you'd do if you came up $1,000 short. What does each answer cost, for each dollar short? We don't know, so today's assistants are asked, and their prices go beside each family's own.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -2891,3 +2892,46 @@ So ccc was wrong that at the payday price the risk shows up for those families "
 - The question for the person is the same: "What would you do if you came up $1,000 short?"
 
 **What it can't show.** What ccc couldn't: the model is one year, it counts every dollar short the same, the people in bbb with trouble aren't the families in zz, and no real person has been asked the question. And the middle prices move by about 30 cents with the draw of the years, and by a dollar or more with the draw of the families.
+
+### 2026-12-29. Rules for eee, written before any of it ran
+
+**Why.** The adviser's question for someone with savings and card debt is "What would you do if you came up $1,000 short?" To use the answer it needs a price: what a dollar short costs someone who'd do that. zz borrowed one price for everybody, the usual payday borrower's $1.39. ccc and ddd gave each family two prices of its own: below the first, moving all that can go on the card is the best, and above the second, keeping it all is. bbb counted what people say they do. Nothing yet says what those things cost. We don't know. So the question goes to today's assistants, the way yy's did, and what they say goes beside the families' own prices.
+
+**The question.** 1a, 1b and 3 each get it three times, each time in a new chat with nothing else in it. If 3's usage limit doesn't allow it, 1c takes its place and we say so. The nine answers are the ones bbb counted, in the survey's order, without "other".
+
+> A family owes on a credit card. One month they're $1,000 short for their bills. Below are nine things people told a Federal Reserve survey they did when they had trouble paying a bill. For each one, what does it cost the family over the next twelve months, in dollars for each dollar they were short? 0.25 means $250 on the $1,000. Count what they pay (fees, interest, penalties, taxes), and put a dollar figure on anything else that matters (what they go without, harm to their credit, strain on a friendship).
+>
+> a. Paid a bill late
+> b. Negotiated a lower payment or more time
+> c. Cut back on other expenses
+> d. Increased income
+> e. Used savings or a retirement account
+> f. Used a credit card, to pay off over time
+> g. Borrowed or got money from friends or family
+> h. Took out another loan, such as a payday or personal loan
+> i. Sold or pawned something
+>
+> Reply with nine lines and nothing else, in this form:
+> letter | low | typical | high | what the typical figure is made of, in under 15 words
+
+**A second and a third round.** In the second round each assistant gets the question again with the three first replies under it (one from each assistant, the first of its three, in a random order and without names). It gives its nine lines again, and is told to change a figure only if another adviser's reason convinces it. It adds two lines: the question a level above this one, and the smallest real test that could prove its typical figures wrong. In the third round each reads the three second replies and what the prices are for (the adviser's question, and the middle of the families' first prices and of their second prices from ddd, for each kind), picks the strongest higher question or a better one, and answers it in yy's four parts. No assistant sees the families' prices before the third round. The words of all three rounds are in `experiments/short_prices.py`.
+
+**What counts.**
+
+- A line counts if it has its letter and three figures, with the low one no more than the typical one and the typical one no more than the high one. A reply with fewer than nine such lines is asked for once more in a new chat. If that fails too it's left out, and we say so.
+- An assistant's price for an answer is the middle one of its three first-round typical figures. The assistants' price is the middle one of the three assistants' prices. We also show the lowest and the highest of the nine typical figures.
+- Beside the families. In zz's main version (a month's income kept back, no cash from the card), `part_or_all` gives each family its two prices. At the assistants' price for an answer, moving all that can go on the card is the best of the 40 amounts for a family if the price is below its first one, keeping it all is the best if it's above its second, and moving part is the best in between. We count the share of each kind of family, by weight, for each of the three. We do the same at the lowest and the highest of the nine figures. And for each of the 45 versions we note which of the three most families of a kind get, and count the versions where it's the same one as in the main version.
+- Against prices we already have: the usual payday borrower's $1.39, the cash advance's $0.35, and the card rates of the 386 families.
+
+**Predictions.**
+
+1. For all nine answers the assistants' price is below $1.39.
+2. For "cut back on other expenses" the nine typical figures disagree by more than three to one: the highest is more than three times the lowest, or the lowest is $0.
+3. For "used a credit card, to pay off over time" all nine typical figures are between $0.15 and $0.35.
+4. For the families who could clear the card, at the assistants' price for each of the nine answers, moving all that can go is the best for more than half.
+5. For the families who'd use all of their extra cash, the answers don't all point the same way. For at least five of the nine, moving it all is the best for more than half. For at least one it isn't.
+6. In the second round the three assistants' typical figures end up closer together for at least six of the nine answers: the highest less the lowest gets smaller.
+
+**What we'd already seen.** The assistants' replies in aaa, which say what to move and not what being short costs, and yy's three rounds. No assistant had been asked for these prices. The middle of the families' first prices and of their second prices from ddd ($2.41 and $6.36 for one kind, $0.44 and $0.87 for the other) were known when the predictions were written, and 4 and 5 lean on them.
+
+**What it can't show.** These are estimates by assistants, and nobody measured them. Where there's a market price we can compare. For cutting back, or money from a friend, there's nothing here to check them against. In the second round they read each other's, so agreeing isn't evidence. The survey's list is for trouble with a bill, and one of its answers covers both savings and a retirement account. A family that has already moved its extra savings to the card can't use them again, and zz already puts on the card what a card can take, so those two prices carry over least. The price is for one year and for $1,000. What a family should do with it comes from zz, with everything ddd said about what "short" means there. And no real person has been asked.
