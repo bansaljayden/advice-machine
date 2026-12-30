@@ -101,6 +101,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] rrrr. Each of the 73 real people counted under one main reason. 34 of them gave one that their own number covers. Did they say anything else in the same answer, or does the adviser have to ask for it? It has to ask: 23 of the 34 say nothing more. And nobody wrote the worry that we'd have started with, so now the worry they name picks what the adviser changes. Done (see the log).
 - [ ] ssss. The adviser goes by the number people say they need for emergencies. Would the same person give the same number again? The Fed asked the same families in 2007 and in 2009.
 - [ ] tttt. What if the families in the cash model had paid their card just before the crash of 2008? The same file shows what they had in the bank a year after it.
+- [ ] uuuu. Does the number people say they need know something about what's coming? In the crash, did the families with the higher numbers run into more trouble?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -5423,3 +5424,28 @@ The steps in the savings talk test (pppp) were fixed before this. They ask what 
 - If the second kind does as badly as in 3 or worse, the adviser says so to them, and it's one more reason not to tell them all to pay.
 
 *What it can't show.* We see the families twice and nothing in between, so someone could have been short in 2008 and fine in 2009. A lender might have cut the limit of a card with nothing on it sooner than one with a balance. And if they'd paid, they might have lived differently.
+
+### 2026-12-30. Rules for uuuu, written after ssss and tttt were counted and before this was looked at
+
+*The question.* Does the number people say they need know something about what's coming? If families who say a higher number run into more trouble later, the number tells the adviser something, and a high one is a warning. If they don't, it's about how they like to feel, or it's a wrong guess about how often trouble comes. Then the adviser's own count of what happens to families like theirs is the better forecast.
+
+*The data.* The same file. It has the number from 2007 and what happened by 2009, and those were hard years, so there's a lot of trouble in it. We've seen the results of ssss and tttt. We've also seen that being out of work was no more common among the first kind who would have had to borrow some back (12% against 18% for the rest). We haven't put anybody's number beside what happened to them.
+
+*Who counts.* Every family whose 2007 number is marked as given, whoever answered later.
+
+*What counts as trouble,* from the 2009 answers: someone was out of work in the past year; the family's income for 2008 was at least a fifth below that for 2006, after inflation; what they spent in the past year was unusually high. And any of the three.
+
+*How it's counted.* How much more likely is each one for a family that says twice as much, when everything else that the adviser knows is the same? That's their income, what's in the bank, the age of the head, whether they own their home, whether they have children, whether there are two of them, and whether someone was out of work in the year before the first interview. It's a straight line through all of these, with the number, income and cash in logs, the survey's weights, all five copies, and the ranges from drawing the families again. For the first kind we also put "has to borrow some back" beside whether their number said pay or keep.
+
+*Predictions.*
+
+1. A family that says twice as much is less than 2 points more likely to have each of the three.
+2. For any of the three together it's less than 2 points too.
+3. Of the first kind, the ones whose number said keep would have had to borrow some back at most 10 points more often than the ones whose number said pay.
+
+*How we'll read it.*
+
+- If 1 and 2 hold, the number isn't a forecast. The adviser says how often families like theirs needed the money, and then asks for the number again. If it comes down, the first one was a wrong guess about the odds, and that's a mistake by our definition. If it stays, that's how they want it, and it's a choice.
+- If any of them is 2 points or more and its range leaves out 0, a high number counts as a warning, and the adviser raises the chance of trouble for that family.
+
+*What it can't show.* Trouble that they saw coming in 2007 and avoided doesn't show up. And these were unusual years, so a number that fits ordinary ones could miss them.
