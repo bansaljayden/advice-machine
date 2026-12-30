@@ -64,6 +64,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] fff. Does a dollar short cost the same when the gap is bigger? The assistants priced the same nine answers for a family that's $3,000, $7,500 and $14,000 short, the sizes the model's gaps have. At $14,000 five of the nine prices are what they were at $1,000, two are a few cents higher and two are lower: another loan falls from $0.45 to $0.30. Cutting back is $0.25 at every size, and hhh looks into where that figure comes from. With every year scored at the price for its own gap, moving all that can go is still the best for most families of both kinds at all nine prices. Three of six predictions held, and the three that didn't all expected a bigger gap to cost more for each dollar. Done (see the log).
 - [x] ggg. Two outside checks of ddd. Neither found a bug in the code. Ten sentences said more than the numbers do and are fixed: the 45 versions are 15 settings by three ways a card lends cash, so 28 of them change two things; "in between, moving part does best" is true only between one family's own two prices; and the advice's $1.07 for the families who'd use all of their extra cash rests on two of the model's rules. Six things that were left out are added, and one more warning is in the hand counts. Done (see the log).
 - [x] hhh. Is the $0.25 for cutting back the question's own example coming back? eee's and fff's question says "0.25 means $250 on the $1,000", and 1a gave $0.25 for cutting back in all twelve replies. The same question went out with no example and with 0.60 as the example, at $1,000 and $14,000. For 1a, whose figure it is, mostly not: with no example it still gave $0.25 in 5 of 6 replies, and all nine prices at $1,000 came out within 5 cents of eee's. The other two do seem to move with the example. Without it 1b gives $0.00, because nothing is paid, and 3 gives $0.20 to $0.75 and calls its figures illustrative. Four of six predictions held. Done (see the log).
+- [x] iii. Two outside checks of eee and fff. Neither found a bug, and both got our numbers their own way. The sentences that said more than the numbers show are fixed: the nine prices are nine cases put to every family, not what a family would do; five of the nine prices are the same for a bigger gap, and another loan gets cheaper; and the 90% for the families who could clear the card is 89% to 91% over other draws of the years. Three things the rules promised are added. The assistants' price is 1a's or 1b's in every case, and at 3's own price for cutting back, moving it all is the best for 13% of the families who'd use all of their extra cash, where the assistants' price gives 86%. A price that rises with the gap would change their answer too: 71% at twice as much by $14,000, and 37% at three times. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3301,3 +3302,45 @@ At the $1,000 prices that's more than half of the second kind of family at 7 of 
 - For the families, little changes. The largest move in any share is the one for selling or pawning above.
 
 **What it can't show.** What the rules say. These are two other ways to write one sentence, with three replies each, and an assistant that holds its figure when the example changes can still have taken it from somewhere other than a family's costs.
+
+### 2026-12-29. iii: two outside checks of eee and fff
+
+Two readers who hadn't seen the work went through the commit fff ended on. Each had the code, the replies, the notes and the README, and ran scripts of its own. Neither found a bug in the code, and each got our numbers its own way. Both found sentences that say more than the numbers do, and three things the rules promised that the entries didn't show. We checked every point ourselves before changing anything. hhh came out of the first read.
+
+**Said more than the numbers show, and fixed.**
+
+- "Whichever of the nine things they'd do." The assistants priced one month's bills for a family in general. The model's dollars short are what a year leaves once the cash above the month kept back and the card's room are used, so savings or a card may not be open to a family that's in it, and the survey's people could pick more than one answer. So these are nine prices, each put to every family in turn. Which one a family could turn to isn't known.
+- "Nothing the assistants price is close to what keeping the cash would need." That holds for the families who could clear the card. For the ones who'd use all of their extra cash, moving all stops being the best for half of them at $0.44, and more income, another loan and selling or pawning are priced at $0.30 to $0.50. At $0.45, 30% of them do best to move part and 23% to keep it all.
+- "The assistants disagree most about cutting back." As scored its nine figures are the widest, $0.15 to $0.75. With the reply that didn't read in its place they'd be $0.15 to $0.60, and selling or pawning ($0.25 to $0.80) would be the widest. By the three assistants' own prices the two answers are the same 45 cents apart. The README doesn't say "widest" any more.
+- "A bigger gap doesn't cost them more for each dollar." At $14,000 five of the nine prices are what they were at $1,000, two are higher and two are lower. The one that changes an answer is another loan: $0.45 to $0.30 takes the second kind of family from 47% to 72%. The README's line says "at most answers" now.
+- "Because the assistants price a big loan as a personal loan." Only 3 does. All six of 1a's and 1b's notes at $14,000 still blend in payday or other high-cost borrowing.
+- "1b's price goes down, from $0.15 to $0.10." It's $0.15, $0.20, $0.25 and then $0.10.
+- "3 counts one late fee and a month of interest." Its notes at $14,000 also count harm to the family's credit, $35 to $245.
+- "For a family with card debt and savings." The question says only that the family owes on a card.
+- "For 90% to 100%" of the families who could clear the card. The 90% is at the price of another loan, and it moves with the draw of the made-up years: 88.9%, 89.6%, 90.9%, 89.8% and 89.1% in five other draws, and 90.5% and 90.3% with 20,000 years. Eight of nine for the other kind holds in every one. The README gives the five draws now.
+- "Neither assistant's average", where three were scored. "One in five would put it on a card", without the 32% who'd put it on a card and pay it in full. "Before each of the two rounds of asking": eee had three rounds of its own, so it's sets of questions now.
+
+**Promised in the rules and not shown, and added.**
+
+- All three shares at the lowest and the highest of the nine figures. eee had only the share who do best to move all.
+- The prices beside the cash advance's $0.35. Six of the nine are below it, more income is the same, and another loan and selling or pawning are above.
+- "Most common" over the 45 versions is the largest of three shares. Counting only the versions where moving all is the best for more than half, the second kind of family gets 44, 44, 43, 39, 44, 43, 44, 27 and 35 of the 45 with one price for every gap, and 44, 44, 43, 36, 44, 43, 44, 41 and 34 with the prices by size. The first kind gets all 45 either way.
+
+**The reply that didn't read.** The written rule asks only that a line's three figures be in order. The reading code, pushed with the rule and before any reply, takes no minus sign, and 3's first reply had a low figure below zero for negotiating. So the score follows the code that was pushed, and that's the one place where the code and the rule's words part. With that reply counted, no assistants' price changes. 3's own price would be $0.30 for cutting back and $0.13 for a card, and the second round would read as closer together for six of the nine answers, where the score says five. The second round showed each assistant the three replies that count, so the score stays.
+
+**Whose price the assistants' price is.** The middle of three is 1a's own or 1b's in all 36 prices, and never 3's (a tie counts for each: 31 and 14). At each assistant's own price for cutting back, moving all is the best for 86% (1a, $0.25), 94% (1b, $0.15) and 13% (3, $0.60) of the families who'd use all of their extra cash. At 1a's, 1b's and 3's own nine prices, it's more than half of them for 8, 7 and 7 of the nine answers.
+
+**The weakest step, measured.** Both readers named the same one: a price for each dollar that stays flat as the gap grows. The first kind of family doesn't lean on it and the second does. With one price for every gap, moving all is the best for more than half of the first kind up to $2.41, and of the second kind only up to $0.44. Half of the extra dollars short are in gaps over $7,497. If cutting back cost twice as much for each dollar at $14,000 as at $1,000, rising on a straight line from $0.25, moving all would be the best for 71% of the second kind and 93% of the first, where the flat price gives 86% and 99%. At three times as much it's 37% and 89%. Nothing here says which line is right.
+
+**In the code.** `counted()` takes the first of a reply's two tries that reads, so a third try could never count. `best_at()` says where a tie goes: to moving it all, and then to keeping it all. No family is within a millionth of a tie at any of the one-price or by-size prices in eee, fff and hhh. `main()` prints the new tables and counts. No number that was already in the README or the notes changed with any of it.
+
+**Not changed, and why.**
+
+- eee's rules say of the prices that "nobody measured them". Rules stay as they were written before the run. The README says we have no measurement to set beside them.
+- fff's title still says a bigger gap doesn't cost the assistants more for each dollar. The entry under it and the checklist line carry what the count shows.
+
+**What they reproduced.** The nine prices at each of the four sizes from the replies, each assistant's own, and the lowest and highest of the nine. The shares for both kinds of family with one price and with the prices by size. All twelve predictions as scored. The counts over the 45 versions. The gaps: 5.8%, and $3,200, $7,497 and $13,954. That the rules, the question and the reading code come before the replies in the history, and that neither rules section has changed since. The eight long runs and the other fixes in ggg.
+
+**What they couldn't check.** The clock times. That each question sent was the script's, word for word, and that the file holds what the assistants returned: the questions as sent aren't in the repo. The Fed's source files.
+
+**What nobody outside has checked.** hhh and the fixes above. They were made after these two reads.
