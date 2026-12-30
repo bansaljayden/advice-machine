@@ -3,7 +3,8 @@
 Two surveys ask the same people again. The Census Bureau's Survey of Income and Program Participation asks what
 they have in the bank and what they owe on cards every December, up to four years in a row. The New York Fed's
 credit survey asks what they owe on cards up to three times, four months apart. The rules are in NOTES.md
-("Rules for mmmm"). Rows marked "after" were added once the first results were in. Writes comeback.csv.
+("Rules for mmmm"). Rows marked "after" were added once the first results were in, and the ones marked "after the
+outside checks" compare them with student loans and with similar families. Writes comeback.csv.
 
 Neither survey file is in this repo. Put pu2018_csv.zip to pu2025_csv.zip from
 https://www.census.gov/programs-surveys/sipp/data/datasets.html in one folder. next_month.py says where to get
@@ -33,7 +34,10 @@ BANK = [who + kind + "VAL" for kind in KINDS for who in ("TJS", "TJO", "TO")]
 CARD = ["TJSCCDEBTVAL", "TOCCDEBTVAL"]
 FLAGS = (["AOWN_" + k for k in KINDS] + ["A" + who + "OWN" + k for k in KINDS for who in ("JS", "JO", "O")]
          + ["A" + c[1:] for c in BANK + CARD] + ["AJSCCDEBT", "AOCCDEBT"])
-IDS = ["SSUID", "PNUM", "ERESIDENCEID", "MONTHCODE", "ERELRPE", "WPFINWGT", "TPTOTINC"]
+LOANS = ["TJSEDDEBTVAL", "TOEDDEBTVAL"]
+LOAN_FLAGS = ["A" + c[1:] for c in LOANS] + ["AJSEDDEBT", "AOEDDEBT", "ADEBT_ED"]
+IDS = ["SSUID", "PNUM", "ERESIDENCEID", "MONTHCODE", "ERELRPE", "WPFINWGT", "TPTOTINC", "TAGE", "EEDENROLL"]
+ALIKE = 20                 # how many similar families each one is held against
 
 
 def one_file(path):
@@ -41,7 +45,7 @@ def one_file(path):
     z = zipfile.ZipFile(path)
     december, made = [], []
     with z.open([n for n in z.namelist() if n.endswith(".csv")][0]) as f:
-        for c in pd.read_csv(f, sep="|", usecols=IDS + BANK + CARD + FLAGS, dtype={"SSUID": str, "ERESIDENCEID": str}, chunksize=100_000):
+        for c in pd.read_csv(f, sep="|", usecols=IDS + BANK + CARD + FLAGS + LOANS + LOAN_FLAGS, dtype={"SSUID": str, "ERESIDENCEID": str}, chunksize=100_000):
             made.append(c.groupby(["SSUID", "PNUM"])["TPTOTINC"].agg(["sum", "count"]))
             december.append(c[(c["MONTHCODE"] == 12) & c["ERELRPE"].between(1, 6)])
     made = pd.concat(made).groupby(level=[0, 1]).sum()
@@ -58,13 +62,14 @@ def people(folder):
 def families(d):
     """One row for each family and December. A family is one or two people, and it's a new one when they change."""
     d = d.assign(card=d[CARD].fillna(0).sum(axis=1), bank=d[BANK].fillna(0).sum(axis=1), theirs=d[FLAGS].isin(THEIRS).all(axis=1),
+                 loans=d[LOANS].fillna(0).sum(axis=1), settled=d[LOAN_FLAGS].isin(THEIRS).all(axis=1) & (d["TAGE"] >= 30) & (d["EEDENROLL"] != 1),
                  head=d["ERELRPE"].isin((1, 2)), weight=d["WPFINWGT"].where(d["ERELRPE"].isin((1, 2)), 0)).sort_values("PNUM")
     f = d.groupby(["december", "SSUID", "ERESIDENCEID"]).agg(
         who=("PNUM", lambda p: "-".join(map(str, p))), size=("PNUM", "size"), heads=("head", "sum"), card=("card", "sum"), bank=("bank", "sum"),
-        month=("month", "sum"), weight=("weight", "sum"), theirs=("theirs", "all")).reset_index()
+        month=("month", "sum"), weight=("weight", "sum"), theirs=("theirs", "all"), loans=("loans", "sum"), settled=("settled", "all")).reset_index()
     f = f[(f["heads"] == 1) & (f["size"] <= 2)]
     f["family"] = f["SSUID"] + " " + f["who"]
-    return f[["family", "december", "card", "bank", "month", "weight", "theirs"]]
+    return f[["family", "december", "card", "bank", "month", "weight", "theirs", "loans", "settled"]]
 
 
 def in_a_row(f, n):
@@ -155,6 +160,24 @@ def gap_left(kept, paid, weight=None):
     return spread(gap[3] / gap[2])
 
 
+def others_part(kept, paid, weight=None):
+    """The gap between the two gets smaller when the ones who paid owe more again, and when the others pay theirs down later. The second one's part."""
+    both = pd.concat([kept.assign(kept=True), paid.assign(kept=False)], ignore_index=True)
+    w = both["weight"].to_numpy() if weight is None else np.ones(len(both))
+    code, picked = draws(both["family"])
+    sums = lambda x: np.concatenate([[x.sum()], picked @ np.bincount(code, x, picked.shape[1])])
+    rose = (np.minimum(both["card3"], CAP) - np.minimum(both["card2"], CAP)).to_numpy(float)
+    up, down = (sign * sums(w * rose * who) / sums(w * who) for sign, who in ((1, ~both["kept"].to_numpy()), (-1, both["kept"].to_numpy())))
+    return spread(down / (up + down))
+
+
+def most_alike(pool, rows, by):
+    """For each row the 20 in the pool that are most like it, by these amounts in logs."""
+    a, b = (np.log(np.maximum(x[by].to_numpy(float), 100)) for x in (pool, rows))
+    size = np.vstack([a, b]).std(axis=0)
+    return np.array([np.argsort((((a - x) / size) ** 2).sum(axis=1), kind="stable")[:ALIKE] for x in b])
+
+
 def adder(survey, out):
     def add(who, rows, what, count, counted="by the rules"):
         for how, weight in (("weighted", None), ("each the same", np.ones(len(rows)))):
@@ -187,6 +210,44 @@ def last_time(four):
             return spread(share[0] - share[1])
         add(f"{who} and paid it down", paid, "filled up before less been there: three quarters is back", lambda w: apart((rose >= 0.75 * fell).astype(float), np.ones(len(paid)), w), "by the rules for oooo")
         add(f"{who} and paid it down", paid, "filled up before less been there: back, none to all", lambda w: apart(np.clip(rose, 0, fell), fell, w), "by the rules for oooo")
+    return out
+
+
+def compared(f):
+    """How much of what comes back could be wrong answers, and what similar families' bank money did."""
+    out, three = [], in_a_row(f, 3)
+    add = adder("home", out)
+    loans = in_a_row(f.assign(card=f["loans"], theirs=f["theirs"] & f["settled"]), 3)
+    for who, r in (("owes $1,000 or more on cards", three[three["card1"] >= 1000]),
+                   ("owes $1,000 or more on student loans, all 30 or older and out of school", loans[loans["card1"] >= 1000])):
+        paid, kept = r[r["card2"] <= r["card1"] / 2], r[r["card2"] > r["card1"] / 2]
+        fell, rose = paid["card1"] - paid["card2"], paid["card3"] - paid["card2"]
+        add(f"{who}, and it fell by half or more", paid, "owed", lambda w, r=paid: back(r, "card1", "card2", "card3", w), "after the outside checks")
+        add(f"{who}, and it fell by half or more", paid, "a quarter or less is back", lambda w, r=paid, x=rose <= 0.25 * fell: ratio(r, x, np.ones(len(r)), w), "after the outside checks")
+        add(who, r, "share of the gap left after a year", lambda w, kept=kept, paid=paid: gap_left(kept, paid, w), "after the outside checks")
+
+    owes = three[three["card1"] >= 1000]
+    r = owes[owes["bank1"] - owes["card1"] >= owes["month"]]
+    paid, kept = r[r["card2"] <= r["card1"] / 2], r[r["card2"] > r["card1"] / 2]
+    add("could clear it, owes $1,000 or more, all years", r, "the part of the gap closing that's the others paying theirs down", lambda w: others_part(kept, paid, w), "after the outside checks")
+    fell, rose = paid["card1"] - paid["card2"], paid["card3"] - paid["card2"]
+    most, few = paid[rose >= 0.75 * fell], paid[rose <= 0.25 * fell]
+    came, went = (most["card3"] - most["card2"]).to_numpy(), (most["card1"] - most["card2"]).to_numpy()
+    used = (most["bank1"] - most["bank2"]).to_numpy()
+    who = "could clear it and paid it down, and three quarters or more is back"
+    add(who, most, "their bank had gone down by half to twice what they paid", lambda w: ratio(most, (used >= went / 2) & (used <= 2 * went), np.ones(len(most)), w), "after the outside checks")
+    for name, pool in (("never paid it down", kept), ("paid it down, with a quarter or less back", few)):
+        up = (pool["bank3"] - pool["bank2"]).to_numpy()[most_alike(pool, most, ["bank2", "month2"])] >= came[:, None] / 2
+        add(who, most, f"the bank of similar families who {name} went up by that much", lambda w, up=up: ratio(most, up.mean(axis=1), np.ones(len(most)), w), "after the outside checks")
+
+    r = owes[owes["bank1"] >= owes["card1"]]
+    paid, kept = r[r["card2"] <= r["card1"] / 2], r[r["card2"] > r["card1"] / 2]
+    went, used = (paid["card1"] - paid["card2"]).to_numpy(), (paid["bank1"] - paid["bank2"]).to_numpy()
+    theirs = (kept["bank1"] - kept["bank2"]).to_numpy()[most_alike(kept, paid, ["bank1", "card1", "month"])]
+    who = "has that much in the bank and paid it down, owes $1,000 or more, all years"
+    add(who, paid, "their bank went down by half to twice what they paid", lambda w: ratio(paid, (used >= went / 2) & (used <= 2 * went), np.ones(len(paid)), w), "after the outside checks")
+    add(who, paid, "the bank of similar families who didn't pay it down went down by that much",
+        lambda w: ratio(paid, ((theirs >= went[:, None] / 2) & (theirs <= 2 * went[:, None])).mean(axis=1), np.ones(len(paid)), w), "after the outside checks")
     return out
 
 
@@ -290,7 +351,7 @@ def credit(d):
 
 def main(folder, path):
     f = families(people(folder))
-    table = home_survey(f) + last_time(in_a_row(f, 4)) + credit(credit_survey(path))
+    table = home_survey(f) + last_time(in_a_row(f, 4)) + compared(f) + credit(credit_survey(path))
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         out = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
         out.writeheader()

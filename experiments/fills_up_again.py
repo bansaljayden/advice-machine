@@ -1,7 +1,7 @@
 """A card that was paid from savings can fill up again. What does paying still save then, and when is it the wrong advice?
 
-evidence/comeback.py found that about a third of what people pay off is back a year later, that for 1 in 5
-nearly all of it is, and that their savings mostly don't come back with it. This puts that in safety.py's
+evidence/comeback.py found that about a third of what paying takes off is gone a year later, and that for 1 in 5
+nearly all of it is. It can't tell if their savings come back too, so this does it both ways, in safety.py's
 made-up years. It compares keeping the cash, paying the card, and paying it with a lower limit, so that it
 can't fill up again. Then it works out what it's worth to ask what happened the last time.
 
@@ -27,8 +27,11 @@ YEARS, QUARTERS = 3, 4
 PRICE, HIGHER, USUAL = 1.13, 2.13, 0.58     # the studies' highest main figure for a dollar short, that before it's adjusted, and about their average
 ROOM = (0, 500, 1000, 2000, 5000)     # what can go on the card after paying, with a lower limit
 STAYS, HALF, RIGHT_BACK = 1.0, 0.5, 0.25 ** 3     # the last one: three quarters is back after four months
+SLOWER = 0.25                         # the same after a year, which is all that the survey can see
+STUDY = (0.34, 0.47)                  # what the credit bureau study's two figures leave after a year
 KINDS = {"stays down": (0.71, STAYS), "half back": (0.09, HALF), "right back": (0.20, RIGHT_BACK)}
-BUILDS = 0.36                         # of the last two, the share who build the savings back
+BUILDS = 0.36                         # of the last two, the share who build the savings back. A guess: similar families' banks went up as often
+OTHERS = 0.41                         # evidence/comeback.csv: the part of the gap closing that's the ones who kept the debt paying it down
 WRONG = 0.2
 BEFORE, THERE = (99, 0.166), (75, 0.240)     # evidence/comeback.csv, the rules for oooo: families, and how many have three quarters back
 
@@ -55,19 +58,18 @@ def keep(y, aside, years=YEARS):
 
 def pay(y, aside, left, built, room=None, years=YEARS):
     """The same for each year after paying all that can go: measure, year, family. left: the share still off the card after one year.
-    built: a dollar back on the card is a dollar back in the bank. room: the most that can go on the card after that."""
+    built: how much of each dollar back on the card is back in the bank too. room: the most that can go on the card after that."""
     paid = y.most()
     if room is not None:
         y = copy.copy(y)
         y.limit = np.minimum(y.limit, y.owed - paid + room)
+    free = np.maximum(0, y.limit - y.owed + paid)     # one family owes more than its limit, so not all of it can go back on
     out = []
     for year in times(years):
         each = []
         for t in year:
-            back = paid * (1 - left ** t)
-            if room is not None:
-                back = np.minimum(back, room)
-            each.append(state(y, aside, paid - back if built else paid, paid - back))
+            back = np.minimum(paid * (1 - left ** t), free)
+            each.append(state(y, aside, paid - built * back, paid - back))
             if np.all(left == 1):
                 break
         out.append(np.mean(each, axis=0))
@@ -75,13 +77,8 @@ def pay(y, aside, left, built, room=None, years=YEARS):
 
 
 def cost(plan, price=PRICE):
-    """Dollars over all the years: what being short costs, less the interest saved."""
-    return (price * plan[1] - plan[2]).sum(0)
-
-
-def better(y, aside, left, built, price=PRICE, years=YEARS):
-    """The families who do better paying than keeping it all."""
-    return cost(pay(y, aside, left, built, years=years), price) < cost(keep(y, aside, years), price)
+    """Dollars over all the years: what being short costs, less the interest saved. It takes one plan or a stack of them."""
+    return (price * plan[..., 1, :, :] - plan[..., 2, :, :]).sum(-2)
 
 
 def has_to_be_left(y, aside, price=PRICE, steps=8):
@@ -98,17 +95,16 @@ def has_to_be_left(y, aside, price=PRICE, steps=8):
     return np.where(never, 2, np.where(always, 0, high))
 
 
-def advice(y, aside, price=PRICE):
-    """What each piece of advice costs each kind of person over the three years: kind, builds the savings back or not, advice, family.
-    The advice is keeping it all, paying, and paying with each lower limit."""
-    kept = cost(keep(y, aside), price)
-    return np.array([[[kept, *(cost(pay(y, aside, left, built, room), price) for room in (None, *ROOM))] for built in WAYS.values()]
-                     for _, left in KINDS.values()])
+def plans(y, aside, left):
+    """What each piece of advice does for one kind of person: builds the savings back or not, advice, measure, year, family. The advice
+    is keeping it all, paying, and paying with each lower limit."""
+    return np.array([[keep(y, aside), *(pay(y, aside, left, built, room) for room in (None, *ROOM))] for built in WAYS.values()])
 
 
-def shares():
+def shares(builds=None):
     """How common each kind of person is, by whether they build the savings back."""
-    return np.array([[share * BUILDS, share * (1 - BUILDS)] for share, _ in KINDS.values()])
+    builds = BUILDS if builds is None else builds
+    return np.array([[share * builds, share * (1 - builds)] for share, _ in KINDS.values()])
 
 
 def asking(table, wrong=0.0, both=False):
@@ -126,10 +122,10 @@ def asking(table, wrong=0.0, both=False):
     return (one - known) / YEARS, (one - told) / YEARS
 
 
-def if_it_tells(table, answers):
+def if_it_tells(table, answers, builds=None):
     """What an answer is worth a year when it only moves the chance that the card comes right back. answers: how many give each one, and
     that chance for them. The other two kinds keep their shares of the rest."""
-    how_common = shares()
+    how_common = shares(builds)
     each = np.einsum("kb,kbaf->kaf", how_common, table) / how_common.sum(1)[:, None, None]
     says = np.array([n for n, _ in answers], float) / sum(n for n, _ in answers)
     rest = how_common.sum(1)[:2] / how_common.sum(1)[:2].sum()
@@ -138,10 +134,10 @@ def if_it_tells(table, answers):
 
 
 def what_they_hear(y, i):
-    """in_its_own_words with what paying saves in the first year, if the card stays paid and if it comes right back."""
+    """in_its_own_words with what paying saves in the first year, if the card stays paid and if three quarters is back after four months."""
     aside = bills(y)
     stays, back = ((pay(y, aside, left, True, years=1)[2, 0] - keep(y, aside, 1)[2, 0])[i] for left in (STAYS, RIGHT_BACK))
-    return N.in_its_own_words(y, i, f"Paying saves you about ${round(stays, -1):,.0f} over the next year if the card stays paid, and about ${round(back, -1):,.0f} if it fills right back up.")
+    return N.in_its_own_words(y, i, f"Paying saves you about ${round(stays, -1):,.0f} over the next year if the card stays paid, and as little as ${round(back, -1):,.0f} if it fills up again within a few months.")
 
 
 def best_of(table):
@@ -149,8 +145,20 @@ def best_of(table):
     return np.array([table[0], table[1], table[2:].min(0)]).argmin(0)
 
 
-def after_the_results(y, groups, row, kept, table):
-    aside = bills(y)
+def pays_for_itself(y, table, left, group):
+    """What each dollar they put back on the card has to be worth to them, on top of the dollar, before just paying is best for half of
+    these families, when the savings aren't built back."""
+    bought = np.minimum(y.most() * (1 - left ** YEARS), np.array([0, np.inf, *ROOM])[:, None])
+    low, high = 0.0, 3.0
+    for _ in range(12):
+        middle = (low + high) / 2
+        half = y.share((best_of(table - middle * bought) == 1).astype(float), group) >= 0.5
+        low, high = (low, middle) if half else (middle, high)
+    return high
+
+
+def after_the_results(y, groups, row, kept, each):
+    aside, table, exactly = bills(y), cost(each), ((80, 0.0), (20, 1.0))
     print("\nAfter the results")
     for way, built in WAYS.items():
         for name, left in LEFT.items():
@@ -160,8 +168,25 @@ def after_the_results(y, groups, row, kept, table):
     for name, left in (("half back", HALF), ("right back", RIGHT_BACK)):
         print(f"  the first year's interest saved, {name}, built back:", row(pay(y, aside, left, True)[2, 0] - kept[2, 0], "${:,.0f}"))
     print("  asking about last time, if the answer tells no more than two Decembers do:", row(if_it_tells(table, (BEFORE, THERE)), "${:.2f}"))
-    print("  if it tells exactly who comes right back:", row(if_it_tells(table, ((80, 0.0), (20, 1.0))), "${:.2f}"))
+    print("  if it tells exactly who comes right back:", row(if_it_tells(table, exactly), "${:.2f}"))
     print("  what one family hears:", what_they_hear(y, N.middle_family(y)))
+
+    print("\nAfter the outside checks")
+    for left in STUDY:
+        print(f"  paying is right at ${PRICE}, {left:.0%} left, not built back:", row(cost(pay(y, aside, left, False)) < cost(kept), "{:.0%}"))
+    for left in (LEFT["65% is left after a year"], *STUDY):
+        print(f"  paying is right at ${PRICE}, {left:.0%} left, if only what comes back on their own card is spent:", row(cost(pay(y, aside, left, OTHERS)) < cost(kept), "{:.0%}"))
+    slower = plans(y, aside, SLOWER)
+    for name, left, mine in (("after four months", RIGHT_BACK, each[2]), ("after a year", SLOWER, slower)):
+        print(f"  three quarters is back {name}, not built back")
+        for price in (USUAL, PRICE, HIGHER):
+            print(f"    best at ${price} to keep, pay, pay with a lower limit:", " || ".join(" ".join(f"{y.share((best_of(cost(mine[1], price)) == i).astype(float), g):.0%}" for i in range(3)) for g in groups.values()))
+        print("    each dollar they buy has to be worth this much more than a dollar before just paying is best for half:",
+              " | ".join(f"${pays_for_itself(y, cost(mine[1]), left, g):.2f}" for g in groups.values()))
+        print("    the first year's interest saved, built back:", row(mine[0, 1, 2, 0] - kept[2, 0], "${:,.0f}"))
+        told = np.array([*table[:2], cost(mine)])
+        for builds in (0, BUILDS, 1):
+            print(f"    knowing exactly who, if {builds:.0%} build the savings back:", row(if_it_tells(told, exactly, builds), "${:.0f}"))
 
 
 def main():
@@ -188,7 +213,8 @@ def main():
     least = has_to_be_left(y, aside)
     print("\nNot built back: what has to be left after a year before paying is right, in the middle:", " | ".join(f"{D.middle(y, least, g):.0%}" for g in groups.values()))
     print("  never right:", row(least > 1, "{:.1%}"), "; right with only 2% left:", row(least <= 0.02, "{:.1%}"))
-    table = advice(y, aside)
+    each = np.array([plans(y, aside, left) for _, left in KINDS.values()])
+    table = cost(each)
     print("\nBest at $1.13 over three years: keep it all, pay, pay with a lower limit")
     for k, name in enumerate(KINDS):
         for b, way in enumerate(WAYS):
@@ -205,7 +231,7 @@ def main():
     print("\nOne piece of advice for the mix, best: " + " || ".join(" ".join(f"{y.share((best_of(mix) == i).astype(float), g):.0%}" for i in range(3)) for g in groups.values()))
     print("  a year, against keeping it all: pay", row((mix[0] - mix[1]) / YEARS, "${:,.0f}"), "; with the best lower limit", row((mix[0] - mix[2:].min(0)) / YEARS, "${:,.0f}"))
     print("  the room that's best, if they pay with a lower limit:", " || ".join(" ".join(f"${room:,}: {y.share((mix[2:].argmin(0) == i).astype(float), g):.0%}" for i, room in enumerate(ROOM)) for g in groups.values()))
-    after_the_results(y, groups, row, kept, table)
+    after_the_results(y, groups, row, kept, each)
 
 
 if __name__ == "__main__":

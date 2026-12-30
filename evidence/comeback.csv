@@ -247,6 +247,38 @@ home,by the rules for oooo,has that much in the bank and paid it down,filled up 
 home,by the rules for oooo,has that much in the bank and paid it down,filled up before less been there: three quarters is back,each the same,254,-0.0956,-0.2005,0.0092
 home,by the rules for oooo,has that much in the bank and paid it down,"filled up before less been there: back, none to all",weighted,254,-0.1058,-0.2554,0.0518
 home,by the rules for oooo,has that much in the bank and paid it down,"filled up before less been there: back, none to all",each the same,254,-0.1116,-0.2495,0.0388
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more",owed: back,weighted,1759,0.3465,0.2956,0.4023
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more","owed: back, none to all",weighted,1759,0.2674,0.2391,0.2954
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more",owed: three quarters is back,weighted,1759,0.2169,0.196,0.2388
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more",owed: back,each the same,1759,0.3517,0.3054,0.4012
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more","owed: back, none to all",each the same,1759,0.2723,0.2467,0.2974
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more",owed: three quarters is back,each the same,1759,0.2227,0.2046,0.2414
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more",a quarter or less is back,weighted,1759,0.6672,0.6434,0.6925
+home,after the outside checks,"owes $1,000 or more on cards, and it fell by half or more",a quarter or less is back,each the same,1759,0.6588,0.6373,0.681
+home,after the outside checks,"owes $1,000 or more on cards",share of the gap left after a year,weighted,3519,0.544,0.4962,0.5944
+home,after the outside checks,"owes $1,000 or more on cards",share of the gap left after a year,each the same,3519,0.5231,0.484,0.5654
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more",owed: back,weighted,360,0.3087,0.188,0.424
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more","owed: back, none to all",weighted,360,0.3087,0.2163,0.3986
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more",owed: three quarters is back,weighted,360,0.2047,0.1564,0.2539
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more",owed: back,each the same,360,0.2987,0.209,0.3921
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more","owed: back, none to all",each the same,360,0.2852,0.214,0.3581
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more",owed: three quarters is back,each the same,360,0.1931,0.1546,0.2353
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more",a quarter or less is back,weighted,360,0.731,0.6791,0.7803
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school, and it fell by half or more",a quarter or less is back,each the same,360,0.7328,0.685,0.7772
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school",share of the gap left after a year,weighted,797,0.5557,0.4739,0.6327
+home,after the outside checks,"owes $1,000 or more on student loans, all 30 or older and out of school",share of the gap left after a year,each the same,797,0.5395,0.4711,0.6059
+home,after the outside checks,"could clear it, owes $1,000 or more, all years",the part of the gap closing that's the others paying theirs down,weighted,979,0.4079,0.2095,0.5381
+home,after the outside checks,"could clear it, owes $1,000 or more, all years",the part of the gap closing that's the others paying theirs down,each the same,979,0.4338,0.2958,0.5456
+home,after the outside checks,"could clear it and paid it down, and three quarters or more is back",their bank had gone down by half to twice what they paid,weighted,112,0.1418,0.0785,0.2115
+home,after the outside checks,"could clear it and paid it down, and three quarters or more is back",their bank had gone down by half to twice what they paid,each the same,112,0.1518,0.0893,0.2232
+home,after the outside checks,"could clear it and paid it down, and three quarters or more is back",the bank of similar families who never paid it down went up by that much,weighted,112,0.4,0.3707,0.4266
+home,after the outside checks,"could clear it and paid it down, and three quarters or more is back",the bank of similar families who never paid it down went up by that much,each the same,112,0.3973,0.3719,0.4228
+home,after the outside checks,"could clear it and paid it down, and three quarters or more is back","the bank of similar families who paid it down, with a quarter or less back went up by that much",weighted,112,0.479,0.4493,0.5103
+home,after the outside checks,"could clear it and paid it down, and three quarters or more is back","the bank of similar families who paid it down, with a quarter or less back went up by that much",each the same,112,0.483,0.4576,0.5085
+home,after the outside checks,"has that much in the bank and paid it down, owes $1,000 or more, all years",their bank went down by half to twice what they paid,weighted,801,0.1633,0.1347,0.1945
+home,after the outside checks,"has that much in the bank and paid it down, owes $1,000 or more, all years",their bank went down by half to twice what they paid,each the same,801,0.1618,0.1371,0.187
+home,after the outside checks,"has that much in the bank and paid it down, owes $1,000 or more, all years",the bank of similar families who didn't pay it down went down by that much,weighted,801,0.1996,0.1881,0.2112
+home,after the outside checks,"has that much in the bank and paid it down, owes $1,000 or more, all years",the bank of similar families who didn't pay it down went down by that much,each the same,801,0.2073,0.1966,0.2177
 credit,by the rules,"owes $1,000 or more",still owes half as much four months later,weighted,3718,0.7404,0.7204,0.7578
 credit,by the rules,"owes $1,000 or more",still owes half as much four months later,each the same,3718,0.7474,0.7332,0.7612
 credit,by the rules,"owes $1,000 or more and paid it down",card: back,weighted,1043,0.1909,0.0882,0.4359

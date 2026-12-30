@@ -48,7 +48,7 @@ class TheModel(unittest.TestCase):
         return short / y.years, y.rate[i] * (off - card / y.years / 2) - y.savings * gone
 
     def test_one_family_at_a_time(self):
-        for left, built, room in ((0.65, True, None), (0.65, False, None), (M.RIGHT_BACK, False, 1000), (M.HALF, True, 0)):
+        for left, built, room in ((0.65, True, None), (0.65, False, None), (0.65, M.OTHERS, None), (M.RIGHT_BACK, False, 1000), (M.HALF, True, 0)):
             plan = M.pay(self.y, self.aside, left, built, room, years=2)
             for i in self.some:
                 paid = self.y.most()[i]
@@ -57,8 +57,17 @@ class TheModel(unittest.TestCase):
                     for quarter in range(4):
                         back = paid * (1 - left ** (year + quarter / 4 + 0.125))
                         back = back if room is None else min(back, room)
-                        each.append(self.one_year(i, paid - back if built else paid, paid - back, room))
+                        each.append(self.one_year(i, paid - built * back, paid - back, room))
                     np.testing.assert_allclose(plan[1:, year, i], np.mean(each, axis=0), atol=1e-6)
+
+    def test_no_more_can_go_back_on_than_the_limit_lets(self):
+        """One family owes $21,000 on a $6,000 limit. After paying $16,593 it owes $4,407, so $1,593 can go back on."""
+        i = int(np.flatnonzero((self.y.most() > 0) & (self.y.owed > self.y.limit) & (D.kinds(self.y)[0] | D.kinds(self.y)[1]))[0])
+        paid = self.y.most()[i]
+        free = self.y.limit[i] - self.y.owed[i] + paid
+        self.assertTrue(0 < free < paid / 2)
+        plan = M.pay(self.y, self.aside, M.RIGHT_BACK, False, years=1)
+        np.testing.assert_allclose(plan[1:, 0, i], np.mean([self.one_year(i, paid, paid - min(free, paid * (1 - M.RIGHT_BACK ** (quarter / 4 + 0.125)))) for quarter in range(4)], axis=0), atol=1e-6)
 
     def test_what_has_to_be_left(self):
         least, kept = M.has_to_be_left(self.y, self.aside), M.cost(M.keep(self.y, self.aside))
@@ -72,6 +81,17 @@ class TheModel(unittest.TestCase):
         costs = [M.cost(M.pay(self.y, self.aside, left, False)) for left in (0.2, 0.5, 0.8, 1.0)]
         for worse, better in zip(costs, costs[1:]):
             self.assertTrue((better <= worse + 1e-6).all())
+
+
+    def test_what_a_dollar_they_buy_has_to_be_worth(self):
+        """One family by itself: at that worth, just paying costs the same as the best of the others."""
+        table, y = M.cost(M.plans(self.y, self.aside, M.SLOWER)[1]), self.y
+        first = D.kinds(y)[0] & (y.most() > 0)
+        i = int(np.flatnonzero(first & (table[1] > table[2:].min(0)))[0])
+        worth = M.pays_for_itself(y, table, M.SLOWER, np.arange(len(first)) == i)
+        bought = y.most()[i] * (1 - M.SLOWER ** 3)
+        cheapest = min(table[0, i], *(table[2 + k, i] - worth * min(room, bought) for k, room in enumerate(M.ROOM)))
+        self.assertLess(abs(table[1, i] - worth * bought - cheapest), 3 / 2 ** 11 * bought)
 
 
 class TheQuestion(unittest.TestCase):
@@ -127,15 +147,32 @@ class TheWords(unittest.TestCase):
                       "| 65% is left, not built back | $894, $565, $352 | 70% | 14% | 93% |", "| 40% is left, not built back | $710, $258, $77 | 53% | 5% | 81% |"):
             self.assertIn(words, notes)
         for words in ("saves $905 |", "saves $590 |", "saves $384 |", "saves $729 |", "saves $293 |", "saves $117 |", "saves $894 |", "saves $565 |", "saves $352 |", "saves $710 |", "saves $258 |", "saves $77 |", "in the middle: 39% | 94% | 3%",
-                      "right back, not built back: 52% 0% 47% || 95% 0% 5% || 31% 1% 68%", "right back, built back: 8% 44% 47% || 38% 57% 5% || 1% 31% 68%", "pay $-201 | $-662 | $-33 ; with the best lower limit $406 | $-905 | $643",
+                      "right back, not built back: 52% 0% 47% || 95% 0% 5% || 31% 1% 68%", "right back, built back: 8% 44% 47% || 38% 57% 5% || 1% 31% 68%", "pay $-201 | $-651 | $-33 ; with the best lower limit $406 | $-905 | $643",
                       "is worth $67.34 | $67.25 | $29.43 a year; the answer with 20% wrong $32.76 | $32.16 | $13.60", "two Decembers do: $0.55 | $0.13 | $0.47", "$0.58, 65% is left after a year, not built back: 85% | 44% | 97%", "$0.58, 40% is left, not built back: 70% | 12% | 92%",
-                      "right back, built back: $253 | $181 | $199"):
+                      "right back, built back: $253 | $189 | $199"):
             self.assertIn(words, self.out)
+        checks = self.out.split("After the outside checks")[1]
+        for words in ("34% left, not built back: 47% | 5% | 74%", "47% left, not built back: 56% | 5% | 82%", "65% left, if only what comes back on their own card is spent: 76% | 30% | 95%",
+                      "34% left, if only what comes back on their own card is spent: 63% | 7% | 85%", "47% left, if only what comes back on their own card is spent: 70% | 14% | 91%"):
+            self.assertIn(words, checks)
+        entry = self.files["NOTES.md"].split("### 2026-12-30. qqqq: ")[1].split("\n### ")[0]
+        for words in ("| 65%, could clear the card | 91% | 76% | 70% |", "| 65%, would use all their extra cash | 60% | 30% | 14% |", "second figure), could clear the card | | 70% | 56% |", "(its first), could clear the card | | 63% | 47% |",
+                      "best for 37%, 52% and 61% of the first kind at $0.58, $1.13 and $2.13, and paying with a lower limit for 60%, 47% and 38%", "saves $601 in the first year and not $253", "worth $50, or $37 at the survey's speed", "from $22 to $61"):
+            self.assertIn(words, entry)
+        fast, slow = checks.split("three quarters is back after a year")
+        for words in ("$0.58 to keep, pay, pay with a lower limit: 37% 2% 60% ||", "$1.13 to keep, pay, pay with a lower limit: 52% 0% 47% ||", "$2.13 to keep, pay, pay with a lower limit: 61% 0% 38% ||", "is best for half: $0.46 |",
+                      "knowing exactly who, if 0% build the savings back: $61 |", "knowing exactly who, if 36% build the savings back: $50 |"):
+            self.assertIn(words, fast)
+        for words in ("$0.58 to keep, pay, pay with a lower limit: 33% 7% 60% ||", "$1.13 to keep, pay, pay with a lower limit: 49% 4% 47% ||", "$2.13 to keep, pay, pay with a lower limit: 57% 4% 38% ||", "is best for half: $0.35 |",
+                      "the first year's interest saved, built back: $601 |", "knowing exactly who, if 36% build the savings back: $37 |", "knowing exactly who, if 100% build the savings back: $22 |"):
+            self.assertIn(words, slow)
         readme = self.files["README.md"]
         self.assertIn(M.what_they_hear(S.Years(), N.middle_family(S.Years())), readme)
-        for words in ("about $900 in the first year, $590 in the second and $380 in the third. It's still better than keeping it all for 91% of them if they build their savings back. If they don't it's 70%, or 53% if",
-                      "it's 60% if they build the savings back, and 14% or 5% if they don't.", "Keeping the cash is best for 52%, and paying with a lower limit, so that it can't fill up again, for 47%.", "would be worth $67 a year, but the year before doesn't tell.",
-                      "for 17% of the families whose card had filled up the year before, and for 24% of the ones where the debt had been there.", "For what that does to the saving three of seven held."):
+        for words in ("about $900 in the first year, $590 in the second and $380 in the third.", "for 91% of them if they build their savings back, and for 70% if they never do.",
+                      "(If only what comes back on their own card is new spending, it's 76%.)", "it's about half of them (47% to 56%).", "it's 60% if they build the savings back, 14% if they never do, and 30% in between.",
+                      "Then keeping the cash is best for 49% of the ones who could clear the card, paying with a lower limit, so that it can't fill up again, for 47%, and just paying for 4%.", "At the studies' usual price for a dollar short it's 33%, 60% and 7%.",
+                      "It would have to be worth 35 cents more on the dollar", "Knowing exactly who will run it up would be worth $20 to $60 a year.",
+                      "for 17% of the 99 families whose card had filled up the year before, and for 24% of the 75 where the debt had been there (a gap of -7 points, and it could be anything from -20 to 5)", "For what that does to the saving three of seven held."):
             self.assertIn(words, readme)
         for words in ("Three of the seven held: 2, 4 and 7 (81%", "39% of what was paid has to be left", "For the middle one of the others it's 94%.", "| It comes right back, and they aren't | 52% | 0% | 47% |", "| It comes right back, and the savings are built back | 8% | 44% | 47% |",
                       "just paying costs the average one $201 a year more than keeping it all. Paying with the best lower limit saves $406.", "it's $33 and $32.", "it's worth $0.55 a year", "$253 in the first year"):
