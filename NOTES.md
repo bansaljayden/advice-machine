@@ -78,6 +78,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] uuu. In ww people advised one stranger who could pay off the card and keep half of their savings, and one who'd use them up. Does their advice go the way the model's answer does? Yes: 77% and 45% say to use the savings, and 73% and 35% when the answers are read again. Done (see the log).
 - [ ] vvv. rrr's plan with nobody owed never says what its extra $1,800 is for. Is it owing someone that puts the made-up people off, or do they just miss the price? And does the split still work when the price is named and the savings are used up? Rules written, not asked yet.
 - [x] www. A third outside check, of qqq, rrr and sss. No number was wrong. The sentences that said more than the numbers show are fixed: rrr's plan hides its price, so vvv asks again; the price in qqq's check stops at $1.39, and if it could reach $5 the main finding would be much weaker. Done (see the log).
+- [x] xxx. Every number so far leaves a month's income in the bank and never lets a family use it, not even once they're short. What if they use the part that isn't for bills? Paying the card then beats keeping the cash at $1.13 for 91% and 57% of the two kinds of family, where it was 80% and 19%, and knowing what the bills are is worth about as much to the adviser as knowing the price. Worked out after the rest, so there are no predictions. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4030,3 +4031,22 @@ A third outside reader went through qqq, rrr, sss and a short summary of the wor
 - *Which yes or no.* The split stays ahead of a yes or no about $3,000 until it's 1.69 times as hard to answer. Against a yes or no about half a month's income that's 1.23. And two yes or no questions, about 60 cents and then about 30 cents or $1.00, get 83% where the split gets 84%.
 - *Why people split.* We'd written that the price rises for these people as they cut deeper, because with a flat price nobody splits. That's one reason. Planning could also get harder as it adds up, or the split itself could pull people to the middle.
 - *Counts.* The splits go with what they said to the loan in 10 of 12 cases, and qqq gave only the plan's 9. Of the 17 who turn down rrr's plan 16 name its price, and we'd said 15.
+
+### 2026-12-30. xxx: how much of the money that stays is already spoken for?
+
+Every number so far leaves a month's income in the bank and never touches it, not even in a year when the family comes up short. The README did say that this month's income would have covered the gap in 61% and 68% of those years. It didn't say what that does to the main finding. So `experiments/spoken_for.py` lets a family use the part that isn't for bills before they cut back or borrow. This was worked out after the rest, and after a rough version had shown the direction, so there are no predictions.
+
+What the bills take, four ways. Rent, loans and food are the families' own answers. Other spending is what the study of 182,000 households has for each dollar of income, and it has food in it. The first figure in each cell is for the families who could clear the card, and the second for the ones who'd use all of their extra cash.
+
+| For bills | Of that month's income | The middle price | Better to move all that can go, at $1.13 | The yes or no is worth |
+|---|---:|---:|---:|---:|
+| All of it, as before | 100%, 100% | $3.54, $0.66 | 80%, 19% | $3.91, $28.40 |
+| Rent, loans and all other spending | 66%, 64% | $5.10, $1.22 | 91%, 57% | $1.00, $6.81 |
+| Rent, loans and food | 36%, 33% | $7.16, $1.83 | 93%, 72% | $0.49, $3.01 |
+| None of it | 0%, 0% | $10.67, $2.51 | 95%, 82% | $0.07, $1.27 |
+
+- We'd go by the second row, because it has every bill in it. For the families who could clear the card the finding gets stronger. With a price that rises until a dollar short costs $5, moving all that can go wins for 51% to 89% of them, and under half for none of the 15 kinds of people. It was under half for 7.
+- For the others it gets less clear that the adviser has to ask about the price. Their middle price is $1.22, just above the studies' highest. The yes or no is worth $6.81 a year where it was $28.40, and $3.29 after patience and the ones who leave are taken off.
+- What an adviser takes the bills to be matters too. One that goes by "all of it" when it's really the second row loses the average one of them $43.42 a year against knowing the price, and one that goes by the second row when it's really all of it $63.15.
+- So it's worth asking. With each of the four rows as likely, an adviser who knows neither the bills nor the price loses the average one of them $20.95 a year. Knowing the bills takes $7.86 off that, and knowing the price $8.75. Two yes or no questions, whether the bills take over half of it and whether a dollar short costs over 60 cents, take $13.57 off. The bills are the easier thing to ask about. They're a fact, and nobody has to picture a bad month.
+- What this leaves out: using that money costs nothing here, the way using any other savings doesn't, though they'd have to build it up again. The survey asks about rent, loans and food, and other spending is an average for their income and not their own. And a family could feel that the money isn't free even when the bills don't need it, which is one more thing to ask.
