@@ -8,7 +8,7 @@ way surveys with made-up situations do.
 evidence/ai_split.csv has every reply. NOTES.md (qqq) has the rules, which were written
 before anything was counted or asked. No real person took part.
 
-Run: python experiments/how_much.py   (about a minute, needs numpy)
+Run: python experiments/how_much.py   (about two minutes, needs numpy)
 """
 
 import csv
@@ -66,6 +66,17 @@ def worth(y, saved):
     return out
 
 
+def with_random_answers(costs, answers, options, share):
+    """What each family loses when this share of people give any of the answers, each as likely as the next, and the adviser knows
+    how many do. answers: kind of person by family, as 0, 1, 2 and so on."""
+    least, n, total = costs.min(1), np.arange(costs.shape[2]), np.zeros(costs.shape[2])
+    for answer in range(options):
+        chance = (1 - share) * (answers == answer) + share / options
+        amount = np.array([(costs * chance[:, None]).sum(0)]).argmin(1)[0]
+        total += ((costs[:, amount, n] - least) * chance).sum(0)
+    return total / len(costs)
+
+
 def after_asking(x, times=1):
     """What a question worth x is worth after the advice, with patience and the ones who leave taken off. times: how much harder than a yes or no."""
     return (1 - times * O.LEAVE) * x - times * O.EFFORT
@@ -94,6 +105,12 @@ def read(question, reply):
     if checked(reply) != CHECK or said is None or said > GAP:
         return None
     return said, next((re.sub(r"^[\s*`]*WHY[\s*`:.-]*", "", x, flags=re.I) for x in lines[2:] if re.match(r"[\s*`]*WHY\b", x, re.I)), "")
+
+
+def check_is_right(reply):
+    """The same check when words may follow the amount, as in "$3,200 less over the normal months"."""
+    lines = [x.strip() for x in reply.splitlines() if x.strip()]
+    return bool(lines) and re.match(r"[\s*`]*CHECK[\s*`:.-]*\$?3,?200\b", lines[0], re.I) is not None
 
 
 def replies():
@@ -146,6 +163,30 @@ def predictions(y, x, got):
             *[(held if whole else None, saw) for held, saw in asked]]
 
 
+def level(f, target):
+    """Where f, which only falls from 0 to 1, passes the target."""
+    low, high = 0.0, 1.0
+    for _ in range(30):
+        low, high = ((low + high) / 2, high) if f((low + high) / 2) > target else (low, (low + high) / 2)
+    return low
+
+
+def after_the_results(y, saved, x):
+    """Not in the rules: how hard or how badly followed the split can be, and the two simple moves for each kind of person."""
+    first, second = D.kinds(y)
+    costs = np.array([c for c, _ in O.when_cutting_hurts_more(y, saved, len(saved)).values()])
+    steps = (np.round(plans_for(y) / 500)).astype(int)
+    worth_of = lambda share: y.share(x["knowing the person"] - with_random_answers(costs, steps, GAP // 500 + 1, share), second)
+    plain = y.share(x["yes or no"], second)
+    print("\nNot in the rules, second kind")
+    print(f"  the split and the yes or no are worth the same after asking when the split is {level(lambda t: y.share(after_asking(x[500], 1 + t), second), y.share(after_asking(x['yes or no']), second)) + 1:.2f} times as hard")
+    print(f"  the split is worth ${worth_of(0.1):.2f} with 10% answering at random and ${worth_of(0.2):.2f} with 20%. It ties with a yes or no that everyone follows at {level(worth_of, plain):.0%}")
+    print("Not in the rules: moving all that can go beats keeping it all, for each of the 15 kinds of people")
+    for name, kind in zip(P.KINDS, (first, second)):
+        shares = [y.share((c[-1] < c[0]).astype(float), kind) for c in costs]
+        print(f"  {name}: {min(shares):.0%} to {max(shares):.0%} of the families")
+
+
 def main():
     y = S.Years()
     saved, _ = P.amounts(y)
@@ -167,6 +208,9 @@ def main():
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(y, x, got), 1):
         print(f"  {n}. {'no verdict' if held is None else 'held' if held else 'WRONG'}: {saw}")
+    first = [r for r in replies() if r["asked"] == "1"]
+    print(f"Not in the rules: {sum(check_is_right(r['reply']) for r in first)} of the {len(first)} first tries have the check right when words may follow the amount")
+    after_the_results(y, saved, x)
 
 
 if __name__ == "__main__":

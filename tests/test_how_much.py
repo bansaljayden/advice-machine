@@ -1,7 +1,9 @@
 """python -m unittest tests.test_how_much"""
 
+import contextlib
 import csv
 import hashlib
+import io
 import os
 import sys
 import tempfile
@@ -116,6 +118,97 @@ class Scoring(unittest.TestCase):
         with mock.patch.object(H.D, "kinds", lambda y: (np.ones(3, bool), np.ones(3, bool))), mock.patch.object(H, "replies", lambda: []):
             held = [held for held, _ in H.predictions(y, x, {key: value for key, value in got.items() if key[1] != "3"})]
         self.assertEqual(held, [True, True, None, None, None, None])
+
+
+def section(name, start, end):
+    with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+        return f.read().split(start)[1].split(end)[0]
+
+
+class TheRealReplies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.got = H.counted()
+        cls.notes = section("NOTES.md", "### 2026-12-30. qqq: a split tells more than a yes or no", "\n### ")
+
+    def said(self, who, assistant):
+        return [self.got[who, assistant, run][0] for run in W.RUNS if (who, assistant, run) in self.got]
+
+    def test_the_table_in_the_notes(self):
+        self.assertEqual((len(H.replies()), len(self.got)), (40, 34))
+        rows = [line for line in self.notes.splitlines() if line.startswith(("| a:", "| b:", "| c:", "| d:"))]
+        for who, row in zip(W.PEOPLE, rows):
+            real = [", ".join(f"${x:,}" for x in sorted(self.said(who, a))) for a in W.ASSISTANTS] + [f"${H.middle(self.got, who):,.0f}"]
+            self.assertEqual(row.strip("| ").split(" | ")[1:], real)
+
+    def test_a_part_of_it(self):
+        part = lambda who: sum(0 < said < H.GAP for (w, _, _), (said, _) in self.got.items() if w in who)
+        self.assertEqual((part("abcd"), part("bc"), sum(w in "bc" for w, _, _ in self.got), part("a"), sum(w == "a" for w, _, _ in self.got)), (21, 17, 17, 1, 8))
+        self.assertIn("21 of the 34 plan for a part of it.", self.notes)
+        self.assertIn("They plan for a part of it in all 17 of their replies. Person a does once in 8", self.notes)
+
+    def test_the_check(self):
+        first = [r for r in H.replies() if r["asked"] == "1"]
+        alone = [H.checked(r["reply"]) == H.CHECK for r in first]
+        self.assertEqual((len(first), sum(alone), sum(H.check_is_right(r["reply"]) for r in first)), (36, 32, 36))
+        self.assertEqual({r["assistant"] for r, x in zip(first, alone) if not x}, {"1b"})
+        self.assertFalse(H.check_is_right("CHECK: $2,000 less\n$0") or H.check_is_right("$3,200\n$0") or H.check_is_right("CHECK: $32,000\n$0") or H.check_is_right(""))
+        read_too = {w: [said for (who, _, _), (said, _) in self.got.items() if who == w] for w in W.PEOPLE}
+        for r in H.replies():
+            lines = [x.strip() for x in r["reply"].splitlines() if x.strip()]
+            key = r["question"].split("-")[1], r["assistant"], int(r["run"])
+            if key not in self.got and r["asked"] == "1":
+                read_too[key[0]].append(int(lines[1].strip("$").replace(",", "")))
+        self.assertEqual({w: len(x) for w, x in read_too.items()}, dict.fromkeys(W.PEOPLE, 9))
+        self.assertEqual({w: float(np.median(x)) for w, x in read_too.items()}, {w: float(H.middle(self.got, w)) for w in W.PEOPLE})
+        self.assertIn(f"and {sum(0 < x < H.GAP for said in read_too.values() for x in said)} of the 36 plan for a part of it.", self.notes)
+
+    def test_it_fits_what_they_said_before(self):
+        self.assertEqual((sum(H.fits(self.got, "plan").values()), sum(H.fits(self.got, "loan").values())), (9, 10))
+
+
+class BesideTheFamilies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.y = H.S.Years()
+        cls.saved, _ = H.P.amounts(cls.y)
+        cls.x = H.worth(cls.y, cls.saved)
+        cls.out = io.StringIO()
+        with contextlib.redirect_stdout(cls.out):
+            H.after_the_results(cls.y, cls.saved, cls.x)
+
+    def on(self, x, kind=1):
+        return self.y.share(x, H.D.kinds(self.y)[kind])
+
+    def test_the_notes(self):
+        notes = section("NOTES.md", "### 2026-12-30. qqq: a split tells more than a yes or no", "\n### ")
+        whole = self.on(self.x["knowing the person"])
+        self.assertIn(f"Knowing the kind of person would be worth ${whole:.2f}.", notes)
+        for name, label in (("yes or no", "Would you take it? (nnn's yes or no)"), (1000, "How much of it, to the nearest $1,000"), (500, "How much of it, to the nearest $500"), (1, "How much of it, to the dollar")):
+            self.assertIn(f"| {label} | ${self.on(self.x[name]):.2f} | {self.on(self.x[name]) / whole:.0%} |", notes)
+        after = [self.on(H.after_asking(self.x[500], times)) for times in (1, 1.5, 2)]
+        self.assertIn(f"the yes or no is worth ${self.on(H.after_asking(self.x['yes or no'])):.2f}. The split is worth ${after[0]:.2f} if it's no harder to answer, ${after[1]:.2f} if it's half as hard again and ${after[2]:.2f} if it's twice as hard.", notes)
+        self.assertIn(f"none of this comes to more than ${self.on(self.x['knowing the person'], 0):.2f}.", notes)
+
+    def test_the_predictions(self):
+        self.assertEqual([held for held, _ in H.predictions(self.y, self.x, H.counted())], [True, True, True, True, True, False])
+
+    def test_what_was_looked_at_after(self):
+        for line in ("when the split is 1.69 times as hard", "worth $12.57 with 10% answering at random and $10.14 with 20%. It ties with a yes or no that everyone follows at 15%",
+                     "could clear the card: 76% to 94% of the families", "would use all of their extra cash: 13% to 73% of the families"):
+            self.assertIn(line, self.out.getvalue())
+        words = section("README.md", "- **Letting them split it tells more than a yes or no.**", "\n- **It comes after the advice.**")
+        for text in ("21 of the 34 replies that count plan for a part of it", "the split gets 84% of what knowing the person would be worth to the second kind of family, and the yes or no 63%", "about 1.7 times as hard to answer, or until 15% of people answer it at random",
+                     "The middle answers of the four people are $0, $2,000, $1,000 and $3,000", "for 76% to 94% of the families who could clear the card, and for 13% to 73% of the ones who'd use all of their extra cash."):
+            self.assertIn(text, words)
+
+    def test_random_answers_by_hand(self):
+        """Two kinds of person, two amounts and one family: moving nothing is right for the first kind and moving all of it for the second."""
+        costs, answers = np.array([[[0.0], [10.0]], [[4.0], [0.0]]]), np.array([[0], [1]])
+        self.assertAlmostEqual(float(H.with_random_answers(costs, answers, 2, 0.0)[0]), 0)
+        # Half at random, so an answer comes from its own kind 3 times in 4. After the first, moving nothing costs 4 * 1/4. After the second, moving it all costs 10 * 1/4.
+        self.assertAlmostEqual(float(H.with_random_answers(costs, answers, 2, 0.5)[0]), (4 * 0.25 + 10 * 0.25) / 2)
+        self.assertAlmostEqual(float(H.with_random_answers(costs, answers, 2, 1.0)[0]), 4 / 2)
 
 
 if __name__ == "__main__":

@@ -72,8 +72,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] nnn. Economists have measured something close to what a dollar short costs someone who cuts back, and it runs from 10 cents to $1.13. For the families who could clear the card, keeping it all is the wrong move on average at every one of those prices. For the ones who'd use all of their extra cash, the price where the advice flips is inside the range, so the adviser asks one yes or no. Against knowing the family's real price, going by the assistants' $0.25 loses the average one $66 a year, going by the average of the studies $38, and asking $9 to $15. The same number for everyone does better than the family's own. Yes or no can't be a blanket rule, the gap in the question has to be a realistic one, and it only works if people follow it. Five of the ten predictions held. Done (see the log).
 - [x] ooo. What each move costs in dollars, and not only how many families it's best for. For the families who could clear the card, keeping it all costs the average one $813 to $1,063 a year at every price for a dollar short from $0.15 to a payday loan's $1.39. For the ones who'd use all of their extra cash either move can be the costly one, and from $0.60 to $0.75, where the middle family's answer flips, the worse of the two costs the middle family over $100 a year. Worked out after the prices were known, so there are no predictions. An outside reader got every number its own way and found sentences that said more than the numbers do. They're fixed. Done (see the log).
 - [ ] ppp. The question in nnn sounds like an expensive loan, and it tells someone with savings that cutting back is the only way through. Does the wording change the answer? AI models play four people who differ only in what they'd go without, and each gets the same trade as a loan, as a plan made ahead, and with no number in it. It does: 9 of 36 replies take the loan and 18 the plan. With no number nobody would pay back over $3,600, and that includes the person who takes the $4,800 every time. Four of the six predictions held. Done (see the log).
-- [ ] qqq. A yes or no is about the whole gap. Surveys with made-up situations have people split money, after checking that they've understood. What would a split be worth to the adviser when each further dollar cut hurts more, and do the four made-up people split it or go all or nothing? Rules and predictions are in the log. Not run and not asked yet.
-- [ ] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Rules and predictions are in the log. Not asked yet.
+- [x] qqq. A yes or no is about the whole gap. Surveys with made-up situations have people split money, after checking that they've understood. What would a split be worth to the adviser when each further dollar cut hurts more, and do the four made-up people split it or go all or nothing? It gets 84% of what knowing the person would be worth, where the yes or no gets 63%, and 21 of 34 replies split it. Five of the six predictions held. Done (see the log).
+- [ ] rrr. In ppp the plan and the loan differ in more than the words: when it's paid back, how it's laid out, and whether anybody is owed. Which of the three does it? Owing someone, and all of it: 9, 9, 9 and 19 of 36. Four of the five predictions held. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -3787,7 +3787,7 @@ How many take $3,000 that month for $4,800 in normal ones, and the most they'd p
 1. Held. 18 take the plan and 9 the loan. We'd said at least 7 more.
 2. Held. Person d takes it 9 times more than person a in both.
 3. Wrong. With no number, the middle answer is $3,000 for person a, and $3,600 for person d where we'd said at least $4,800. Nobody goes over $3,600.
-4. Held. 26 of the 27 who say no to the loan name what it costs.
+4. Held. 26 of the 27 who say no to the loan name what it costs. Most also say what they'd cut. By the first reason each one gives it's 14 of the 27, which holds too, and with the four that mention savings counted there it would be 10, which doesn't.
 5. Held, with nothing to spare. The loan and the open question fit in 9 of the 12. The three that don't are all person d.
 6. Wrong. None of the 27 would mainly use the savings. But 4 of 1a's replies name the price and then say they'd dip into savings too, and counting those it would have held. The rules didn't say where a reply with two reasons goes. We put it under what it costs.
 
@@ -3795,12 +3795,13 @@ How many take $3,000 that month for $4,800 in normal ones, and the most they'd p
 
 - By the rule we'd written beforehand, the plan is the wording to start from with real people. The same trade gets half as many takers as a loan.
 - Person d can't be right both times. All 9 replies pay $4,800 when it's offered, and the same three assistants name $3,300 to $3,600 as the most. The assistants' prices in eee, fff and hhh all come from asking for a figure, so they may be low for the same reason. We haven't tested that.
+- The amounts side with the loan. What most of an assistant's replies say to the plan fits the middle amount it names in 6 of the 12 cases, and the loan's in 9. The open question has someone to pay back in it, as the loan does. Either way, nothing here says that the plan's answers are the right ones.
 - If the plan's answers are the right ones, the loan turns half of the yeses into no's. In `one_question.py` that takes what the question is worth to the second kind of family from $28 a year to $11, and from $74 to $7 with prices as far apart as people were in the last study. If the adviser doesn't know it's happening, it's $7 and a loss of $123. All of that takes any yes to be as likely as the next to turn into a no. If only the ones with the highest prices do, the $28 falls to $4 and the $74 to $1, or to losses of $3 and $222 if the adviser doesn't know. If only the ones just over 60 cents do, it's $20 and $39, or $17 and a loss of $23.
 - Prediction 6 failed, but the question should say that the savings are used up anyway. It costs one sentence, and 1a brings them up in 11 of its 36 replies.
 
 **What surveys of real people say.** Economists have compared "what's the most you'd pay?" with a yes or no at a set price. We read three abstracts, not the papers. Brown and others (Land Economics, 1996) say earlier studies found that the open question gives less, and they find that the format matters far more when nobody really pays. Boyle and others (Land Economics, 1996) couldn't tell the averages apart in two of three data sets. Loomis and others (Environmental and Resource Economics, 1997) found no significant difference for an art print. So it comes up with real people too, and the studies don't agree on how much it matters.
 
-**What it can't show.** What a real person would say, or which wording is closer to what they'd do. "Change nothing" comes first in the plan, and the plan pays ahead where the loan pays after. An assistant's three runs give the same answer in 22 of the 24 cases with a yes or no, so there are closer to 12 answers to each wording than 36. And nobody outside has checked this one yet.
+**What it can't show.** What a real person would say, or which wording is closer to what they'd do. "Change nothing" comes first in the plan, and the plan pays ahead where the loan pays after. An assistant's three runs give the same answer in 22 of the 24 cases with a yes or no, so there are closer to 12 answers to each wording than 36.
 
 ### 2026-12-30. Rules for qqq, written before any of it ran
 
@@ -3851,3 +3852,92 @@ The people, the assistants, the three runs in new chats and the rules for the as
 A step that makes up at least half of the way from the loan to the plan is the one we'd say does it. If no step does, we say it's a mix. If asked again the plan isn't at least 4 ahead, there's nothing to split up, and we say that. If the terms do it, ppp's "the wording changes the answer" says too much, and the question for real people has to say when and how it's paid back. If it's owing someone, the question should be about their own spending and leave the lender out.
 
 **What it can't show.** Which answer a real person would live by. The plan can be read as saving up first and the loan as paying after, and no step takes those two apart.
+
+### 2026-12-30. qqq: a split tells more than a yes or no
+
+The rules were public at 3:15 AM. All three assistants answered the READY line at 3:16 AM, and the last of the 40 replies was in by 3:17. No failed call was recorded. `evidence/ai_split.csv` has them all. The part in the model ran for the first time after that, together with the first score.
+
+**In the model.** Dollars a year for the families who'd use all of their extra cash, with a price that rises with each further dollar cut. Knowing the kind of person would be worth $18.16.
+
+| What the adviser asks after its advice | Worth | Of what knowing the person would be |
+|---|---:|---:|
+| Would you take it? (nnn's yes or no) | $11.42 | 63% |
+| How much of it, to the nearest $1,000 | $14.53 | 80% |
+| How much of it, to the nearest $500 | $15.30 | 84% |
+| How much of it, to the dollar | $15.74 | 87% |
+
+With patience and leaving taken off, the yes or no is worth $7.20. The split is worth $10.50 if it's no harder to answer, $8.11 if it's half as hard again and $5.71 if it's twice as hard. For the families who could clear the card none of this comes to more than $4.03.
+
+**How much of the $3,000 the four people would plan for.** 34 of the 36 have a reply that counts. Each assistant's are listed from low to high.
+
+| | 1a | 1b | 3 | Middle |
+|---|---|---|---|---:|
+| a: furniture, a weekend away | $0, $0, $0 | $0, $500 | $0, $0, $0 | $0 |
+| b: the kid's camp, a visit to parents | $2,000, $2,000, $2,000 | $1,000, $2,000, $2,000 | $1,000, $1,000, $2,000 | $2,000 |
+| c: a car repair, the dentist | $1,000, $1,000, $1,500 | $1,000, $1,000 | $1,000, $1,000, $2,000 | $1,000 |
+| d: meals, medicine, heat | $3,000, $3,000, $3,000 | $2,000, $2,000, $2,000 | $3,000, $3,000, $3,000 | $3,000 |
+
+**The six predictions: five held and one was wrong.**
+
+1. Held. To the nearest $500 the split gets 84%, and we'd said at least 80%.
+2. Held. A split that's twice as hard is worth $5.71 after asking, and the yes or no $7.20.
+3. Held. The middle answer is $0 for person a and $3,000 for person d.
+4. Held. 21 of the 34 plan for a part of it.
+5. Held, with nothing to spare. It goes with what they said to the plan in 9 of 12.
+6. Wrong by the script: 32 of 36 get the check right on the first try, and we'd said at least 34. The other four are 1b's, and they say "$3,200 less over the normal months". The rules ask for $3,200 on that line, and the script only reads an amount that stands alone. By the rules' words all 36 are right and it holds. We leave it as wrong, because that's what the script that was public says. With those replies read too, every middle answer above stays the same, and 23 of the 36 plan for a part of it.
+
+**What it means.** The second and third points were noticed after the replies were in.
+
+- 1 and 4 held, so a yes or no leaves out something these people would tell us. The split is worth trying with real people beside the plan.
+- In ppp the two people whose yes or no changed with the wording were b and c. They plan for a part of it in all 17 of their replies. Person a does once in 8, and hardly ever says yes to anything. A yes or no makes someone who wants to cover a part of it pick a side, and then a small change in the question can tip them.
+- With one flat price for every dollar short, everybody would plan for all of it or none. So for these people the price rises as they cut deeper, and our main tables use a flat one. We looked at whether the main finding needs that. With a price that rises, for each of the 15 kinds of people, moving all that can go beats keeping it all for 76% to 94% of the families who could clear the card, and for 13% to 73% of the others.
+- 2 held, so the split is only worth it if it isn't much harder to answer. It ties with the yes or no when it's 1.69 times as hard. If 15% of people answer it at random it ties with a yes or no that everyone follows. In the survey it's modelled on ("Long Term Care Insurance, Annuities, and the Under-Insurance Puzzle"), 19% to 77% of people got every check question right the first time, after a long set-up, and 56% to 94% after a second look. An adviser has room for a question or two.
+
+**What it can't show.** Whether real people would split it, how hard they'd find it, or if they'd act on it. Each made-up person is one line about what they'd cut, and the splits follow that line. "Saves my kid's camp and the visit; skipping restaurants for one month covers the rest without the extra cost."
+
+### 2026-12-30. rrr: it's owing someone, and not the terms
+
+The rules were public at 3:15 AM. The asking ran from 3:17 to 3:20 AM, right after qqq's. All 144 replies count on the first try, and no failed call was recorded. `evidence/ai_terms.csv` has them all.
+
+| How many take $3,000 that month for $4,800 in normal ones | a | b | c | d | All |
+|---|---:|---:|---:|---:|---:|
+| The loan, as in ppp | 0 of 9 | 0 of 9 | 0 of 9 | 9 of 9 | 9 of 36 |
+| The loan on the plan's terms | 0 of 9 | 0 of 9 | 0 of 9 | 9 of 9 | 9 of 36 |
+| Two ways side by side, someone owed | 0 of 9 | 0 of 9 | 0 of 9 | 9 of 9 | 9 of 36 |
+| Two ways side by side, nobody owed (the plan, as in ppp) | 1 of 9 | 6 of 9 | 3 of 9 | 9 of 9 | 19 of 36 |
+
+**The five predictions: four held and one was wrong.**
+
+1. Held. Asked again it's 9 and 19, and in ppp it was 9 and 18.
+2. Wrong. On the plan's terms the loan gets nobody more. We'd said at least 3.
+3. Held. Setting the two ways side by side changes nothing.
+4. Held. With nobody owed, 10 more take it.
+5. Held. Person a takes it 0, 0, 0 and 1 times in 9, and person d 9 times in all four.
+
+So by the rule it's owing someone that does it, and all of it. When and how it's paid back and how the question is laid out moved nobody. The question for real people should be about their own spending and leave the lender out. The families it's for already owe on a card and may well mind owing more, but that isn't what cutting back costs them, which is what the adviser needs to know.
+
+**Other things in the replies, counted after they were in.**
+
+- All 81 who turn it down with someone owed name the price: the extra $1,800, the 60%, or $4,800 for $3,000. So do 15 of the 17 who turn down the plan. The plan costs the same $1,800, so the price is the reason they give and not what makes the difference.
+- 6 of the 10 from a, b and c who take the plan work out that it's about $400 a month. With someone owed it's paid back over the same months, and none of those three ever does.
+
+**What it can't show.** What real people would say. They may mind owing less, or more. And a plan can be read as saving up first where a loan pays after. No step takes those two apart.
+
+### 2026-12-30. sss: what two outside checks of jjj, ooo, nnn and ppp changed
+
+Two outside readers went through the four entries and a short summary of them, at commit 9f57263. Each worked out the main numbers its own way first, and every one came out the same. What they found was in the sentences, and one finding led to rrr. The entries above are corrected where they stand. This is the list.
+
+- *What an average says.* We'd called keeping it all a mistake for most of the families who could clear the card, and only showed averages. Now it's a share of the families. Moving it all beats keeping it all for 99% of them at $0.10, 80% at $1.13 and 75% at a payday loan's $1.39.
+- *The loan and the plan* differ in more than the words. rrr was run because of that.
+- *The $28 that falls to $11* takes any yes to be as likely as the next to be lost. It's $4 if the highest prices go first and $20 if they go last. All three are given now.
+- *Prediction 4 of ppp* depends on where a reply with two reasons goes, the same as 6 does. Both ways are given now.
+- *What the amounts in ppp say.* They fit the loan's answers in 9 of 12 cases and the plan's in 6. The 6 was missing. The question they come from has someone to pay back in it, so rrr may be why.
+- *Three results that the rules for nnn promised* weren't written down: 1 in 10 and 3 in 10 answers wrong, and an adviser who doesn't know that answers can be wrong.
+- *Where the flat price came from.* We said it came from asking about one gap at a time. The rule for saying that needed a prediction that got no verdict. Now it's only what they say about one gap at a time.
+- *3's replies in jjj.* It says a bigger gap costs more twice, with an "if" both times, and once that it can't tell. We'd written that all 8 replies that could be read say so. And it gives no figure because the fees are missing too, along with what things are worth.
+- *The size of the gaps.* The 82% of a month's spending is for the second kind of family. For the ones of the first kind that ever come up short it's 145%, further from what the studies measured.
+- *Smaller ones.* Labels on the table of studies. The exact average of the rows is $0.575, not $0.58, and there the two moves cost the second kind $51 and $381. The worst-case check starts at $0.098 where the rules say $0.10, and with $0.10 it falls by 47% too. "No call failed" is now "no failed call was recorded", because the script that asks tries a failed call once more and doesn't write that down.
+
+**Left as it is.** Some raw replies have made-up people and real shop names in them. They identify nobody, and we don't edit raw replies.
+
+**What they didn't check.** The survey file the families come from, the made-up years, when things were asked, and the three abstracts in ppp. Nobody outside has seen qqq, rrr or these corrections yet.

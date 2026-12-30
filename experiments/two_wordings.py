@@ -102,12 +102,12 @@ def most(got, who, assistant=None):
     return statistics.median(rows) if rows else None
 
 
-def agree(got):
+def agree(got, wording="loan"):
     """For each assistant and person with replies to both: does what most of its replies say to the loan fit the middle one of the most it would pay back?"""
     out = {}
     for a in ASSISTANTS:
         for who in PEOPLE:
-            yes, n = took(got, "loan", who, a)
+            yes, n = took(got, wording, who, a)
             pays = most(got, who, a)
             if n and pays is not None and 2 * yes != n:
                 out[a, who] = (2 * yes > n) == (pays >= BACK)
@@ -155,6 +155,7 @@ def main():
         print(f"  {who}: middle {most(got, who)}; " + " | ".join(f"{a} {sorted(said for (q, b, _), (said, _) in got.items() if q == f'most-{who}' and a == b)}" for a in ASSISTANTS))
     print("\nWhy they say no to the loan:", {k: list(SORTED.values()).count(k) for k in WHY_NOT}, f"; {len(SAVINGS_TOO)} also mention their savings, all of them 1a's")
     print("Would pay $4,800 when it's offered, and name less as the most they'd pay:", {who: both_ways(got, who) for who in PEOPLE})
+    print("What most of an assistant's replies say fits the middle amount it names, of 12 cases:", {wording: sum(agree(got, wording).values()) for wording in ("loan", "plan")})
     print("\nPredictions")
     for n, (held, saw) in enumerate(predictions(got), 1):
         print(f"  {n}. {'no verdict' if held is None else 'held' if held else 'WRONG'}: {saw}")

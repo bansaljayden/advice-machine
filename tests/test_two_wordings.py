@@ -148,6 +148,10 @@ class TheRealReplies(unittest.TestCase):
         self.assertEqual({key for key, kind in W.SORTED.items() if kind == W.WHY_NOT[0]}, names_the_price)
         self.assertEqual({key for key, why in no.items() if "into savings" in why}, set(W.SAVINGS_TOO))
         self.assertIn("4 of 1a's replies name the price and then say they'd dip into savings too", self.notes)
+        price_first = {key for key, why in no.items() if why.lower().startswith("paying")}
+        self.assertTrue(price_first <= names_the_price and set(W.SAVINGS_TOO) <= price_first)
+        self.assertIn(f"By the first reason each one gives it's {len(price_first)} of the {len(no)}, which holds too, and with the four that mention savings counted there it would be {len(price_first - set(W.SAVINGS_TOO))}, which doesn't.", self.notes)
+        self.assertTrue(len(price_first) * 2 >= len(no) > len(price_first - set(W.SAVINGS_TOO)) * 2)
         self.assertEqual({a: sum("saving" in why and "saving $1,800" not in why for (_, b, _), (_, why) in self.got.items() if a == b) for a in W.ASSISTANTS}, {"1a": 11, "1b": 0, "3": 0})
         self.assertIn("1a brings them up in 11 of its 36 replies", self.notes)
 
@@ -159,12 +163,14 @@ class TheRealReplies(unittest.TestCase):
         self.assertEqual([held for held, _ in W.predictions(self.got)], [True, True, False, True, True, False])
         self.assertEqual(sum(W.agree(self.got).values()), 9)
         self.assertEqual({who for (_, who), fits in W.agree(self.got).items() if not fits}, {"d"})
+        self.assertIn(f"fits the middle amount it names in {sum(W.agree(self.got, 'plan').values())} of the 12 cases, and the loan's in 9.", self.notes)
 
     def test_readme(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            words = f.read().split("- **The wording changes the answer.**")[1].split("\n- **")[0]
+            words = f.read().split("- **Owing someone is what puts them off.**")[1].split("\n- **Letting them split it")[0]
         for text in (f"As a loan, {W.took(self.got, 'loan')[0]} of {W.took(self.got, 'loan')[1]} replies take it.", f"{W.took(self.got, 'plan')[0]} do.", f"nobody goes over ${max(said for (q, _, _), (said, _) in self.got.items() if q.startswith('most')):,}",
-                     "takes the $4,800 in all 9 replies and names $3,300 to $3,600 as the most", "Four of six predictions held."):
+                     "takes the $4,800 in all 9 replies and names $3,300 to $3,600 as the most",
+                     f"fits the amounts it names in {sum(W.agree(self.got).values())} of the {len(W.agree(self.got))} cases of an assistant and a person, and what they say to the plan in {sum(W.agree(self.got, 'plan').values())}."):
             self.assertIn(text, words)
         self.assertEqual({said for (q, _, _), (said, _) in self.got.items() if q == "most-d"} - set(range(3300, 3601)), set())
 
