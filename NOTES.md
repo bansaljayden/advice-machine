@@ -78,7 +78,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] uuu. In ww people advised one stranger who could pay off the card and keep half of their savings, and one who'd use them up. Does their advice go the way the model's answer does? Yes: 77% and 45% say to use the savings, and 73% and 35% when the answers are read again. Done (see the log).
 - [ ] vvv. rrr's plan with nobody owed never says what its extra $1,800 is for. Is it owing someone that puts the made-up people off, or do they just miss the price? And does the split still work when the price is named and the savings are used up? Rules written, not asked yet.
 - [x] www. A third outside check, of qqq, rrr and sss. No number was wrong. The sentences that said more than the numbers show are fixed: rrr's plan hides its price, so vvv asks again; the price in qqq's check stops at $1.39, and if it could reach $5 the main finding would be much weaker. Done (see the log).
-- [x] xxx. Every number so far leaves a month's income in the bank and never lets a family use it, not even once they're short. What if they use the part that isn't for bills? Paying the card then beats keeping the cash at $1.13 for 91% and 57% of the two kinds of family, where it was 80% and 19%, and knowing what the bills are is worth about as much to the adviser as knowing the price. Worked out after the rest, so there are no predictions. Done (see the log).
+- [x] xxx. Every number so far leaves a month's income in the bank and never lets a family use it, not even once they're short. What if they use the part that isn't for bills? Paying the card then beats keeping the cash at $1.13 for 91% and 57% of the two kinds of family, where it was 80% and 19%, and knowing what the bills are is worth about as much to the adviser as knowing the price. Worked out after the rest, so there are no predictions. Done (see the log, and yyy, which has each family's own spending in place of an average).
+- [x] yyy. What did the same families tell the survey? Asked what they'd do if they couldn't pay all their bills, using savings is their most common answer, so letting them use that month's money fits them better than never touching it. By their own spending, paying the card beats keeping the cash at $1.13 for 89% and 53%. And with no price for a dollar short at all, 63% of the first kind and 12% of the second could pay off the card and still have what they say they need for emergencies. Worked out after the rest, so there are no predictions. Done (see the log).
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -4036,7 +4037,7 @@ A third outside reader went through qqq, rrr, sss and a short summary of the wor
 
 Every number so far leaves a month's income in the bank and never touches it, not even in a year when the family comes up short. The README did say that this month's income would have covered the gap in 61% and 68% of those years. It didn't say what that does to the main finding. So `experiments/spoken_for.py` lets a family use the part that isn't for bills before they cut back or borrow. This was worked out after the rest, and after a rough version had shown the direction, so there are no predictions.
 
-What the bills take, four ways. Rent, loans and food are the families' own answers. Other spending is what the study of 182,000 households has for each dollar of income, and it has food in it. The first figure in each cell is for the families who could clear the card, and the second for the ones who'd use all of their extra cash.
+What the bills take, four ways. Rent, loans and food are the families' own answers. Other spending is what the study of 182,000 households has for each dollar of income, and it has food in it. (The script now goes by each family's own answer, and yyy has what that changes.) The first figure in each cell is for the families who could clear the card, and the second for the ones who'd use all of their extra cash.
 
 | For bills | Of that month's income | The middle price | Better to move all that can go, at $1.13 | The yes or no is worth |
 |---|---:|---:|---:|---:|
@@ -4050,3 +4051,35 @@ What the bills take, four ways. Rent, loans and food are the families' own answe
 - What an adviser takes the bills to be matters too. One that goes by "all of it" when it's really the second row loses the average one of them $43.42 a year against knowing the price, and one that goes by the second row when it's really all of it $63.15.
 - So it's worth asking. With each of the four rows as likely, an adviser who knows neither the bills nor the price loses the average one of them $20.95 a year. Knowing the bills takes $7.86 off that, and knowing the price $8.75. Two yes or no questions, whether the bills take over half of it and whether a dollar short costs over 60 cents, take $13.57 off. The bills are the easier thing to ask about. They're a fact, and nobody has to picture a bad month.
 - What this leaves out: using that money costs nothing here, the way using any other savings doesn't, though they'd have to build it up again. The survey asks about rent, loans and food, and other spending is an average for their income and not their own. And a family could feel that the money isn't free even when the bills don't need it, which is one more thing to ask.
+
+### 2026-12-30. yyy: what the same families told the survey
+
+xxx still leaned on two things nobody had asked these families: other spending came from a study's average, and that they'd use what's left of that month's income was our guess. The survey asks them both. It also asks what they need for emergencies, and that gives a check on the main finding with no price for a dollar short in it. Worked out after the rest, so there are no predictions. In every pair the first figure is for the families who could clear the card, and the second for the ones who'd use all of their extra cash.
+
+*Their own spending.* What a family spent in a year on everything but rent and loans, over twelve, takes the place of the average. Food and big purchases are in it, so for a month's bills it's on the high side. Bills then take 68% and 69% of that month's income, where the average had 66% and 64%. The middle prices are $5.07 and $1.27 (they were $5.10 and $1.22), and at $1.13 moving all that can go is better for 89% and 53% (91% and 57%). The yes or no is worth $8.53 a year to the second kind ($6.81), and $4.75 after patience and the ones who leave are taken off. Knowing the bills is worth $8.63 to them and knowing the price $9.32, and the two yes or no questions together take $14.74 off the $22.38 that knowing neither loses. So the average was close, and `experiments/spoken_for.py` now goes by the family's own answer.
+
+*What they'd do.* "If tomorrow you experienced a financial emergency that left you unable to pay all of your bills, how would you deal with it?" One answer each, from the 207 and 96 whose spending hadn't been over their income.
+
+| | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|
+| Use savings or investments | 53% | 37% |
+| Work more | 33% | 29% |
+| Borrow | 8% | 24% |
+| Put off paying bills | 6% | 6% |
+| Cut back | 1% | 5% |
+
+The other 44 and 39 had spent more than they made in the past year, big purchases left aside, and were asked what they did about it. 73% and 51% used savings or investments, and 25% and 42% borrowed, with cards counted as borrowing. So letting them use the money is closer to what people do than never touching it. Hardly anybody says they'd cut back, but it isn't on the list the interviewer reads out, so that share is probably low for that reason.
+
+*What they say they need.* The survey asks how much they need in savings "for emergencies and other unexpected things that may come up". Who could pay the card and still have that?
+
+| | Could clear the card | Would use all of their extra cash |
+|---|---:|---:|
+| Pay off the whole card | 63% (158 of 251) | 12% (20 of 135) |
+| Pay it off and keep a month's income on top of that number | 38% (97) | 0% (0) |
+| Pay some of it | 74% (182) | 40% (60) |
+
+- It goes the same way as the model. By their own count, most of the first kind don't need the money for emergencies, and most of the second kind do. With the families drawn again 2,000 times the 63% is 55% to 70%, and the 12% is 6% to 18%.
+- It isn't the same check twice. Among the first kind, at $1.13 and with that month's income never touched, paying is better for 87% of the ones who could pay the card and still have their number, and for 69% of the ones who'd go under it. For that 69% the model and their own number disagree. They may think bad years are more common or cost more than our data says, or they may just want the money there. The first is a belief and the second a wish, and an adviser would have to ask which.
+- Emergencies, illness, losing a job or having cash on hand is among the reasons for saving that 49% and 38% of them give. That question is about saving in general, so it can't say what the money next to the card is for. It does say not to take emergencies for granted.
+- `evidence/safety_families.csv` has four new columns for this. It was built again from the survey's own files, and every other number in it and in `evidence/shocks.csv` came out the same.
+- Nobody helped the families work their number out. The cash here is what's in checking, savings and money market accounts and on prepaid cards, and a family could have more somewhere else.
