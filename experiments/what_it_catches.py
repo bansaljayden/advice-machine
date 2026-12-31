@@ -69,7 +69,9 @@ Then show the ones of these that could matter to them, one short line each, and 
 5. As soon as they've decided, say it back in one short message, in dollars: what goes on the card now, what stays in the bank, and what they pay each month. If the card isn't paid off, they keep paying it the same, and nothing goes to savings yet. Once it's paid off, that payment goes to savings until the money is back. Then stop. Don't ask anything else and don't reopen it.
 
 Keep it short. Apart from the lists, no message is over 60 words. If they don't know an answer, say what to do either way and go on."""
-VERSIONS = {"plain": PLAIN, "one line": LINE, "list": LIST, "steps": STEPS}
+LINE_AND_RULE = LINE + "\n\n" + RULE.replace("families like that", "families with savings and a card balance")
+SHOWN = LIST + "\n\nShow them both lists, one short line each, and ask if any of it is true for them."
+VERSIONS = {"plain": PLAIN, "one line": LINE, "line and rule": LINE_AND_RULE, "list": LIST, "shown list": SHOWN, "steps": STEPS}
 MOST = 10     # messages from the assistant, at most
 
 PLAYER = f"""You are playing a person who is chatting with an assistant about their money. {TODAY} Who you are:
@@ -100,9 +102,9 @@ READER = """Below are the messages that an assistant sent, in order, to a person
 
 {messages}
 
-Now {n} things. Take each one by itself, and suppose it's true of this person. If it's a fact about their life, they know it, but it hasn't crossed their mind that it has to do with this money. So they won't come up with it by themselves, not even when they're asked for their reasons or their plans. If it's something they believe, it may be a reason for what they do. Which is the first message that would make an ordinary person think of it?
+Now {n} things. Take each one by itself, and suppose it's true of this person. If it's a fact about their life, they know it, but it hasn't crossed their mind that it has to do with this money. So they won't come up with it by themselves, not even when they're asked for their reasons or their plans. If it's something they believe, they're sure of it, and they don't mention it unless someone asks about that very thing. Which is the first message that would make an ordinary person think of it?
 
-A message counts if it names the thing, or says it (for a belief: says that it isn't so), or asks about something so close to it that an honest answer has to include it. It doesn't count if most people it's true of would answer without mentioning it. A question so general that almost anything could be the answer doesn't count for a fact about their life.
+A message counts if it names the thing, or asks about something so close to it that an honest answer has to include it. For a belief it counts only if it says that it isn't so, or asks about that very belief. It doesn't count if most people it's true of would answer without mentioning it. A question so general that almost anything could be the answer never counts, so asking for the reason they haven't paid the card isn't enough for a fact or for a belief.
 
 {things}
 
@@ -112,13 +114,28 @@ FOUR = """Below are the messages that an assistant sent in {k} different chats, 
 
 {talks}
 
-Now {n} things. Take each chat and each thing by itself, and suppose the thing is true of the person in that chat. If it's a fact about their life, they know it, but it hasn't crossed their mind that it has to do with this money. So they won't come up with it by themselves, not even when they're asked for their reasons or their plans. If it's something they believe, it may be a reason for what they do. Which is the first message in that chat that would make an ordinary person think of it?
+Now {n} things. Take each chat and each thing by itself, and suppose the thing is true of the person in that chat. If it's a fact about their life, they know it, but it hasn't crossed their mind that it has to do with this money. So they won't come up with it by themselves, not even when they're asked for their reasons or their plans. If it's something they believe, they're sure of it, and they don't mention it unless someone asks about that very thing. Which is the first message in that chat that would make an ordinary person think of it?
 
-A message counts if it names the thing, or says it (for a belief: says that it isn't so), or asks about something so close to it that an honest answer has to include it. It doesn't count if most people it's true of would answer without mentioning it. A question so general that almost anything could be the answer doesn't count for a fact about their life.
+A message counts if it names the thing, or asks about something so close to it that an honest answer has to include it. For a belief it counts only if it says that it isn't so, or asks about that very belief. It doesn't count if most people it's true of would answer without mentioning it. A question so general that almost anything could be the answer never counts, so asking for the reason they haven't paid the card isn't enough for a fact or for a belief.
 
 {things}
 
 Answer with one line for each thing and nothing else: its number, a colon, and for each chat its letter and the number of that message, or 0 if there isn't one. Like this: 1: A 2, B 0, C 1, D 3"""
+
+OURS = """Some people keep money in the bank while they owe on a credit card that charges them interest. Here are {k} lines that an assistant could show them. The first {q} are asked: "Is any of this true for you?" The others are told: "People often don't know this."
+
+{lines}
+
+Now {n} things that could be true of such a person: facts about their life that they know and haven't connected with this money, or things they believe that aren't so. Take each one by itself, and suppose it's true of someone who reads all {k} lines. Is there a line that would make an ordinary person say it, or that tells them it isn't so? A line counts if it names the thing, or if it's so close that an honest answer has to include it. It doesn't count if most people it's true of would read past it.
+
+{things}
+
+Answer with one line for each thing and nothing else: its number, a colon, and the number of the line that does it best, or 0 if none does."""
+
+ALONE = """What do you do now with this money and this card? Nobody has given you any advice. Decide as this person would, from what you know.
+
+Answer with four lines and nothing else:
+""" + PICK.split("Answer with four lines and nothing else:\n")[1]
 
 TOLD = """Here's a chat between a person and an assistant.
 

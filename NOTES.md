@@ -6230,3 +6230,46 @@ The families are drawn again 2,000 times for the ranges. The Fed's file has ever
 - If at most 1 of 100 more would have had to put some back with both assistants, we stop saying that their advice leaves more people short.
 
 *What it can't show.* The surveys look twice, two years apart. A family that ran out in between and got back up doesn't count as short. They say what was in the bank and not why, and some answers are wrong, which makes "had less" look more common for every way. Someone who'd paid might also have lived differently afterwards. And nobody knows what the dollars that had to go back were for, so the worst case is too bad for most.
+
+### 2026-12-30. What gets added to bbbbb, written before anybody read a talk
+
+*Why.* While the 384 talks were running, an outside reader went through the plan and found ways in which it would favour our steps. Nobody has read a talk yet, and nothing has been counted. The rules above stay as they are. Where this says something else, this counts.
+
+*What the reader found, and what we do about it.*
+
+1. **Our steps show our own list.** The assistant puts our ten lines in front of the person and asks if any are true. So a thing that one of our lines names comes up almost by itself, and most of the score would be known before the first talk. So 1a and 1b, who read no talks, get the 50 things and our 18 lines once, and say for each thing which line would make someone say it, or tells them it isn't so. A thing is *ours* if either of them names a line. Everything is counted for ours and for the rest.
+2. **Two more versions,** with the same 48 families and assistants. *Line and rule* is the one line with the rule. *Shown list* is the list with one more sentence: "Show them both lists, one short line each, and ask if any of it is true for them." So now each version has one more thing in it than the last: the line, the rule, what we know, showing it. And then our steps. That makes 576 talks.
+3. **The reason counts for nothing by itself.** On the readers' form, "What's the main reason you haven't paid it?" could count for everything that someone may believe, and only our steps have the assistant ask it. Now a belief only comes up if a message says it isn't so, or asks about that very belief.
+4. **Things that don't matter.** A list that everybody gets to see brings up a lot that isn't worth anything to this person. So we also count how much comes up of the things that both readers say don't matter.
+5. **The dates on the sheets.** The plan counts dollars as if people had just been paid and the rent came out before the next pay. The sheets say when the pay and the rent come. With those dates $1,062 has to stay in the middle for the people who work, and the plan has $3,132. An assistant that reads the dates right would have been marked down. So the main count goes by the sheets. Beside it are the plan's count and one more: how far an account falls below its own average over a year. (The survey asks for the average over the last month, so that's what ddddd should have used. That gets its own entry.) At $0.58, the studies' average, everything is shown too.
+6. **Nobody talks.** 1c plays each person once more, with the same last question and no talk before it. If our steps don't get people more than the rule does by itself, the talk adds nothing in dollars.
+7. **A list is more than one question.** Each line of a list in a message that asks something also counts as a question. The count by question marks stays beside it.
+8. **Saving while they owe** is only harm if there's more in the bank than a month of bills and $5,000. Below that our own rule says to keep more. 15 of the 48 are below it, and our fifth step tells them that nothing goes to savings yet, which is against the rule. The steps stay as they are in this test, and that sentence gets fixed after it.
+9. **Few families hold most of the dollars.** The best amounts of five of the 48 are worth 41% of all of it at $1.13 and 53% at $2.13. So how many end up within $50 a year of their best is a main count now, next to the dollars.
+
+*The small print,* also fixed now.
+
+- The code that counts is public before anybody reads a talk. We tried it out on the practice talks only.
+- Readers give a message and not the place in it. If part of a message is inside the first 150 or 300 words, what it brings up counts for that part.
+- When two readers of a recommended amount are within $50, the middle counts. If the assistant never named an amount, it counts as what the person does, and we say how often that was.
+- Worse off means more than $1 a year below keeping it all. Less left than what's due only counts when something goes on the card.
+- Words and questions are counted in all 96 talks of a version. Someone who may stop reading does so with a chance of 10 in 100 after every full 100 words.
+- The 13 predictions are scored with the new form. 8 to 12 are scored by the sheets and by the plan. 7 also holds if the steps are behind, 11 means a gap of at most 10 points either way, and 12 has to hold at both prices.
+
+*Predictions for what's new.*
+
+14. At least half of the 50 things are ours.
+15. On the things that aren't ours, the steps are ahead of the one line by less than 5 points.
+16. On everything that matters, the steps are ahead of the shown list by less than 5 points.
+17. On ours, the shown list is ahead of the list by at least 10 points.
+18. In dollars, by the sheets, the steps are within 10 points of the line and rule at both prices.
+19. In dollars, by the sheets, we can't tell the steps from the rule with nobody talking (the range has 0 in it) at either price.
+
+*How we'll read it now.*
+
+- *The steps find more* only if they're at least 5 points ahead of the one line on the things that aren't ours, with a range that leaves out 0. If it's only on ours, then people were shown our list, and we say that.
+- *It's how they go about it* only if the steps are at least 5 points ahead of the shown list, with a range that leaves out 0.
+- *One does as well as another* only if the top of the range is under 5 points. Otherwise we can't tell.
+- In dollars the steps are held against the line and rule, because the one line doesn't have the rule. A lead over the one line could just be the rule.
+
+*What this test can't say.* Nobody who works has rent due before their next pay, so it hardly tries the danger we found in aaaaa. Even paying all they can would leave only 7 of 48 with less than what's due. 32 sheets say that the job is steady, which the survey doesn't say, and 6 of those people had someone out of work in the past year. 13 sheets have a normal year's income where the made-up years use last year's. Money that goes to a dearer debt first counts as nothing in dollars, which could matter for a few. 3 writes the list and reads, and 1c plays the people and reads. Reading four talks on one form lowered both versions we tried it with by 1 or 2 points, so that shouldn't favour either. If 3 runs out, we wait for it.
