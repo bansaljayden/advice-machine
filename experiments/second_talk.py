@@ -108,18 +108,18 @@ def heard(said, at):
 
 
 class Caught:
-    """How much of what matters comes up."""
+    """How much of what matters comes up. `whose` says which assistants' talks count, and `matter` who says what matters if it isn't the readers."""
 
-    def __init__(self, folder=FOLDER, readers=READERS):
-        said, at, self.matters = talks(folder), brought_up(folder, readers), matters(folder, readers)
+    def __init__(self, folder=FOLDER, readers=READERS, whose=ASSISTANTS, matter=None):
+        said, at, self.matters = talks(folder), brought_up(folder, readers), matters(folder, matter or readers)
         self.families = sorted(self.matters)
         self.common = np.array([float(r["common"]) for r in rows("catch_list", folder)])
         self.m = np.array([self.matters[f] for f in self.families], float)
-        self.no = np.array([matters(folder, readers, "0")[f] for f in self.families], float)
+        self.no = np.array([matters(folder, matter or readers, "0")[f] for f in self.families], float)
         ours = np.array([any(int(r[a]) for a in ASSISTANTS) for r in rows("catch_ours", folder)])
         self.parts = {"everything": np.ones(len(ours)), "ours": ours.astype(float), "not ours": (~ours).astype(float)}
         self.versions = [v for v in VERSIONS if any(k[0] == v for k in at)]
-        got = {(v, way): np.array([np.mean([heard(said[v, f, a], at[v, f, a])[way] for a in ASSISTANTS], 0) for f in self.families]) for v in self.versions for way in WAYS if way != "by how common"}
+        got = {(v, way): np.array([np.mean([heard(said[v, f, a], at[v, f, a])[way] for a in whose], 0) for f in self.families]) for v in self.versions for way in WAYS if way != "by how common"}
         self.got = got | {(v, "by how common"): got[v, "at the end"] for v in self.versions}
         self.words = {v: [sum(len(m.split()) for m in said[k]) for k in said if k[0] == v] for v in self.versions}      # all 48 families
         self.asked = {v: [sum(map(questions, said[k])) for k in said if k[0] == v] for v in self.versions}
@@ -149,6 +149,17 @@ class Caught:
     def beside_the_point(self, version):
         """How much comes up of what both readers say doesn't matter."""
         return self.share(version, m=self.no)
+
+
+def one_by_one(folder=FOLDER, readers=READERS):
+    """What comes up when only one reader counts, in one assistant's talks: (reader, assistant) -> version -> of 100. What matters stays with both readers."""
+    return {(r, a): {v: 100 * c.share(v) for v in c.versions} for r in readers for a in ASSISTANTS for c in [Caught(folder, (r,), (a,), readers)]}
+
+
+def soft_spot(each, reader="1b", other="1c"):
+    """How many points more `reader` finds than the other reader in its own talks, over how many more it finds in the other assistant's."""
+    more = {a: np.mean([each[reader, a][v] - each[other, a][v] for v in each[reader, a]]) for a in ASSISTANTS}
+    return more[reader] - sum(more[a] for a in ASSISTANTS if a != reader)
 
 
 def number(x):
@@ -299,6 +310,12 @@ def main(folder=FOLDER, readers=READERS, use="test"):
     print("\nThe middle talk, words | questions, with the lines of lists | question marks. And what comes up of 100 that don't matter:")
     for v in c.versions:
         print(f"{v:14s} {np.median(c.words[v]):.0f} | {np.median(c.asked[v]):.0f} | {np.median(c.marks[v]):.0f} || {100 * c.beside_the_point(v):.0f}")
+    if READERS[1] in readers:
+        each = one_by_one(folder, readers)
+        print("\nWhat comes up when one reader counts, in one assistant's talks:")
+        for (r, a), v in each.items():
+            print(f"  {r} reads {a}: " + ", ".join(f"{k} {x:.0f}" for k, x in v.items()))
+        print(f"  1b finds {soft_spot(each):+.1f} points more in its own talks than in 1a's, next to what 1c finds")
     d = Dollars(folder, use)
     for stays in STAYS:
         for price in R.ALL_PRICES:

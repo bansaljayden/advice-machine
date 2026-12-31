@@ -52,6 +52,13 @@ class ByHand(unittest.TestCase):
     def tearDownClass(cls):
         cls.folder.cleanup()
 
+    def test_one_reader_and_one_assistant(self):
+        each = T.one_by_one(self.folder.name, ("1c", "3"))
+        self.assertAlmostEqual(each["1c", "1a"]["one line"], 100)       # both things that matter to family 2 and the one for family 1
+        self.assertAlmostEqual(each["1c", "1b"]["one line"], 100 / 3)
+        got = {("1c", "1a"): {"x": 30, "y": 40}, ("1c", "1b"): {"x": 20, "y": 20}, ("1b", "1a"): {"x": 33, "y": 41}, ("1b", "1b"): {"x": 30, "y": 24}}
+        self.assertAlmostEqual(T.soft_spot(got), 5)                     # 7 more in its own talks, 2 more in the other's
+
     def test_what_counts(self):
         self.assertEqual(self.c.m.tolist(), [[1, 0], [1, 1]])       # the second thing doesn't matter to family 1: only one reader says so
         # one line: thing 1 for family 1 in half of the talks, thing 1 for family 2 in half and thing 2 for family 2 in both, so (0.5 + 0.5 + 1) / 3
