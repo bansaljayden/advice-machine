@@ -59,12 +59,37 @@ class InTheNotes(unittest.TestCase):
         rule, five, ten = (Q.AMOUNTS.index(k) for k in (R.BETTER, 5000, 10000))
         works, gone = (self.t[c][0] for c in Q.CARDS)
         self.assertEqual(Q.one_amount(gone)[0], 5000)
-        self.assertIn(f"keeping $5,000 on top is worth ${gone[five].mean() - gone[rule].mean():.0f} a year more than keeping $2,000", readme)
-        self.assertIn(f"asking what being short costs them is worth ${Q.asked(works)[1] - works[rule].mean():.0f} a year at most", readme)
+        self.assertIn(f"It's worth ${gone[five].mean() - gone[rule].mean():.0f} a year more than $2,000", notes)
+        low, middle, high = gone[five] - gone[rule]
+        self.assertIn(f"it gets ${-low:.0f} a year less than $2,000 at $0.58, ${middle:.0f} more at $1.13 and ${high:.0f} more at $2.13", notes)
+        self.assertIn(f"it costs ${-low:.0f} a year if a dollar short costs $0.58 and gains ${high:.0f} at $2.13", readme)
         works, gone = (self.spending[c][0] for c in Q.CARDS)
         self.assertIn(f"$10,000 on top is worth ${gone[ten].mean() - gone[rule].mean():.0f} a year more", notes)
         self.assertIn("it's worth ${:.0f} a year at most, and ${:.0f} if the answer is right 8 times in 10".format(Q.asked(works)[1] - works[rule].mean(), Q.asked(works, .8)[1] - works[rule].mean()), notes)
         self.assertIn("It has to be right {:.0f}% of the time".format(100 * Q.has_to_be_right(works, Q.one_amount(works)[1])), notes)
+
+    def test_for_everybody_who_is_asked(self):
+        notes, readme, tables = text("NOTES.md"), text("README.md"), [self.t[c] for c in Q.CARDS]
+        for none in (.1, .2, .3, .5):
+            sure, often = Q.everybody(tables, none), Q.everybody(tables, none, .8)
+            self.assertIn(f"\n| {none:.0%} | " + " | ".join(f"${d:.0f} ({h:.1f})" for d, h in (sure["card"], sure["price"], often["price"])) + " |\n", notes)
+            self.assertGreater(sure["price"][0], sure["card"][0])
+            # somewhere from 5 to 6 times in 10 asking starts to get more dollars than the rule
+            self.assertLess(Q.everybody(tables, none, .5)["price"][0], 0)
+            self.assertGreater(Q.everybody(tables, none, .6)["price"][0], 0)
+        v = Q.everybody(tables, .2)
+        self.assertIn(f"it's worth ${v['price'][0]:.0f} a year for the average person who's asked, and the first one ${v['card'][0]:.0f}", readme)
+
+    def test_everybody_by_hand(self):
+        """Without a card $5,000 gets 10 more than $2,000 and hurts 6 fewer. With one the amounts are all alike."""
+        works, gone = (np.zeros((len(Q.AMOUNTS), 3)) for _ in range(2)), (np.zeros((len(Q.AMOUNTS), 3)) for _ in range(2))
+        works, gone = tuple(works), tuple(gone)
+        i = Q.AMOUNTS.index(5000)
+        gone[0][i], gone[1][i] = 10, -6
+        v = Q.everybody((works, gone), .5)
+        self.assertEqual(v["card"], (5, 3))
+        self.assertAlmostEqual(v["price"][0], 5 / 3)
+        self.assertAlmostEqual(v["price"][1], 1)
 
 
 if __name__ == "__main__":

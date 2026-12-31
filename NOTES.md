@@ -110,9 +110,10 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
 - [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? We first said a month of bills and $5,000. An outside check and the survey's own question showed that this is too much. Now it's a month of take-home pay and $2,000 (ggggg).
-- [x] eeeee. Would that rule have held up for real families, with no made-up years? Mostly. After the crash 12 of 100 would have had to put some back on the card, and 21 with what today's assistants say. But it saved less than their advice. Four of seven predictions held after a mistake was fixed, and three before.
-- [x] fffff. Which question should come first after that rule? "Is there a card that would still work?" That one keeps people from getting hurt. In dollars neither one is ahead (ggggg).
+- [x] eeeee. Would that rule have held up for real families, with no made-up years? Mostly. After the crash 12 of 100 would have had to put some back on the card (14 with the rule we use now), and 21 with what today's assistants say. But it saved less than their advice. Four of seven predictions held after a mistake was fixed, and three before.
+- [x] fffff. Which question should come first after that rule? The one about the card, because it's easier to answer. But the one about what being short costs is worth more if people can answer it, so the adviser asks both (hhhhh).
 - [x] ggggg. An eighth outside check, of the rule and the crash. The counts hold. But the crash had tried a month of pay, and the rule said a month of spending, which wouldn't have been careful enough. So the rule says pay now.
+- [x] hhhhh. A ninth outside check, of the rule and the two questions. The counts hold. But we'd compared what the two questions are worth for different people.
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6400,6 +6401,8 @@ Nothing was predicted, and nobody outside has checked it. `experiments/two_quest
 
 ### 2026-12-30. ggggg: the month that stays is a month of pay, and three more corrections
 
+**Corrected the same evening, in hhhhh below.** The rule and the counts hold. What it says about the two questions doesn't.
+
 **In short.** "Keep a month of take-home pay and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry." That's the rule now. It says pay and not spending, and it goes by what's usually in the account, not by payday. It's the careful choice. If a dollar short costs $0.58, today's assistants get people clearly more than it does. If it costs $2.13, it gets people more than they do. At every price fewer families lose by it.
 
 *Why it changed again.* An eighth outside check counted everything again with its own code and its own made-up years. The tables of "ddddd again", eeeee and the ranges came out the same, to within a point or two. What it found is in what we said.
@@ -6450,3 +6453,32 @@ The rules say that 3 reads the talks beside 1c, says with 1c what matters, and s
 What's lost is a reader from outside. 1b gave half of the advice, so it reads its own talks among the others, and 1a does too. Neither is told who wrote a talk or which way it was told to talk. We'll count what comes up in 1a's talks and in 1b's apart, so that a soft spot for its own words would show.
 
 So far two readers have written down the recommended amounts, and nobody has read a talk for what comes up. No result has been counted.
+
+### 2026-12-30. hhhhh: the adviser asks both questions, because the price is worth more if people can answer it
+
+**In short.** ggggg says that in dollars neither question is ahead, and that the one about the card keeps people from getting hurt. Both are wrong. If people can say what being short would cost them, that question is worth more, in dollars and in how few get hurt. So the adviser asks both. The card comes first because it's easier to answer, and that's our judgment and not a result.
+
+*How it was wrong.* A ninth outside check counted fffff and ggggg again with its own model of the cash. The numbers came out the same, to within $5 and a point or two. But the $34 for the card question is what somebody without a working card gains, and most people have one. The $34 for the price question is for everybody whose card works. A question is worth what it adds for all who are asked. And we had tried the answer about the price only in the way that gets the most dollars, which is also the riskiest. A careful way keeps $0, $2,000 and $5,000 on top for the three prices.
+
+Dollars a year over the rule for everyone who's asked, and in brackets how many fewer of 100 are worse off than if they'd kept it all, on average over the three prices:
+
+| No card would work for | The card question | The price question, always right | Right 8 times in 10 |
+|---|---:|---:|---:|
+| 10% | $3 (1.3) | $23 (4.2) | $12 (2.9) |
+| 20% | $7 (2.6) | $27 (4.2) | $15 (2.9) |
+| 30% | $10 (3.9) | $32 (4.3) | $18 (3.0) |
+| 50% | $17 (6.5) | $40 (4.3) | $23 (3.1) |
+
+We don't know how many people have no card that would work. We haven't counted what asking both is worth either. And the price question has to be right 5 to 6 times in 10 to get more dollars than the rule alone. A third is guessing. We haven't tested whether people can do that.
+
+*What we'd ask now.* First: "After you've paid this much, could you still put a $1,000 emergency on a card?" It says "after", because a card that's full has room again once some of it is paid. If the answer is no, ask why: is it closed or frozen, or full, or are they worried that it would be? $5,000 on top is for closed or frozen. In the model it means that every card is gone from the first day and for the whole year. If the card has about a 6 in 10 chance to be there all year, $2,000 is the best amount again. At about 1 in 4 it's $4,000. Then for everyone: "And if you came up $1,000 short anyway, what would you do?"
+
+*The $5,000.* With no card it gets $73 a year less than $2,000 at $0.58, $11 more at $1.13 and $164 more at $2.13. So the $34 comes from the highest price. $4,000 and $6,000 do about as well. $8,000 gets $19 a year less and leaves 0, 1 and 9 of 100 worse off, and not 1, 5 and 23, so it's the amount for somebody who can't afford to be short. We picked $5,000 after seeing these numbers.
+
+*Who pays for being careful.* For the families who could clear the card the rule gets 98% to 99% of their own best at every price, and 1a's advice gets 96% to 98%. The cost is for the ones who'd use all of their extra cash. There the rule gets $355 a year less than 1a at $0.58 (58% of the best against 91%) and $147 less at $1.13 (71% against 92%). At $2.13 it gets $230 more (80% against 17%). 0, 3 and 25 of 100 of them are worse off with the rule, and 2, 21 and 58 with 1a. For them it's insurance, and it's expensive if being short isn't.
+
+*And three sentences in ggggg.*
+
+- "It's under the line at 14." The range is 10 to 17, and in 24 of 100 draws it's above 15. That line was set for $3,000 on top.
+- "A payday loan isn't a reason to keep more." That's true if a card would still work. If none would, $5,000 gets $584 at $1.39 and $2,000 gets $533.
+- "At $1.13 it's $56 less." That one could be nothing.
