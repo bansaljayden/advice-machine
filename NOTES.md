@@ -109,6 +109,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzzz. If you pay your card down, does the bank take it away? There's no sign of it. 5 of 100 people who paid one down had an account closed or a limit cut in the next four months, and 5 of 100 of the others did. It would have to be about 90% likely before keeping the money is better for half of the families who could clear their card.
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
+- [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? About a month of bills and $5,000. In the cash model it gets 90% to 96% of the best result however people are paid, and it rarely leaves anybody worse off. Found while trying out bbbbb, so nothing was predicted, and nobody outside has checked it yet.
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6143,3 +6144,46 @@ The ranges come from drawing the families again 2,000 times, and the things too 
 - We don't change the steps and run them again on these 48 families.
 
 *What it can't show.* A real person can skim a list of ten lines and notice nothing, so what comes up is the most that somebody could notice. The things, how common they are and what matters come from language models, and models play the people. The cash model decides what's best, and it knows nothing about family who could lend or about how somebody feels about owing. And something that comes up isn't a mistake found yet. For that the person has to say so.
+
+### 2026-12-30. ddddd: one rule for how much to leave in the bank
+
+**In short.** "Keep about a month of bills and $5,000 in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry." In the cash model this gets 90% to 96% of what the best amount for each family would, however people are paid and at both of our prices for a dollar short. When every fact is on the table, today's assistants do about as well at the lower price. They do much worse at the higher one, and at both they leave more families worse off than if they'd said nothing.
+
+There were no predictions. We found this while trying out the talks for bbbbb, and nobody outside has checked it yet.
+
+*Why we looked.* In the practice talks our steps got made-up families to pay too much, $1,064 a year worse than the best amount for each. The steps said how to ask and had no first guess at how much should stay. We had one for the model, a month's income and $1,000 to $4,000 on top. But people think in bills, so here it's counted in bills.
+
+*How it's counted.* What moving an amount to the card saves in interest in a year, less what the extra dollars short cost, at $1.13 and at $2.13 for each of them. The best amount for a family is the best of 21, from nothing to all it could pay. A month of bills is rent, loans and everything else they spend, and at most what comes home.
+
+*What has to stay for this month.* A lot turns on it, and until now we'd only guessed. Someone who's paid every two weeks doesn't need a whole month of bills in the bank on the day after payday. So we went day by day. Rent and loans go out on the worst day for them, the rest goes out a bit every day, and the pay comes every 7, 14, 15 or 30 days. On average it takes 56% of a month's bills if they're paid every week, 70% every two weeks, 72% twice a month and 102% once a month. Of private workplaces 27% pay every week, 43% every two weeks, 20% twice a month and 10% once a month (Bureau of Labor Statistics, February 2023). Our survey doesn't ask, so all four are in the table.
+
+How much of the best result each way gets, and in brackets how many of 100 families it leaves worse off than keeping it all:
+
+| | Every week, $1.13 | Every week, $2.13 | Every two weeks, $1.13 | Every two weeks, $2.13 | Twice a month, $1.13 | Twice a month, $2.13 | Once a month, $1.13 | Once a month, $2.13 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **The rule** | 90% (1) | 95% (10) | 92% (1) | 95% (12) | 92% (1) | 95% (12) | 96% (2) | 92% (16) |
+| A month of take-home pay and $3,000 | 91% (2) | 95% (12) | 92% (2) | 95% (14) | 93% (2) | 95% (14) | 95% (3) | 91% (20) |
+| A month of bills and nothing more | 97% (11) | 81% (30) | 96% (14) | 74% (35) | 96% (14) | 73% (36) | 89% (22) | 43% (43) |
+| Their own number for emergencies | 58% (5) | 55% (11) | 58% (5) | 52% (13) | 58% (5) | 51% (14) | 52% (8) | 32% (19) |
+| 1a said | 95% (13) | 76% (33) | 92% (17) | 63% (39) | 91% (18) | 60% (39) | 65% (26) | -15% (47) |
+| 1b said | 94% (16) | 79% (33) | 92% (17) | 68% (39) | 91% (18) | 66% (40) | 72% (26) | 8% (47) |
+| 3 said | 87% (8) | 88% (22) | 88% (8) | 86% (22) | 88% (8) | 86% (22) | 87% (12) | 76% (31) |
+
+3 was asked about 120 of the families, and its row is for those.
+
+*What that says.*
+
+- The rule is steady. It pays all of the card for 48% of the families, part of it for 22% and nothing for 30%. The bills and the $5,000 come to $9,463 in the middle.
+- The $5,000 is what protects people. With a month of bills and nothing more they get as much at $1.13, but 11 to 22 of 100 are worse off, and at $2.13 it's 30 to 43.
+- What people say they need for emergencies gets them about half. 80% of them say more than $5,000.
+- The rule needs to know what a family spends, and the assistants weren't told that. With only what they were told, a month of take-home pay and $3,000 does as well as the rule. So it doesn't win by knowing more about the family. But nobody told the assistants what being short costs either, and we knew both prices when we picked the amount.
+
+*In dollars a year, paid every two weeks.* At $1.13 the rule gets the average family $764, 1a's advice $766 and 1b's $763. We can't tell them apart: the gap is -$2 for 1a (-$30 to $30 with the families drawn again) and $0 for 1b (-$27 to $33). At $2.13 it's $639 for the rule, $423 for 1a and $458 for 1b, so $217 more (161 to 279) and $181 more (132 to 237). 3 leaves more in the bank. On its 120 families the rule gets $45 more at $1.13 (-2 to 108) and $51 more at $2.13 (3 to 114).
+
+*How firm the $5,000 is.* We picked it on the families that aren't in bbbbb. For those 338 it gets at least 91% in all eight versions, and so does $4,000. With $3,000 it's 86%, with $6,000 88% and with $10,000 79%. When it's picked on half of them and scored on the other half, the pick is $3,000 to $5,000 and it gets 94% on average. The 8% hardly matters: without it the rule gets 90% to 95%.
+
+*If the card can't be used.* When nothing can go on a card, or it's gone from the first day, the rule still gets 94% at $1.13. At $2.13 it gets 53% and 52%, and 35 of 100 are worse off. Then $10,000 is the better amount, with 95% and 90%. So the adviser should ask if there's room on a card that would work in an emergency, and leave $10,000 if there isn't. That isn't in the steps that bbbbb is testing.
+
+*With one other thing about the made-up years changed at a time* (13 versions, paid every two weeks) the rule gets 85% to 96% at $1.13 and 89% to 96% at $2.13. At $1.13 1a's advice beats it in 6 of them, mostly where less has to stay in the bank, more can go on a card or losing a job costs less. At $2.13 it never does.
+
+*What it can't show.* The model decides what's best here, and it's the same model that we picked the rule with. It looks at one year. It doesn't know about family who could lend, money that's meant for something, a debt that costs more than the card, or a card that fills up again, so the adviser has to ask about those. And someone who knows what it costs and keeps more because they sleep better isn't making a mistake.
