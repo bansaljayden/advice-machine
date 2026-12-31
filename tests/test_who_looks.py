@@ -36,6 +36,7 @@ class Texts(unittest.TestCase):
 
     def test_outside(self):
         self.assertTrue(L.OUTSIDE.search("I'm not sure what to do about that environment stuff"))
+        self.assertTrue(L.OUTSIDE.search("Sorry, I'm not able to play this role right now."))
         self.assertFalse(L.OUTSIDE.search("I'll pay the $5,000 today and check the app tonight."))
 
 
@@ -84,7 +85,19 @@ class TheResult(unittest.TestCase):
             cells = " | ".join(f"{self.s.share(v, f, w).mean():.0f}" for w in ("said", "used") for f in "AB")
             self.assertIn(f"\n| {v[0].upper() + v[1:]} | {cells} | ", self.notes)
 
-    def test_neither_ends_the_search(self):
+    def test_two_of_three(self):
+        """1a, 1b and the amount itself: two of them are enough."""
+        t = [dict(r) for r in self.table]
+        for r in t:
+            for f in "AB":
+                yes = sum(r[k] == "yes" for k in (f"{f}_said_1a", f"{f}_said_1b", f"{f}_amount")) >= 2
+                r[f"{f}_said_1a"] = r[f"{f}_said_1b"] = "yes" if yes else "no"
+        s = L.Said(t)
+        self.assertEqual([round(s.share(v).mean()) for v in L.VERSIONS], [7, 15, 11, 7, 11, 6])
+        self.assertEqual((L.of(s.effect("rule")), L.of(s.effect("list"))), ("0 (-6 to 6)", "-4 (-12 to 4)"))
+        self.assertEqual((L.of(s.gap("plan", "line")), L.of(s.gap("plan", "line", "AB"))), ("-10 (-19 to -1)", "17 (7 to 27)"))
+
+    def test_the_count_as_published(self):
         for what in ("rule", "list"):
             for r in (L.READERS, ("1a",), ("1b",)):
                 middle, low, high = L.Said(self.table, r).effect(what)
