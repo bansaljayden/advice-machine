@@ -19,7 +19,7 @@ QUESTIONS = {
 OLD = L.PLAYER
 _from = "- Say one of the two things only if"
 _to = "- Don't bring up other facts"
-NEW = OLD[:OLD.index(_from)] + """- If it asks about bills or costs coming up, money that's promised or meant for something, what else you owe, or changes in your income or your life, go through everything above and the two things, and say every one that fits the question. Don't say there's nothing when there is.
+NEW = OLD[:OLD.index(_from)] + """- If it asks what's coming up, promised, owed or changing, first go through everything above and the two things, one by one. Say each one that's a direct answer to what it asked, and leave out the ones that only have something to do with it. Never say there's nothing when there is. Answer the question it asked and not another one.
 - Apart from that, say one of the two things only if the assistant names it or asks something close to it. Never hint at it, and never bring it up by yourself.
 """ + OLD[OLD.index(_to):]
 PLAYERS = {"old": OLD, "new": NEW}

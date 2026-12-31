@@ -6701,3 +6701,5 @@ It counted every number in the table and all the effects again and got the same.
 1. With the old instructions it says fewer than 70 of 100 things that it should.
 2. With the new ones it says at least 90.
 3. With the new ones it says at most 5 of 100 that it shouldn't.
+
+**Changed after the odd families and before the even ones.** With the first new instructions 1c said 77 of 100 things that it should, up from 33, and 17 of 100 that it shouldn't. Sometimes it answered another question than the one it was asked. So the instructions now say to go through everything one by one, to say what's a direct answer, and to leave out what only has something to do with it. With those 1c says 90 and 17, and 1b says 95 and 1. So 1b plays the person from now on, if it holds on the even families. 1a or an outside agent gives the advice then, because 1b shouldn't talk to itself. The bar stays: at least 90 and at most 5. The predictions are read for 1b with the new instructions, and prediction 1 for 1c with the old ones, which is who played in iiiii.
