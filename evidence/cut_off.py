@@ -80,6 +80,12 @@ def main(path):
     held_against("the four months after they paid", all_of_it, all_of_it["paid"], "2", "3", "owes nothing any more")
     two = in_a_row(d, 2)
     held_against("the four months in which they paid", two, two["paid"], "", "2")
+    part = three[(three["card2"] > 0) | ~three["paid"]].reset_index(drop=True)
+    held_against("the four months after they paid", part, part["paid"], "2", "3", "paid part of it")
+    held_against("the four months in which they paid, three interviews in a row", three, three["paid"], "", "2")
+    n, others, v = like(three, three["either"], three["paid"])
+    for who, x in zip(("paid it down", "the others", "the gap"), v):
+        row("the year before they paid", who, "a closed account or a lower limit", n, others, x)
     has = d[(d["N1_1"] == 1) & d["either"].notna() & d["card"].notna()]
     for who, (low, high) in OWED.items():
         some = has[(has["card"] >= low) & (has["card"] < high)]

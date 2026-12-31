@@ -71,7 +71,7 @@ def side_by_side(has, owed, least):
             f"Would you do that, or is ${least:,.0f} too low?")
 
 
-# When they raise the number (NOTES.md, xxxx and aaaaa). If they can name something new, the sums get done again with that.
+# When they raise the number (NOTES.md, xxxx, aaaaa and ccccc). If they can name something new, the sums get done again with that.
 IF_THEY_RAISE_IT = "What would the extra be for?"
 WHAT_CHANGED = "What changed your mind?"
 TAKES = ((0.1, "under a tenth"), (0.3, "a tenth to three tenths"), (float("inf"), "three tenths or more"))     # what the card takes of the bank money
@@ -91,11 +91,11 @@ def can_go(bank, owed, month):
 def their_odds(clears_the_card=True):
     """If they can't name one. It's asked before they hear any count."""
     did = "paid off their card" if clears_the_card else "put their extra savings on their card"
-    return f"Say 100 families like yours {did} today. How many of them would have to put some of it back on the card within two years?"
+    return f"Say 100 families like yours {did} today. Two years from now, how many of them would have some of it back on the card, because the rest of their money ran out?"
 
 
 def like_theirs(bank, owed, month):
-    """Of 100 families like theirs, how many had less in the bank than paying would have taken: within two years in ordinary years (2017 to 2024), and two years after the crash of 2008 began."""
+    """Of 100 families like theirs, how many had less in the bank two years later than paying would have taken: in ordinary years (2017 to 2024), and in the crash of 2008."""
     takes = next(name for top, name in TAKES if owed / bank < top)
     clears = bank - month >= owed
 
@@ -103,7 +103,7 @@ def like_theirs(bank, owed, month):
         with open(os.path.join(K.ROOT, "evidence", name), encoding="utf-8", newline="") as f:
             return next(round(100 * float(r[column])) for r in csv.DictReader(f) if (r["who"], r["what"], r.get("how", "weighted")) == (*wanted, "weighted"))
 
-    return (find("comeback.csv", "value", f"could clear it, and it takes {takes} of the bank money" if clears else "would use all of their extra cash", "if they'd paid, the rest would be used up within two years"),
+    return (find("comeback.csv", "value", f"could clear it, and it takes {takes} of the bank money" if clears else "would use all of their extra cash", "if they'd paid, the rest would be used up two years later"),
             find("asked_twice.csv", "figure", *(("first kind", f"has to borrow some back, the card takes {takes} of the bank money") if clears else ("second kind", "has to borrow some back"))))
 
 
@@ -113,23 +113,31 @@ def what_happened(bank, owed, month, rate):
     if not pays:
         return "With a month's income set aside for bills, there's nothing left to put on the card. So keep it, and pay the card from what you earn."
     ordinary, crash = like_theirs(bank, owed, month)
-    return (f"Here's what surveys show for 100 families like yours. In ordinary years about {ordinary} of them had less in the bank within two years than paying would have taken. After a crash like the one in 2008 it was about {crash}. "
+    return (f"Here's what surveys show for 100 families like yours. In ordinary years about {ordinary} of them had less in the bank two years later than paying would have taken. After a crash like the one in 2008 it was about {crash}. "
             "If they'd paid, some of it would be back on the card, and they'd owe no more than if they'd never paid. "
             f"If yours stays paid, you save about ${pays * rate * 2:,.0f} in interest over two years. How much would you want to keep now?")
 
 
-def how_to_read(guess, counts, raised, after, another_day, saves_more, thought_likelier):
-    """guess: how many of 100 they said. counts: like_theirs(). Then the number they'd raised it to, the one they give after hearing the counts, and the one on another day.
-    saves_more: what they'd save in a year by going down to that number. thought_likelier: asked WHAT_CHANGED, they say that they'd thought it happened more often."""
-    if after > raised:
-        return "the count worries them: do the sums again with the new number"
+def paying_saves(number, bank, owed, month, rate):
+    """What paying the card saves them in a year if they keep this number on top of a month's income for bills."""
+    return rate * max(0, min(owed, bank - month - number))
+
+
+def how_to_read(guess, counts, raised, after, another_day, saves, thought_likelier):
+    """guess: how many of 100 they said, or None. counts: like_theirs(). Then the number they'd raised it to, the one they give after hearing the counts, and the one on another day, or None if there wasn't one.
+    saves: paying_saves() as a function of the number alone. thought_likelier: asked WHAT_CHANGED, they say that they'd thought it happened more often."""
+    more = lambda number: saves(number) - saves(raised)
     if after == raised:
         return "it could be a choice: ask if anything makes their family likelier to need the money"
-    if saves_more < K.WORTH_IT:
+    if abs(more(after)) < K.WORTH_IT:
         return "too small to change what they should do: leave it open"
-    if another_day >= raised:
+    if after > raised:
+        return "the count worries them: do the sums again with the new number"
+    if another_day is None:
+        return "it's down today: go by the new number, and leave open what it was"
+    if more(another_day) < K.WORTH_IT:
         return "it didn't last: leave it open"
-    if guess <= max(counts) + TOO_HIGH or not thought_likelier:
+    if guess is None or guess <= max(counts) + TOO_HIGH or not thought_likelier:
         return "it's down and we can't say why: go by the new number, and leave open what it was"
     return "it points to a wrong guess about the odds: go by the new number"
 

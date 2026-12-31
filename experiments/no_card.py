@@ -24,6 +24,8 @@ import spoken_for as F
 
 EVIDENCE = os.path.join(S.ROOT, "evidence")
 ASK = "If you asked for a new credit card this year, what's the chance they'd say yes, from 0 to 100?"
+WHAT_STOPS = "What would stop you from using the card for it?"
+HOW_LIKELY = "If you paid it, how likely do you think it is that they'd take the card away, from 0 to 100?"
 HOW_SURE = {"said under 50%": (0, "gave it less than 50"), "said 50% to 79%": (50, "gave it 50 to 79"), "said 80% or more": (80, "gave it 80 or more")}
 NO_CARD = dict(lose=1.0)     # the card is gone from the first day, so everything has to come out of the bank
 AFTER_PAYING = "the four months after they paid"
@@ -44,14 +46,20 @@ def tell_them(guess):
             f"When they asked for a card, {got} out of 100 got one. What would you say now?")
 
 
-def after_paying(all_of_it=False):
-    """Of 100 people, how many said within four months that a lender had closed an account or cut a limit: the ones who paid a card down, and others who owed as much and didn't."""
-    who = "owes nothing any more" if all_of_it else "paid it down"
+def after_paying(who="paid it down"):
+    """Of 100 people, how many said within four months that a lender had closed an account or cut a limit: the ones who paid a card down ("owes nothing any more": all of it, "paid part of it"), and others who owed as much and didn't."""
     with open(os.path.join(EVIDENCE, "cut_off.csv"), encoding="utf-8", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["when"] == AFTER_PAYING and r["what"] == "something new: a closed account or a lower limit"]
     paid = next(r for r in rows if r["who"] == who)
     others = next(r for r in rows if r["who"] == "the others" and r["people"] == paid["people"])
     return round(100 * float(paid["value"])), round(100 * float(others["value"]))
+
+
+def if_they_take_it(all_of_it):
+    """What it says to someone who's afraid that the bank takes the card because they pay it. After that it asks HOW_LIKELY, and compares the answer with their own_line()."""
+    paid, others = after_paying("owes nothing any more" if all_of_it else "paid part of it")
+    return (f"In a survey, {paid} of 100 people who'd paid {'all' if all_of_it else 'part'} of their card said within four months that a lender had closed one of their accounts, of any kind, or cut a limit. "
+            f"It was {others} of 100 for people who'd owed as much and didn't pay. It doesn't say what happens to a card that nobody uses for years.")
 
 
 def might_be_turned_down(y):
@@ -83,6 +91,19 @@ def if_paying_costs_it(y, gone, among, price=N.PRICE):
     return [y.share((1 - k / 100) * stays + k / 100 * goes > 1e-9, among) for k in range(101)]
 
 
+def own_line(y, gone, price=N.PRICE):
+    """For each family: how likely, of 100, it can be that paying costs them the card before keeping the money is as good. 0 if it's as good anyway, 100 if paying is better even then."""
+    keep, move = np.zeros_like(y.extra), y.most()
+    stays, goes = (N.interest(after, move) - N.interest(y, keep) - price * (N.short(after, move) - N.short(y, keep)) for after in (y, gone))
+    return np.where(stays <= 1e-9, 0, np.where(goes > 0, 100, 100 * stays / np.maximum(stays - goes, 1e-9)))
+
+
+def quarters(v, w):
+    """The value that a quarter, half and three quarters of them are at or under."""
+    order = np.argsort(v)
+    return [float(v[order][np.searchsorted(np.cumsum(w[order]) / w.sum(), q)]) for q in (0.25, 0.5, 0.75)]
+
+
 def up_to(better):
     """The highest chance at which at least half of them still do better paying."""
     return max((k for k, share in enumerate(better) if share >= 0.5), default=None)
@@ -105,12 +126,15 @@ def main():
     print("\nWhat's best at $1.13 with no card at all: nothing, some of it, the most")
     for name, g in groups.items():
         print("  {}: {:.0%}, {:.0%}, {:.0%}".format(name, *how_much(ways["with no card at all"], g)))
-    print("\nIf the bank takes the card because they paid. Of 100 people who paid one down it happened to {}, and to {} of the others. If they paid all of it: {} and {}".format(*after_paying(), *after_paying(True)))
+    print("\nIf the bank takes the card because they paid. Of 100 people who paid one down it happened to {}, and to {} of the others. If they paid all of it: {} and {}".format(*after_paying(), *after_paying("owes nothing any more")))
+    print(f"{WHAT_STOPS}\n  {if_they_take_it(True)}\n  {if_they_take_it(False)}\n  {HOW_LIKELY}")
     gone = ways["with no card at all"]
     for name, g in groups.items():
         better = if_paying_costs_it(y, gone, g)
         print("  {}: short in {:.1%} of years if they keep it and {:.1%} if they pay and it's gone. Better paying at $1.13 if it's certain {:.0%}, and at least half of them up to a chance of {} in 100".format(
             name, what_paying_does(y, g)[0], what_paying_does(gone, g)[1], better[-1], up_to(better)))
+        print("    one family's own line, for a quarter, half and three quarters of them: {:.0f}, {:.0f}, {:.0f} in 100. Better paying at a chance of 1, 10, 25 and 50 in 100: {:.0%}, {:.0%}, {:.0%}, {:.0%}".format(
+            *quarters(own_line(y, gone)[g], y.weight[g]), *(better[k] for k in (1, 10, 25, 50))))
 
 
 def everyone():

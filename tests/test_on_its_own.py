@@ -121,8 +121,9 @@ class TheFigures(unittest.TestCase):
         self.assertEqual([round(100 * self.f[OWES, again + how + ": debts the next time"][1]) for how in ("", ", by 50 points or more both times", ", all of it both times")], [14, 12, 13])
         self.assertEqual(round(sum(self.f[OWES, "three answers: " + p][1] for p in ("savings, savings, savings", "savings, savings, debts", "savings, debts, savings", "savings, debts, debts", "debts, savings, savings", "debts, savings, debts", "debts, debts, savings", "debts, debts, debts")), 3), 1)
         readme = text("README.md")
-        self.assertIn(f"{100 * self.f[OWES, 'changed sides in four months'][1]:.0f}% of the people who owe $1,000 or more on cards were on the other side four months later", readme)
-        self.assertIn("(19% against 33%)", readme)
+        self.assertIn(f"{100 * self.f[OWES, 'changed sides in four months'][1]:.0f}% of them were on the other side four months later", readme)
+        box, split = (100 * self.f[OWES, f"after an outside check: {x} changed sides in four months"][1] for x in ("all of it in one box", "a split by 50 to 99 points"))
+        self.assertIn(f"{box:.0f}% of those changed sides, against {split:.0f}% for the people who split the money", readme)
 
 
 if __name__ == "__main__":

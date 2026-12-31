@@ -118,17 +118,18 @@ class TwoAnswers(unittest.TestCase):
 
 class RaisingIt(unittest.TestCase):
     def test_who_is_like_them(self):
-        """A card that takes 6%, 17% and 50% of what's in the bank, and one that would take all of the extra. Ordinary years, and after the crash."""
-        self.assertEqual([W.like_theirs(*x) for x in ((25000, 1500, 3370), (12000, 2000, 4000), (4000, 2000, 1500), (6000, 5000, 4000))], [(3, 6), (11, 13), (29, 22), (21, 21)])
+        """A card that takes 6%, 17% and 50% of what's in the bank, and one that would take all of the extra. Two years later, in ordinary years and in the crash.
+        Both have to be one look two years later: with either of two Decembers for the ordinary years, a crash looked safer than those."""
+        self.assertEqual([W.like_theirs(*x) for x in ((25000, 1500, 3370), (12000, 2000, 4000), (4000, 2000, 1500), (6000, 5000, 4000))], [(3, 6), (7, 13), (18, 22), (13, 21)])
 
     def test_what_it_says(self):
         said = W.what_happened(6000, 5000, 4000, 0.24)
-        self.assertIn("about 21 of them had less", said)
+        self.assertIn("about 13 of them had less in the bank two years later", said)
         self.assertIn("you save about $960 in interest", said)      # two years at 24% on the $2,000 that can go
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
             notes = f.read()
         entry = lambda name: notes.split(f"### 2026-12-30. {name}: ")[1].split("\n### ")[0]
-        for name, words in (("xxxx", W.IF_THEY_RAISE_IT), ("xxxx", W.which_one(5000)), ("aaaaa", W.WHAT_CHANGED), ("aaaaa", W.their_odds()), ("aaaaa", W.what_happened(25000, 1500, 3370, 0.18))):
+        for name, words in (("xxxx", W.IF_THEY_RAISE_IT), ("xxxx", W.which_one(5000)), ("aaaaa", W.WHAT_CHANGED), ("ccccc", W.their_odds()), ("ccccc", W.what_happened(25000, 1500, 3370, 0.18))):
             self.assertIn(f'"{words}"', entry(name))
 
     def test_nothing_to_move(self):
@@ -138,15 +139,24 @@ class RaisingIt(unittest.TestCase):
         self.assertTrue("there's nothing left to put on the card" in said and "save about" not in said)
 
     def test_how_to_read_it(self):
-        """They raised it to $9,000. The higher count is 13 in 100, so a guess has to be over 23 to be too high."""
-        read = lambda guess, after, another_day, saves=200, likelier=True: W.how_to_read(guess, (11, 13), 9000, after, another_day, saves, likelier).split(":")[0]
+        """They have $12,000, earn $3,000 a month, owe $4,000 at 24% and raised it to $9,000, which saves nothing. The higher count is 13 in 100, so a guess has to be over 23 to be too high."""
+        saves = lambda number: W.paying_saves(number, 12000, 4000, 3000, 0.24)
+        self.assertEqual([round(saves(n)) for n in (9000, 8999, 8800, 8700, 5000, 1000)], [0, 0, 48, 72, 960, 960])
+        read = lambda guess, after, another_day, likelier=True: W.how_to_read(guess, (7, 13), 9000, after, another_day, saves, likelier).split(":")[0]
         self.assertEqual(read(50, 5000, 5000), "it points to a wrong guess about the odds")
-        self.assertEqual({read(23, 5000, 5000), read(50, 5000, 5000, likelier=False)}, {"it's down and we can't say why"})
+        self.assertEqual({read(23, 5000, 5000), read(50, 5000, 5000, likelier=False), read(None, 5000, 5000)}, {"it's down and we can't say why"})
         self.assertEqual(read(24, 5000, 5000), "it points to a wrong guess about the odds")
-        self.assertEqual(read(50, 8999, 8999, saves=0.2), "too small to change what they should do")
-        self.assertEqual(read(50, 5000, 9000), "it didn't last")
+        self.assertEqual({read(50, 8999, 8999), read(50, 8800, 5000)}, {"too small to change what they should do"})
+        self.assertEqual({read(50, 5000, 9000), read(50, 5000, 8999), read(50, 5000, 12000)}, {"it didn't last"})
+        self.assertEqual(read(50, 5000, None), "it's down today")
         self.assertEqual(read(50, 9000, 9000), "it could be a choice")
-        self.assertEqual(read(50, 12000, 12000), "the count worries them")
+
+    def test_when_it_goes_up(self):
+        """Raised to $6,000 at first, so $3,000 could still go on the card."""
+        saves = lambda number: W.paying_saves(number, 12000, 4000, 3000, 0.24)
+        read = lambda after: W.how_to_read(50, (7, 13), 6000, after, None, saves, True).split(":")[0]
+        self.assertEqual([read(x) for x in (6001, 6300, 9000)], ["too small to change what they should do", "the count worries them", "the count worries them"])
+
 
 
 if __name__ == "__main__":

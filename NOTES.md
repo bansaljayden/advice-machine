@@ -105,9 +105,10 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] vvvv. A third outside check, of qqqq, rrrr and the way pppp is scored. The counts hold. One figure of ours is likely too low: what paying saves in the second and third year. And three sentences said too much.
 - [x] wwww. People keep the money because it might not be there when they need it. Are they right about that? Do the ones who think a card would say no get turned down? And do people who pay a card down say afterwards that it's harder to find $2,000? For a new card they guess too low: 75% on average, and 87% got one. The ones who said under 50% guessed 15%, and 64% got one. They were still turned down much more often than the others. People who paid a card down don't say that money got harder to find. All seven predictions held.
 - [x] xxxx. A fourth outside check, of ssss, tttt, uuuu and vvvv. Every figure held. A number that comes down after the adviser gives the odds isn't a mistake yet, so it asks for their own guess first. And one count for everybody wasn't fair to one family: of 100 who could clear the card, 9 would use up the rest within two years, but it's 3, 11 or 29 depending on how much of the bank money the card takes.
-- [x] yyyy. The adviser shows somebody something and their answer changes. What is that worth? Not much by itself. Real people were asked every four months if they'd save extra money or put it on their debts, and 23% of the ones who owe changed sides with nobody talking to them. If a talk really turns 1 in 10, only 28 of 100 who change were turned by it. Asked twice before and twice after, it's 49 to 76. So the adviser asks twice before it shows anything, asks again on another day, and never calls one changed answer a mistake.
+- [x] yyyy. The adviser shows somebody something and their answer changes. What is that worth? Not much by itself. Real people were asked every four months if they'd save extra money or put it on their debts, and 23% of the ones who owe changed sides with nobody talking to them. If a talk really turns 1 in 10, only 19 to 28 of 100 who change were turned by it. Asked on two days before and two days after, it's 49 to 76. So the adviser asks twice before it shows anything, asks again on another day, and never calls one changed answer a mistake.
 - [x] zzzz. If you pay your card down, does the bank take it away? There's no sign of it. 5 of 100 people who paid one down had an account closed or a limit cut in the next four months, and 5 of 100 of the others did. It would have to be about 90% likely before keeping the money is better for half of the families who could clear their card.
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
+- [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -5898,7 +5899,7 @@ The new steps in 1, the ordinary years in 2 with their interest, and the 58% and
 
 ### 2026-12-30. yyyy: about 1 in 5 change sides with nobody talking to them, so one changed answer isn't a mistake yet
 
-**In short.** Real people said every four months if they'd put extra money into savings or on their debts. Nobody told them anything in between, and 23% of the ones who owe on a card were on the other side the next time. So when somebody's answer changes after the adviser shows them something, that's weak proof. If the talk really turns 1 in 10 of the people who put savings first, only 28 of 100 who then say "debts" were turned by it. Asking twice before the talk and twice after it, on other days, makes that 49 to 76. Five of seven predictions held. Nobody outside has checked this yet.
+**In short.** Real people said every four months if they'd put extra money into savings or on their debts. Nobody told them anything in between, and 23% of the ones who owe on a card were on the other side the next time. So when somebody's answer changes after the adviser shows them something, that's weak proof. If the talk really turns 1 in 10 of the people who put savings first, only 28 of 100 who then say "debts" were turned by it (19 if some of them have no side). Asking twice before the talk and twice after it, on other days, makes that 49 to 76. Five of seven predictions held. (An outside reader has counted it again since: ccccc.)
 
 | | Owes $1,000 or more | Everybody |
 |---|---:|---:|
@@ -5925,7 +5926,7 @@ Of the people who owe, 39% put savings first the first time and 52% put debts fi
 
 The first two rows were in the rules. Asking twice before came after the results.
 
-*Another way to get the same answers, after the results.* Maybe people don't slip. Maybe 44 of 100 have no side at all and say either one each time, 26 always put savings first and 30 always debts. For the people who owe the first way fits the three answers better. For everybody, and for the ones who are sure of $2,000, this one does. We can't tell which is right, and a changed answer is worth less if it's this one. Someone with no side isn't making a mistake that they'd want fixed.
+*Another way to get the same answers, after the results.* Maybe people don't slip. Maybe 44 of 100 have no side at all and say either one each time, 26 always put savings first and 30 always debts. For the people who owe the first way fits the three answers better. For everybody, and for the ones who are sure of $2,000, this one does. We can't tell which is right, and a changed answer is worth less if it's this one. Someone with no side may not be making a mistake that they'd want fixed.
 
 *Without any of that.* Of 100 people who say savings first, 22 say debts the next time. Of 100 who say savings twice in a row, 14 say debts the third time. It's 12 if both were firm, and 13 if both times it was all of the money.
 
@@ -5948,12 +5949,12 @@ The first two rows were in the rules. Asking twice before came after the results
 
 *What we decide from it.*
 
-1. The adviser asks twice before it shows anything, the second time later in the talk and in other words. It only goes on if the person says both times that they'd keep the money.
+1. The adviser asks twice before it shows anything, the second time later in the talk and in other words. It only goes on if the person says both times that they'd keep the money. (Changed in ccccc: a test asks on two days, and in one talk nobody's sent away.)
 2. It asks again on another day.
 3. It never tells one person that they made a mistake. It goes by their newest answer and leaves the word to them.
 4. For a group of people it can be counted, if some of them are only asked again.
 
-*How many people a test needs.* A gap of 10 points takes 308 people in each group, and a gap of 20 takes 82. About 10 of 100 families have more than a month's income in the bank and owe on a card, so 6,000 or 1,600 people have to be asked first, if they all say yes to it. A talk that turns 1 in 10 real savers gives a smaller gap than 10 points when each person is asked once, because some of them weren't savers. This many in each group would find it:
+*How many people a test needs.* A gap of 10 points takes 308 people in each group, and a gap of 20 takes 82. About 10 of 100 families have more than a month's income in the bank and owe on a card, so 6,000 or 1,600 people have to be asked first, if they all say yes to it and put savings first. (It's more like two or three times that: ccccc.) A talk that turns 1 in 10 real savers gives a smaller gap than 10 points when each person is asked once, because some of them weren't savers. This many in each group would find it:
 
 | Asked | If people slip | If some have no side |
 |---|---:|---:|
@@ -5974,7 +5975,7 @@ So asking twice before and twice after makes the test about three or four times 
 
 ### 2026-12-30. zzzz: people who paid their card down didn't lose it more often than the others
 
-**In short.** Of 100 people who paid a card down, 5 said in the next four months that a lender had closed one of their accounts or cut a limit. It was 5 of 100 for people who'd owed as much and didn't pay. For the ones who paid all of it, it was 2. So we see no sign that paying gets a card taken away, and the adviser can say that. If it did happen, paying would still be the better bet for most of the families who could clear the card, unless it was nearly certain. All six predictions held, the first one by a hair. Nobody outside has checked this yet.
+**In short.** Of 100 people who paid a card down, 5 said in the next four months that a lender had closed one of their accounts or cut a limit. It was 5 of 100 for people who'd owed as much and didn't pay. For the ones who paid all of it, it was 2. So we see no sign that paying gets a card taken away, and the adviser can say that. If it did happen, paying would still be the better bet for most of the families who could clear the card, unless it was nearly certain. All six predictions held, the first one by a hair. (An outside reader has counted it again since: ccccc.)
 
 | Something new, of 100 people | Paid | The others | Gap |
 |---|---:|---:|---:|
@@ -5982,9 +5983,9 @@ So asking twice before and twice after makes the test about three or four times 
 | and only a closed account | 3.9 (2.2 to 5.8) | 3.4 (2.4 to 4.5) | 0.5 (-1.4 to 2.6) |
 | and only a lower limit | 1.2 (0.6 to 2.0) | 2.0 (1.2 to 2.9) | -0.7 (-1.8 to 0.4) |
 | After they paid all of it (419 people) | 2.4 (1.1 to 3.8) | 5.2 (3.8 to 6.9) | -2.9 (-5.0 to -0.8) |
-| While they paid it down (2,418 people) | 3.7 (2.8 to 4.7) | 4.4 (3.8 to 5.1) | -0.7 (-1.8 to 0.4) |
+| While they paid it down (2,418 answers) | 3.7 (2.8 to 4.7) | 4.4 (3.8 to 5.1) | -0.7 (-1.8 to 0.4) |
 
-The others are 2,494 people, and 6,504 in the last row.
+The others are 2,494 people, and 6,504 answers in the last row.
 
 | In the past year, of 100 people with a card | Owes nothing | Under $1,000 | $1,000 or more |
 |---|---:|---:|---:|
@@ -6014,12 +6015,12 @@ The others are 2,494 people, and 6,504 in the last row.
 *What the adviser does with it.* "The card might not be there" can be three different worries. So it asks: "What would stop you from using the card for it?"
 
 - *They'd say no to a new card.* It asks for their guess and goes on as in wwww.
-- *The bank would take this one away if I pay.* It says: "In a survey, 5 of 100 people who'd paid their card down said within four months that a lender had closed an account or cut a limit. It was 5 of 100 for people who owed as much and didn't pay." Then it asks again.
+- *The bank would take this one away if I pay.* It says: "In a survey, 5 of 100 people who'd paid their card down said within four months that a lender had closed an account or cut a limit. It was 5 of 100 for people who owed as much and didn't pay." Then it asks again. (Now it says this about people who did what they'd do, and asks how likely they think it is: ccccc.)
 - *It's for something a card can't pay for, like rent.* That money stays in the bank.
 
 *Checked.* A second count, straight from the workbook and written separately, gives the same people, the same shares and nearly the same ranges. With the chance of finding $2,000 made alike too, the gap is 0.4 points.
 
-*What it can't show.* People who pay a card down are often doing better, so a lender may have had less reason to cut them. "Accounts" can be a loan that was paid off. Some people don't notice a lower limit. And nobody was asked if the bank did it because they'd paid.
+*What it can't show.* People who pay a card down may be doing better, so a lender may have had less reason to cut them. "Accounts" can be a loan that was paid off. Some people don't notice a lower limit. And nobody was asked if the bank did it because they'd paid.
 
 ### 2026-12-30. aaaaa: two more outside checks, and what they change
 
@@ -6051,7 +6052,34 @@ So our steps aren't ready for a real person. They get fixed first (1, 4, and the
 14. *One dollar less counted as a mistake.* The rule had no smallest amount. Now a lower number only counts if it saves them at least $50 a year. The adviser also asks "What changed your mind?", and it only points to a wrong guess about the odds if they say they'd thought it was likelier. For anything else it goes by the new number and leaves open what it was.
 15. *With nothing to move it still did the sums,* and told someone they'd save about $-360. Now it stops: "With a month's income set aside for bills, there's nothing left to put on the card. So keep it, and pay the card from what you earn."
 16. *"Used up the money and borrowed on the card again" isn't what the survey sees.* It sees what's in the bank every December. So the question is now: "Say 100 families like yours paid off their card today. How many of them would have to put some of it back on the card within two years?" And then: "Here's what surveys show for 100 families like yours. In ordinary years about 3 of them had less in the bank within two years than paying would have taken. After a crash like the one in 2008 it was about 6. If they'd paid, some of it would be back on the card, and they'd owe no more than if they'd never paid. If yours stays paid, you save about $540 in interest over two years. How much would you want to keep now?"
-17. *"In a crash it could be twice as many" doesn't fit everybody.* For a card that takes three tenths of the bank money or more it's 18 and 22 of 100. So each family now hears its own two counts, and a guess is too high if it's more than 10 over the higher one.
+17. *"In a crash it could be twice as many" doesn't fit everybody.* For a card that takes three tenths of the bank money or more it's 18 and 22 of 100. So each family now hears its own two counts, and a guess is too high if it's more than 10 over the higher one. (The words in 16 and the counts in 17 changed again, because they were on different clocks: ccccc.)
 18. *58% and 27% are what-ifs.* They're how many of the cards that filled up again were never paid down if wrong answers explain all of the student loans that came back, or half of them. For 7 of those 73 loans people did say that they still owed something in the middle. Without them it's 51% and 24%.
 
 *Not changed.* The reader would use the survey's ranges for people who don't know what they owe. That adds one person to 1,001.
+
+### 2026-12-30. ccccc: an outside check of yyyy, zzzz and aaaaa, and what it changes
+
+**In short.** The outside reader counted yyyy and zzzz from the raw files with separate code, and the main figures hold. What was wrong is what we said with them. The worst one: the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. We checked every point ourselves before changing anything.
+
+1. *Two counts on different clocks.* A family whose card takes three tenths or more of its bank money heard 29 of 100 for ordinary years and 22 for the crash. The 29 looks at two Decembers and counts a family that had too little at either one. The 22 is one look, two years later. Now both are one look two years later:
+
+| Had less in the bank two years later than paying would have taken, of 100 | Ordinary years | The crash |
+|---|---:|---:|
+| The card takes under a tenth of the bank money | 3 | 6 |
+| A tenth to three tenths | 7 | 13 |
+| Three tenths or more | 18 | 22 |
+| Would use all of their extra cash | 13 | 21 |
+
+   So it asks: "Say 100 families like yours paid off their card today. Two years from now, how many of them would have some of it back on the card, because the rest of their money ran out?" And then it says: "Here's what surveys show for 100 families like yours. In ordinary years about 3 of them had less in the bank two years later than paying would have taken. After a crash like the one in 2008 it was about 6. If they'd paid, some of it would be back on the card, and they'd owe no more than if they'd never paid. If yours stays paid, you save about $540 in interest over two years. How much would you want to keep now?"
+2. *Asking twice in one talk isn't asking on two days.* The 49 to 76 of 100 in yyyy is for two answers that don't lean on each other. We'd put the second question later in the same talk, where people can just repeat themselves. If half of them do it's 38 to 49, and if all of them do it's 31 to 38. And asked once it's 19 to 28, where our short versions only gave the 28. So a test asks on two days before the talk and on two days after it.
+3. *Someone who wavers shouldn't be sent away.* "It only goes on if they say both times that they'd keep the money" is right for counting mistakes in a test. In a talk with one person it would stop for the people who aren't sure, and the sums may help those the most. So for one person the adviser does the sums either way, and goes by what they say now.
+4. *"Did better" was too strong for the first savings talk.* By aaaaa it's too close to tell our steps from today's assistants alone, and the players were told the right dollars once they noticed. The README now says that they looked better.
+5. *90 in 100 isn't one family's line.* It's the risk at which half of the families who could clear the card do better keeping the money. Every family has its own. For a quarter of them it's 11 in 100 or less, and for half it's 91 or more. If it's 50 in 100, 44% of them do better keeping it. The 90 is shaky, too: with the families drawn again it's anything from 44 to 100, and at $1.39 for a dollar short it's 64, and at $2.13 it's 26. For the ones who'd use all of their extra cash it's about even with no risk at all (53% do better paying), so any real risk makes keeping it better for most. At 1 in 4 only 26% still do better paying. So if someone still worries after hearing what happened to others, the adviser asks: "If you paid it, how likely do you think it is that they'd take the card away, from 0 to 100?" and works out the line for that family.
+6. *What the survey asks is wider than a card.* It's any account with any lender, and a car loan that's paid off counts as closed. It covers four months, so it can't show what happens to a card that nobody uses for years. And people who paid only part of it had it happen a bit more often than the others: 6.8 of 100 against 4.7 (a gap of 2.1, -0.8 to 5.6, 575 people). That could be chance, but those are the families where a small risk matters. So each one hears about people who did what they'd do. For all of it: "In a survey, 2 of 100 people who'd paid all of their card said within four months that a lender had closed one of their accounts, of any kind, or cut a limit. It was 5 of 100 for people who'd owed as much and didn't pay. It doesn't say what happens to a card that nobody uses for years." For part of it: 7 and 5.
+7. *People who paid weren't doing better before that, as far as we can see.* We'd said that they often are. In the year before, a lender had closed an account or cut a limit for 10.6 of 100 of them and 9.4 of the others (a gap of 1.1, -1.5 to 3.9).
+8. *The one-dollar hole was still there.* The $50 line looked at the number right after the talk and not at the one on another day. Someone who raised it to $9,000, said $5,000 after the count and $8,999 the week after still came out as a wrong guess about the odds. Now the line is for both. There's also an answer for someone who won't guess or doesn't come back: go by their number, and leave open what it was.
+9. *A test has to ask more people first.* We'd counted 6,000 people (for a gap of 10 points) or 1,600 (for 20) to find enough families like ours. But only 39 of 100 people who owe put savings first, and 51 of 100 of the ones who are sure of $2,000. That makes it 12,000 to 15,000, or 3,100 to 4,100. Asking twice each time makes the groups 3.3 to 4.0 times smaller, and it's 2.6 to 3.2 times fewer people to ask first.
+10. *"All of it" isn't the same as sure.* Most of the firm answers in yyyy put everything in one box, and those changed sides 21% of the time. The people who split the money and put at least 50 points more on one side changed 15% of the time, less than half as often as the ones who weren't firm. So the adviser asks for a split of $100.
+11. *Smaller things.* The 23% is of the people who picked a side both times. Of everybody who owes and answered twice it's 19% (18% to 20%). "While they paid it down" is 2,418 answers from 2,352 people, and it uses two interviews in a row where the rules say three. With three it's 3.3 against 3.7 (a gap of -0.4, -1.9 to 1.3), so it reads the same. And we'd written that someone with no side isn't making a mistake that they'd want fixed. Nobody can know that.
+
+*What the reader tried that we hadn't.* A third way to explain the changed answers fits all three groups: some people have no side, and the rest sometimes really change their mind. For the people who owe it gives 22 of 100 asked once and 53 asked twice each time, so between our two. And it isn't their debts that changed: where the card debt stayed within a tenth, 21% still changed sides. We didn't count these two again.

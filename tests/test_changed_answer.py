@@ -65,8 +65,17 @@ class WhatItsWorth(unittest.TestCase):
         self.assertEqual([C.in_each_group(alone, alone + gap) for gap in (0.1, 0.2)], [308, 82])
         self.assertIn("A gap of 10 points takes 308 people in each group, and a gap of 20 takes 82.", notes)
         readme = text("README.md")
-        self.assertIn(f"only {100 * C.really_turned(slips, 0.1, 1, 1):.0f} of 100 who change were turned by the talk", readme)
-        self.assertIn(f"that's {100 * C.really_turned(none, 0.1, 2, 2):.0f} to {100 * C.really_turned(slips, 0.1, 2, 2):.0f}", readme)
+        between = lambda *asked: f"{100 * C.really_turned(none, 0.1, *asked):.0f} to {100 * C.really_turned(slips, 0.1, *asked):.0f}"
+        self.assertIn(f"only {between(1, 1)} of 100 who change were turned by the talk", readme)
+        self.assertIn(f"on two days after it, it's {between(2, 2)}.", readme)
+        self.assertIn(f"({between(2, 2, 1)} if they all do)", readme)
+
+    def test_repeating_themselves(self):
+        """If everyone repeats their first answer, asking twice before the talk is worth as much as asking once."""
+        for kinds in (C.slips(C.seen()), C.no_side(C.seen())):
+            self.assertAlmostEqual(C.really_turned(kinds, 0.1, 2, 2, repeats=1), C.really_turned(kinds, 0.1, 1, 2))
+            self.assertTrue(C.really_turned(kinds, 0.1, 2, 2, 1) < C.really_turned(kinds, 0.1, 2, 2, 0.5) < C.really_turned(kinds, 0.1, 2, 2))
+        self.assertEqual([round(x, 1) for k in (C.slips(C.seen()), C.no_side(C.seen())) for x in C.fewer(k)], [4.0, 3.2, 3.3, 2.6])
 
 
 if __name__ == "__main__":

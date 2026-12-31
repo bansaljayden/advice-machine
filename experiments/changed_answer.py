@@ -19,7 +19,7 @@ from statistics import NormalDist
 
 import safety as S
 
-OWES = "owes $1,000 or more"
+OWES, SURE = "owes $1,000 or more", "owes, and at least 90% sure of finding $2,000"
 TURNS = (0.05, 0.10, 0.20, 0.30)
 ASKED = ((1, 1), (1, 2), (2, 1), (2, 2))        # how many times before the talk and after it, each time after it on another day
 ALL_FAMILIES = 135.0e6                          # in the same survey as our families, by its weights
@@ -41,17 +41,22 @@ def no_side(f):
     return [(of("always savings first"), 0), (of("no steady side"), of("how often they say debts first")), (of("always debts first"), 1)]
 
 
-def answers(kinds, turns, before, after):
+def says_savings(kinds, times, repeats=0):
+    """How many of each kind say savings first this many times. repeats: how many only repeat their first answer, because it's still the same talk."""
+    return [share * (repeats * (1 - debts) + (1 - repeats) * (1 - debts) ** times) for share, debts in kinds]
+
+
+def answers(kinds, turns, before, after, repeats=0):
     """Of the people who say savings first every time before the talk: the share it turned who then say debts first every time, and the share it didn't turn who say that too."""
-    said = [share * (1 - debts) ** before for share, debts in kinds]
+    said = says_savings(kinds, before, repeats)
     then = [debts ** after for _, debts in kinds]
     turned = said[0] * turns * then[-1]             # someone who's turned answers like the people who put debts first for real
     others = said[0] * (1 - turns) * then[0] + sum(s * t for s, t in zip(said[1:], then[1:]))
     return turned / sum(said), others / sum(said)
 
 
-def really_turned(kinds, turns, before, after):
-    turned, others = answers(kinds, turns, before, after)
+def really_turned(kinds, turns, before, after, repeats=0):
+    turned, others = answers(kinds, turns, before, after, repeats)
     return turned / (turned + others)
 
 
@@ -65,6 +70,12 @@ def test_size(kinds, turns, before, after):
     """Who says debts first every time after: the group that's only asked again, the group that's shown something, and how many people each needs."""
     alone, shown = sum(answers(kinds, 0, before, after)), sum(answers(kinds, turns, before, after))
     return alone, shown, in_each_group(alone, shown)
+
+
+def fewer(kinds, turns=0.1):
+    """Asked twice before and twice after, against once and once: how many times fewer people the test needs, and how many times fewer have to be asked to find the ones who say savings first each time."""
+    once, twice = (test_size(kinds, turns, k, k)[2] for k in (1, 2))
+    return once / twice, (once / sum(says_savings(kinds, 1))) / (twice / sum(says_savings(kinds, 2)))
 
 
 def like_ours():
@@ -83,12 +94,15 @@ def main():
             print(f"  {before}, {after} | " + " | ".join(f"{really_turned(kinds, t, before, after):.0%}" for t in TURNS))
         for before, after in ASKED:
             print("  it turns 10%, asked {} and {}: {:.1%} say it anyway, {:.1%} after the talk, {} people in each group".format(before, after, *test_size(kinds, 0.1, before, after)))
+        print("  it turns 10%, asked twice before and twice after, if half of them or all of them only repeat themselves before it: {:.0%}, {:.0%}".format(*(really_turned(kinds, 0.1, 2, 2, r) for r in (0.5, 1))))
+        print("  asked twice each time instead of once: {:.1f} times fewer people in the groups, {:.1f} times fewer to ask first".format(*fewer(kinds)))
     alone = f["from savings to debts in four months"]
     ours, clear = like_ours()
     for gap in (0.10, 0.20):
         n = in_each_group(alone, alone + gap)
-        print(f"{gap:.0%} more than the {alone:.1%} who turn anyway: {n} people in each group, so {2 * n / ours:,.0f} have to be asked first ({ours:.1%} of families are like ours, and {clear:.1%} could clear the card)")
-    for who in ("everybody", "owes, and at least 90% sure of finding $2,000"):
+        print(f"{gap:.0%} more than the {alone:.1%} who turn anyway: {n} people in each group, so {2 * n / ours:,.0f} like ours have to be found ({ours:.1%} of families are like ours, and {clear:.1%} could clear the card)"
+              + ", and {:,.0f} to {:,.0f} asked, because only some of them put savings first".format(*sorted(2 * n / ours / seen(who)["savings first"] for who in (OWES, SURE))))
+    for who in ("everybody", SURE):
         print(who + ", it turns 10%: " + ", ".join(f"{b} and {a}: {really_turned(slips(seen(who)), 0.1, b, a):.0%} or {really_turned(no_side(seen(who)), 0.1, b, a):.0%}" for b, a in ASKED))
 
 

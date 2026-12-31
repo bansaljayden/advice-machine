@@ -18,6 +18,9 @@ who,what,people,value,low,high
 "owes $1,000 or more",after the results: savings twice in a row: debts the next time,919,0.14191,0.11236,0.17384
 "owes $1,000 or more","after the results: savings twice in a row, by 50 points or more both times: debts the next time",591,0.11852,0.08307,0.15607
 "owes $1,000 or more","after the results: savings twice in a row, all of it both times: debts the next time",267,0.13232,0.07629,0.1935
+"owes $1,000 or more",after an outside check: all of it in one box changed sides in four months,2326,0.20843,0.18716,0.22921
+"owes $1,000 or more",after an outside check: a split by 50 to 99 points changed sides in four months,1478,0.14724,0.12386,0.1703
+"owes $1,000 or more","after an outside check: the other side four months later, of everybody",5040,0.19063,0.17865,0.20428
 "owes $1,000 or more",model: debts first for real,2358,0.56201,0.53389,0.59281
 "owes $1,000 or more",model: a real view goes from savings to debts in four months,2358,0.02338,0.0,0.06323
 "owes $1,000 or more",model: a real view goes from debts to savings in four months,2358,0.04407,0.01213,0.08382
@@ -53,6 +56,9 @@ everybody,went from savings to debts: still debts the next time,447,0.47061,0.41
 everybody,after the results: savings twice in a row: debts the next time,2595,0.08963,0.07575,0.10408
 everybody,"after the results: savings twice in a row, by 50 points or more both times: debts the next time",1804,0.06233,0.04753,0.07766
 everybody,"after the results: savings twice in a row, all of it both times: debts the next time",749,0.07298,0.04884,0.10041
+everybody,after an outside check: all of it in one box changed sides in four months,4355,0.18064,0.16659,0.19485
+everybody,after an outside check: a split by 50 to 99 points changed sides in four months,3265,0.12117,0.10675,0.13563
+everybody,"after an outside check: the other side four months later, of everybody",9809,0.17191,0.16334,0.18063
 everybody,model: debts first for real,4690,0.38882,0.36723,0.41223
 everybody,model: a real view goes from savings to debts in four months,4690,0.01828,1e-05,0.03665
 everybody,model: a real view goes from debts to savings in four months,4690,0.05691,0.02697,0.08912
@@ -88,6 +94,9 @@ everybody,"three answers: debts, debts, debts",4690,0.24672,0.24672,0.24672
 "owes, and at least 90% sure of finding $2,000",after the results: savings twice in a row: debts the next time,686,0.09782,0.07041,0.12777
 "owes, and at least 90% sure of finding $2,000","after the results: savings twice in a row, by 50 points or more both times: debts the next time",454,0.07166,0.04388,0.10353
 "owes, and at least 90% sure of finding $2,000","after the results: savings twice in a row, all of it both times: debts the next time",194,0.06879,0.02493,0.12086
+"owes, and at least 90% sure of finding $2,000",after an outside check: all of it in one box changed sides in four months,1070,0.19701,0.16652,0.22843
+"owes, and at least 90% sure of finding $2,000",after an outside check: a split by 50 to 99 points changed sides in four months,826,0.13744,0.10929,0.16833
+"owes, and at least 90% sure of finding $2,000","after an outside check: the other side four months later, of everybody",2523,0.18254,0.16435,0.20011
 "owes, and at least 90% sure of finding $2,000",model: debts first for real,1244,0.38798,0.34502,0.42588
 "owes, and at least 90% sure of finding $2,000",model: a real view goes from savings to debts in four months,1244,0.00222,0.0,0.04547
 "owes, and at least 90% sure of finding $2,000",model: a real view goes from debts to savings in four months,1244,0.0354,0.0,0.11145

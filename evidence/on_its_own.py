@@ -172,6 +172,10 @@ def main(spending, owing):
                 row(who, f"after the results: {sides[0]} twice in a row{how}: {sides[1]} the next time", r, ratio(r, r["x8"] > 0, ones(r)))
             if question == LESS:
                 continue
+            size = abs(both["x"])
+            for name, which in (("all of it in one box", size == 100), ("a split by 50 to 99 points", (size >= FIRM) & (size < 100))):
+                row(who, f"after an outside check: {name} changed sides in four months", both[which], ratio(both[which], other[which], ones(both[which])))
+            row(who, "after an outside check: the other side four months later, of everybody", two, ratio(two, np.sign(two["x"]) * np.sign(two["x4"]) == -1, ones(two)))
             _, slips, none, seen = fitted(three)
             for what, v in zip(("debts first for real", "a real view goes from savings to debts in four months", "a real view goes from debts to savings in four months", "an answer shows the wrong side"), slips):
                 row(who, "model: " + what, sided, v)
