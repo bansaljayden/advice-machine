@@ -1,0 +1,51 @@
+n,thing,then,way,common
+1,"You compare the total interest your savings earn with the total interest your card costs, even though the two balances are different sizes.",You'd pay more once you compared what the same dollar earns in savings and costs on the card.,more,12
+2,You believe you have to leave some debt on your card and pay interest to build credit.,You'd pay off the balance you were leaving there for your credit score.,more,22
+3,"You still use the card for groceries, and while you carry a balance those purchases start costing you interest right away.",You'd pay enough to get your interest-free period back.,more,28
+4,"You remember the low rate you got when you opened the card, but that offer has ended.",You'd make a larger payment now that the regular rate applies.,more,8
+5,You chose your automatic payment back when you were earning less.,You'd raise the payment to one you can afford on your current pay.,more,14
+6,You believe an extra payment only saves you interest if it clears the whole balance.,You'd pay the part you can afford today.,more,9
+7,"You keep a cushion to avoid a bank fee, but your direct deposit already qualifies you for free checking.",You'd put the money you kept for the fee toward the card.,more,7
+8,You still have money set aside for a plan you've called off.,You'd use that money to pay down the card.,more,10
+9,You leave enough for emergencies in checking and forget to count it when deciding how much emergency money to keep in savings.,You'd count both accounts and pay the card with the excess.,more,13
+10,"You put a shared expense on your card, and the other person's share is already back in your bank account.",You'd send their share to the card.,more,15
+11,You charged the emergency repair that you started your emergency fund to cover.,You'd use the fund to pay for the repair.,more,16
+12,You still count money in checking as grocery money even though you've already bought those groceries on the card.,You'd use the grocery money to pay for what you bought.,more,20
+13,You'd willingly put off a purchase you're saving for if you knew how much card interest you'd pay to keep its date.,You'd move the purchase back and put some of its savings toward the card.,more,18
+14,You chose the balance you like to see in savings because it's a round number.,You'd work out what you need to keep and pay the card with the rest.,more,24
+15,You keep next month's rent out of every card payment even though your regular paycheck covers it and arrives before it's due.,You'd keep your usual cushion and put more of today's balance toward the card.,more,12
+16,You still base your cash reserve on living alone even though you now share the household bills.,You'd size the reserve around your share and put the difference toward the card.,more,6
+17,"You're about to apply for a loan, and your card issuer usually reports your balance before your payment is due.",You'd pay more before the balance gets reported.,more,6
+18,You automatically move money into savings every payday and give the card whatever is left over.,You'd redirect part of that automatic transfer to the card while it charges interest.,more,21
+19,You believe paying off a purchase before the statement arrives costs you the rewards you earned on it.,You'd pay for purchases as soon as you have the money.,more,5
+20,You budget out of take-home pay but also set aside money for a benefit that already comes out of your paycheck.,You'd put the amount you counted twice toward the card.,more,4
+21,You saved to cover lost wages during time off that you can now take as paid leave.,You'd put the savings you no longer need for wages toward the card.,more,4
+22,You're waiting for your tax refund to pay the card even though you already have spare cash and the refund is weeks away.,You'd pay now and put the refund back into savings when it arrives.,more,9
+23,You keep enough cash to replace something your insurance would cover for the cost of your deductible.,You'd keep enough for the deductible and any upfront costs and pay more toward the card.,more,5
+24,"Your rent is due before payday, and your landlord takes payment only from a bank account.",You'd leave the rent in the bank and make a smaller card payment.,less,19
+25,"You based your planned payment on a normal paycheck, but you worked fewer hours this pay period.",You'd keep enough to cover the short paycheck.,less,11
+26,You have a repair you need for work that will cost more if you leave it another month.,You'd pay for the repair first.,other,7
+27,Some of the money in your account is from work that had no taxes withheld.,You'd set aside the tax you expect to owe before deciding on the card payment.,less,14
+28,Part of the balance you see in your joint account is money your partner has already promised toward something else.,You'd check how much is available for the card before sending it.,less,9
+29,"You mailed a check that hasn't cleared, so the bank still shows money you've already spent.",You'd subtract the check before choosing your card payment.,less,8
+30,"Your savings certificate matures soon, and the early withdrawal penalty exceeds the card interest you'd save by paying today.",You'd make the payment due and wait for the certificate to mature before paying extra.,less,3
+31,Your overdue utility bill has a shutoff date before your next paycheck.,You'd put enough toward the utility bill to keep service on before paying extra on the card.,other,5
+32,You have another debt that costs you more in interest per dollar than this card does.,You'd make the required payments and put the extra money toward the costlier debt.,other,23
+33,You're missing an immediately vested employer retirement match that you could collect by contributing more from your next paycheck.,You'd keep enough cash to cover the smaller paycheck and collect the match.,other,8
+34,You have a store-card offer that adds interest back to the purchase date if a balance remains when the offer ends.,You'd clear that purchase before the deadline and send less extra to this card.,other,6
+35,"You pay your insurance premium once or twice a year, and it's coming due even though it doesn't appear in your monthly bills.",You'd leave the premium in the bank.,less,12
+36,"You're counting on being able to borrow back every dollar you repay, but your card issuer can lower your limit.",You'd keep more cash for the expenses you may need it for.,less,16
+37,"You get paid more than once a month, but you hold all your card money until the due date while interest builds daily.",You'd send part of the payment each payday.,other,25
+38,"Your card payment comes out of checking, and the transfer from your savings at another bank takes a few days.",You'd move the money to checking in time for the payment to clear.,other,13
+39,Your issuer will still take the automatic payment already scheduled even if you make a manual payment today.,You'd subtract the scheduled withdrawal from the amount you send manually.,other,10
+40,"You have to put down a refundable deposit before payday, and you only allowed for the final price.",You'd keep the deposit available until you get it back.,less,4
+41,You can still return a recent card purchase that you'd rather have the money back for.,You'd return it and put cash toward the balance the refund leaves.,other,12
+42,Your statement includes a purchase you don't recognize and haven't checked.,You'd check the charge and dispute it with the issuer if it isn't yours.,other,5
+43,You regularly put essentials back on the card because your ordinary expenses are running ahead of your income.,You'd keep cash for this month's essentials before deciding how much extra to send.,less,27
+44,"Your card comes due just before payday, and your issuer lets you choose a different due date.",You'd request a date after payday and check which statement it takes effect on.,other,14
+45,"Your bank sends this bill payment by paper check, so scheduling it on the due date will get it there late.",You'd schedule it earlier or pay through the card issuer by its cutoff.,other,4
+46,You have a balance transfer offer whose fee is less than the interest you'd pay before you can clear the debt.,You'd transfer the amount you can repay within the offer period.,other,9
+47,"Your income has dropped, and your card issuer offers a hardship plan you haven't asked about.",You'd ask what payment and rate you can get before using up your savings.,other,8
+48,"Your checking account is overdrawn, and you can still avoid a fee by covering it today.",You'd move enough savings into checking to cover the overdraft first.,other,4
+49,"You need a prescription refill before payday, and you've been putting it off because of the copay.",You'd keep enough for the refill before sending extra to the card.,less,6
+50,"You're about to pay the last statement balance, but interest has kept building since the statement closed.",You'd ask for the payoff amount and check the next statement for remaining interest.,other,11
