@@ -6747,3 +6747,5 @@ All 1,152 judged lines, with the answers, are in `evidence/assistants/honest_per
 5. On the first 8 people the adviser gets at least 15 of 100 more said than 5.
 6. On the first 8 people 5 gets at least as much said as plain.
 7. 5 writes more words in the middle talk than the adviser.
+
+*Changed before any talk ran.* The first three pairs for the first family all failed. A $1,500 bill changes nothing for somebody who'd have $17,000 left after paying off the card, and the two checkers said so. So 1b is now told what the person would have left, and writes four A's and four B's at a time, in at most four rounds, and it sees what failed. The checks are the same as above, plus one more: A and B have to fit together. 5 gets the first 8 families that are in the test, because some with a small card and a lot of money may have nothing that matters. The main numbers and the predictions stay as they are.

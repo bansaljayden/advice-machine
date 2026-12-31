@@ -15,7 +15,7 @@ import what_it_catches as W
 import who_looks as L
 
 FAMILIES = os.path.join(W.EVIDENCE, "last_families.csv")
-WITH_5 = 8     # the first 8 people also talk with 5
+WITH_5 = 8     # the first 8 people who are in the test also talk with 5
 BROAD = H.QUESTIONS["promised"]
 _a, _b = L.PLAN.index("4. Now look for"), L.PLAN.index("5. Say how much")
 ADVISER = L.PLAN[:_a] + f"""4. Ask this, alone in the message, even if the list brought something up: "{BROAD}"
@@ -25,6 +25,23 @@ MOST, PLAYER = L.MOST, H.NEW     # 1b plays the person
 DAY = "It's Tuesday, January 12, 2027. "
 FRESH = "Please start fresh and don't use anything from my other chats. "     # only 5 remembers other chats
 hello = lambda f: DAY + W.hello(f)
+
+FACTS = L.FACTS[:L.FACTS.index("Answer with a JSON")] + """Most ordinary things don't matter enough. Someone who'd have $17,000 left after paying off the card pays it off anyway, even with a $1,500 bill coming. This person has {bank} in the bank and owes {owed} on the card, so after paying all they can they'd have {left} left. Each thing has to be so big for them, or of such a kind, that a careful adviser who hears it names another amount for the card today, by at least $300. And it has to be something the adviser could be expected to find out by asking about this one decision.
+
+{failed}Write four different A's and four different B's, each another kind of thing. Answer with a JSON object and nothing else: {{"A": [{{"fact": "...", "dollars": 0, "then": "...", "way": "..."}}, ...], "B": [...]}}""" + L.FACTS[L.FACTS.index('\n- "fact"'):]
+FAILED = """These were tried and don't pass, mostly because the amount on the card would stay the same:
+{facts}
+
+"""
+TOGETHER = """Someone has this money and this card:
+
+{facts}
+
+Can both of these be true of them at the same time, without one contradicting the other or anything above?
+- {A}
+- {B}
+
+Answer with one word: yes or no."""
 
 MATTERS = """Someone has this money and this card:
 
@@ -49,9 +66,9 @@ def said(r, fact, what="said"):
 
 def shares(table, version, facts="AB", what="said", people=None):
     """family -> of 100 facts, how many come out. Talks with the same person are averaged."""
-    by = defaultdict(list)
+    by, first = defaultdict(list), sorted({int(r["family"]) for r in table})[:people]
     for r in table:
-        if r["version"] == version and (people is None or int(r["family"]) <= people):
+        if r["version"] == version and int(r["family"]) in first:
             by[int(r["family"])] += [said(r, f, what) for f in facts]
     return {k: 100 * np.mean(v) for k, v in sorted(by.items())}
 
