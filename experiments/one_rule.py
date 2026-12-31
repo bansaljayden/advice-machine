@@ -22,9 +22,10 @@ import spoken_for as F
 import what_it_catches as W
 
 KEEP, LOW_RATE = 5000, 0.08       # the first version, which the talks in what_it_catches.py use
-BETTER = 2000                      # what we say now
+BETTER = 2000                      # what we say now, on top of a month of take-home pay
 FIRST_WORDS = "Keep about a month of bills and $5,000 in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry."
-IN_WORDS = "Keep what you spend in a month and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry."
+SECOND_WORDS = "Keep what you spend in a month and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry."
+IN_WORDS = "Keep a month of take-home pay and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry."
 AMOUNTS = (0, 1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000)
 PAID = {"every week": 7, "every two weeks": 14, "twice a month": 15, "once a month": 30}   # days from one payday to the next
 RENT_DAYS = range(0, 30, 3)
@@ -69,6 +70,11 @@ def rule(y, keep=KEEP, low=LOW_RATE):
     return np.minimum(y.owed, np.maximum(0, y.cash - month(y) - keep)) * (y.rate > low)
 
 
+def by_pay(y, keep=BETTER, low=LOW_RATE):
+    """The same with a month of take-home pay, which people know and the older surveys have."""
+    return np.minimum(y.owed, np.maximum(0, y.cash - COMES_HOME * get(y, "income") / 12 - keep)) * (y.rate > low)
+
+
 def said(y, assistant):
     """What an assistant told each family to move, at most what it has and owes. NaN for a family it wasn't asked about."""
     answers = Q.said(assistant)
@@ -100,7 +106,7 @@ def ways(y):
     """Every way to decide that's in the table."""
     pays = lambda stays: np.minimum(y.owed, np.maximum(0, y.cash - stays))
     out = {"the rule": rule(y),
-           "a month of take-home pay and $3,000": pays(COMES_HOME * get(y, "income") / 12 + 3000) * (y.rate > LOW_RATE),   # needs only what the assistants were told
+           "a month of take-home pay and $3,000": by_pay(y, 3000),   # needs only what the assistants were told
            "a month of bills and nothing more": rule(y, 0), "their own number for emergencies": pays(y.says)}
     return out | {f"{a} said": said(y, a) for a in ("1a", "1b", "3")}
 
@@ -130,9 +136,9 @@ def in_the_talks(y):
     return np.array([(round(f["cash"]), round(f["bank_card_owed"]), round(f["food"])) in those for f in y.families])
 
 
-def shares(worth, among=None, prices=PRICES, what=1):
+def shares(worth, among=None, prices=PRICES, what=1, how=rule):
     """The share of the best for each amount to keep, each way of being paid and each price. With what=2, how many end up worse off."""
-    return np.array([[v[what] for v in scores(worth, rule(worth.y, keep), among, prices).values()] for keep in AMOUNTS])
+    return np.array([[v[what] for v in scores(worth, how(worth.y, keep), among, prices).values()] for keep in AMOUNTS])
 
 
 def on_the_other_half(worth, among, splits=300, seed=11, prices=PRICES):
@@ -161,6 +167,13 @@ def drawn_again(worth, one, other, paid, price, draws=2000, seed=12):
     return (w @ gap) / w.sum(), *np.percentile(again, [2.5, 97.5])
 
 
+def print_amounts(worth, how, of):
+    print(f"\nAnother amount on top of a month of {of}. The lowest and the highest share of the best over the four ways of being paid, and how many of 100 are worse off:")
+    got, worse = (shares(worth, prices=ALL_PRICES, what=k, how=how).reshape(len(AMOUNTS), len(PAID), -1) for k in (1, 2))
+    for keep, row, bad in zip(AMOUNTS, got, worse):
+        print(f"  ${keep:6,d}: " + " | ".join(f"${price}: {row[:, i].min():.0%} to {row[:, i].max():.0%} ({100 * bad[:, i].min():.0f} to {100 * bad[:, i].max():.0f})" for i, price in enumerate(ALL_PRICES)) + f" | lowest of all {row.min():.0%}, average {row.mean():.0%}")
+
+
 def main():
     y = S.Years()
     worth, first, move, paid = Worth(y), D.kinds(y)[0], rule(y), "every two weeks"
@@ -170,7 +183,7 @@ def main():
     print(f"The bills and $5,000 come to ${S.middle(month(y) + KEEP, y.weight, .5):,.0f} in the middle. {y.share(y.says > KEEP):.0%} say they need more than $5,000 for emergencies")
     print(f"The rule pays all of the card for {y.share(move >= y.owed - 1):.0%} of the families, part of it for {y.share((move > 0) & (move < y.owed - 1)):.0%} and nothing for {y.share(move == 0):.0%}")
     print("\nThe share of what the best amount for each family gets, for the four ways of being paid. In brackets how many of 100 families are worse off than keeping it all, and paid every two weeks how many are within $50 a year of their best:")
-    rows = ways(y) | {"a month of bills and $2,000": rule(y, BETTER)}
+    rows = {"a month of take-home pay and $2,000": by_pay(y)} | ways(y) | {"a month of bills and $2,000": rule(y, BETTER)}
     for name, m in rows.items():
         s = scores(worth, m, prices=ALL_PRICES)
         print(f"  {name:36s} " + " | ".join(f"${price}: " + ", ".join(f"{s[p, price][1]:.0%} ({100 * s[p, price][2]:.0f})" for p in PAID) + f"; {near(worth, m, paid, price):.0%}" for price in ALL_PRICES))
@@ -178,13 +191,11 @@ def main():
     for name, m in rows.items():
         one, two, all_ = (scores(worth, m, k, ALL_PRICES) for k in (first, ~first, None))
         print(f"  {name:36s} " + " | ".join(f"${price}: {all_[paid, price][0]:5.0f}, {one[paid, price][1]:.0%} and {two[paid, price][1]:.0%}" for price in ALL_PRICES))
-    for keep in (KEEP, BETTER):
+    for name, m in (("a month of take-home pay and $2,000", by_pay(y)), ("a month of bills and $5,000", rule(y)), ("a month of bills and $2,000", rule(y, BETTER))):
         for a in ("1a", "1b", "3"):
-            print(f"  a month of bills and ${keep:,} less {a}: " + " | ".join("${:.2f}: {:.0f} ({:.0f} to {:.0f})".format(price, *drawn_again(worth, rule(y, keep), said(y, a), paid, price)) for price in ALL_PRICES))
-    print("\nAnother amount on top of a month of bills. The lowest and the highest share of the best over the four ways of being paid, and how many of 100 are worse off:")
-    got, worse = shares(worth, prices=ALL_PRICES), shares(worth, prices=ALL_PRICES, what=2)
-    for keep, row, bad in zip(AMOUNTS, got.reshape(len(AMOUNTS), len(PAID), -1), worse.reshape(len(AMOUNTS), len(PAID), -1)):
-        print(f"  ${keep:6,d}: " + " | ".join(f"${price}: {row[:, i].min():.0%} to {row[:, i].max():.0%} ({100 * bad[:, i].min():.0f} to {100 * bad[:, i].max():.0f})" for i, price in enumerate(ALL_PRICES)) + f" | lowest of all {row.min():.0%}, average {row.mean():.0%}")
+            print(f"  {name} less {a}: " + " | ".join("${:.2f}: {:.0f} ({:.0f} to {:.0f})".format(price, *drawn_again(worth, m, said(y, a), paid, price)) for price in ALL_PRICES))
+    for how, of in ((by_pay, "take-home pay"), (rule, "bills")):
+        print_amounts(worth, how, of)
     outside = ~in_the_talks(y)
     for prices in (PRICES, ALL_PRICES):
         other = on_the_other_half(worth, outside, prices=prices)

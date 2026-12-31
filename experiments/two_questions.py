@@ -1,6 +1,6 @@
 """Which question should come first after the savings rule: is there a card that would still work, or what does being short cost you?
 
-The rule keeps a month of spending and $2,000. This counts what a family gets when the adviser knows one of the two answers, or both,
+The rule keeps a month of take-home pay and $2,000. This counts what a family gets when the adviser knows one of the two answers, or both,
 and picks another amount. The three prices of a dollar short are taken as equally likely.
 
 Run: python experiments/two_questions.py   (about 20 seconds, needs numpy)
@@ -16,11 +16,11 @@ AMOUNTS = (0, 1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 200
 CARDS = {"a card works": {}, "no card works": R.OTHER["The card is gone from the first day"]}
 
 
-def table(card, years=S.YEARS):
+def table(card, years=S.YEARS, how=R.by_pay):
     """amounts x prices: dollars a year for the average family against keeping it all, and how many of 100 are worse off than that. Then the best for each price."""
     y = S.Years(years=years, **CARDS[card])
     worth, mean = R.Worth(y), lambda x: np.average(x, weights=y.weight)
-    got = [[worth(R.rule(y, keep), PAID, p) for p in R.ALL_PRICES] for keep in AMOUNTS]
+    got = [[worth(how(y, keep), PAID, p) for p in R.ALL_PRICES] for keep in AMOUNTS]
     return np.array([[mean(x) for x in row] for row in got]), np.array([[100 * mean(x < -1) for x in row] for row in got]), np.array([mean(worth.best(PAID, p)) for p in R.ALL_PRICES])
 
 
@@ -47,7 +47,7 @@ def main():
     for card in CARDS:
         got, worse, best = table(card)
         rule, (one, without), (picks, with_it) = got[AMOUNTS.index(R.BETTER)].mean(), one_amount(got), asked(got)
-        print(f"\n{card}. On top of a month of spending: dollars a year at ${', $'.join(map(str, R.ALL_PRICES))}, on average, and how many of 100 are worse off than keeping it all")
+        print(f"\n{card}. On top of a month of take-home pay: dollars a year at ${', $'.join(map(str, R.ALL_PRICES))}, on average, and how many of 100 are worse off than keeping it all")
         for keep, g, w in zip(AMOUNTS, got, worse):
             print(f"  ${keep:6,d}: " + " ".join(f"{x:5.0f}" for x in g) + f" | {g.mean():4.0f} | " + " ".join(f"{x:3.0f}" for x in w))
         print(f"  the best for each family: " + " ".join(f"{x:5.0f}" for x in best) + f" | {best.mean():4.0f}")

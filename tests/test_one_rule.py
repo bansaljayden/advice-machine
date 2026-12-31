@@ -90,10 +90,9 @@ class TheRule(unittest.TestCase):
                 total.append(saved - 1.13 * short)
             self.assertAlmostEqual(worth(move, "once a month", 1.13)[i], total[0] - total[1], places=6)
 
-    def test_the_table_now(self):
-        notes, readme, paid = text("NOTES.md"), text("README.md"), "every two weeks"
-        for t in (notes, readme):
-            self.assertIn(f'"{R.IN_WORDS}"', t)
+    def test_the_second_table(self):
+        notes, paid = text("NOTES.md"), "every two weeks"
+        self.assertIn(f'"{R.SECOND_WORDS}"', notes)
         names = {"the rule": "A month of bills and $5,000 (the first version)", "now": "**A month of bills and $2,000**"}
         for name, move in ({"now": R.rule(self.y, R.BETTER)} | R.ways(self.y)).items():
             s = R.scores(self.worth, move, prices=R.ALL_PRICES)
@@ -101,12 +100,25 @@ class TheRule(unittest.TestCase):
         got, worse = (R.shares(self.worth, prices=R.ALL_PRICES, what=k).reshape(len(R.AMOUNTS), len(R.PAID), -1) for k in (1, 2))
         for i, keep in enumerate(R.AMOUNTS):
             self.assertIn(f"\n| ${keep:,} | " + " | ".join(f"{100 * got[i, :, j].min():.0f}% to {100 * got[i, :, j].max():.0f}% ({100 * worse[i, :, j].max():.0f})" for j in range(3)) + " |\n", notes)
-        ours = got[R.AMOUNTS.index(R.BETTER)]
-        self.assertIn(f"It gets between {ours.min():.0%} and {ours.max():.0%} of what the best amount for each family would.", readme)
         stays = [100 * self.y.share(np.mean([R.falls(self.y, d, due) for due in R.RENT_DAYS], 0) / np.maximum(R.month(self.y), 1), R.month(self.y) > 0) for d in R.PAID.values()]
         self.assertIn("That's {:.0f}% of a month's bills for people paid every week, {:.0f}% every two weeks, {:.0f}% twice a month and {:.0f}% once a month.".format(*stays), notes)
 
-    def test_against_the_assistants_now(self):
+    def test_the_rule_now(self):
+        notes, readme, paid = text("NOTES.md"), text("README.md"), "every two weeks"
+        for t in (notes, readme):
+            self.assertIn(f'"{R.IN_WORDS}"', t)
+        got, worse = (R.shares(self.worth, prices=R.ALL_PRICES, what=k, how=R.by_pay).reshape(len(R.AMOUNTS), len(R.PAID), -1) for k in (1, 2))
+        for i, keep in enumerate(R.AMOUNTS):
+            if keep <= 5000:
+                name = f"**${keep:,}**" if keep == R.BETTER else f"${keep:,}"
+                self.assertIn(f"\n| {name} | " + " | ".join(f"{100 * got[i, :, j].min():.0f}% to {100 * got[i, :, j].max():.0f}% ({100 * worse[i, :, j].max():.0f})" for j in range(3)) + " |\n", notes)
+        a, b = got[R.AMOUNTS.index(R.BETTER)], worse[R.AMOUNTS.index(R.BETTER), list(R.PAID).index(paid)]
+        self.assertIn(f"It gets {a[:, 0].min():.0%} to {a[:, 0].max():.0%} of what the best amount for each family would at $0.58, {a[:, 1].min():.0%} to {a[:, 1].max():.0%} at $1.13 and {a[:, 2].mean():.0%} at $2.13.", readme)
+        self.assertIn("Paid every two weeks, {:.0f}, {:.0f} and {:.0f} of 100 end up worse off than if they'd kept it all".format(*(100 * b)), readme)
+        gaps = [R.drawn_again(self.worth, R.by_pay(self.y), R.said(self.y, a), paid, p)[0] for a in ("1a", "1b") for p in R.ALL_PRICES]
+        self.assertEqual([round(x) for x in gaps], [-112, -39, 94, -84, -25, 81])
+
+    def test_the_spending_versions_against_the_assistants(self):
         gaps = [R.drawn_again(self.worth, R.rule(self.y, keep), R.said(self.y, a), "every two weeks", p)[0] for keep, prices in ((R.BETTER, R.ALL_PRICES), (R.KEEP, (N.PRICE,))) for a in ("1a", "1b") for p in prices]
         self.assertEqual([round(x) for x in gaps], [-56, -7, 81, -27, 7, 69, -66, -52])
 

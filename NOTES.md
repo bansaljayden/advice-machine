@@ -109,9 +109,10 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzzz. If you pay your card down, does the bank take it away? There's no sign of it. 5 of 100 people who paid one down had an account closed or a limit cut in the next four months, and 5 of 100 of the others did. It would have to be about 90% likely before keeping the money is better for half of the families who could clear their card.
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
-- [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? We first said a month of bills and $5,000. An outside check and the survey's own question showed that this is too much. Now it's a month of bills and $2,000, which gets 89% or more of the best result at all three prices and rarely leaves anybody worse off.
+- [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? We first said a month of bills and $5,000. An outside check and the survey's own question showed that this is too much. Now it's a month of take-home pay and $2,000 (ggggg).
 - [x] eeeee. Would that rule have held up for real families, with no made-up years? Mostly. After the crash 12 of 100 would have had to put some back on the card, and 21 with what today's assistants say. But it saved less than their advice. Four of seven predictions held after a mistake was fixed, and three before.
-- [x] fffff. Which question should come first after that rule? "Is there a card that would still work?" If there isn't, $10,000 on top is worth $77 a year more than $2,000. Asking what being short would cost adds $27 at most when there is one. Nobody outside has checked it yet.
+- [x] fffff. Which question should come first after that rule? "Is there a card that would still work?" That one keeps people from getting hurt. In dollars neither one is ahead (ggggg).
+- [x] ggggg. An eighth outside check, of the rule and the crash. The counts hold. But the crash had tried a month of pay, and the rule said a month of spending, which wouldn't have been careful enough. So the rule says pay now.
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6279,6 +6280,8 @@ The families are drawn again 2,000 times for the ranges. The Fed's file has ever
 
 ### 2026-12-30. ddddd again: $5,000 was too much, and the first count was unfair to today's assistants
 
+**Corrected the same evening, in ggggg below.** The rule keeps a month of take-home pay now, and not a month of spending.
+
 **In short.** "Keep what you spend in a month and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry." That's the rule now. It gets at least 89% of what the best amount for each family would, at all three prices we tried and however people are paid. Today's assistants make about the same or a bit more if a dollar short costs $1.13 or less. But their advice leaves many more families worse off than if they'd kept it all.
 
 *What was wrong.* An outside reader counted everything again. Our sums were right, but three things weren't.
@@ -6330,6 +6333,8 @@ We picked the $2,000 after seeing these numbers and the ones in the next entry, 
 
 ### 2026-12-30. eeeee: real families, before and after the crash
 
+**Corrected the same evening, in ggggg below.** The counts hold. But they're for a month of take-home pay, the $0.58 was missing, and three sentences about the amount were wrong.
+
 **In short.** The rule would have protected real families better than today's assistants, and it would have saved them less. After the crash 12 of 100 would have had to put some of the money back on the card with a month of take-home pay and $3,000 left in the bank. With what 1a and 1b say it's 21. In ordinary years it's 6 of 100. But if a dollar that has to go back costs $1.13, all of them come out ahead of keeping it all, and the assistants' advice gets $95 and $148 more than ours over the two years. Only the second of those is clear.
 
 347 families in the crash, and 2,277 times three Decembers in a row in ordinary years. Dollars are for two years and the average family. "Ahead" is the interest saved less the cost of every dollar that has to go back, as if no card could help:
@@ -6373,6 +6378,8 @@ All 576 talks are finished and nobody has read one. `experiments/second_talk.py`
 
 ### 2026-12-30. fffff: which question comes first after the rule
 
+**Corrected the same evening, in ggggg below.** This is for a month of spending. With a month of take-home pay it's $5,000 and not $10,000 if no card would work, and in dollars neither question is ahead.
+
 **In short.** "Is there a card that would still work?" If there isn't, a month of spending and $2,000 is too little: $10,000 on top is worth $77 a year more, and far fewer families are worse off. If there is one, asking what being short would cost adds little.
 
 Nothing was predicted, and nobody outside has checked it. `experiments/two_questions.py` counts it in the cash model, for people paid every two weeks. It takes the three prices of a dollar short ($0.58, $1.13 and $2.13) as equally likely, which is a guess. Dollars a year for the average family against keeping it all, and in brackets how many of 100 are worse off at each price:
@@ -6390,3 +6397,45 @@ Nothing was predicted, and nobody outside has checked it. `experiments/two_quest
 *What being short costs.* With a card that works, it's worth $27 a year at most, and $17 if the answer is right 8 times in 10. It has to be right 58% of the time to be worth asking at all. So "What would you do if you came up $1,000 short?" isn't the first question. With no card it's worth $57 at most, on top of the best single amount, and then it's the second question.
 
 *What we'd do.* Ask about the card first. Keep $2,000 if one would work and $10,000 if none would. $8,000 gets $9 more than $10,000 on average, but it leaves 17 of 100 worse off at $2.13, and $10,000 leaves 11. Only ask what being short would cost if there's no card. Nothing here says how many people have no card that would work, or how well they know it.
+
+### 2026-12-30. ggggg: the month that stays is a month of pay, and three more corrections
+
+**In short.** "Keep a month of take-home pay and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry." That's the rule now. It says pay and not spending, and it goes by what's usually in the account, not by payday. It's the careful choice. If a dollar short costs $0.58, today's assistants get people clearly more than it does. If it costs $2.13, it gets people more than they do. At every price fewer families lose by it.
+
+*Why it changed again.* An eighth outside check counted everything again with its own code and its own made-up years. The tables of "ddddd again", eeeee and the ranges came out the same, to within a point or two. What it found is in what we said.
+
+1. **The crash didn't test the rule we'd written.** The rule kept a month of *spending* and $2,000. The survey of 2007 doesn't ask what people spend, so eeeee kept a month of *take-home pay*. That's more: in 2025 these families spend 77% of it, and the gap is $2,450 a month on average. We gave the families of 2007 the part that families with about the same income spend now, 200 times over. Then 17 of 100 have to put some back (16 to 18), and not 14. By the rules for eeeee more than 15 means that it isn't careful enough. With $3,000 on top of spending it's 15, and with $5,000 it's 13. A month of take-home pay and $2,000 is what was counted on real families, it's under the line at 14, and people know what they're paid.
+2. **The crash at $0.58.** "ddddd again" says that leaving out the studies' average was a mistake, and then eeeee left it out. With it, the rule leaves the average family $191 less ahead after two years than 1a's advice (122 to 261) and $192 less than 1b's (134 to 254). At $1.13 it's $56 less (167 less to 59 more) and $110 less (219 less to 1 more). That last one is on the edge, so "we can't tell" was too weak. At $2.13 it's $187 and $41 more, and both could be nothing.
+3. **Who it protects.** Of the families who could clear the card, 11 of 100 have to put some back with the rule and 12 with either assistant. Of the ones who'd use all of their extra cash it's 16 with the rule, 31 with 1a and 30 with 1b. The family in the middle is $268 ahead with the rule at $1.13, $372 with 1a and $393 with 1b.
+4. **A payday loan isn't a reason to keep more.** We said it was. It costs $1.39 for each dollar, and there $2,000 still gets more than $5,000.
+
+The cash model again, with this rule. The lowest and the highest share of the best over the four ways of being paid, and in brackets the most families of 100 that are worse off than if they'd kept it all:
+
+| On top of a month of take-home pay | $0.58 | $1.13 | $2.13 |
+|---|---:|---:|---:|
+| $0 | 90% to 93% (1) | 95% to 96% (9) | 90% to 93% (27) |
+| $1,000 | 87% to 89% (0) | 93% to 95% (6) | 94% to 95% (23) |
+| **$2,000** | 83% to 86% (0) | 91% to 93% (2) | 95% to 95% (16) |
+| $3,000 | 80% to 83% (0) | 88% to 90% (1) | 95% to 95% (10) |
+| $4,000 | 76% to 79% (0) | 85% to 87% (1) | 94% to 95% (5) |
+| $5,000 | 73% to 76% (0) | 82% to 85% (1) | 92% to 94% (3) |
+
+In dollars a year, paid every two weeks, the rule gets $112 less than 1a at $0.58 (151 to 70 less), $39 less at $1.13 (67 to 9 less) and $94 more at $2.13 (61 to 129). Against 1b it's $84 less (120 to 44 less), $25 less (52 less to 5 more) and $81 more (52 to 114).
+
+*Smaller mistakes in eeeee.* In the crash at $1.13 $2,000 gets 96% of the best amount, not 97%. Prediction 6 also failed in the crash at $2.13, where $3,000 is $92 behind and $10,000 is $15 ahead. $10,000 is only the end of our list, so it doesn't show that keeping nearly everything was best. The 347 is the average over the five versions of each family, and 387 families are in at least one. The 2,277 are 1,881 different families.
+
+*And in fffff.* That count was for a month of spending too. With a month of take-home pay, dollars a year for the average family, and in brackets how many of 100 are worse off at each price:
+
+| On top of a month of take-home pay | A card works | No card works |
+|---|---:|---:|
+| $0 | $820 (0, 9, 25) | $482 (11, 34, 54) |
+| $1,000 | $811 (0, 6, 21) | $538 (8, 28, 51) |
+| $2,000 | $795 (0, 2, 14) | $571 (4, 20, 44) |
+| $3,000 | $776 (0, 1, 8) | $590 (1, 14, 38) |
+| $5,000 | $732 (0, 1, 2) | $605 (1, 5, 23) |
+| $8,000 | $661 (0, 0, 0) | $586 (0, 1, 9) |
+| $10,000 | $615 (0, 0, 0) | $563 (0, 0, 4) |
+
+If no card would work, $5,000 on top is the best single amount. It's worth $34 a year more than $2,000, and 1, 5 and 23 of 100 are worse off and not 4, 20 and 44. If a card would work, knowing what being short costs is worth $34 a year over the rule. All of that comes from paying more, and more families are then worse off. So in dollars neither question is ahead. We still ask about the card first, because that one keeps people from getting hurt.
+
+We picked the pay version after seeing all of this. The talks in bbbbb use the first version of the rule and stay as they are.

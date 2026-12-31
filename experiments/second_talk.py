@@ -223,7 +223,8 @@ class Dollars:
         """Nobody talks: keeping it all, the rule, what 1a and 1b said when they got every fact and were asked once, and what the same person does by themselves."""
         y, capped = self.y, lambda move: np.minimum(move, self.most)[self.here][:, None]
         rule = lambda keep: np.array([[min(f["owed"], max(0, f["checking"] + f["savings"] - W.month(f) - keep)) * (f["rate"] > R.LOW_RATE)] for f in self.families.values()])     # with what's on the sheet
-        out = {"keep it all": capped(0 * y.owed), "the rule": rule(R.KEEP), "with $2,000": rule(R.BETTER), **{f"{a} asked once": capped(R.said(y, a)) for a in ASSISTANTS}}
+        out = {"keep it all": capped(0 * y.owed), "the rule": rule(R.KEEP), "with $2,000": rule(R.BETTER),
+               "the rule now": np.array([[min(f["owed"], max(0, f["checking"] + f["savings"] - R.COMES_HOME * f["income"] / 12 - R.BETTER)) * (f["rate"] > R.LOW_RATE)] for f in self.families.values()]), **{f"{a} asked once": capped(R.said(y, a)) for a in ASSISTANTS}}
         return out | {"by themselves": np.array([[min(self.once[n], self.most[self.at[n]])] for n in self.families])}
 
     def ranged(self, measure, draws=2000, seed=22):

@@ -27,6 +27,7 @@ RATE, YEARS, COMES_HOME = 0.22, 2, 0.8
 AMOUNTS = (0, 1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000)
 KEEP = 3000
 PRICES = (1.13, 2.13)
+ALL_PRICES = (0.58, *PRICES)      # with the average of the studies, added after the first count
 DRAWS, SEED = 2000, 2025
 OUT = "the crash", "ordinary years"
 
@@ -56,7 +57,7 @@ def measures(move, cash_later, owed_later, home=None, prices=1):
     """One column for each thing that's counted: the top and the bottom of a share or an average."""
     still, back = outcome(move, cash_later, owed_later, prices)
     one = np.ones(len(move))
-    ahead = {p: RATE * YEARS * still - p * back for p in PRICES}
+    ahead = {p: RATE * YEARS * still - p * back for p in ALL_PRICES}
     out = {"some of it goes back": (back > 0, one), "of what they paid, goes back": (back, move * prices), "of the ones who pay, some goes back": (back > 0, move > 0), "pay something": (move > 0, one),
            "paid on average": (move, one), "interest saved": (RATE * YEARS * still, one)}
     for p, x in ahead.items():
@@ -106,7 +107,7 @@ def ordinary_years(folder):
                 out.append({"who": who, "way": way, "what": what, "families": int(k.sum()), "value": x[0], "low": np.percentile(x[1:], 2.5), "high": np.percentile(x[1:], 97.5)})
         for way in ways(cash, income, owed):
             if way != "the rule":
-                for what in ("some of it goes back", *(f"{a} in the worst case, ${p}" for a in ("ahead", "behind") for p in PRICES)):
+                for what in ("some of it goes back", *(f"{a} in the worst case, ${p}" for a in ("ahead", "behind") for p in ALL_PRICES)):
                     x = sums[who, way, what] - sums[who, "the rule", what]
                     out.append({"who": who, "way": way + ", less the rule", "what": what, "families": int(k.sum()), "value": x[0], "low": np.percentile(x[1:], 2.5), "high": np.percentile(x[1:], 97.5)})
         out.append({"who": who, "way": "keep it all", "what": "less than a month of take-home pay left", "families": int(k.sum()), "value": (w * k * (cash_later < COMES_HOME * income / 12)).sum() / (w * k).sum(), "low": "", "high": ""})

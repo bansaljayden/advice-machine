@@ -5,6 +5,8 @@ everybody,the rule,"of the ones who pay, some goes back",2277,0.0675,0.0551,0.08
 everybody,the rule,pay something,2277,0.8252,0.8047,0.8440
 everybody,the rule,paid on average,2277,4053.7898,3759.4797,4381.2737
 everybody,the rule,interest saved,2277,860.4008,771.6623,949.2861
+everybody,the rule,"ahead in the worst case, $0.58",2277,731.5972,658.4894,805.8014
+everybody,the rule,"behind in the worst case, $0.58",2277,0.0220,0.0154,0.0291
 everybody,the rule,"ahead in the worst case, $1.13",2277,609.4559,532.5765,691.8779
 everybody,the rule,"behind in the worst case, $1.13",2277,0.0388,0.0295,0.0481
 everybody,the rule,"ahead in the worst case, $2.13",2277,387.3807,263.8458,506.5330
@@ -16,6 +18,8 @@ everybody,"a month of take-home pay and $5,000","of the ones who pay, some goes 
 everybody,"a month of take-home pay and $5,000",pay something,2277,0.7269,0.7039,0.7495
 everybody,"a month of take-home pay and $5,000",paid on average,2277,3657.6009,3367.9979,3985.8797
 everybody,"a month of take-home pay and $5,000",interest saved,2277,763.3836,677.5900,850.0980
+everybody,"a month of take-home pay and $5,000","ahead in the worst case, $0.58",2277,653.0232,581.8105,727.2996
+everybody,"a month of take-home pay and $5,000","behind in the worst case, $0.58",2277,0.0177,0.0117,0.0241
 everybody,"a month of take-home pay and $5,000","ahead in the worst case, $1.13",2277,548.3711,473.1161,626.0122
 everybody,"a month of take-home pay and $5,000","behind in the worst case, $1.13",2277,0.0333,0.0248,0.0420
 everybody,"a month of take-home pay and $5,000","ahead in the worst case, $2.13",2277,358.0946,239.6084,472.2783
@@ -27,6 +31,8 @@ everybody,a month of take-home pay and nothing more,"of the ones who pay, some g
 everybody,a month of take-home pay and nothing more,pay something,2277,1.0000,1.0000,1.0000
 everybody,a month of take-home pay and nothing more,paid on average,2277,4840.4512,4536.3413,5175.4673
 everybody,a month of take-home pay and nothing more,interest saved,2277,1060.6696,966.0822,1154.1583
+everybody,a month of take-home pay and nothing more,"ahead in the worst case, $0.58",2277,885.1600,805.6472,964.8499
+everybody,a month of take-home pay and nothing more,"behind in the worst case, $0.58",2277,0.0308,0.0228,0.0391
 everybody,a month of take-home pay and nothing more,"ahead in the worst case, $1.13",2277,718.7284,635.1563,808.4950
 everybody,a month of take-home pay and nothing more,"behind in the worst case, $1.13",2277,0.0640,0.0530,0.0755
 everybody,a month of take-home pay and nothing more,"ahead in the worst case, $2.13",2277,416.1256,273.7462,549.0020
@@ -38,6 +44,8 @@ everybody,all but a month's income,"of the ones who pay, some goes back",2277,0.
 everybody,all but a month's income,pay something,2277,1.0000,1.0000,1.0000
 everybody,all but a month's income,paid on average,2277,4443.2697,4147.8423,4773.3546
 everybody,all but a month's income,interest saved,2277,961.7650,873.6711,1050.6055
+everybody,all but a month's income,"ahead in the worst case, $0.58",2277,806.7309,733.8814,882.8737
+everybody,all but a month's income,"behind in the worst case, $0.58",2277,0.0289,0.0213,0.0369
 everybody,all but a month's income,"ahead in the worst case, $1.13",2277,659.7159,581.6232,745.7242
 everybody,all but a month's income,"behind in the worst case, $1.13",2277,0.0559,0.0452,0.0669
 everybody,all but a month's income,"ahead in the worst case, $2.13",2277,392.4158,261.6034,519.5627
@@ -49,6 +57,8 @@ everybody,all they have,"of the ones who pay, some goes back",2277,0.1256,0.1101
 everybody,all they have,pay something,2277,1.0000,1.0000,1.0000
 everybody,all they have,paid on average,2277,5784.5375,5452.9113,6146.4995
 everybody,all they have,interest saved,2277,1278.7644,1173.0174,1388.7037
+everybody,all they have,"ahead in the worst case, $0.58",2277,982.9117,895.4159,1072.7148
+everybody,all they have,"behind in the worst case, $0.58",2277,0.0382,0.0300,0.0477
 everybody,all they have,"ahead in the worst case, $1.13",2277,702.3617,602.4138,805.2574
 everybody,all they have,"behind in the worst case, $1.13",2277,0.0884,0.0751,0.1023
 everybody,all they have,"ahead in the worst case, $2.13",2277,192.2709,20.3729,356.6904
@@ -60,6 +70,8 @@ everybody,$0 on top,"of the ones who pay, some goes back",2277,0.0956,0.0815,0.1
 everybody,$0 on top,pay something,2277,1.0000,1.0000,1.0000
 everybody,$0 on top,paid on average,2277,4840.4512,4536.3413,5175.4673
 everybody,$0 on top,interest saved,2277,1060.6696,966.0822,1154.1583
+everybody,$0 on top,"ahead in the worst case, $0.58",2277,885.1600,805.6472,964.8499
+everybody,$0 on top,"behind in the worst case, $0.58",2277,0.0308,0.0228,0.0391
 everybody,$0 on top,"ahead in the worst case, $1.13",2277,718.7284,635.1563,808.4950
 everybody,$0 on top,"behind in the worst case, $1.13",2277,0.0640,0.0530,0.0755
 everybody,$0 on top,"ahead in the worst case, $2.13",2277,416.1256,273.7462,549.0020
@@ -71,6 +83,8 @@ everybody,"$1,000 on top","of the ones who pay, some goes back",2277,0.0804,0.06
 everybody,"$1,000 on top",pay something,2277,0.9547,0.9449,0.9643
 everybody,"$1,000 on top",paid on average,2277,4557.1001,4257.3542,4893.0992
 everybody,"$1,000 on top",interest saved,2277,988.2994,895.7721,1080.4735
+everybody,"$1,000 on top","ahead in the worst case, $0.58",2277,833.2243,758.2827,911.2937
+everybody,"$1,000 on top","behind in the worst case, $0.58",2277,0.0277,0.0202,0.0356
 everybody,"$1,000 on top","ahead in the worst case, $1.13",2277,686.1704,604.5212,773.3593
 everybody,"$1,000 on top","behind in the worst case, $1.13",2277,0.0506,0.0404,0.0611
 everybody,"$1,000 on top","ahead in the worst case, $2.13",2277,418.7997,285.8222,547.8497
@@ -82,6 +96,8 @@ everybody,"$2,000 on top","of the ones who pay, some goes back",2277,0.0721,0.05
 everybody,"$2,000 on top",pay something,2277,0.8876,0.8719,0.9029
 everybody,"$2,000 on top",paid on average,2277,4288.4849,3996.2439,4618.5735
 everybody,"$2,000 on top",interest saved,2277,919.3294,828.1909,1009.8603
+everybody,"$2,000 on top","ahead in the worst case, $0.58",2277,779.4180,706.6520,856.1003
+everybody,"$2,000 on top","behind in the worst case, $0.58",2277,0.0249,0.0178,0.0328
 everybody,"$2,000 on top","ahead in the worst case, $1.13",2277,646.7434,567.6169,732.4093
 everybody,"$2,000 on top","behind in the worst case, $1.13",2277,0.0454,0.0356,0.0552
 everybody,"$2,000 on top","ahead in the worst case, $2.13",2277,405.5169,277.4995,530.2198
@@ -93,6 +109,8 @@ everybody,"$3,000 on top","of the ones who pay, some goes back",2277,0.0675,0.05
 everybody,"$3,000 on top",pay something,2277,0.8252,0.8047,0.8440
 everybody,"$3,000 on top",paid on average,2277,4053.7898,3759.4797,4381.2737
 everybody,"$3,000 on top",interest saved,2277,860.4008,771.6623,949.2861
+everybody,"$3,000 on top","ahead in the worst case, $0.58",2277,731.5972,658.4894,805.8014
+everybody,"$3,000 on top","behind in the worst case, $0.58",2277,0.0220,0.0154,0.0291
 everybody,"$3,000 on top","ahead in the worst case, $1.13",2277,609.4559,532.5765,691.8779
 everybody,"$3,000 on top","behind in the worst case, $1.13",2277,0.0388,0.0295,0.0481
 everybody,"$3,000 on top","ahead in the worst case, $2.13",2277,387.3807,263.8458,506.5330
@@ -104,6 +122,8 @@ everybody,"$4,000 on top","of the ones who pay, some goes back",2277,0.0640,0.05
 everybody,"$4,000 on top",pay something,2277,0.7762,0.7546,0.7967
 everybody,"$4,000 on top",paid on average,2277,3845.5554,3553.2185,4168.8270
 everybody,"$4,000 on top",interest saved,2277,808.4761,722.7571,896.0967
+everybody,"$4,000 on top","ahead in the worst case, $0.58",2277,688.8685,616.6666,762.5757
+everybody,"$4,000 on top","behind in the worst case, $0.58",2277,0.0208,0.0144,0.0279
 everybody,"$4,000 on top","ahead in the worst case, $1.13",2277,575.4475,499.8650,654.7926
 everybody,"$4,000 on top","behind in the worst case, $1.13",2277,0.0362,0.0270,0.0452
 everybody,"$4,000 on top","ahead in the worst case, $2.13",2277,369.2276,248.1503,485.8809
@@ -115,6 +135,8 @@ everybody,"$5,000 on top","of the ones who pay, some goes back",2277,0.0621,0.04
 everybody,"$5,000 on top",pay something,2277,0.7269,0.7039,0.7495
 everybody,"$5,000 on top",paid on average,2277,3657.6009,3367.9979,3985.8797
 everybody,"$5,000 on top",interest saved,2277,763.3836,677.5900,850.0980
+everybody,"$5,000 on top","ahead in the worst case, $0.58",2277,653.0232,581.8105,727.2996
+everybody,"$5,000 on top","behind in the worst case, $0.58",2277,0.0177,0.0117,0.0241
 everybody,"$5,000 on top","ahead in the worst case, $1.13",2277,548.3711,473.1161,626.0122
 everybody,"$5,000 on top","behind in the worst case, $1.13",2277,0.0333,0.0248,0.0420
 everybody,"$5,000 on top","ahead in the worst case, $2.13",2277,358.0946,239.6084,472.2783
@@ -126,6 +148,8 @@ everybody,"$6,000 on top","of the ones who pay, some goes back",2277,0.0583,0.04
 everybody,"$6,000 on top",pay something,2277,0.6887,0.6657,0.7122
 everybody,"$6,000 on top",paid on average,2277,3490.1898,3209.4336,3812.1717
 everybody,"$6,000 on top",interest saved,2277,724.1483,639.2545,809.4651
+everybody,"$6,000 on top","ahead in the worst case, $0.58",2277,622.0376,552.6004,695.2955
+everybody,"$6,000 on top","behind in the worst case, $0.58",2277,0.0162,0.0104,0.0226
 everybody,"$6,000 on top","ahead in the worst case, $1.13",2277,525.2084,451.7664,601.7636
 everybody,"$6,000 on top","behind in the worst case, $1.13",2277,0.0299,0.0217,0.0386
 everybody,"$6,000 on top","ahead in the worst case, $2.13",2277,349.1555,233.9097,459.3058
@@ -137,6 +161,8 @@ everybody,"$8,000 on top","of the ones who pay, some goes back",2277,0.0548,0.04
 everybody,"$8,000 on top",pay something,2277,0.6206,0.5967,0.6457
 everybody,"$8,000 on top",paid on average,2277,3207.6731,2931.0113,3531.2088
 everybody,"$8,000 on top",interest saved,2277,656.1329,573.9554,735.8655
+everybody,"$8,000 on top","ahead in the worst case, $0.58",2277,566.6917,499.6719,635.6552
+everybody,"$8,000 on top","behind in the worst case, $0.58",2277,0.0135,0.0081,0.0194
 everybody,"$8,000 on top","ahead in the worst case, $1.13",2277,481.8768,411.8878,556.2508
 everybody,"$8,000 on top","behind in the worst case, $1.13",2277,0.0249,0.0175,0.0325
 everybody,"$8,000 on top","ahead in the worst case, $2.13",2277,327.6678,219.3798,429.5074
@@ -148,74 +174,102 @@ everybody,"$10,000 on top","of the ones who pay, some goes back",2277,0.0533,0.0
 everybody,"$10,000 on top",pay something,2277,0.5724,0.5475,0.5984
 everybody,"$10,000 on top",paid on average,2277,2969.1644,2700.9684,3282.1925
 everybody,"$10,000 on top",interest saved,2277,598.6976,518.9189,679.1255
+everybody,"$10,000 on top","ahead in the worst case, $0.58",2277,517.9127,450.6622,586.6340
+everybody,"$10,000 on top","behind in the worst case, $0.58",2277,0.0122,0.0071,0.0181
 everybody,"$10,000 on top","ahead in the worst case, $1.13",2277,441.3063,372.8672,512.6537
 everybody,"$10,000 on top","behind in the worst case, $1.13",2277,0.0219,0.0149,0.0294
 everybody,"$10,000 on top","ahead in the worst case, $2.13",2277,302.0220,198.0176,399.5802
 everybody,"$10,000 on top","behind in the worst case, $2.13",2277,0.0256,0.0178,0.0333
 everybody,"$10,000 on top",less than a month of take-home pay left,2277,0.2201,0.2001,0.2400
 everybody,"a month of take-home pay and $5,000, less the rule",some of it goes back,2277,-0.0105,-0.0146,-0.0065
+everybody,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $0.58",2277,-78.5740,-89.9193,-67.9377
 everybody,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $1.13",2277,-61.0847,-73.9386,-48.6113
 everybody,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $2.13",2277,-29.2861,-48.2864,-9.7971
+everybody,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $0.58",2277,-0.0043,-0.0070,-0.0019
 everybody,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $1.13",2277,-0.0056,-0.0091,-0.0026
 everybody,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $2.13",2277,-0.0096,-0.0139,-0.0058
 everybody,"a month of take-home pay and nothing more, less the rule",some of it goes back,2277,0.0400,0.0306,0.0505
+everybody,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $0.58",2277,153.5628,135.8061,172.8822
 everybody,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $1.13",2277,109.2726,86.5142,131.9635
 everybody,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $2.13",2277,28.7449,-10.5844,64.6202
+everybody,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $0.58",2277,0.0088,0.0051,0.0130
 everybody,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $1.13",2277,0.0252,0.0188,0.0320
 everybody,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $2.13",2277,0.0301,0.0231,0.0374
 everybody,"all but a month's income, less the rule",some of it goes back,2277,0.0255,0.0181,0.0339
+everybody,"all but a month's income, less the rule","ahead in the worst case, $0.58",2277,75.1337,62.8815,87.2344
 everybody,"all but a month's income, less the rule","ahead in the worst case, $1.13",2277,50.2600,34.4813,64.3303
 everybody,"all but a month's income, less the rule","ahead in the worst case, $2.13",2277,5.0351,-20.8380,29.0795
+everybody,"all but a month's income, less the rule","behind in the worst case, $0.58",2277,0.0069,0.0037,0.0105
 everybody,"all but a month's income, less the rule","behind in the worst case, $1.13",2277,0.0170,0.0118,0.0230
 everybody,"all but a month's income, less the rule","behind in the worst case, $2.13",2277,0.0184,0.0130,0.0248
 everybody,"all they have, less the rule",some of it goes back,2277,0.0700,0.0579,0.0830
+everybody,"all they have, less the rule","ahead in the worst case, $0.58",2277,251.3145,214.7739,290.9864
 everybody,"all they have, less the rule","ahead in the worst case, $1.13",2277,92.9059,40.3277,142.8095
 everybody,"all they have, less the rule","ahead in the worst case, $2.13",2277,-195.1099,-303.4012,-99.2127
+everybody,"all they have, less the rule","behind in the worst case, $0.58",2277,0.0162,0.0115,0.0220
 everybody,"all they have, less the rule","behind in the worst case, $1.13",2277,0.0495,0.0394,0.0605
 everybody,"all they have, less the rule","behind in the worst case, $2.13",2277,0.0575,0.0469,0.0690
 everybody,"$0 on top, less the rule",some of it goes back,2277,0.0400,0.0306,0.0505
+everybody,"$0 on top, less the rule","ahead in the worst case, $0.58",2277,153.5628,135.8061,172.8822
 everybody,"$0 on top, less the rule","ahead in the worst case, $1.13",2277,109.2726,86.5142,131.9635
 everybody,"$0 on top, less the rule","ahead in the worst case, $2.13",2277,28.7449,-10.5844,64.6202
+everybody,"$0 on top, less the rule","behind in the worst case, $0.58",2277,0.0088,0.0051,0.0130
 everybody,"$0 on top, less the rule","behind in the worst case, $1.13",2277,0.0252,0.0188,0.0320
 everybody,"$0 on top, less the rule","behind in the worst case, $2.13",2277,0.0301,0.0231,0.0374
 everybody,"$1,000 on top, less the rule",some of it goes back,2277,0.0211,0.0145,0.0286
+everybody,"$1,000 on top, less the rule","ahead in the worst case, $0.58",2277,101.6271,89.5567,114.7340
 everybody,"$1,000 on top, less the rule","ahead in the worst case, $1.13",2277,76.7146,61.6484,92.0542
 everybody,"$1,000 on top, less the rule","ahead in the worst case, $2.13",2277,31.4190,6.4439,54.5975
+everybody,"$1,000 on top, less the rule","behind in the worst case, $0.58",2277,0.0057,0.0029,0.0092
 everybody,"$1,000 on top, less the rule","behind in the worst case, $1.13",2277,0.0118,0.0076,0.0168
 everybody,"$1,000 on top, less the rule","behind in the worst case, $2.13",2277,0.0165,0.0110,0.0233
 everybody,"$2,000 on top, less the rule",some of it goes back,2277,0.0083,0.0041,0.0137
+everybody,"$2,000 on top, less the rule","ahead in the worst case, $0.58",2277,47.8208,41.6753,54.4342
 everybody,"$2,000 on top, less the rule","ahead in the worst case, $1.13",2277,37.2876,29.9641,45.1560
 everybody,"$2,000 on top, less the rule","ahead in the worst case, $2.13",2277,18.1361,5.9090,29.6855
+everybody,"$2,000 on top, less the rule","behind in the worst case, $0.58",2277,0.0029,0.0007,0.0059
 everybody,"$2,000 on top, less the rule","behind in the worst case, $1.13",2277,0.0065,0.0032,0.0105
 everybody,"$2,000 on top, less the rule","behind in the worst case, $2.13",2277,0.0054,0.0025,0.0090
 everybody,"$3,000 on top, less the rule",some of it goes back,2277,0.0000,0.0000,0.0000
+everybody,"$3,000 on top, less the rule","ahead in the worst case, $0.58",2277,0.0000,0.0000,0.0000
 everybody,"$3,000 on top, less the rule","ahead in the worst case, $1.13",2277,0.0000,0.0000,0.0000
 everybody,"$3,000 on top, less the rule","ahead in the worst case, $2.13",2277,0.0000,0.0000,0.0000
+everybody,"$3,000 on top, less the rule","behind in the worst case, $0.58",2277,0.0000,0.0000,0.0000
 everybody,"$3,000 on top, less the rule","behind in the worst case, $1.13",2277,0.0000,0.0000,0.0000
 everybody,"$3,000 on top, less the rule","behind in the worst case, $2.13",2277,0.0000,0.0000,0.0000
 everybody,"$4,000 on top, less the rule",some of it goes back,2277,-0.0060,-0.0092,-0.0032
+everybody,"$4,000 on top, less the rule","ahead in the worst case, $0.58",2277,-42.7287,-49.1806,-36.9978
 everybody,"$4,000 on top, less the rule","ahead in the worst case, $1.13",2277,-34.0083,-41.1541,-27.3058
 everybody,"$4,000 on top, less the rule","ahead in the worst case, $2.13",2277,-18.1532,-28.4653,-7.5232
+everybody,"$4,000 on top, less the rule","behind in the worst case, $0.58",2277,-0.0011,-0.0027,-0.0001
 everybody,"$4,000 on top, less the rule","behind in the worst case, $1.13",2277,-0.0026,-0.0050,-0.0008
 everybody,"$4,000 on top, less the rule","behind in the worst case, $2.13",2277,-0.0050,-0.0081,-0.0025
 everybody,"$5,000 on top, less the rule",some of it goes back,2277,-0.0105,-0.0146,-0.0065
+everybody,"$5,000 on top, less the rule","ahead in the worst case, $0.58",2277,-78.5740,-89.9193,-67.9377
 everybody,"$5,000 on top, less the rule","ahead in the worst case, $1.13",2277,-61.0847,-73.9386,-48.6113
 everybody,"$5,000 on top, less the rule","ahead in the worst case, $2.13",2277,-29.2861,-48.2864,-9.7971
+everybody,"$5,000 on top, less the rule","behind in the worst case, $0.58",2277,-0.0043,-0.0070,-0.0019
 everybody,"$5,000 on top, less the rule","behind in the worst case, $1.13",2277,-0.0056,-0.0091,-0.0026
 everybody,"$5,000 on top, less the rule","behind in the worst case, $2.13",2277,-0.0096,-0.0139,-0.0058
 everybody,"$6,000 on top, less the rule",some of it goes back,2277,-0.0155,-0.0209,-0.0106
+everybody,"$6,000 on top, less the rule","ahead in the worst case, $0.58",2277,-109.5596,-124.5210,-94.2478
 everybody,"$6,000 on top, less the rule","ahead in the worst case, $1.13",2277,-84.2474,-102.4087,-66.7380
 everybody,"$6,000 on top, less the rule","ahead in the worst case, $2.13",2277,-38.2253,-64.5764,-10.6608
+everybody,"$6,000 on top, less the rule","behind in the worst case, $0.58",2277,-0.0058,-0.0088,-0.0030
 everybody,"$6,000 on top, less the rule","behind in the worst case, $1.13",2277,-0.0089,-0.0130,-0.0053
 everybody,"$6,000 on top, less the rule","behind in the worst case, $2.13",2277,-0.0133,-0.0183,-0.0089
 everybody,"$8,000 on top, less the rule",some of it goes back,2277,-0.0217,-0.0278,-0.0160
+everybody,"$8,000 on top, less the rule","ahead in the worst case, $0.58",2277,-164.9055,-188.2822,-141.7322
 everybody,"$8,000 on top, less the rule","ahead in the worst case, $1.13",2277,-127.5791,-154.7763,-100.4229
 everybody,"$8,000 on top, less the rule","ahead in the worst case, $2.13",2277,-59.7129,-99.6707,-18.4446
+everybody,"$8,000 on top, less the rule","behind in the worst case, $0.58",2277,-0.0085,-0.0124,-0.0049
 everybody,"$8,000 on top, less the rule","behind in the worst case, $1.13",2277,-0.0139,-0.0190,-0.0093
 everybody,"$8,000 on top, less the rule","behind in the worst case, $2.13",2277,-0.0185,-0.0245,-0.0133
 everybody,"$10,000 on top, less the rule",some of it goes back,2277,-0.0251,-0.0320,-0.0191
+everybody,"$10,000 on top, less the rule","ahead in the worst case, $0.58",2277,-213.6845,-243.2594,-184.3452
 everybody,"$10,000 on top, less the rule","ahead in the worst case, $1.13",2277,-168.1496,-201.1353,-134.1662
 everybody,"$10,000 on top, less the rule","ahead in the worst case, $2.13",2277,-85.3588,-137.6729,-34.5278
+everybody,"$10,000 on top, less the rule","behind in the worst case, $0.58",2277,-0.0097,-0.0139,-0.0056
 everybody,"$10,000 on top, less the rule","behind in the worst case, $1.13",2277,-0.0169,-0.0225,-0.0119
 everybody,"$10,000 on top, less the rule","behind in the worst case, $2.13",2277,-0.0212,-0.0276,-0.0157
 everybody,keep it all,less than a month of take-home pay left,2277,0.1955,,
@@ -225,6 +279,8 @@ could clear it,the rule,"of the ones who pay, some goes back",1509,0.0561,0.0420
 could clear it,the rule,pay something,1509,0.9574,0.9454,0.9684
 could clear it,the rule,paid on average,1509,4565.6526,4180.7667,4979.4230
 could clear it,the rule,interest saved,1509,909.3945,796.4290,1023.0613
+could clear it,the rule,"ahead in the worst case, $0.58",1509,776.7496,681.2189,874.7946
+could clear it,the rule,"behind in the worst case, $0.58",1509,0.0252,0.0165,0.0347
 could clear it,the rule,"ahead in the worst case, $1.13",1509,650.9657,551.4852,757.3472
 could clear it,the rule,"behind in the worst case, $1.13",1509,0.0407,0.0291,0.0529
 could clear it,the rule,"ahead in the worst case, $2.13",1509,422.2677,257.6955,574.1417
@@ -236,6 +292,8 @@ could clear it,"a month of take-home pay and $5,000","of the ones who pay, some 
 could clear it,"a month of take-home pay and $5,000",pay something,1509,0.9095,0.8910,0.9268
 could clear it,"a month of take-home pay and $5,000",paid on average,1509,4413.9109,4029.3164,4829.6065
 could clear it,"a month of take-home pay and $5,000",interest saved,1509,879.3257,765.3776,992.0881
+could clear it,"a month of take-home pay and $5,000","ahead in the worst case, $0.58",1509,754.2900,659.4093,853.6273
+could clear it,"a month of take-home pay and $5,000","behind in the worst case, $0.58",1509,0.0221,0.0140,0.0310
 could clear it,"a month of take-home pay and $5,000","ahead in the worst case, $1.13",1509,635.7217,537.4975,739.7682
 could clear it,"a month of take-home pay and $5,000","behind in the worst case, $1.13",1509,0.0361,0.0254,0.0471
 could clear it,"a month of take-home pay and $5,000","ahead in the worst case, $2.13",1509,420.1428,259.0759,569.0771
@@ -247,6 +305,8 @@ could clear it,a month of take-home pay and nothing more,"of the ones who pay, s
 could clear it,a month of take-home pay and nothing more,pay something,1509,1.0000,1.0000,1.0000
 could clear it,a month of take-home pay and nothing more,paid on average,1509,4643.9312,4259.7219,5060.6958
 could clear it,a month of take-home pay and nothing more,interest saved,1509,926.5308,812.8194,1040.2075
+could clear it,a month of take-home pay and nothing more,"ahead in the worst case, $0.58",1509,790.1807,693.6883,886.9871
+could clear it,a month of take-home pay and nothing more,"behind in the worst case, $0.58",1509,0.0259,0.0170,0.0353
 could clear it,a month of take-home pay and nothing more,"ahead in the worst case, $1.13",1509,660.8832,560.8069,768.5952
 could clear it,a month of take-home pay and nothing more,"behind in the worst case, $1.13",1509,0.0442,0.0322,0.0565
 could clear it,a month of take-home pay and nothing more,"ahead in the worst case, $2.13",1509,425.7969,257.6836,579.7401
@@ -258,6 +318,8 @@ could clear it,all but a month's income,"of the ones who pay, some goes back",15
 could clear it,all but a month's income,pay something,1509,1.0000,1.0000,1.0000
 could clear it,all but a month's income,paid on average,1509,4643.9312,4259.7219,5060.6958
 could clear it,all but a month's income,interest saved,1509,926.5308,812.8194,1040.2075
+could clear it,all but a month's income,"ahead in the worst case, $0.58",1509,790.1807,693.6883,886.9871
+could clear it,all but a month's income,"behind in the worst case, $0.58",1509,0.0259,0.0170,0.0353
 could clear it,all but a month's income,"ahead in the worst case, $1.13",1509,660.8832,560.8069,768.5952
 could clear it,all but a month's income,"behind in the worst case, $1.13",1509,0.0442,0.0322,0.0565
 could clear it,all but a month's income,"ahead in the worst case, $2.13",1509,425.7969,257.6836,579.7401
@@ -269,6 +331,8 @@ could clear it,all they have,"of the ones who pay, some goes back",1509,0.0601,0
 could clear it,all they have,pay something,1509,1.0000,1.0000,1.0000
 could clear it,all they have,paid on average,1509,4643.9312,4259.7219,5060.6958
 could clear it,all they have,interest saved,1509,926.5308,812.8194,1040.2075
+could clear it,all they have,"ahead in the worst case, $0.58",1509,790.1807,693.6883,886.9871
+could clear it,all they have,"behind in the worst case, $0.58",1509,0.0259,0.0170,0.0353
 could clear it,all they have,"ahead in the worst case, $1.13",1509,660.8832,560.8069,768.5952
 could clear it,all they have,"behind in the worst case, $1.13",1509,0.0442,0.0322,0.0565
 could clear it,all they have,"ahead in the worst case, $2.13",1509,425.7969,257.6836,579.7401
@@ -280,6 +344,8 @@ could clear it,$0 on top,"of the ones who pay, some goes back",1509,0.0601,0.046
 could clear it,$0 on top,pay something,1509,1.0000,1.0000,1.0000
 could clear it,$0 on top,paid on average,1509,4643.9312,4259.7219,5060.6958
 could clear it,$0 on top,interest saved,1509,926.5308,812.8194,1040.2075
+could clear it,$0 on top,"ahead in the worst case, $0.58",1509,790.1807,693.6883,886.9871
+could clear it,$0 on top,"behind in the worst case, $0.58",1509,0.0259,0.0170,0.0353
 could clear it,$0 on top,"ahead in the worst case, $1.13",1509,660.8832,560.8069,768.5952
 could clear it,$0 on top,"behind in the worst case, $1.13",1509,0.0442,0.0322,0.0565
 could clear it,$0 on top,"ahead in the worst case, $2.13",1509,425.7969,257.6836,579.7401
@@ -291,6 +357,8 @@ could clear it,"$1,000 on top","of the ones who pay, some goes back",1509,0.0598
 could clear it,"$1,000 on top",pay something,1509,0.9956,0.9911,0.9989
 could clear it,"$1,000 on top",paid on average,1509,4637.6750,4254.1352,5053.6306
 could clear it,"$1,000 on top",interest saved,1509,925.3431,811.5594,1038.5608
+could clear it,"$1,000 on top","ahead in the worst case, $0.58",1509,789.3126,692.4665,886.2802
+could clear it,"$1,000 on top","behind in the worst case, $0.58",1509,0.0259,0.0170,0.0353
 could clear it,"$1,000 on top","ahead in the worst case, $1.13",1509,660.3181,560.5503,768.0207
 could clear it,"$1,000 on top","behind in the worst case, $1.13",1509,0.0436,0.0317,0.0559
 could clear it,"$1,000 on top","ahead in the worst case, $2.13",1509,425.7827,258.2840,579.7180
@@ -302,6 +370,8 @@ could clear it,"$2,000 on top","of the ones who pay, some goes back",1509,0.0578
 could clear it,"$2,000 on top",pay something,1509,0.9762,0.9678,0.9842
 could clear it,"$2,000 on top",paid on average,1509,4608.9075,4225.4500,5024.2067
 could clear it,"$2,000 on top",interest saved,1509,919.0243,805.9004,1032.4395
+could clear it,"$2,000 on top","ahead in the worst case, $0.58",1509,784.4008,688.1374,882.3201
+could clear it,"$2,000 on top","behind in the worst case, $0.58",1509,0.0256,0.0169,0.0350
 could clear it,"$2,000 on top","ahead in the worst case, $1.13",1509,656.7405,556.3355,763.4873
 could clear it,"$2,000 on top","behind in the worst case, $1.13",1509,0.0414,0.0299,0.0538
 could clear it,"$2,000 on top","ahead in the worst case, $2.13",1509,424.6309,259.1018,577.1760
@@ -313,6 +383,8 @@ could clear it,"$3,000 on top","of the ones who pay, some goes back",1509,0.0561
 could clear it,"$3,000 on top",pay something,1509,0.9574,0.9454,0.9684
 could clear it,"$3,000 on top",paid on average,1509,4565.6526,4180.7667,4979.4230
 could clear it,"$3,000 on top",interest saved,1509,909.3945,796.4290,1023.0613
+could clear it,"$3,000 on top","ahead in the worst case, $0.58",1509,776.7496,681.2189,874.7946
+could clear it,"$3,000 on top","behind in the worst case, $0.58",1509,0.0252,0.0165,0.0347
 could clear it,"$3,000 on top","ahead in the worst case, $1.13",1509,650.9657,551.4852,757.3472
 could clear it,"$3,000 on top","behind in the worst case, $1.13",1509,0.0407,0.0291,0.0529
 could clear it,"$3,000 on top","ahead in the worst case, $2.13",1509,422.2677,257.6955,574.1417
@@ -324,6 +396,8 @@ could clear it,"$4,000 on top","of the ones who pay, some goes back",1509,0.0551
 could clear it,"$4,000 on top",pay something,1509,0.9384,0.9236,0.9514
 could clear it,"$4,000 on top",paid on average,1509,4497.9205,4111.6129,4912.8677
 could clear it,"$4,000 on top",interest saved,1509,895.2726,781.7809,1008.6692
+could clear it,"$4,000 on top","ahead in the worst case, $0.58",1509,765.6703,670.6070,865.2369
+could clear it,"$4,000 on top","behind in the worst case, $0.58",1509,0.0243,0.0158,0.0338
 could clear it,"$4,000 on top","ahead in the worst case, $1.13",1509,642.7716,544.2290,747.9495
 could clear it,"$4,000 on top","behind in the worst case, $1.13",1509,0.0397,0.0283,0.0515
 could clear it,"$4,000 on top","ahead in the worst case, $2.13",1509,419.3193,255.8593,570.7356
@@ -335,6 +409,8 @@ could clear it,"$5,000 on top","of the ones who pay, some goes back",1509,0.0517
 could clear it,"$5,000 on top",pay something,1509,0.9095,0.8910,0.9268
 could clear it,"$5,000 on top",paid on average,1509,4413.9109,4029.3164,4829.6065
 could clear it,"$5,000 on top",interest saved,1509,879.3257,765.3776,992.0881
+could clear it,"$5,000 on top","ahead in the worst case, $0.58",1509,754.2900,659.4093,853.6273
+could clear it,"$5,000 on top","behind in the worst case, $0.58",1509,0.0221,0.0140,0.0310
 could clear it,"$5,000 on top","ahead in the worst case, $1.13",1509,635.7217,537.4975,739.7682
 could clear it,"$5,000 on top","behind in the worst case, $1.13",1509,0.0361,0.0254,0.0471
 could clear it,"$5,000 on top","ahead in the worst case, $2.13",1509,420.1428,259.0759,569.0771
@@ -346,6 +422,8 @@ could clear it,"$6,000 on top","of the ones who pay, some goes back",1509,0.0499
 could clear it,"$6,000 on top",pay something,1509,0.8843,0.8639,0.9028
 could clear it,"$6,000 on top",paid on average,1509,4320.2368,3938.8578,4736.4076
 could clear it,"$6,000 on top",interest saved,1509,861.3995,746.6963,975.3713
+could clear it,"$6,000 on top","ahead in the worst case, $0.58",1509,740.7772,646.4926,839.3270
+could clear it,"$6,000 on top","behind in the worst case, $0.58",1509,0.0214,0.0132,0.0301
 could clear it,"$6,000 on top","ahead in the worst case, $1.13",1509,626.3940,529.0988,729.6931
 could clear it,"$6,000 on top","behind in the worst case, $1.13",1509,0.0344,0.0241,0.0455
 could clear it,"$6,000 on top","ahead in the worst case, $2.13",1509,418.4244,259.7714,565.6747
@@ -357,6 +435,8 @@ could clear it,"$8,000 on top","of the ones who pay, some goes back",1509,0.0495
 could clear it,"$8,000 on top",pay something,1509,0.8249,0.8020,0.8474
 could clear it,"$8,000 on top",paid on average,1509,4135.4754,3755.5519,4552.4288
 could clear it,"$8,000 on top",interest saved,1509,821.5823,707.8026,933.9503
+could clear it,"$8,000 on top","ahead in the worst case, $0.58",1509,709.1717,615.2902,806.8266
+could clear it,"$8,000 on top","behind in the worst case, $0.58",1509,0.0174,0.0100,0.0256
 could clear it,"$8,000 on top","ahead in the worst case, $1.13",1509,602.5755,508.1930,704.4268
 could clear it,"$8,000 on top","behind in the worst case, $1.13",1509,0.0311,0.0210,0.0419
 could clear it,"$8,000 on top","ahead in the worst case, $2.13",1509,408.7642,254.8429,552.2150
@@ -368,74 +448,102 @@ could clear it,"$10,000 on top","of the ones who pay, some goes back",1509,0.049
 could clear it,"$10,000 on top",pay something,1509,0.7806,0.7553,0.8053
 could clear it,"$10,000 on top",paid on average,1509,3955.0961,3571.3155,4373.9783
 could clear it,"$10,000 on top",interest saved,1509,781.9808,670.9429,894.8163
+could clear it,"$10,000 on top","ahead in the worst case, $0.58",1509,675.7633,580.8550,773.1273
+could clear it,"$10,000 on top","behind in the worst case, $0.58",1509,0.0166,0.0093,0.0251
 could clear it,"$10,000 on top","ahead in the worst case, $1.13",1509,575.0398,481.6534,675.5785
 could clear it,"$10,000 on top","behind in the worst case, $1.13",1509,0.0276,0.0178,0.0382
 could clear it,"$10,000 on top","ahead in the worst case, $2.13",1509,391.9061,242.9031,533.1564
 could clear it,"$10,000 on top","behind in the worst case, $2.13",1509,0.0324,0.0221,0.0436
 could clear it,"$10,000 on top",less than a month of take-home pay left,1509,0.1722,0.1496,0.1938
 could clear it,"a month of take-home pay and $5,000, less the rule",some of it goes back,1509,-0.0066,-0.0111,-0.0027
+could clear it,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $0.58",1509,-22.4596,-29.1220,-16.4148
 could clear it,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $1.13",1509,-15.2440,-23.0418,-8.0033
 could clear it,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $2.13",1509,-2.1249,-13.8382,10.4958
+could clear it,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $0.58",1509,-0.0031,-0.0059,-0.0008
 could clear it,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $1.13",1509,-0.0046,-0.0084,-0.0016
 could clear it,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $2.13",1509,-0.0063,-0.0107,-0.0026
 could clear it,"a month of take-home pay and nothing more, less the rule",some of it goes back,1509,0.0064,0.0021,0.0127
+could clear it,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $0.58",1509,13.4311,9.4610,18.2210
 could clear it,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $1.13",1509,9.9175,5.1389,15.0253
 could clear it,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $2.13",1509,3.5292,-4.8137,10.8665
+could clear it,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $0.58",1509,0.0007,0.0000,0.0017
 could clear it,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $1.13",1509,0.0035,0.0009,0.0067
 could clear it,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $2.13",1509,0.0038,0.0011,0.0072
 could clear it,"all but a month's income, less the rule",some of it goes back,1509,0.0064,0.0021,0.0127
+could clear it,"all but a month's income, less the rule","ahead in the worst case, $0.58",1509,13.4311,9.4610,18.2210
 could clear it,"all but a month's income, less the rule","ahead in the worst case, $1.13",1509,9.9175,5.1389,15.0253
 could clear it,"all but a month's income, less the rule","ahead in the worst case, $2.13",1509,3.5292,-4.8137,10.8665
+could clear it,"all but a month's income, less the rule","behind in the worst case, $0.58",1509,0.0007,0.0000,0.0017
 could clear it,"all but a month's income, less the rule","behind in the worst case, $1.13",1509,0.0035,0.0009,0.0067
 could clear it,"all but a month's income, less the rule","behind in the worst case, $2.13",1509,0.0038,0.0011,0.0072
 could clear it,"all they have, less the rule",some of it goes back,1509,0.0064,0.0021,0.0127
+could clear it,"all they have, less the rule","ahead in the worst case, $0.58",1509,13.4311,9.4610,18.2210
 could clear it,"all they have, less the rule","ahead in the worst case, $1.13",1509,9.9175,5.1389,15.0253
 could clear it,"all they have, less the rule","ahead in the worst case, $2.13",1509,3.5292,-4.8137,10.8665
+could clear it,"all they have, less the rule","behind in the worst case, $0.58",1509,0.0007,0.0000,0.0017
 could clear it,"all they have, less the rule","behind in the worst case, $1.13",1509,0.0035,0.0009,0.0067
 could clear it,"all they have, less the rule","behind in the worst case, $2.13",1509,0.0038,0.0011,0.0072
 could clear it,"$0 on top, less the rule",some of it goes back,1509,0.0064,0.0021,0.0127
+could clear it,"$0 on top, less the rule","ahead in the worst case, $0.58",1509,13.4311,9.4610,18.2210
 could clear it,"$0 on top, less the rule","ahead in the worst case, $1.13",1509,9.9175,5.1389,15.0253
 could clear it,"$0 on top, less the rule","ahead in the worst case, $2.13",1509,3.5292,-4.8137,10.8665
+could clear it,"$0 on top, less the rule","behind in the worst case, $0.58",1509,0.0007,0.0000,0.0017
 could clear it,"$0 on top, less the rule","behind in the worst case, $1.13",1509,0.0035,0.0009,0.0067
 could clear it,"$0 on top, less the rule","behind in the worst case, $2.13",1509,0.0038,0.0011,0.0072
 could clear it,"$1,000 on top, less the rule",some of it goes back,1509,0.0059,0.0016,0.0121
+could clear it,"$1,000 on top, less the rule","ahead in the worst case, $0.58",1509,12.5630,8.7488,17.0492
 could clear it,"$1,000 on top, less the rule","ahead in the worst case, $1.13",1509,9.3524,4.9420,14.2756
 could clear it,"$1,000 on top, less the rule","ahead in the worst case, $2.13",1509,3.5151,-3.7629,10.2630
+could clear it,"$1,000 on top, less the rule","behind in the worst case, $0.58",1509,0.0007,0.0000,0.0017
 could clear it,"$1,000 on top, less the rule","behind in the worst case, $1.13",1509,0.0029,0.0004,0.0062
 could clear it,"$1,000 on top, less the rule","behind in the worst case, $2.13",1509,0.0032,0.0007,0.0066
 could clear it,"$2,000 on top, less the rule",some of it goes back,1509,0.0028,0.0000,0.0077
+could clear it,"$2,000 on top, less the rule","ahead in the worst case, $0.58",1509,7.6511,5.1835,10.5936
 could clear it,"$2,000 on top, less the rule","ahead in the worst case, $1.13",1509,5.7748,2.7006,8.9920
 could clear it,"$2,000 on top, less the rule","ahead in the worst case, $2.13",1509,2.3632,-2.5526,7.0652
+could clear it,"$2,000 on top, less the rule","behind in the worst case, $0.58",1509,0.0004,0.0000,0.0011
 could clear it,"$2,000 on top, less the rule","behind in the worst case, $1.13",1509,0.0007,0.0000,0.0019
 could clear it,"$2,000 on top, less the rule","behind in the worst case, $2.13",1509,0.0011,0.0000,0.0024
 could clear it,"$3,000 on top, less the rule",some of it goes back,1509,0.0000,0.0000,0.0000
+could clear it,"$3,000 on top, less the rule","ahead in the worst case, $0.58",1509,0.0000,0.0000,0.0000
 could clear it,"$3,000 on top, less the rule","ahead in the worst case, $1.13",1509,0.0000,0.0000,0.0000
 could clear it,"$3,000 on top, less the rule","ahead in the worst case, $2.13",1509,0.0000,0.0000,0.0000
+could clear it,"$3,000 on top, less the rule","behind in the worst case, $0.58",1509,0.0000,0.0000,0.0000
 could clear it,"$3,000 on top, less the rule","behind in the worst case, $1.13",1509,0.0000,0.0000,0.0000
 could clear it,"$3,000 on top, less the rule","behind in the worst case, $2.13",1509,0.0000,0.0000,0.0000
 could clear it,"$4,000 on top, less the rule",some of it goes back,1509,-0.0020,-0.0042,-0.0004
+could clear it,"$4,000 on top, less the rule","ahead in the worst case, $0.58",1509,-11.0793,-14.6301,-7.9372
 could clear it,"$4,000 on top, less the rule","ahead in the worst case, $1.13",1509,-8.1941,-12.1362,-4.3000
 could clear it,"$4,000 on top, less the rule","ahead in the worst case, $2.13",1509,-2.9484,-8.8913,3.5046
+could clear it,"$4,000 on top, less the rule","behind in the worst case, $0.58",1509,-0.0009,-0.0021,0.0000
 could clear it,"$4,000 on top, less the rule","behind in the worst case, $1.13",1509,-0.0010,-0.0024,0.0000
 could clear it,"$4,000 on top, less the rule","behind in the worst case, $2.13",1509,-0.0013,-0.0029,-0.0001
 could clear it,"$5,000 on top, less the rule",some of it goes back,1509,-0.0066,-0.0111,-0.0027
+could clear it,"$5,000 on top, less the rule","ahead in the worst case, $0.58",1509,-22.4596,-29.1220,-16.4148
 could clear it,"$5,000 on top, less the rule","ahead in the worst case, $1.13",1509,-15.2440,-23.0418,-8.0033
 could clear it,"$5,000 on top, less the rule","ahead in the worst case, $2.13",1509,-2.1249,-13.8382,10.4958
+could clear it,"$5,000 on top, less the rule","behind in the worst case, $0.58",1509,-0.0031,-0.0059,-0.0008
 could clear it,"$5,000 on top, less the rule","behind in the worst case, $1.13",1509,-0.0046,-0.0084,-0.0016
 could clear it,"$5,000 on top, less the rule","behind in the worst case, $2.13",1509,-0.0063,-0.0107,-0.0026
 could clear it,"$6,000 on top, less the rule",some of it goes back,1509,-0.0096,-0.0148,-0.0052
+could clear it,"$6,000 on top, less the rule","ahead in the worst case, $0.58",1509,-35.9724,-45.7027,-26.8814
 could clear it,"$6,000 on top, less the rule","ahead in the worst case, $1.13",1509,-24.5717,-35.6635,-13.7631
 could clear it,"$6,000 on top, less the rule","ahead in the worst case, $2.13",1509,-3.8432,-21.8408,14.4788
+could clear it,"$6,000 on top, less the rule","behind in the worst case, $0.58",1509,-0.0038,-0.0068,-0.0012
 could clear it,"$6,000 on top, less the rule","behind in the worst case, $1.13",1509,-0.0063,-0.0106,-0.0028
 could clear it,"$6,000 on top, less the rule","behind in the worst case, $2.13",1509,-0.0075,-0.0121,-0.0035
 could clear it,"$8,000 on top, less the rule",some of it goes back,1509,-0.0128,-0.0188,-0.0074
+could clear it,"$8,000 on top, less the rule","ahead in the worst case, $0.58",1509,-67.5779,-83.7644,-52.3625
 could clear it,"$8,000 on top, less the rule","ahead in the worst case, $1.13",1509,-48.3902,-66.9578,-30.3092
 could clear it,"$8,000 on top, less the rule","ahead in the worst case, $2.13",1509,-13.5035,-43.3001,19.4626
+could clear it,"$8,000 on top, less the rule","behind in the worst case, $0.58",1509,-0.0078,-0.0126,-0.0036
 could clear it,"$8,000 on top, less the rule","behind in the worst case, $1.13",1509,-0.0096,-0.0147,-0.0051
 could clear it,"$8,000 on top, less the rule","behind in the worst case, $2.13",1509,-0.0107,-0.0162,-0.0058
 could clear it,"$10,000 on top, less the rule",some of it goes back,1509,-0.0152,-0.0216,-0.0092
+could clear it,"$10,000 on top, less the rule","ahead in the worst case, $0.58",1509,-100.9863,-123.1736,-80.0768
 could clear it,"$10,000 on top, less the rule","ahead in the worst case, $1.13",1509,-75.9260,-101.6483,-50.4195
 could clear it,"$10,000 on top, less the rule","ahead in the worst case, $2.13",1509,-30.3616,-70.9368,13.5242
+could clear it,"$10,000 on top, less the rule","behind in the worst case, $0.58",1509,-0.0085,-0.0132,-0.0041
 could clear it,"$10,000 on top, less the rule","behind in the worst case, $1.13",1509,-0.0131,-0.0189,-0.0076
 could clear it,"$10,000 on top, less the rule","behind in the worst case, $2.13",1509,-0.0131,-0.0189,-0.0076
 could clear it,keep it all,less than a month of take-home pay left,1509,0.1405,,
@@ -445,6 +553,8 @@ would use all of their extra cash,the rule,"of the ones who pay, some goes back"
 would use all of their extra cash,the rule,pay something,768,0.5564,0.5118,0.5997
 would use all of their extra cash,the rule,paid on average,768,3012.8775,2619.6739,3454.3527
 would use all of their extra cash,the rule,interest saved,768,760.7683,640.9583,885.8930
+would use all of their extra cash,the rule,"ahead in the worst case, $0.58",768,639.7762,533.8602,752.4083
+would use all of their extra cash,the rule,"behind in the worst case, $0.58",768,0.0154,0.0077,0.0250
 would use all of their extra cash,the rule,"ahead in the worst case, $1.13",768,525.0424,407.5976,650.6740
 would use all of their extra cash,the rule,"behind in the worst case, $1.13",768,0.0351,0.0224,0.0500
 would use all of their extra cash,the rule,"ahead in the worst case, $2.13",768,316.4354,131.3358,488.7283
@@ -456,6 +566,8 @@ would use all of their extra cash,"a month of take-home pay and $5,000","of the 
 would use all of their extra cash,"a month of take-home pay and $5,000",pay something,768,0.3555,0.3153,0.3955
 would use all of their extra cash,"a month of take-home pay and $5,000",paid on average,768,2119.5863,1770.9582,2520.8278
 would use all of their extra cash,"a month of take-home pay and $5,000",interest saved,768,527.6064,424.3119,640.6376
+would use all of their extra cash,"a month of take-home pay and $5,000","ahead in the worst case, $0.58",768,447.0894,355.1772,551.5243
+would use all of their extra cash,"a month of take-home pay and $5,000","behind in the worst case, $0.58",768,0.0087,0.0031,0.0161
 would use all of their extra cash,"a month of take-home pay and $5,000","ahead in the worst case, $1.13",768,370.7371,274.4546,479.2520
 would use all of their extra cash,"a month of take-home pay and $5,000","behind in the worst case, $1.13",768,0.0276,0.0165,0.0410
 would use all of their extra cash,"a month of take-home pay and $5,000","ahead in the worst case, $2.13",768,231.9147,83.5124,376.3019
@@ -467,6 +579,8 @@ would use all of their extra cash,a month of take-home pay and nothing more,"of 
 would use all of their extra cash,a month of take-home pay and nothing more,pay something,768,1.0000,1.0000,1.0000
 would use all of their extra cash,a month of take-home pay and nothing more,paid on average,768,5240.0897,4805.1232,5705.4103
 would use all of their extra cash,a month of take-home pay and nothing more,interest saved,768,1333.4513,1195.5545,1480.5783
+would use all of their extra cash,a month of take-home pay and nothing more,"ahead in the worst case, $0.58",768,1078.3077,950.1483,1209.1675
+would use all of their extra cash,a month of take-home pay and nothing more,"behind in the worst case, $0.58",768,0.0407,0.0265,0.0577
 would use all of their extra cash,a month of take-home pay and nothing more,"ahead in the worst case, $1.13",768,836.3612,683.9671,992.3321
 would use all of their extra cash,a month of take-home pay and nothing more,"behind in the worst case, $1.13",768,0.1045,0.0820,0.1301
 would use all of their extra cash,a month of take-home pay and nothing more,"ahead in the worst case, $2.13",768,396.4584,127.4984,637.9524
@@ -478,6 +592,8 @@ would use all of their extra cash,all but a month's income,"of the ones who pay,
 would use all of their extra cash,all but a month's income,pay something,768,1.0000,1.0000,1.0000
 would use all of their extra cash,all but a month's income,paid on average,768,4035.2090,3629.9981,4491.4045
 would use all of their extra cash,all but a month's income,interest saved,768,1033.4164,914.3185,1160.2851
+would use all of their extra cash,all but a month's income,"ahead in the worst case, $0.58",768,840.3871,735.1848,953.0730
+would use all of their extra cash,all but a month's income,"behind in the worst case, $0.58",768,0.0349,0.0227,0.0487
 would use all of their extra cash,all but a month's income,"ahead in the worst case, $1.13",768,657.3421,528.7862,786.9848
 would use all of their extra cash,all but a month's income,"behind in the worst case, $1.13",768,0.0796,0.0598,0.1018
 would use all of their extra cash,all but a month's income,"ahead in the worst case, $2.13",768,324.5329,90.2227,531.3929
@@ -489,6 +605,8 @@ would use all of their extra cash,all they have,"of the ones who pay, some goes 
 would use all of their extra cash,all they have,pay something,768,1.0000,1.0000,1.0000
 would use all of their extra cash,all they have,paid on average,768,8104.0483,7511.0376,8729.7769
 would use all of their extra cash,all they have,interest saved,768,1995.0587,1807.7908,2205.8647
+would use all of their extra cash,all they have,"ahead in the worst case, $0.58",768,1374.8451,1211.5038,1553.4416
+would use all of their extra cash,all they have,"behind in the worst case, $0.58",768,0.0633,0.0469,0.0833
 would use all of their extra cash,all they have,"ahead in the worst case, $1.13",768,786.7115,571.2001,998.2309
 would use all of their extra cash,all they have,"behind in the worst case, $1.13",768,0.1782,0.1484,0.2125
 would use all of their extra cash,all they have,"ahead in the worst case, $2.13",768,-282.6223,-680.9126,90.7275
@@ -500,6 +618,8 @@ would use all of their extra cash,$0 on top,"of the ones who pay, some goes back
 would use all of their extra cash,$0 on top,pay something,768,1.0000,1.0000,1.0000
 would use all of their extra cash,$0 on top,paid on average,768,5240.0897,4805.1232,5705.4103
 would use all of their extra cash,$0 on top,interest saved,768,1333.4513,1195.5545,1480.5783
+would use all of their extra cash,$0 on top,"ahead in the worst case, $0.58",768,1078.3077,950.1483,1209.1675
+would use all of their extra cash,$0 on top,"behind in the worst case, $0.58",768,0.0407,0.0265,0.0577
 would use all of their extra cash,$0 on top,"ahead in the worst case, $1.13",768,836.3612,683.9671,992.3321
 would use all of their extra cash,$0 on top,"behind in the worst case, $1.13",768,0.1045,0.0820,0.1301
 would use all of their extra cash,$0 on top,"ahead in the worst case, $2.13",768,396.4584,127.4984,637.9524
@@ -511,6 +631,8 @@ would use all of their extra cash,"$1,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$1,000 on top",pay something,768,0.8717,0.8445,0.8985
 would use all of their extra cash,"$1,000 on top",paid on average,768,4393.2448,3964.1643,4862.8599
 would use all of their extra cash,"$1,000 on top",interest saved,768,1116.3257,981.9131,1260.2063
+would use all of their extra cash,"$1,000 on top","ahead in the worst case, $0.58",768,922.5222,802.2228,1047.1168
+would use all of their extra cash,"$1,000 on top","behind in the worst case, $0.58",768,0.0314,0.0197,0.0452
 would use all of their extra cash,"$1,000 on top","ahead in the worst case, $1.13",768,738.7431,598.2272,883.5314
 would use all of their extra cash,"$1,000 on top","behind in the worst case, $1.13",768,0.0648,0.0472,0.0852
 would use all of their extra cash,"$1,000 on top","ahead in the worst case, $2.13",768,404.5991,168.5850,621.1102
@@ -522,6 +644,8 @@ would use all of their extra cash,"$2,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$2,000 on top",pay something,768,0.7072,0.6659,0.7451
 would use all of their extra cash,"$2,000 on top",paid on average,768,3636.8808,3220.4386,4093.6042
 would use all of their extra cash,"$2,000 on top",interest saved,768,919.9499,792.0480,1056.5580
+would use all of their extra cash,"$2,000 on top","ahead in the worst case, $0.58",768,769.2852,654.9550,888.1465
+would use all of their extra cash,"$2,000 on top","behind in the worst case, $0.58",768,0.0235,0.0130,0.0360
 would use all of their extra cash,"$2,000 on top","ahead in the worst case, $1.13",768,626.4136,498.2183,759.5208
 would use all of their extra cash,"$2,000 on top","behind in the worst case, $1.13",768,0.0534,0.0360,0.0725
 would use all of their extra cash,"$2,000 on top","ahead in the worst case, $2.13",768,366.6470,155.7077,557.7021
@@ -533,6 +657,8 @@ would use all of their extra cash,"$3,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$3,000 on top",pay something,768,0.5564,0.5118,0.5997
 would use all of their extra cash,"$3,000 on top",paid on average,768,3012.8775,2619.6739,3454.3527
 would use all of their extra cash,"$3,000 on top",interest saved,768,760.7683,640.9583,885.8930
+would use all of their extra cash,"$3,000 on top","ahead in the worst case, $0.58",768,639.7762,533.8602,752.4083
+would use all of their extra cash,"$3,000 on top","behind in the worst case, $0.58",768,0.0154,0.0077,0.0250
 would use all of their extra cash,"$3,000 on top","ahead in the worst case, $1.13",768,525.0424,407.5976,650.6740
 would use all of their extra cash,"$3,000 on top","behind in the worst case, $1.13",768,0.0351,0.0224,0.0500
 would use all of their extra cash,"$3,000 on top","ahead in the worst case, $2.13",768,316.4354,131.3358,488.7283
@@ -544,6 +670,8 @@ would use all of their extra cash,"$4,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$4,000 on top",pay something,768,0.4465,0.4048,0.4887
 would use all of their extra cash,"$4,000 on top",paid on average,768,2518.9207,2149.7132,2943.1841
 would use all of their extra cash,"$4,000 on top",interest saved,768,631.9688,520.7727,751.3278
+would use all of their extra cash,"$4,000 on top","ahead in the worst case, $0.58",768,532.6862,434.0113,641.7789
+would use all of their extra cash,"$4,000 on top","behind in the worst case, $0.58",768,0.0137,0.0066,0.0223
 would use all of their extra cash,"$4,000 on top","ahead in the worst case, $1.13",768,438.5389,329.7649,553.7515
 would use all of their extra cash,"$4,000 on top","behind in the worst case, $1.13",768,0.0291,0.0178,0.0428
 would use all of their extra cash,"$4,000 on top","ahead in the worst case, $2.13",768,267.3621,104.4039,425.3174
@@ -555,6 +683,8 @@ would use all of their extra cash,"$5,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$5,000 on top",pay something,768,0.3555,0.3153,0.3955
 would use all of their extra cash,"$5,000 on top",paid on average,768,2119.5863,1770.9582,2520.8278
 would use all of their extra cash,"$5,000 on top",interest saved,768,527.6064,424.3119,640.6376
+would use all of their extra cash,"$5,000 on top","ahead in the worst case, $0.58",768,447.0894,355.1772,551.5243
+would use all of their extra cash,"$5,000 on top","behind in the worst case, $0.58",768,0.0087,0.0031,0.0161
 would use all of their extra cash,"$5,000 on top","ahead in the worst case, $1.13",768,370.7371,274.4546,479.2520
 would use all of their extra cash,"$5,000 on top","behind in the worst case, $1.13",768,0.0276,0.0165,0.0410
 would use all of their extra cash,"$5,000 on top","ahead in the worst case, $2.13",768,231.9147,83.5124,376.3019
@@ -566,6 +696,8 @@ would use all of their extra cash,"$6,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$6,000 on top",pay something,768,0.2908,0.2536,0.3298
 would use all of their extra cash,"$6,000 on top",paid on average,768,1802.2252,1472.9419,2179.9675
 would use all of their extra cash,"$6,000 on top",interest saved,768,445.0373,351.1268,551.5885
+would use all of their extra cash,"$6,000 on top","ahead in the worst case, $0.58",768,380.5714,296.5882,477.8011
+would use all of their extra cash,"$6,000 on top","behind in the worst case, $0.58",768,0.0056,0.0010,0.0117
 would use all of their extra cash,"$6,000 on top","ahead in the worst case, $1.13",768,319.4398,232.3221,420.0938
 would use all of their extra cash,"$6,000 on top","behind in the worst case, $1.13",768,0.0208,0.0111,0.0326
 would use all of their extra cash,"$6,000 on top","ahead in the worst case, $2.13",768,208.2916,76.6316,336.8245
@@ -577,6 +709,8 @@ would use all of their extra cash,"$8,000 on top","of the ones who pay, some goe
 would use all of their extra cash,"$8,000 on top",pay something,768,0.2052,0.1751,0.2383
 would use all of their extra cash,"$8,000 on top",paid on average,768,1320.9154,1033.6591,1646.7700
 would use all of their extra cash,"$8,000 on top",interest saved,768,319.6788,239.4369,409.9661
+would use all of their extra cash,"$8,000 on top","ahead in the worst case, $0.58",768,276.9476,204.7788,360.4854
+would use all of their extra cash,"$8,000 on top","behind in the worst case, $0.58",768,0.0056,0.0010,0.0117
 would use all of their extra cash,"$8,000 on top","ahead in the worst case, $1.13",768,236.4266,164.9845,322.0753
 would use all of their extra cash,"$8,000 on top","behind in the worst case, $1.13",768,0.0125,0.0055,0.0211
 would use all of their extra cash,"$8,000 on top","ahead in the worst case, $2.13",768,162.7521,54.6730,268.2850
@@ -588,74 +722,102 @@ would use all of their extra cash,"$10,000 on top","of the ones who pay, some go
 would use all of their extra cash,"$10,000 on top",pay something,768,0.1489,0.1219,0.1791
 would use all of their extra cash,"$10,000 on top",paid on average,768,964.1961,708.4378,1236.2085
 would use all of their extra cash,"$10,000 on top",interest saved,768,225.9770,158.4690,303.3134
+would use all of their extra cash,"$10,000 on top","ahead in the worst case, $0.58",768,196.9113,135.6253,269.0202
+would use all of their extra cash,"$10,000 on top","behind in the worst case, $0.58",768,0.0033,0.0000,0.0084
 would use all of their extra cash,"$10,000 on top","ahead in the worst case, $1.13",768,169.3490,108.8537,242.4012
 would use all of their extra cash,"$10,000 on top","behind in the worst case, $1.13",768,0.0104,0.0038,0.0186
 would use all of their extra cash,"$10,000 on top","ahead in the worst case, $2.13",768,119.2357,36.1125,204.1674
 would use all of their extra cash,"$10,000 on top","behind in the worst case, $2.13",768,0.0116,0.0047,0.0200
 would use all of their extra cash,"$10,000 on top",less than a month of take-home pay left,768,0.3175,0.2778,0.3578
 would use all of their extra cash,"a month of take-home pay and $5,000, less the rule",some of it goes back,768,-0.0185,-0.0282,-0.0094
+would use all of their extra cash,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $0.58",768,-192.6868,-221.5987,-164.2884
 would use all of their extra cash,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $1.13",768,-154.3053,-188.1709,-119.8403
 would use all of their extra cash,"a month of take-home pay and $5,000, less the rule","ahead in the worst case, $2.13",768,-84.5207,-133.7616,-29.6941
+would use all of their extra cash,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $0.58",768,-0.0066,-0.0131,-0.0017
 would use all of their extra cash,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $1.13",768,-0.0074,-0.0149,-0.0016
 would use all of their extra cash,"a month of take-home pay and $5,000, less the rule","behind in the worst case, $2.13",768,-0.0162,-0.0265,-0.0076
 would use all of their extra cash,"a month of take-home pay and nothing more, less the rule",some of it goes back,768,0.1082,0.0835,0.1372
+would use all of their extra cash,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $0.58",768,438.5315,391.7493,481.5697
 would use all of their extra cash,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $1.13",768,311.3188,246.7290,373.6491
 would use all of their extra cash,"a month of take-home pay and nothing more, less the rule","ahead in the worst case, $2.13",768,80.0231,-36.7250,188.2784
+would use all of their extra cash,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $0.58",768,0.0253,0.0145,0.0380
 would use all of their extra cash,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $1.13",768,0.0694,0.0514,0.0896
 would use all of their extra cash,"a month of take-home pay and nothing more, less the rule","behind in the worst case, $2.13",768,0.0837,0.0637,0.1053
 would use all of their extra cash,"all but a month's income, less the rule",some of it goes back,768,0.0642,0.0451,0.0870
+would use all of their extra cash,"all but a month's income, less the rule","ahead in the worst case, $0.58",768,200.6108,168.1208,233.2305
 would use all of their extra cash,"all but a month's income, less the rule","ahead in the worst case, $1.13",768,132.2997,88.3004,172.8468
 would use all of their extra cash,"all but a month's income, less the rule","ahead in the worst case, $2.13",768,8.0975,-66.5672,77.0795
+would use all of their extra cash,"all but a month's income, less the rule","behind in the worst case, $0.58",768,0.0195,0.0104,0.0304
 would use all of their extra cash,"all but a month's income, less the rule","behind in the worst case, $1.13",768,0.0446,0.0300,0.0618
 would use all of their extra cash,"all but a month's income, less the rule","behind in the worst case, $2.13",768,0.0481,0.0331,0.0663
 would use all of their extra cash,"all they have, less the rule",some of it goes back,768,0.1992,0.1683,0.2348
+would use all of their extra cash,"all they have, less the rule","ahead in the worst case, $0.58",768,735.0688,636.5621,833.6551
 would use all of their extra cash,"all they have, less the rule","ahead in the worst case, $1.13",768,261.6691,105.7668,410.5337
 would use all of their extra cash,"all they have, less the rule","ahead in the worst case, $2.13",768,-599.0577,-921.2894,-306.3148
+would use all of their extra cash,"all they have, less the rule","behind in the worst case, $0.58",768,0.0479,0.0337,0.0648
 would use all of their extra cash,"all they have, less the rule","behind in the worst case, $1.13",768,0.1432,0.1147,0.1740
 would use all of their extra cash,"all they have, less the rule","behind in the worst case, $2.13",768,0.1666,0.1364,0.1986
 would use all of their extra cash,"$0 on top, less the rule",some of it goes back,768,0.1082,0.0835,0.1372
+would use all of their extra cash,"$0 on top, less the rule","ahead in the worst case, $0.58",768,438.5315,391.7493,481.5697
 would use all of their extra cash,"$0 on top, less the rule","ahead in the worst case, $1.13",768,311.3188,246.7290,373.6491
 would use all of their extra cash,"$0 on top, less the rule","ahead in the worst case, $2.13",768,80.0231,-36.7250,188.2784
+would use all of their extra cash,"$0 on top, less the rule","behind in the worst case, $0.58",768,0.0253,0.0145,0.0380
 would use all of their extra cash,"$0 on top, less the rule","behind in the worst case, $1.13",768,0.0694,0.0514,0.0896
 would use all of their extra cash,"$0 on top, less the rule","behind in the worst case, $2.13",768,0.0837,0.0637,0.1053
 would use all of their extra cash,"$1,000 on top, less the rule",some of it goes back,768,0.0520,0.0348,0.0710
+would use all of their extra cash,"$1,000 on top, less the rule","ahead in the worst case, $0.58",768,282.7460,250.9924,312.2772
 would use all of their extra cash,"$1,000 on top, less the rule","ahead in the worst case, $1.13",768,213.7007,171.2469,253.7926
 would use all of their extra cash,"$1,000 on top, less the rule","ahead in the worst case, $2.13",768,88.1638,14.2631,154.9343
+would use all of their extra cash,"$1,000 on top, less the rule","behind in the worst case, $0.58",768,0.0160,0.0074,0.0262
 would use all of their extra cash,"$1,000 on top, less the rule","behind in the worst case, $1.13",768,0.0298,0.0179,0.0438
 would use all of their extra cash,"$1,000 on top, less the rule","behind in the worst case, $2.13",768,0.0434,0.0286,0.0617
 would use all of their extra cash,"$2,000 on top, less the rule",some of it goes back,768,0.0197,0.0096,0.0318
+would use all of their extra cash,"$2,000 on top, less the rule","ahead in the worst case, $0.58",768,129.5090,113.4497,145.0876
 would use all of their extra cash,"$2,000 on top, less the rule","ahead in the worst case, $1.13",768,101.3712,79.8485,121.5973
 would use all of their extra cash,"$2,000 on top, less the rule","ahead in the worst case, $2.13",768,50.2116,14.6388,82.9766
+would use all of their extra cash,"$2,000 on top, less the rule","behind in the worst case, $0.58",768,0.0081,0.0014,0.0169
 would use all of their extra cash,"$2,000 on top, less the rule","behind in the worst case, $1.13",768,0.0183,0.0082,0.0299
 would use all of their extra cash,"$2,000 on top, less the rule","behind in the worst case, $2.13",768,0.0143,0.0059,0.0248
 would use all of their extra cash,"$3,000 on top, less the rule",some of it goes back,768,0.0000,0.0000,0.0000
+would use all of their extra cash,"$3,000 on top, less the rule","ahead in the worst case, $0.58",768,0.0000,0.0000,0.0000
 would use all of their extra cash,"$3,000 on top, less the rule","ahead in the worst case, $1.13",768,0.0000,0.0000,0.0000
 would use all of their extra cash,"$3,000 on top, less the rule","ahead in the worst case, $2.13",768,0.0000,0.0000,0.0000
+would use all of their extra cash,"$3,000 on top, less the rule","behind in the worst case, $0.58",768,0.0000,0.0000,0.0000
 would use all of their extra cash,"$3,000 on top, less the rule","behind in the worst case, $1.13",768,0.0000,0.0000,0.0000
 would use all of their extra cash,"$3,000 on top, less the rule","behind in the worst case, $2.13",768,0.0000,0.0000,0.0000
 would use all of their extra cash,"$4,000 on top, less the rule",some of it goes back,768,-0.0141,-0.0232,-0.0062
+would use all of their extra cash,"$4,000 on top, less the rule","ahead in the worst case, $0.58",768,-107.0900,-123.0062,-91.7438
 would use all of their extra cash,"$4,000 on top, less the rule","ahead in the worst case, $1.13",768,-86.5035,-105.2391,-67.5398
 would use all of their extra cash,"$4,000 on top, less the rule","ahead in the worst case, $2.13",768,-49.0733,-76.2463,-19.0970
+would use all of their extra cash,"$4,000 on top, less the rule","behind in the worst case, $0.58",768,-0.0017,-0.0054,0.0000
 would use all of their extra cash,"$4,000 on top, less the rule","behind in the worst case, $1.13",768,-0.0059,-0.0124,-0.0012
 would use all of their extra cash,"$4,000 on top, less the rule","behind in the worst case, $2.13",768,-0.0125,-0.0208,-0.0052
 would use all of their extra cash,"$5,000 on top, less the rule",some of it goes back,768,-0.0185,-0.0282,-0.0094
+would use all of their extra cash,"$5,000 on top, less the rule","ahead in the worst case, $0.58",768,-192.6868,-221.5987,-164.2884
 would use all of their extra cash,"$5,000 on top, less the rule","ahead in the worst case, $1.13",768,-154.3053,-188.1709,-119.8403
 would use all of their extra cash,"$5,000 on top, less the rule","ahead in the worst case, $2.13",768,-84.5207,-133.7616,-29.6941
+would use all of their extra cash,"$5,000 on top, less the rule","behind in the worst case, $0.58",768,-0.0066,-0.0131,-0.0017
 would use all of their extra cash,"$5,000 on top, less the rule","behind in the worst case, $1.13",768,-0.0074,-0.0149,-0.0016
 would use all of their extra cash,"$5,000 on top, less the rule","behind in the worst case, $2.13",768,-0.0162,-0.0265,-0.0076
 would use all of their extra cash,"$6,000 on top, less the rule",some of it goes back,768,-0.0276,-0.0398,-0.0161
+would use all of their extra cash,"$6,000 on top, less the rule","ahead in the worst case, $0.58",768,-259.2049,-299.2837,-219.5570
 would use all of their extra cash,"$6,000 on top, less the rule","ahead in the worst case, $1.13",768,-205.6025,-253.9781,-157.8105
 would use all of their extra cash,"$6,000 on top, less the rule","ahead in the worst case, $2.13",768,-108.1437,-179.6093,-29.5863
+would use all of their extra cash,"$6,000 on top, less the rule","behind in the worst case, $0.58",768,-0.0098,-0.0173,-0.0040
 would use all of their extra cash,"$6,000 on top, less the rule","behind in the worst case, $1.13",768,-0.0143,-0.0237,-0.0067
 would use all of their extra cash,"$6,000 on top, less the rule","behind in the worst case, $2.13",768,-0.0251,-0.0373,-0.0150
 would use all of their extra cash,"$8,000 on top, less the rule",some of it goes back,768,-0.0397,-0.0543,-0.0267
+would use all of their extra cash,"$8,000 on top, less the rule","ahead in the worst case, $0.58",768,-362.8286,-423.6333,-304.8666
 would use all of their extra cash,"$8,000 on top, less the rule","ahead in the worst case, $1.13",768,-288.6158,-358.0895,-219.4795
 would use all of their extra cash,"$8,000 on top, less the rule","ahead in the worst case, $2.13",768,-153.6833,-254.4902,-44.0308
+would use all of their extra cash,"$8,000 on top, less the rule","behind in the worst case, $0.58",768,-0.0098,-0.0173,-0.0040
 would use all of their extra cash,"$8,000 on top, less the rule","behind in the worst case, $1.13",768,-0.0225,-0.0346,-0.0128
 would use all of their extra cash,"$8,000 on top, less the rule","behind in the worst case, $2.13",768,-0.0345,-0.0489,-0.0226
 would use all of their extra cash,"$10,000 on top, less the rule",some of it goes back,768,-0.0453,-0.0613,-0.0315
+would use all of their extra cash,"$10,000 on top, less the rule","ahead in the worst case, $0.58",768,-442.8649,-519.6673,-371.6454
 would use all of their extra cash,"$10,000 on top, less the rule","ahead in the worst case, $1.13",768,-355.6934,-441.0309,-272.1960
 would use all of their extra cash,"$10,000 on top, less the rule","ahead in the worst case, $2.13",768,-197.1996,-321.5843,-62.5080
+would use all of their extra cash,"$10,000 on top, less the rule","behind in the worst case, $0.58",768,-0.0121,-0.0206,-0.0053
 would use all of their extra cash,"$10,000 on top, less the rule","behind in the worst case, $1.13",768,-0.0247,-0.0369,-0.0145
 would use all of their extra cash,"$10,000 on top, less the rule","behind in the worst case, $2.13",768,-0.0376,-0.0528,-0.0250
 would use all of their extra cash,keep it all,less than a month of take-home pay left,768,0.3073,,
