@@ -104,8 +104,7 @@ class TheFigures(unittest.TestCase):
         self.assertIn(f"Before that they guessed {said('asked for a new card', 'owes $1,000 or more', guess)}% on average, and {said('asked for a new card', 'owes $1,000 or more', got)}% got one", readme)
         self.assertIn(f"They said {said(card, low, guess)}% on average, and {said(card, low, got)}% got one", readme)
         self.assertIn(f"({said(card, sure, guess)}% and {said(card, sure, got)}%)", readme)
-        same = "after the results: asked or not, a new card"
-        self.assertIn(f"they said {said(same, low, guess)}%, and {said(same, low, 'what people with the same score got')}% of the people", readme)
+        self.assertIn(f"({said('asked for a new card', 'owes $1,000 or more', 'got all of it')}% got all that they asked for.)", readme)
 
 
 class NoCard(unittest.TestCase):
@@ -118,9 +117,9 @@ class NoCard(unittest.TestCase):
     def test_the_families(self):
         y = S.Years(years=2000)
         no, clears = C.might_be_turned_down(y), y.extra >= y.owed
-        self.assertEqual((len(no), int(no.sum()), int((no & clears).sum())), (386, 71, 39))
-        self.assertEqual([round(100 * y.share(no, g)) for g in (clears, ~clears, None)], [17, 24, 19])
-        self.assertEqual((round(100 * C.everyone()[0]), C.everyone()[1]), (28, 1073))
+        self.assertEqual((len(no), int(no.sum()), int((no & clears).sum())), (386, 73, 40))
+        self.assertEqual([round(100 * y.share(no, g)) for g in (clears, ~clears, None)], [17, 26, 20])
+        self.assertEqual((round(100 * C.everyone()[0]), C.everyone()[1]), (31, 1073))
 
     def test_the_table(self):
         """As in NOTES.md, and the ones that README.md gives."""
@@ -130,7 +129,7 @@ class NoCard(unittest.TestCase):
         self.assertEqual(got, [["7.1", "10.2", 89, 73], ["11.6", "17.9", 68, 46], ["20.4", "28.9", 53, 22], ["33.1", "49.2", 11, 4], ["2.6", "3.2", 99, 94], ["4.3", "5.8", 91, 71]])
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = f.read()
-        for said in ("$1.13 for 68% of the families who could clear the card (it's 89% with a card), and for 91% of the ones whose own number says pay", "it's 11% (53% with a card), so they should keep it. 19% of these families were turned down"):
+        for said in ("$1.13 for 68% of the families who could clear the card (it's 89% with a card), and for 91% of the ones whose own number says pay", "it's 11% (53% with a card). Most of those do best keeping all of it (74%), and some do best paying part of it (22%). 20% of these families were turned down"):
             self.assertIn(said, readme)
 
     def test_with_no_card(self):

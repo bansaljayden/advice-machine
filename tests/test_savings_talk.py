@@ -160,7 +160,7 @@ class TheTalks(unittest.TestCase):
         self.assertEqual(middle, [588, 894, 304])
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = f.read()
-        for said in ("1a and 1b get there in 9 of 24 talks, and with the steps in 17 (33 points more, 8 to 58 with the people drawn again). 3 goes from 5 of 12 to 8.", "gets 14 of 24. But with nothing to find it only gets 5 of 8 right",
+        for said in ("1a and 1b get there in 9 of 24 talks, and with the steps in 17 (33 points more, 8 to 58 with the people drawn again). 3 goes from 5 of 12 to 8.", "gets 14 of 24, and 5 of 8 where there's nothing to notice (plain and the steps get all 8)",
                      "304 words in the middle talk, against 588 plain and 894 with the line", "by at least 60% (38%); the steps by at least 80% (71%); and the one line would add less than 10 points (21)."):
             self.assertIn(said, readme)
 

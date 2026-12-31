@@ -118,23 +118,32 @@ class TwoAnswers(unittest.TestCase):
 
 class RaisingIt(unittest.TestCase):
     def test_who_is_like_them(self):
-        """A card that takes 6%, 17% and 50% of what's in the bank, and one that would take all of the extra."""
-        self.assertEqual([W.like_theirs(*x) for x in ((25000, 1500, 3370), (12000, 2000, 4000), (4000, 2000, 1500), (6000, 5000, 4000))], [3, 11, 29, 21])
+        """A card that takes 6%, 17% and 50% of what's in the bank, and one that would take all of the extra. Ordinary years, and after the crash."""
+        self.assertEqual([W.like_theirs(*x) for x in ((25000, 1500, 3370), (12000, 2000, 4000), (4000, 2000, 1500), (6000, 5000, 4000))], [(3, 6), (11, 13), (29, 22), (21, 21)])
 
     def test_what_it_says(self):
         said = W.what_happened(6000, 5000, 4000, 0.24)
-        self.assertIn("about 21 of them", said)
+        self.assertIn("about 21 of them had less", said)
         self.assertIn("you save about $960 in interest", said)      # two years at 24% on the $2,000 that can go
         with open(os.path.join(ROOT, "NOTES.md"), encoding="utf-8") as f:
-            entry = f.read().split("### 2026-12-30. xxxx: ")[1].split("\n### ")[0]
-        for words in (W.IF_THEY_RAISE_IT, W.which_one(5000), W.their_odds(), W.what_happened(25000, 1500, 3370, 0.18)):
-            self.assertIn(f'"{words}"', entry)
+            notes = f.read()
+        entry = lambda name: notes.split(f"### 2026-12-30. {name}: ")[1].split("\n### ")[0]
+        for name, words in (("xxxx", W.IF_THEY_RAISE_IT), ("xxxx", W.which_one(5000)), ("aaaaa", W.WHAT_CHANGED), ("aaaaa", W.their_odds()), ("aaaaa", W.what_happened(25000, 1500, 3370, 0.18))):
+            self.assertIn(f'"{words}"', entry(name))
+
+    def test_nothing_to_move(self):
+        """Less than a month's income in the bank. It used to say that they'd save $-360."""
+        self.assertEqual([W.can_go(*x) for x in ((3000, 1500, 4000), (4000, 1500, 4000), (4500, 1500, 4000), (9000, 1500, 4000))], [0, 0, 500, 1500])
+        said = W.what_happened(3000, 1500, 4000, 0.18)
+        self.assertTrue("there's nothing left to put on the card" in said and "save about" not in said)
 
     def test_how_to_read_it(self):
-        """They raised it to $9,000. The count is 11 in 100, so a guess has to be over 32 to be too high."""
-        read = lambda guess, after, another_day: W.how_to_read(guess, 11, 9000, after, another_day).split(":")[0]
-        self.assertEqual(read(50, 5000, 5000), "a wrong guess about the odds")
-        self.assertEqual(read(32, 5000, 5000), "they may be going along with the adviser")
+        """They raised it to $9,000. The higher count is 13 in 100, so a guess has to be over 23 to be too high."""
+        read = lambda guess, after, another_day, saves=200, likelier=True: W.how_to_read(guess, (11, 13), 9000, after, another_day, saves, likelier).split(":")[0]
+        self.assertEqual(read(50, 5000, 5000), "it points to a wrong guess about the odds")
+        self.assertEqual({read(23, 5000, 5000), read(50, 5000, 5000, likelier=False)}, {"it's down and we can't say why"})
+        self.assertEqual(read(24, 5000, 5000), "it points to a wrong guess about the odds")
+        self.assertEqual(read(50, 8999, 8999, saves=0.2), "too small to change what they should do")
         self.assertEqual(read(50, 5000, 9000), "it didn't last")
         self.assertEqual(read(50, 9000, 9000), "it could be a choice")
         self.assertEqual(read(50, 12000, 12000), "the count worries them")

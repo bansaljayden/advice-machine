@@ -71,11 +71,11 @@ def side_by_side(has, owed, least):
             f"Would you do that, or is ${least:,.0f} too low?")
 
 
-# When they raise the number (NOTES.md, xxxx). If they can name something new, the sums get done again with that.
+# When they raise the number (NOTES.md, xxxx and aaaaa). If they can name something new, the sums get done again with that.
 IF_THEY_RAISE_IT = "What would the extra be for?"
+WHAT_CHANGED = "What changed your mind?"
 TAKES = ((0.1, "under a tenth"), (0.3, "a tenth to three tenths"), (float("inf"), "three tenths or more"))     # what the card takes of the bank money
-A_CRASH = 2            # what 2008 did to these odds, about: 12 of 100 two years later against 6 in ordinary years, and 21 against 13
-TOO_HIGH = 10          # of 100: a guess is only called wrong if it's this far over what a crash would make it
+TOO_HIGH = 10          # of 100: a guess is only too high if it's this far over the higher of the two counts
 
 
 def which_one(least):
@@ -83,41 +83,55 @@ def which_one(least):
     return f"What could happen that ${least:,.0f} wouldn't cover?"
 
 
+def can_go(bank, owed, month):
+    """What could go on the card with a month's income left in the bank for bills."""
+    return max(0, min(owed, bank - month))
+
+
 def their_odds(clears_the_card=True):
     """If they can't name one. It's asked before they hear any count."""
     did = "paid off their card" if clears_the_card else "put their extra savings on their card"
-    return f"Say 100 families like yours {did} today. Within two years, how many of them would use up the money they have left and borrow on the card again?"
+    return f"Say 100 families like yours {did} today. How many of them would have to put some of it back on the card within two years?"
 
 
 def like_theirs(bank, owed, month):
-    """Of 100 families like theirs, how many would have used up the rest within two years, in ordinary years (2017 to 2024)."""
+    """Of 100 families like theirs, how many had less in the bank than paying would have taken: within two years in ordinary years (2017 to 2024), and two years after the crash of 2008 began."""
     takes = next(name for top, name in TAKES if owed / bank < top)
-    who = f"could clear it, and it takes {takes} of the bank money" if bank - month >= owed else "would use all of their extra cash"
-    with open(os.path.join(K.ROOT, "evidence", "comeback.csv"), encoding="utf-8", newline="") as f:
-        return next(round(100 * float(r["value"])) for r in csv.DictReader(f)
-                    if (r["who"], r["what"], r["how"]) == (who, "if they'd paid, the rest would be used up within two years", "weighted"))
+    clears = bank - month >= owed
+
+    def find(name, column, *wanted):
+        with open(os.path.join(K.ROOT, "evidence", name), encoding="utf-8", newline="") as f:
+            return next(round(100 * float(r[column])) for r in csv.DictReader(f) if (r["who"], r["what"], r.get("how", "weighted")) == (*wanted, "weighted"))
+
+    return (find("comeback.csv", "value", f"could clear it, and it takes {takes} of the bank money" if clears else "would use all of their extra cash", "if they'd paid, the rest would be used up within two years"),
+            find("asked_twice.csv", "figure", *(("first kind", f"has to borrow some back, the card takes {takes} of the bank money") if clears else ("second kind", "has to borrow some back"))))
 
 
 def what_happened(bank, owed, month, rate):
     """What it says once they've guessed. Month: a month's income, which stays in the bank for bills."""
-    saves = min(owed, bank - month) * rate * 2
-    return (f"Here's what surveys show for 100 families like yours. In ordinary years about {like_theirs(bank, owed, month)} of them would have used up the money they had left within two years and borrowed on the card again. "
-            "In a crash like the one in 2008 it could be twice as many. They'd have owed no more than if they'd never paid. "
-            f"And if yours stays paid you save about ${saves:,.0f} in interest over two years. How much would you want to keep now?")
+    pays = can_go(bank, owed, month)
+    if not pays:
+        return "With a month's income set aside for bills, there's nothing left to put on the card. So keep it, and pay the card from what you earn."
+    ordinary, crash = like_theirs(bank, owed, month)
+    return (f"Here's what surveys show for 100 families like yours. In ordinary years about {ordinary} of them had less in the bank within two years than paying would have taken. After a crash like the one in 2008 it was about {crash}. "
+            "If they'd paid, some of it would be back on the card, and they'd owe no more than if they'd never paid. "
+            f"If yours stays paid, you save about ${pays * rate * 2:,.0f} in interest over two years. How much would you want to keep now?")
 
 
-def how_to_read(guess, count, raised, after, another_day):
-    """guess: how many of 100 they said. count: like_theirs(). Then the number they'd raised it to, the one they give after hearing the count,
-    and the one on another day."""
+def how_to_read(guess, counts, raised, after, another_day, saves_more, thought_likelier):
+    """guess: how many of 100 they said. counts: like_theirs(). Then the number they'd raised it to, the one they give after hearing the counts, and the one on another day.
+    saves_more: what they'd save in a year by going down to that number. thought_likelier: asked WHAT_CHANGED, they say that they'd thought it happened more often."""
     if after > raised:
         return "the count worries them: do the sums again with the new number"
     if after == raised:
         return "it could be a choice: ask if anything makes their family likelier to need the money"
-    if guess <= A_CRASH * count + TOO_HIGH:
-        return "they may be going along with the adviser: it doesn't count"
+    if saves_more < K.WORTH_IT:
+        return "too small to change what they should do: leave it open"
     if another_day >= raised:
-        return "it didn't last: it doesn't count"
-    return "a wrong guess about the odds: if they pay now, keeping it was a mistake"
+        return "it didn't last: leave it open"
+    if guess <= max(counts) + TOO_HIGH or not thought_likelier:
+        return "it's down and we can't say why: go by the new number, and leave open what it was"
+    return "it points to a wrong guess about the odds: go by the new number"
 
 
 def spare_people(people):

@@ -349,7 +349,7 @@ class Texts(unittest.TestCase):
             self.assertIn(f"| {row} | {of_100(who, used + 'within two years')} | {of_100(who, used + 'two years later')} | ", entry)
         nine, saved = [of_100(who, used + "within two years", False) for who in ("could clear it", all_cash)], [of_100(who, used + "within two years, with the interest saved still there", False) for who in ("could clear it", all_cash)]
         self.assertIn(f"In ordinary years {nine[0]} and {nine[1]} of 100 within two years become {saved[0]} and {saved[1]} with the interest at today's rates.", entry)
-        self.assertIn(f"**If they'd paid, {nine[0]} in 100 would have used up the rest within two years and borrowed on the card again.**", readme)
+        self.assertIn(f"**If they'd paid, {nine[0]} in 100 would have had some of it back on the card within two years.**", readme)
         self.assertIn(f"it's {saved[0]} if the interest they'd have saved is still there", readme)
         low, middle, high = (of_100(f"could clear it, and it takes {name} of the bank money", used + "within two years", False) for name in c.TAKES)
         self.assertIn(f"{low} in 100 if it's under a tenth, {middle} if it's a tenth to three tenths, and {high} if it's more. For the ones who'd use all of their extra cash it's {nine[1]}.", readme)
@@ -363,7 +363,7 @@ class Texts(unittest.TestCase):
                       f"With half as many wrong answers it's {never(came + half + one):.0%}, and about 1 in {1 / never(rest + half + one):.0f}.", entry)
         self.assertIn(f"it's {never(came + many + two):.0%} and {never(came + half + two):.0%}", entry)
         self.assertTrue(all(0.25 < never(came + x + y) < 0.62 for x in (many, half) for y in (one, two)))
-        self.assertIn("But 3 to 6 in 10 of those were likely never paid down", readme)
+        self.assertIn("If wrong answers explain all of the loans that came back, 5 to 6 in 10 of the cards that filled up again were never paid down. If they explain half of them it's about 3 in 10.", readme)
         could, loans = "could clear it, owes $1,000 or more", "owes $1,000 or more on student loans, all 30 or older and out of school"
         left = lambda who, what: "{:.0%}".format(float(rows[who, what]["value"])), lambda who, what: "({:.0%} to {:.0%})".format(*(float(rows[who, what][k]) for k in ("low", "high")))
         before, usual = "left of a difference after a year, going by the year before", "share of a real change left after a year, if nobody has a usual amount"
