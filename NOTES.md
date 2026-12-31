@@ -110,6 +110,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
 - [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? About a month of bills and $5,000. In the cash model it gets 90% to 96% of the best result however people are paid, and it rarely leaves anybody worse off. Found while trying out bbbbb, so nothing was predicted, and nobody outside has checked it yet.
+- [ ] eeeee. Would that rule have held up for real families, with no made-up years? The Fed talked to the same families before and after the crash of 2008, and the Census does it every December. What would have happened if they'd followed it, and if they'd done what today's assistants say?
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6187,3 +6188,45 @@ How much of the best result each way gets, and in brackets how many of 100 famil
 *With one other thing about the made-up years changed at a time* (13 versions, paid every two weeks) the rule gets 85% to 96% at $1.13 and 89% to 96% at $2.13. At $1.13 1a's advice beats it in 6 of them, mostly where less has to stay in the bank, more can go on a card or losing a job costs less. At $2.13 it never does.
 
 *What it can't show.* The model decides what's best here, and it's the same model that we picked the rule with. It looks at one year. It doesn't know about family who could lend, money that's meant for something, a debt that costs more than the card, or a card that fills up again, so the adviser has to ask about those. And someone who knows what it costs and keeps more because they sleep better isn't making a mistake.
+
+### 2026-12-30. Rules for eeeee, written before anything was counted
+
+*The question.* The rule in ddddd gets over 90% of the best result, but our own made-up years say what's best. So here nothing is made up. The Fed talked to the same families in 2007 and in 2009, before and after the crash, and the Census Bureau talks to the same families every December. If they'd followed the rule the first time, what would have happened to them? And what if they'd done what today's assistants say?
+
+*The families.* The ones we've used before (tttt and xxxx): they owe on a card, they don't usually pay it in full (the Census doesn't ask that), and they have more than a month's income in the bank. That's about 350 families in the crash and about 2,000 times three Decembers in a row in ordinary years. All amounts are in 2025 dollars, by the yearly consumer price index (207.3 for 2007, 214.5 for 2009, 245.1 for 2017 and up to 321.9 for 2025).
+
+*Ways to decide.* Each one says how much goes on the card the first time, at most what they owe and what they have.
+
+- *The rule.* Neither survey asks what people spend, so it's a month of take-home pay (0.8 of the income) and $3,000. In ddddd that did as well as the rule, and it uses only what the assistants were told.
+- The same with $5,000. Bills count at most as what comes home, so the rule in its own words never leaves more than this.
+- A month of take-home pay and nothing more. All they can but a month's income, which is what we counted before. All they have. And in the crash their own number for emergencies.
+- What 1a and 1b say, for the families in the crash. They're asked once, with the words from `cushion_advice.py`: what the family has, makes and owes, its limit, its rent and loan payments and if it owns its home. Nobody tells them what year it is about. The survey doesn't say what the cards charged, so everybody's card charges 22%, about what cards charge now.
+
+*What we count,* two years later.
+
+- If they'd paid, what they paid and would otherwise still owe is gone from the bank and off the card. If that's more than what they have in the bank by then, some of it has to go back. How many of 100 is that, and how many dollars of every 100 that they'd paid?
+- The interest they'd have saved: 22% a year for two years, only on what they'd otherwise still owe at the end.
+- The worst case: every dollar that has to go back costs $1.13, or $2.13, as if no card could help. If a card takes it back, it costs nothing extra. In the worst case, what are they ahead on average, and how many of 100 are behind?
+- Which single amount on top of a month's take-home pay does best in the worst case? We try the nine from ddddd, from nothing to $10,000.
+
+The families are drawn again 2,000 times for the ranges. The Fed's file has every family five times, and each figure is the average of the five. An assistant's answer counts as a share of what the family could pay.
+
+*What we'd seen before.* For paying all but a month's income we know how many would have had to put some back: 12 and 22 of 100 in the crash (the ones who could clear the card and the others), and 6 and 13 in ordinary years. Nothing has been counted for the rule, for any other amount or for the assistants, and nobody has asked them about these families. The rule comes from the families of 2025 and the made-up years, and none of these were in it.
+
+*Predictions.*
+
+1. With the rule at most 12 of 100 families would have had to put some back after the crash, and at most 7 of 100 in ordinary years.
+2. With a month of take-home pay and nothing more it's at least 4 of 100 more than with the rule in the crash, and at least 2 of 100 more in ordinary years.
+3. Even in the worst case at $2.13 the rule comes out ahead of keeping it all on average, both times, and in ordinary years the range leaves out 0.
+4. With what 1a and 1b say, at least 3 of 100 more families would have had to put some back than with the rule, for both.
+5. In the worst case at $1.13 we can't tell the rule from either assistant in dollars (the range has 0 in it). At $2.13 the rule gets more than both.
+6. The rule's $3,000 gets at least 90% of what the best single amount gets in all four counts: ordinary years and the crash, at both prices.
+7. In the crash at $2.13 the best single amount is $5,000 or more.
+
+*How we'll read it.*
+
+- If more than 15 of 100 would have had to put some back with the rule in the crash, or it comes out behind keeping it all at $1.13 in either one, it isn't careful enough and more should stay.
+- If the best single amount in ordinary years at $1.13 is more than $5,000, our made-up years are too mild, and we pick the amount again on other families.
+- If at most 1 of 100 more would have had to put some back with both assistants, we stop saying that their advice leaves more people short.
+
+*What it can't show.* The surveys look twice, two years apart. A family that ran out in between and got back up doesn't count as short. They say what was in the bank and not why, and some answers are wrong, which makes "had less" look more common for every way. Someone who'd paid might also have lived differently afterwards. And nobody knows what the dollars that had to go back were for, so the worst case is too bad for most.
