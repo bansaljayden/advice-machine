@@ -13,7 +13,7 @@ import pandas as pd
 import families
 from shocks import NO_LIMIT, WHY, write
 
-COLUMNS = ["x7586", "x407", "x409", "x414", "x432", "x7557", "x7558", "x7559", "x7560", "x3008", "x5824", "x6030", "x6124", "x6772", "x3004", "x401", "x301", "x8023", "x7510"]
+COLUMNS = ["x7586", "x407", "x409", "x441", "x414", "x432", "x7557", "x7558", "x7559", "x7560", "x3008", "x5824", "x6030", "x6124", "x6772", "x3004", "x401", "x301", "x8023", "x7510"]
 RIGHT = {"x7558": 5, "x7559": 1, "x7560": 5}   # the money questions and their right answers
 RETIREMENT, FAMILY = 22, {1, 3}                # the survey's codes among the reasons for saving
 
@@ -28,7 +28,7 @@ def main(full_path, summary_path):
         why = {getattr(r, k) for k in WHY}
         rows.append({
             "no_idea_of_income": r.x7586 == 5,
-            "might_be_turned_down": r.x407 in (1, 3) or r.x409 == 1,
+            "might_be_turned_down": r.x407 in (1, 3) or r.x409 == 1 or r.x441 == 3,
             "little_room": limit - r.x413 < month,
             "low_rate": r.x7132 < 1200,
             "sometimes_pays_in_full": r.x432 == 3,
