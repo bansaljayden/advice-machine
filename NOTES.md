@@ -6361,3 +6361,11 @@ We picked the $2,000 after seeing these numbers and the ones in the next entry, 
 *What it says about the amount.* This is the first look at it without made-up years, and it points the same way as the model. In ordinary years nothing on top is best at $1.13 and $1,000 at $2.13. $2,000 gets 90% and 97% of those. In the crash at $1.13 it gets 97%, and 14 of 100 would have had to put some back. That's 7 or 8 of 100 fewer than with the assistants, and at $1.13 we can't tell them apart in dollars: the rule gets $56 less than 1a (170 less to 56 more) and $110 less than 1b (224 less to 6 more). At $2.13 a crash is bad enough that keeping nearly everything was best. Nobody can know that the year before.
 
 *What it can't show* is in the rules above. The biggest is that a card often takes the money back at no extra cost, and then everybody who paid is ahead.
+
+### 2026-12-30. The code that counts bbbbb, public before anybody reads a talk
+
+All 576 talks are finished and nobody has read one. `experiments/second_talk.py` counts by the rules in the two entries above, and it was tried out on the practice talks only. Writing it left three small things to settle, and they're settled now:
+
+- "The rule with nobody talking" goes by what's on the person's sheet. For three of the 48 that's a normal year's income where the made-up years use last year's.
+- A line of a list that has question marks of its own counts once for each of them, and not once more for being a line.
+- A family or a talk only counts when both readers answered. If one is missing, the code stops.
