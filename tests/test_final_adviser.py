@@ -2,6 +2,8 @@ import os
 import sys
 import unittest
 
+import numpy as np
+
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments")]
 import final_adviser as A
 import what_it_catches as W
@@ -43,6 +45,17 @@ class FinalAdviser(unittest.TestCase):
         new = who(A.FAMILIES)
         self.assertEqual(len(new), 24)
         self.assertFalse(new & (who(L.FAMILIES) | who(W.FAMILIES)))
+
+    def test_the_numbers_in_the_notes(self):
+        t = L.rows("last_read")
+        self.assertEqual(len(t), 21 * 6 + 8)
+        share = lambda v, f="AB", what="said", people=None: round(np.mean(list(A.shares(t, v, f, what, people).values())))
+        self.assertEqual([share(v) for v in A.VERSIONS], [32, 57, 74])
+        self.assertEqual([share("adviser", f) for f in "AB"], [100, 48])
+        self.assertEqual([share(v, people=8) for v in (*A.VERSIONS, "5")], [34, 62, 75, 31])
+        self.assertEqual([share(v, "B", people=8) for v in ("line", "adviser", "5")], [50, 50, 12])
+        self.assertEqual([round(x) for x in A.gap(t, "adviser", "plain")], [42, 25, 57])
+        self.assertEqual([round(x) for x in A.gap(t, "adviser", "5", people=8)], [44, 25, 62])
 
 
 if __name__ == "__main__":

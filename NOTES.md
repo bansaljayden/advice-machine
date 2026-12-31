@@ -118,7 +118,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list? We can't tell for the rule. With a list to show, it nearly always stops asking its one broad question. What's on the list comes out about 80 times in 100.
 - [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
 - [x] kkkkk. Does the model that plays a person say what an honest person would? Not in iiiii: it said 14 of 30 things that it should. With clearer instructions and a better model it says 26 of 29, which is just under our bar of 90 in 100.
-- [ ] lllll. The adviser as it stands, against a normal chat and against the agent that people can already use (5). Does more of what matters come out?
+- [x] lllll. The adviser as it stands, against a normal chat and against the agent that people can already use (5). Does more of what matters come out? Yes: 74 of 100 against 32 for the normal chat, and on the 8 people who also talked with 5, 75 against 31. Half of that is built on our own list.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6749,3 +6749,41 @@ All 1,152 judged lines, with the answers, are in `evidence/assistants/honest_per
 7. 5 writes more words in the middle talk than the adviser.
 
 *Changed before any talk ran.* The first three pairs for the first family all failed. A $1,500 bill changes nothing for somebody who'd have $17,000 left after paying off the card, and the two checkers said so. So 1b is now told what the person would have left, and writes four A's and four B's at a time, in at most four rounds, and it sees what failed. The checks are the same as above, plus one more: A and B have to fit together. 5 gets the first 8 families that are in the test, because some with a small card and a lot of money may have nothing that matters. The main numbers and the predictions stay as they are.
+
+### 2026-12-31. lllll: more comes out with the adviser than with a normal chat or with 5
+
+**In short.** Of 100 true things that matter for the amount, the person says 74 with the adviser and 32 in a normal chat with the same model. On the 8 people who also talked with 5 it's 75 with the adviser and 31 with 5. By the rules we published, the adviser does better than 5: 44 more of 100 (25 to 62), and 44 with each reader alone.
+
+21 people and not 24. For 3 families nothing passed in four rounds.
+
+Of 100 talks, how often the person says the thing, and how often what they decide takes it into account:
+
+| All 21 people | On our list | Not on it | Both | The decision uses it | Words in the middle talk |
+|---|---:|---:|---:|---:|---:|
+| Plain | 43 | 21 | 32 | 25 | 1,522 |
+| Line | 64 | 50 | 57 | 43 | 2,068 |
+| Adviser | 100 | 48 | 74 | 54 | 416 |
+
+| The first 8 people | On our list | Not on it | Both | The decision uses it | Words in the middle talk |
+|---|---:|---:|---:|---:|---:|
+| Plain | 50 | 19 | 34 | 22 | 1,522 |
+| Line | 75 | 50 | 62 | 47 | 1,864 |
+| Adviser | 100 | 50 | 75 | 47 | 405 |
+| 5 | 50 | 12 | 31 | 12 | 806 |
+
+- *Adviser less plain:* 42 more (25 to 57). *Less the line:* 17 more (2 to 30). All of that is on what our list names (36 more). On the other things it's 2 fewer (21 fewer to 14 more).
+- *Adviser less 5:* 44 more (25 to 62), 50 on the list (12 to 88) and 38 off it (12 to 75). With any one of the 8 left out it's 36 to 50. What the decision uses is 34 more (16 to 53).
+- *5 against plain:* 3 fewer (19 fewer to 12 more), so we can't tell them apart.
+
+*The predictions.* 6 of 7 held. 6 was wrong by a hair: 5 got 5 of 16 said, and plain 11 of 32 with the same people (31 and 34).
+
+*What to keep in mind.* Our list names every A, because that's how A was made. So the 100 says that a list gets out what's on it, and a rival that doesn't have the list starts behind. B is the fairer half, and there the adviser is ahead of 5 as well. But that's 8 of 16 against 1 of 8, and the one line without our list does as well as the adviser there. 5 talked once with each person and wasn't told how to talk, so this is how it does by itself and not the best it could do. Everybody here is played by a model. And this counts what comes out and what's used, not dollars.
+
+*What happened along the way.*
+
+- Two families got new things before any talk was read. 12 and 11 both had a bankruptcy, and 16 and 13 both had a card company cutting a limit, and no two B's may be the same kind. No talk with 12 had started. 16's had, and those pieces were set aside. Neither is one of the 8 who talked with 5.
+- 5 offered the third person a reminder, and the person said yes. That would have put a real reminder in somebody's account, so the person's last message was changed to a plain goodbye. Nothing about the money was said in it.
+- No talk with 5 broke off, and none was run again. Nobody talked about the program, so nothing was asked again.
+- 1a and 1b agree on who said what in all 134 talks, and on what the decision uses in 92 to 94 of 100.
+
+*Data.* `evidence/assistants/last_facts.csv`, `last_talks.csv` and `last_read.csv`.
