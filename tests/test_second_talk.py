@@ -169,5 +169,36 @@ class TheFamilies(unittest.TestCase):
         self.assertEqual(sum(f["use"] == "practice" for f in W.read(W.FAMILIES)), 6)
 
 
+
+class TheResult(unittest.TestCase):
+    """The saved talks and readings give the tables in NOTES.md."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.c, cls.d = T.Caught(), T.Dollars()
+        with open(os.path.join(T.S.ROOT, "NOTES.md"), encoding="utf-8") as f:
+            cls.notes = f.read()
+
+    def test_what_comes_up(self):
+        for v in T.VERSIONS:
+            cells = [f"{100 * x:.0f}" for x in (self.c.share(v), self.c.share(v, only="ours"), self.c.share(v, only="not ours"), self.c.share(v, "first 300 words"), self.c.beside_the_point(v))]
+            self.assertIn(f"\n| {v[0].upper() + v[1:]} | {' | '.join(cells)} | {np.median(self.c.words[v]):,.0f} |\n", self.notes)
+
+    def test_dollars(self):
+        rows = [(v[0].upper() + v[1:], "does", v) for v in T.VERSIONS] + [("The same people with no talk", "alone", "by themselves"), ("The rule now, with no talk", "alone", "the rule now")]
+        for name, what, v in rows:
+            cells = [f"{self.d.part(what, v, p):.0f}% ({100 * self.d.score(what, v, p)['worse off'].mean():.0f})" for p in T.R.ALL_PRICES]
+            self.assertIn(f"\n| {name} | {' | '.join(cells)} |\n", self.notes)
+
+    def test_predictions(self):
+        wrong = {n.split()[0] for n, _, held in T.predictions(self.c, self.d) if not held}
+        self.assertEqual(wrong, {"7", "10", "14", "19"})
+        self.assertEqual([answer for _, answer, _ in T.reading(self.c)], ["no", "no", "can't tell or no", "yes"])
+
+    def test_no_soft_spot(self):
+        each = T.one_by_one()
+        self.assertAlmostEqual(T.soft_spot(each), -1.5, places=1)
+        self.assertTrue(all(v["shown list"] - v["steps"] > 5 for v in each.values()))
+
 if __name__ == "__main__":
     unittest.main()

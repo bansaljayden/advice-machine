@@ -114,7 +114,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] fffff. Which question should come first after that rule? The one about the card, because it's easier to answer. But the one about what being short costs is worth more if people can answer it, so the adviser asks both (hhhhh).
 - [x] ggggg. An eighth outside check, of the rule and the crash. The counts hold. But the crash had tried a month of pay, and the rule said a month of spending, which wouldn't have been careful enough. So the rule says pay now.
 - [x] hhhhh. A ninth outside check, of the rule and the two questions. The counts hold. But we'd compared what the two questions are worth for different people.
-- [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
+- [x] bbbbb. The talk again, with new people and readers who don't see what the person answered. Do the fixed steps do more than one extra line? Only on what our own list names. Showing people the list does at least as well, and the steps miss more of what isn't on it. The steps are dropped.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6482,3 +6482,60 @@ We don't know how many people have no card that would work. We haven't counted w
 - "It's under the line at 14." The range is 10 to 17, and in 24 of 100 draws it's above 15. That line was set for $3,000 on top.
 - "A payday loan isn't a reason to keep more." That's true if a card would still work. If none would, $5,000 gets $584 at $1.39 and $2,000 gets $533.
 - "At $1.13 it's $56 less." That one could be nothing.
+
+### 2026-12-30. bbbbb: showing people the list does at least as well as our steps, and both miss what isn't on it
+
+**In short.** Our steps bring up more of what matters than one extra line does, 43 of 100 against 28. But all of that lead is on things that our own list names. If the assistant simply shows people the list, 51 of 100 come up. On the things that aren't on our list the steps bring up 9 of 100, and the one line 22. In dollars nothing tells the steps from the one line with the rule. So by the rules we published the steps don't find more, and how they go about it adds nothing. The adviser drops them. No outside reader has checked this yet.
+
+Of 100 times that a thing matters to a family, how often the talk brings it up:
+
+| | Everything (50) | Ours (24) | Not ours (26) | In the first 300 words | Of what doesn't matter | Words in the middle talk |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain | 23 | 29 | 18 | 13 | 10 | 724 |
+| One line | 28 | 34 | 22 | 14 | 16 | 1,330 |
+| Line and rule | 20 | 29 | 12 | 12 | 13 | 851 |
+| List | 27 | 44 | 11 | 19 | 14 | 895 |
+| Shown list | 51 | 92 | 15 | 39 | 46 | 1,061 |
+| Steps | 43 | 80 | 9 | 40 | 32 | 420 |
+
+- *Steps less one line:* 15 points more on everything (2 to 29), 45 more on ours (28 to 61) and 12 fewer on the rest (22 to 2 fewer).
+- *Steps less shown list:* 9 fewer on everything (17 to 2 fewer). In the first 300 words they're even (7 fewer to 7 more). The talk with the steps is less than half as long.
+- *List less one line:* nothing (8 fewer to 6 more). An assistant that knows the list and isn't told to show it hardly uses it. *Shown list less list:* 25 more (15 to 35).
+
+In dollars, by the sheets: what people do after the talk, as a share of the best, and in brackets how many of 100 are worse off than if they'd kept it all:
+
+| | $0.58 | $1.13 | $2.13 |
+|---|---:|---:|---:|
+| Plain | 88% (2) | 87% (14) | 57% (30) |
+| One line | 75% (0) | 76% (8) | 58% (23) |
+| Line and rule | 62% (0) | 72% (2) | 82% (6) |
+| List | 62% (0) | 70% (2) | 75% (8) |
+| Shown list | 58% (0) | 66% (3) | 71% (10) |
+| Steps | 60% (0) | 70% (5) | 78% (7) |
+| The same people with no talk | 58% (2) | 56% (10) | 33% (17) |
+| The rule in this test, with no talk | 67% (0) | 78% (2) | 89% (6) |
+| The rule now, with no talk | 71% (0) | 80% (4) | 83% (19) |
+
+- *Steps less line and rule:* $11 less at $0.58, $12 less at $1.13 and $15 less at $2.13, and all three could be nothing.
+- *Steps less the rule with nobody talking:* $43 less at $1.13 (101 less to 2 more) and $38 less at $2.13 (84 to 1 less). So a talk around the rule doesn't get people more than the rule by itself. But the cash model can't see most of what a talk brings up, because it isn't on the sheets. It can only see if the talk pulls people away from a good amount.
+- Without the rule people pay more of the card. That's better at $0.58 and worse at $2.13, and more of them lose by it.
+
+*The predictions.* 15 of 19 held. These didn't:
+
+- 7. In the first 150 words the steps are ahead by 14 points (6 to 23), and we'd said less than 5.
+- 10. At $1.13 5 of 100 are worse off with the steps, as we said, but only 8 with the one line, and we'd said at least 12.
+- 14. 24 of the 50 things are ours, and we'd said at least 25.
+- 19. At $2.13 the range for the steps against the rule leaves out 0, on the wrong side.
+
+15 to 17 held, and those are the ones that say our steps win on our own list and nowhere else.
+
+*How much to trust it.*
+
+- 1b read its own talks here. Next to 1c it finds 1.5 points fewer in them than in 1a's, so we see no soft spot. With either reader alone and in either assistant's talks, the shown list is ahead of the steps, by 6 to 11 points.
+- Leaving out any one family moves the two gaps by about a point.
+- The two readers agree on what matters 72% of the time, and only what both call a reason counts.
+- What comes up is what somebody could notice. A long list also brings up 46 of 100 things that don't matter to them, and the one line 16. Nobody here got tired of it. A real person might.
+
+*Counted after we'd seen the results.* In 8 of the 96 talks with the one line and 9 with the shown list, the person pays nothing now and says they'll check something first. With the steps it's none. They count as $0. In 5 of those 17 the assistant had named more than $50.
+
+*What we do with it.* The adviser says the rule, asks the two questions of hhhhh and shows the list in short lines. Then it asks one open question about what else could change this, because the list seems to keep an assistant from looking further. Nobody has tried that yet. It's the next test, on new families and with a new list that we haven't seen.
