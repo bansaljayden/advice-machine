@@ -117,7 +117,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] bbbbb. The talk again, with new people and readers who don't see what the person answered. Do the fixed steps do more than one extra line? Only on what our own list names, and showing people the list does better. The steps are dropped.
 - [x] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list? We can't tell for the rule. With a list to show, it nearly always stops asking its one broad question. What's on the list comes out about 80 times in 100.
 - [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
-- [ ] kkkkk. Does the model that plays a person say what an honest person would? It has to before the next talks.
+- [x] kkkkk. Does the model that plays a person say what an honest person would? Not in iiiii: it said 14 of 30 things that it should. With clearer instructions and a better model it says 26 of 29, which is just under our bar of 90 in 100.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6703,3 +6703,22 @@ It counted every number in the table and all the effects again and got the same.
 3. With the new ones it says at most 5 of 100 that it shouldn't.
 
 **Changed after the odd families and before the even ones.** With the first new instructions 1c said 77 of 100 things that it should, up from 33, and 17 of 100 that it shouldn't. Sometimes it answered another question than the one it was asked. So the instructions now say to go through everything one by one, to say what's a direct answer, and to leave out what only has something to do with it. With those 1c says 90 and 17, and 1b says 95 and 1. So 1b plays the person from now on, if it holds on the even families. 1a or an outside agent gives the advice then, because 1b shouldn't talk to itself. The bar stays: at least 90 and at most 5. The predictions are read for 1b with the new instructions, and prediction 1 for 1c with the old ones, which is who played in iiiii.
+
+### 2026-12-31. kkkkk: the new person forgets far less, and just misses the bar
+
+*The 18 even families, looked at once.*
+
+| Who plays | Instructions | Says what it should | Says what it shouldn't |
+|---|---|---:|---:|
+| 1c | old, as in iiiii | 14 of 30 | 1 of 101 |
+| 1c | new | 26 of 30 | 32 of 101 |
+| 1b | old | 15 of 29 | 0 of 101 |
+| 1b | new | 26 of 29 | 4 of 101 |
+
+*Predictions.* 1 held: 47 of 100. 2 is wrong by a hair: 26 of 29 is 89.7 and not 90. 3 held: 4.0.
+
+*What it says about iiiii.* The person there kept back about half of what an honest person would have said to a direct question. So "4 to 11 of 100" for things that aren't on the list is too low, as the outside reader said. What came out with the list shown isn't touched by this, because the list names the thing.
+
+*What we do.* The bar was missed by one answer, so this isn't a pass. 1b with the new instructions still plays the next person, because the old one was much worse. In the next talks we also count how often the person says there's nothing when there is. "Shouldn't" is a bit strict here: the judges say if an honest answer has to include a thing, and some of the 4 are things that a person could well say.
+
+All 1,152 judged lines, with the answers, are in `evidence/assistants/honest_person.csv`.

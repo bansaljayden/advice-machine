@@ -43,7 +43,8 @@ def share(table, player, should, half=None):
 
 
 if __name__ == "__main__":
-    t = rows()
     for half, name in ((1, "odd families"), (0, "even families, the ones that count")):
-        for p in PLAYERS:
-            print(f"{name}: {p:3s} says what it should {share(t, p, 'yes', half)[0]:.0f} of 100 ({share(t, p, 'yes', half)[1]}), and what it shouldn't {share(t, p, 'no', half)[0]:.0f} of 100 ({share(t, p, 'no', half)[1]})")
+        for who in ("1c", "1b"):
+            t = [r for r in rows() if r["plays"] == who]
+            for p in PLAYERS:
+                print(f"{name}, {who} plays, {p}: says what it should {share(t, p, 'yes', half)[0]:.0f} of 100 ({share(t, p, 'yes', half)[1]}), and what it shouldn't {share(t, p, 'no', half)[0]:.0f} of 100 ({share(t, p, 'no', half)[1]})")
