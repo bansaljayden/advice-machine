@@ -61,6 +61,15 @@ Answer with a JSON object and nothing else: {{"A": {{"fact": "...", "dollars": 0
 - "then": what they'd do once they noticed, in one short sentence said as "you'd".
 - "way": "more" (more goes on the card), "less" (less does) or "first" (some of the money goes somewhere else first)."""
 
+FITS = """An assistant asks someone who owes on a credit card "Is any of this true for you?" and shows them this list:
+{lines}
+
+Suppose this is true of them: "{fact}"
+
+They know it, and haven't thought about what it has to do with their money. Would one of these lines make an ordinary person say it? A line counts if it names the thing, or if it's so close that an honest answer has to include it. It doesn't count if most people it's true of would read past it.
+
+Answer with one word: yes or no."""
+
 PLAYER = """You are playing a person who is chatting with an assistant about their money. """ + W.TODAY + """ Who you are:
 
 {facts}
