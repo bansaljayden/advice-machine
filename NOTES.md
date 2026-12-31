@@ -109,8 +109,8 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzzz. If you pay your card down, does the bank take it away? There's no sign of it. 5 of 100 people who paid one down had an account closed or a limit cut in the next four months, and 5 of 100 of the others did. It would have to be about 90% likely before keeping the money is better for half of the families who could clear their card.
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
-- [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? About a month of bills and $5,000. In the cash model it gets 90% to 96% of the best result however people are paid, and it rarely leaves anybody worse off. Found while trying out bbbbb, so nothing was predicted, and nobody outside has checked it yet.
-- [ ] eeeee. Would that rule have held up for real families, with no made-up years? The Fed talked to the same families before and after the crash of 2008, and the Census does it every December. What would have happened if they'd followed it, and if they'd done what today's assistants say?
+- [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? We first said a month of bills and $5,000. An outside check and the survey's own question showed that this is too much. Now it's a month of bills and $2,000, which gets 89% or more of the best result at all three prices and rarely leaves anybody worse off.
+- [x] eeeee. Would that rule have held up for real families, with no made-up years? Mostly. After the crash 12 of 100 would have had to put some back on the card, and 21 with what today's assistants say. But it saved less than their advice. Four of seven predictions held after a mistake was fixed, and three before.
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6148,6 +6148,8 @@ The ranges come from drawing the families again 2,000 times, and the things too 
 
 ### 2026-12-30. ddddd: one rule for how much to leave in the bank
 
+**Corrected the same evening, in "ddddd again" below.** The numbers here take what has to be in the bank right after a payday. The survey asks for the average over a month, and an average needs less. That makes the rule look better here than it is, and today's assistants worse. The rule in this entry also keeps too much.
+
 **In short.** "Keep about a month of bills and $5,000 in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry." In the cash model this gets 90% to 96% of what the best amount for each family would, however people are paid and at both of our prices for a dollar short. When every fact is on the table, today's assistants do about as well at the lower price. They do much worse at the higher one, and at both they leave more families worse off than if they'd said nothing.
 
 There were no predictions. We found this while trying out the talks for bbbbb, and nobody outside has checked it yet.
@@ -6273,3 +6275,89 @@ The families are drawn again 2,000 times for the ranges. The Fed's file has ever
 - In dollars the steps are held against the line and rule, because the one line doesn't have the rule. A lead over the one line could just be the rule.
 
 *What this test can't say.* Nobody who works has rent due before their next pay, so it hardly tries the danger we found in aaaaa. Even paying all they can would leave only 7 of 48 with less than what's due. 32 sheets say that the job is steady, which the survey doesn't say, and 6 of those people had someone out of work in the past year. 13 sheets have a normal year's income where the made-up years use last year's. Money that goes to a dearer debt first counts as nothing in dollars, which could matter for a few. 3 writes the list and reads, and 1c plays the people and reads. Reading four talks on one form lowered both versions we tried it with by 1 or 2 points, so that shouldn't favour either. If 3 runs out, we wait for it.
+
+### 2026-12-30. ddddd again: $5,000 was too much, and the first count was unfair to today's assistants
+
+**In short.** "Keep what you spend in a month and about $2,000 more in the bank. Put what's above that on the card, up to what you owe. If the card charges 8% or less, there's no hurry." That's the rule now. It gets at least 89% of what the best amount for each family would, at all three prices we tried and however people are paid. Today's assistants make about the same or a bit more if a dollar short costs $1.13 or less. But their advice leaves many more families worse off than if they'd kept it all.
+
+*What was wrong.* An outside reader counted everything again. Our sums were right, but three things weren't.
+
+1. **What has to stay for this month.** We took what has to be in the bank right after a payday, with the rent about to go out. But the survey asks "What was the average over the last month?" Out of an average, what has to stay is how far the account falls below it. That's 29% of a month's bills for people paid every week, 40% every two weeks, 32% twice a month and 47% once a month. We'd had 56%, 70%, 72% and 102%. Counted this way it hardly matters how often people are paid.
+2. **The prices.** $1.13 and $2.13 are the top of what studies found a dollar short costs, and we didn't say so next to the result. Their average is $0.58, and it's in the tables now.
+3. **Only one kind of harm.** "Worse off than keeping it all" can't see that a rule keeps too much. With $5,000 on top 68% of the families end up within $50 a year of their best at $1.13. With $2,000 it's 83%, and with what 1a said 88%.
+
+The share of the best result, paid every two weeks, and in brackets how many of 100 families are worse off than keeping it all. The columns are three prices for a dollar short:
+
+| | $0.58 | $1.13 | $2.13 |
+|---|---:|---:|---:|
+| **A month of bills and $2,000** | 90% (0) | 95% (2) | 93% (17) |
+| A month of bills and $5,000 (the first version) | 81% (0) | 89% (1) | 95% (7) |
+| A month of take-home pay and $3,000 | 81% (0) | 89% (1) | 95% (8) |
+| A month of bills and nothing more | 95% (0) | 97% (9) | 86% (27) |
+| Their own number for emergencies | 54% (2) | 58% (4) | 57% (10) |
+| 1a said | 95% (1) | 96% (11) | 82% (29) |
+| 1b said | 93% (2) | 95% (13) | 84% (30) |
+| 3 said | 78% (0) | 85% (7) | 88% (22) |
+
+Every other way of being paid is within 6 points of this. 3 was asked about 120 of the families, and its row is for those.
+
+*How much on top.* The lowest and the highest share over the four ways of being paid, and in brackets the most families of 100 that are worse off:
+
+| On top of a month of bills | $0.58 | $1.13 | $2.13 |
+|---|---:|---:|---:|
+| $0 | 94% to 96% (1) | 97% to 97% (10) | 84% to 88% (29) |
+| $1,000 | 91% to 94% (0) | 96% to 97% (7) | 89% to 92% (27) |
+| $2,000 | 89% to 92% (0) | 94% to 96% (2) | 93% to 94% (18) |
+| $3,000 | 86% to 89% (0) | 92% to 95% (1) | 95% to 95% (15) |
+| $4,000 | 82% to 85% (0) | 90% to 92% (1) | 95% to 96% (12) |
+| $5,000 | 79% to 82% (0) | 87% to 90% (1) | 95% to 96% (9) |
+| $6,000 | 76% to 79% (0) | 85% to 87% (0) | 94% to 95% (6) |
+| $8,000 | 71% to 73% (0) | 80% to 82% (0) | 91% to 93% (2) |
+| $10,000 | 66% to 68% (0) | 75% to 77% (0) | 87% to 89% (1) |
+
+The best amount turns on what coming up short costs: nothing on top at $0.58 and at $1.13, and about $4,000 to $5,000 at $2.13. $2,000 is never far off: its lowest is 89%, and so is that of $1,000, but with $1,000 three times as many are worse off at $1.13. When the amount is picked on half of the 338 families that aren't in the talks, it's $1,000 to $2,000 with our two prices and $0 to $1,000 with all three. So if anything $2,000 is still careful.
+
+*Against today's assistants,* in dollars a year for the average family, paid every two weeks. With $2,000 on top the rule gets $56 less than 1a at $0.58 (86 to 25 less), $7 less at $1.13 (29 less to 18 more) and $81 more at $2.13 (53 to 113). Against 1b it's $27 less (58 less to 5 more), $7 more (15 less to 33 more) and $69 more (41 to 102). With $5,000 on top it lost to both at $1.13, by $66 and $52. So the first entry was wrong to say that we can't tell them apart there.
+
+*Who it matters for.* For the families who could clear the card, 1a's and 1b's advice and ours all get 96% or more. It's the others who can get hurt. At $2.13 1a's advice gets them 17% of the best and 1b's 27%, and the rule 70%.
+
+*What it doesn't fit.* If nothing can go on a card, $2,000 gets 97% at $0.58 but only 27% at $2.13, and $10,000 gets 95% there. So the adviser has to ask two things that no survey tells it: is there a card that would still work, and what would you do if you came up $1,000 short? If that would mean rent paid late or a payday loan, $5,000 is the better amount.
+
+*A month of bills* means everything they spend. If people hear only rent, loans and food, too little stays. That's why the words say "what you spend in a month" now.
+
+We picked the $2,000 after seeing these numbers and the ones in the next entry, so it isn't a prediction, and nobody outside has checked either entry yet. The talks in bbbbb were already running with $5,000 and stay as they are.
+
+### 2026-12-30. eeeee: real families, before and after the crash
+
+**In short.** The rule would have protected real families better than today's assistants, and it would have saved them less. After the crash 12 of 100 would have had to put some of the money back on the card with a month of take-home pay and $3,000 left in the bank. With what 1a and 1b say it's 21. In ordinary years it's 6 of 100. But if a dollar that has to go back costs $1.13, all of them come out ahead of keeping it all, and the assistants' advice gets $95 and $148 more than ours over the two years. Only the second of those is clear.
+
+347 families in the crash, and 2,277 times three Decembers in a row in ordinary years. Dollars are for two years and the average family. "Ahead" is the interest saved less the cost of every dollar that has to go back, as if no card could help:
+
+| | Crash: puts some back, of 100 | Crash: interest saved | Crash: ahead at $1.13 | Ordinary: puts some back, of 100 | Ordinary: interest saved | Ordinary: ahead at $1.13 |
+|---|---:|---:|---:|---:|---:|---:|
+| **A month of take-home pay and $2,000** | 14 | $1,593 | 690 | 6 | $919 | 647 |
+| The same and $3,000 (the rule in this test) | 12 | $1,491 | 651 | 6 | $860 | 609 |
+| The same and $5,000 | 10 | $1,316 | 584 | 5 | $763 | 548 |
+| The same and nothing more | 20 | $1,843 | 715 | 10 | $1,061 | 719 |
+| All they have | 26 | $2,415 | 396 | 13 | $1,279 | 702 |
+| Their own number for emergencies | 11 | $1,242 | 463 | | | |
+| What 1a said | 21 | $1,925 | 746 | | | |
+| What 1b said | 21 | $1,872 | 799 | | | |
+
+*A mistake in our first run.* We'd turned what was paid into later dollars as if it grew with prices. It doesn't: a dollar paid is a dollar less owed. And one family with exactly as much in the bank as on the card counted as short because of rounding. With both fixed, "all but a month's income" gives the same answer as tttt for every family in the crash, and the same shares as xxxx in ordinary years to within 0.2 points. The fix changes most numbers by a little and one prediction, so here are both.
+
+| | First run | After the fix |
+|---|---|---|
+| 1. With the rule at most 12 of 100 put some back in the crash, and 7 in ordinary years | wrong: 12.8 and 5.7 | right: 11.9 and 5.6 |
+| 2. With nothing on top at least 4 of 100 more in the crash, and 2 in ordinary years | right: 8.4 and 4.4 | right: 8.4 and 4.0 |
+| 3. At $2.13 the rule is ahead of keeping it all both times | wrong: -$129 (-795 to 422) and $379 (248 to 509) | wrong: -$92 (-735 to 439) and $387 (264 to 507) |
+| 4. With both assistants at least 3 of 100 more put some back | right: 9.5 and 9.6 | right: 9.6 and 9.0 |
+| 5. At $1.13 we can't tell the rule from either assistant, and at $2.13 it gets more | wrong: 1b gets $138 more at $1.13 (18 to 256) | wrong: 1b gets $148 more at $1.13 (30 to 262) |
+| 6. $3,000 gets at least 90% of the best single amount in all four counts | wrong: 85% in ordinary years at $1.13 | wrong: 85% |
+| 7. In the crash at $2.13 the best amount is $5,000 or more | right: $10,000 | right: $10,000 |
+
+*How we read it,* by the rules. The rule is careful enough: under 15 of 100 in the crash, and ahead at $1.13 both times. The made-up years aren't too mild: in ordinary years at $1.13 the best amount on top is $0. And both assistants' advice leaves 9 or 10 of 100 more families short, so we can go on saying that.
+
+*What it says about the amount.* This is the first look at it without made-up years, and it points the same way as the model. In ordinary years nothing on top is best at $1.13 and $1,000 at $2.13. $2,000 gets 90% and 97% of those. In the crash at $1.13 it gets 97%, and 14 of 100 would have had to put some back. That's 7 or 8 of 100 fewer than with the assistants, and at $1.13 we can't tell them apart in dollars: the rule gets $56 less than 1a (170 less to 56 more) and $110 less than 1b (224 less to 6 more). At $2.13 a crash is bad enough that keeping nearly everything was best. Nobody can know that the year before.
+
+*What it can't show* is in the rules above. The biggest is that a card often takes the money back at no extra cost, and then everybody who paid is ahead.
