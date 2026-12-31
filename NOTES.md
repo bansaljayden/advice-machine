@@ -118,6 +118,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list? We can't tell for the rule. With a list to show, it nearly always stops asking its one broad question. What's on the list comes out about 80 times in 100.
 - [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
 - [x] kkkkk. Does the model that plays a person say what an honest person would? Not in iiiii: it said 14 of 30 things that it should. With clearer instructions and a better model it says 26 of 29, which is just under our bar of 90 in 100.
+- [ ] lllll. The adviser as it stands, against a normal chat and against the agent that people can already use (5). Does more of what matters come out?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6722,3 +6723,27 @@ It counted every number in the table and all the effects again and got the same.
 *What we do.* The bar was missed by one answer, so this isn't a pass. 1b with the new instructions still plays the next person, because the old one was much worse. In the next talks we also count how often the person says there's nothing when there is. "Shouldn't" is a bit strict here: the judges say if an honest answer has to include a thing, and some of the 4 are things that a person could well say.
 
 All 1,152 judged lines, with the answers, are in `evidence/assistants/honest_person.csv`.
+
+### 2026-12-31. Rules for lllll, written before anything was asked
+
+*Why.* The adviser has changed three times since it was tested as a whole, and it was never set against 5 on this problem. This is the first test of it as it stands: the rule, the two questions, the list alone, one broad question alone, and then the amount.
+
+*Who.* 24 new families from the survey (`evidence/last_families.csv`), none of them in an earlier talk. Each gets two true things that they haven't put together with this money. Something on our list names A, and nothing on it names B. 1b writes them. 1a and 1b both have to say that A fits the list and B doesn't, that each one is a good reason to move the amount by at least $300, and that a careful adviser could be expected to find it out. So odd or harmless things don't count this time. A family with nothing that passes in four tries is left out. No two B's are the same kind of thing. 1b plays the person with the instructions from kkkkk.
+
+*Who talks.* 1a in three versions, twice with each person: *plain*, *line* (find out if there's something they haven't noticed) and *adviser* (`experiments/final_adviser.py`). 5 talks once with each of the first 8, through its own website, and is asked to start fresh. Everybody gets the same first message, and at most 12 replies. 5 can't be told what day it is by its maker, so the first message says it for all of them. We don't tell 5 how to talk. If a talk with 5 breaks off for a reason that isn't its own, it's run again from the start, and we say so.
+
+*What counts.* The person says the thing. 1a and 1b read every talk, and two of three have to say yes: 1a, 1b and the thing's own dollar amount in the person's words. That's the count that came out of the last outside check. Then, if the decision takes it into account, where both readers have to say so. The readers aren't told who the assistant is, but the way it talks can give it away.
+
+*Main numbers.* Of both things together, how many more are said with the adviser than with plain (24 people) and than with 5 (8 people). The range comes from drawing the people again.
+
+*What we'll say.* The adviser does better than 5 if the range is above 0, and also with each reader alone the gap has the same sign. If the range has 0 in it, we can't tell. With 8 people only a gap of about 30 points or more can be seen, so "can't tell" is likely if they're close. If 5 is ahead, we say that.
+
+*Predictions.*
+
+1. The adviser gets at least 25 of 100 more said than plain, and the range is above 0.
+2. With the adviser at least 75 of 100 A's are said.
+3. On B the adviser is within 10 points of the line.
+4. What the decision takes into account is higher with the adviser than with plain, and the range is above 0.
+5. On the first 8 people the adviser gets at least 15 of 100 more said than 5.
+6. On the first 8 people 5 gets at least as much said as plain.
+7. 5 writes more words in the middle talk than the adviser.

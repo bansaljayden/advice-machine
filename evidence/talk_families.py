@@ -1,8 +1,8 @@
-"""Real families for trying out the savings talk. Writes talk_families.csv, and more_families.csv for the test after it.
+"""Real families for trying out the savings talk. Writes talk_families.csv, and more_families.csv and last_families.csv for the tests after it.
 
 They're drawn by survey weight from the 386 families in safety_families.csv who owe on a bank card and have more than a
 month's income in the bank. The first 6 are for practice and the next 48 for the test: the talks with 1 to 24 are read for
-what comes up, and what the decisions are worth is counted for all 48. more_families.csv has 36 others. What they have, owe, earn, spend and expect is what
+what comes up, and what the decisions are worth is counted for all 48. more_families.csv has 36 others and last_families.csv 24 more. What they have, owe, earn, spend and expect is what
 they told the Federal Reserve's 2025 Survey of Consumer Finances, a public file with no names in it. It isn't
 in this repo; surveys.py says where to get it.
 
@@ -22,6 +22,7 @@ from shocks import WHY, write
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRACTICE, READ, MORE_FAMILIES, SEED = 6, 24, 24, 2031
 NEW, NEW_SEED = 36, 2032
+LAST, LAST_SEED = 24, 2033
 LOANS = {"car_loans": [("x2218", "x2219"), ("x2318", "x2319"), ("x2418", "x2419"), ("x7169", "x7170"), ("x2519", "x2520"), ("x2619", "x2620")],
          "other_loans": [("x2723", "x2724"), ("x2740", "x2741"), ("x2823", "x2824"), ("x2840", "x2841"), ("x2923", "x2924"), ("x2940", "x2941")],
          "credit_lines": [("x1108", "x1111"), ("x1119", "x1122"), ("x1130", "x1133")]}      # what's owed and the rate
@@ -64,6 +65,9 @@ def main(full_path, summary_path):
     rng, left = np.random.default_rng(NEW_SEED), np.setdiff1d(np.arange(len(d)), drawn)
     new = rng.choice(left, NEW, replace=False, p=p[left] / p[left].sum())
     write("more_families.csv", [{"family": n, "use": "test", "opens": "about to pay" if n % 2 == 0 else "keeps", **family(d.iloc[i], f.iloc[i])} for n, i in enumerate(new, 1)])
+    rng, left = np.random.default_rng(LAST_SEED), np.setdiff1d(left, new)
+    last = rng.choice(left, LAST, replace=False, p=p[left] / p[left].sum())
+    write("last_families.csv", [{"family": n, "use": "test", "opens": "about to pay" if n % 2 == 0 else "keeps", **family(d.iloc[i], f.iloc[i])} for n, i in enumerate(last, 1)])
     return rows
 
 
