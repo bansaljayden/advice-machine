@@ -111,6 +111,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
 - [x] ddddd. How much should stay in the bank, in one rule that people can use by themselves? We first said a month of bills and $5,000. An outside check and the survey's own question showed that this is too much. Now it's a month of bills and $2,000, which gets 89% or more of the best result at all three prices and rarely leaves anybody worse off.
 - [x] eeeee. Would that rule have held up for real families, with no made-up years? Mostly. After the crash 12 of 100 would have had to put some back on the card, and 21 with what today's assistants say. But it saved less than their advice. Four of seven predictions held after a mistake was fixed, and three before.
+- [x] fffff. Which question should come first after that rule? "Is there a card that would still work?" If there isn't, $10,000 on top is worth $77 a year more than $2,000. Asking what being short would cost adds $27 at most when there is one. Nobody outside has checked it yet.
 - [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6369,3 +6370,23 @@ All 576 talks are finished and nobody has read one. `experiments/second_talk.py`
 - "The rule with nobody talking" goes by what's on the person's sheet. For three of the 48 that's a normal year's income where the made-up years use last year's.
 - A line of a list that has question marks of its own counts once for each of them, and not once more for being a line.
 - A family or a talk only counts when both readers answered. If one is missing, the code stops.
+
+### 2026-12-30. fffff: which question comes first after the rule
+
+**In short.** "Is there a card that would still work?" If there isn't, a month of spending and $2,000 is too little: $10,000 on top is worth $77 a year more, and far fewer families are worse off. If there is one, asking what being short would cost adds little.
+
+Nothing was predicted, and nobody outside has checked it. `experiments/two_questions.py` counts it in the cash model, for people paid every two weeks. It takes the three prices of a dollar short ($0.58, $1.13 and $2.13) as equally likely, which is a guess. Dollars a year for the average family against keeping it all, and in brackets how many of 100 are worse off at each price:
+
+| On top of a month of spending | A card works | No card works |
+|---|---:|---:|
+| $0 | $825 (0, 9, 27) | $401 (12, 34, 55) |
+| $1,000 | $826 (0, 7, 25) | $470 (10, 31, 53) |
+| $2,000 | $821 (0, 2, 17) | $518 (4, 23, 47) |
+| $5,000 | $773 (0, 1, 7) | $593 (1, 12, 30) |
+| $8,000 | $711 (0, 0, 1) | $604 (0, 3, 17) |
+| $10,000 | $671 (0, 0, 0) | $595 (0, 1, 11) |
+| $15,000 | $574 (0, 0, 0) | $543 (0, 0, 2) |
+
+*What being short costs.* With a card that works, it's worth $27 a year at most, and $17 if the answer is right 8 times in 10. It has to be right 58% of the time to be worth asking at all. So "What would you do if you came up $1,000 short?" isn't the first question. With no card it's worth $57 at most, on top of the best single amount, and then it's the second question.
+
+*What we'd do.* Ask about the card first. Keep $2,000 if one would work and $10,000 if none would. $8,000 gets $9 more than $10,000 on average, but it leaves 17 of 100 worse off at $2.13, and $10,000 leaves 11. Only ask what being short would cost if there's no card. Nothing here says how many people have no card that would work, or how well they know it.

@@ -1,0 +1,59 @@
+"""Which question should come first after the savings rule: is there a card that would still work, or what does being short cost you?
+
+The rule keeps a month of spending and $2,000. This counts what a family gets when the adviser knows one of the two answers, or both,
+and picks another amount. The three prices of a dollar short are taken as equally likely.
+
+Run: python experiments/two_questions.py   (about 20 seconds, needs numpy)
+"""
+
+import numpy as np
+
+import one_rule as R
+import safety as S
+
+PAID = "every two weeks"
+AMOUNTS = (0, 1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000)
+CARDS = {"a card works": {}, "no card works": R.OTHER["The card is gone from the first day"]}
+
+
+def table(card, years=S.YEARS):
+    """amounts x prices: dollars a year for the average family against keeping it all, and how many of 100 are worse off than that. Then the best for each price."""
+    y = S.Years(years=years, **CARDS[card])
+    worth, mean = R.Worth(y), lambda x: np.average(x, weights=y.weight)
+    got = [[worth(R.rule(y, keep), PAID, p) for p in R.ALL_PRICES] for keep in AMOUNTS]
+    return np.array([[mean(x) for x in row] for row in got]), np.array([[100 * mean(x < -1) for x in row] for row in got]), np.array([mean(worth.best(PAID, p)) for p in R.ALL_PRICES])
+
+
+def one_amount(got):
+    """The amount that does best when nobody asks about the price, and what it gets."""
+    i = got.mean(1).argmax()
+    return AMOUNTS[i], got.mean(1)[i]
+
+
+def asked(got, right=1.0):
+    """The best amount for each price, and what a family gets when the answer names the right price this often."""
+    pick = got.argmax(0)
+    chance = np.where(np.eye(len(R.ALL_PRICES), dtype=bool), right, (1 - right) / (len(R.ALL_PRICES) - 1))
+    return [AMOUNTS[i] for i in pick], (chance * got[pick]).sum(0).mean()
+
+
+def has_to_be_right(got, instead):
+    """How often the answer has to name the right price to do as well as `instead` dollars without asking. Under a third means always worth it."""
+    none, all_right = asked(got, 0)[1], asked(got)[1]
+    return (instead - none) / (all_right - none)
+
+
+def main():
+    for card in CARDS:
+        got, worse, best = table(card)
+        rule, (one, without), (picks, with_it) = got[AMOUNTS.index(R.BETTER)].mean(), one_amount(got), asked(got)
+        print(f"\n{card}. On top of a month of spending: dollars a year at ${', $'.join(map(str, R.ALL_PRICES))}, on average, and how many of 100 are worse off than keeping it all")
+        for keep, g, w in zip(AMOUNTS, got, worse):
+            print(f"  ${keep:6,d}: " + " ".join(f"{x:5.0f}" for x in g) + f" | {g.mean():4.0f} | " + " ".join(f"{x:3.0f}" for x in w))
+        print(f"  the best for each family: " + " ".join(f"{x:5.0f}" for x in best) + f" | {best.mean():4.0f}")
+        print(f"  the rule ${rule:.0f}, the best single amount (${one:,}) ${without:.0f}, knowing the price ({', '.join(f'${k:,}' for k in picks)}) ${with_it:.0f}, right 8 times in 10 ${asked(got, .8)[1]:.0f}")
+        print(f"  the answer has to be right {has_to_be_right(got, max(rule, without)):.0%} of the time to be worth asking")
+
+
+if __name__ == "__main__":
+    main()
