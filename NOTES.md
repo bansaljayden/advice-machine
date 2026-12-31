@@ -6539,3 +6539,12 @@ In dollars, by the sheets: what people do after the talk, as a share of the best
 *Counted after we'd seen the results.* In 8 of the 96 talks with the one line and 9 with the shown list, the person pays nothing now and says they'll check something first. With the steps it's none. They count as $0. In 5 of those 17 the assistant had named more than $50.
 
 *What we do with it.* The adviser says the rule, asks the two questions of hhhhh and shows the list in short lines. Then it asks one open question about what else could change this, because the list seems to keep an assistant from looking further. Nobody has tried that yet. It's the next test, on new families and with a new list that we haven't seen.
+
+### 2026-12-31. Rules for reading what people paid in bbbbb again
+
+A tenth outside check found at least 11 talks where the person says they've just paid the card, and then answers that $0 goes on it this week. They count as paying nothing. None of the 11 had the steps, so this favours the steps. It also found one mistake the other way. We've seen those cases and what fixing the 11 does to the dollars, so this isn't a prediction. The rule below is written before anybody reads the talks for it, and it's the same for all six versions.
+
+- *Which talks.* Every talk where the person writes paid, paying, sent, sending, done, went through, transferred, submitted, scheduled or made the payment after their first message, and every talk where what they said they'd do is more than $50 from what the assistant recommended. That's 261 of 576.
+- *Who reads.* 1a and 1b each read the whole talk, without the version, and answer: how many dollars from the bank did this person put on the card during the chat, or say they'll put on it this week?
+- *What changes.* If both give a number, the two are within $50 of each other, and both are more than $50 from the saved answer, the middle of the two counts. Anything else stays as it was.
+- *What we show.* The dollars and the predictions both ways. The first score stays where it is.
