@@ -58,6 +58,17 @@ class Counting(unittest.TestCase):
         lo, hi = L.Said(table(lambda v, f, n, a: n <= 2)).ranged(np.array([100., 100, 0, 0]))[1:]
         self.assertTrue(lo <= 10 and hi >= 90)
 
+    def test_predictions_and_decision(self):
+        """The rule hides B, the list brings out A, and the plan gets both."""
+        on = {"line and list", "line, rule and list", "plan"}
+        s = L.Said(table(lambda v, f, n, a: v in on if f == "A" else v == "plan" or v in ("line", "line and list")))
+        words = {v: [100 if v == "plan" else 300] for v in L.VERSIONS}
+        self.assertTrue(all(held for _, _, held in L.predictions(s, words)))
+        self.assertEqual(L.decision(s), ("the plan", True))
+        nothing = L.Said(table(lambda v, f, n, a: False))
+        self.assertEqual({n for n, _, held in L.predictions(nothing, words) if not held}, {"1", "3", "4", "7"})
+        self.assertEqual(L.decision(nothing), ("the line with the list, and the rule at the end", False))
+
 
 if __name__ == "__main__":
     unittest.main()

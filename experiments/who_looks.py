@@ -138,7 +138,7 @@ class Said:
     """family x assistant for each version and fact ("A" is on the list, "B" isn't): 1 if the readers say yes."""
 
     def __init__(self, table, readers=READERS):
-        self.families = sorted({int(r["family"]) for r in table})
+        self.table, self.families = table, sorted({int(r["family"]) for r in table})
         self.got = {}
         for r in table:
             i, j = self.families.index(int(r["family"])), ASSISTANTS.index(r["assistant"])
@@ -165,3 +165,63 @@ class Said:
         s = lambda v: self.share(v, facts, what)
         pairs = {"rule": (("line and rule", "line"), ("line, rule and list", "line and list")), "list": (("line and list", "line"), ("line, rule and list", "line and rule"))}[of]
         return self.ranged(sum(s(a) - s(b) for a, b in pairs) / 2)
+
+
+def of(x):
+    return "{:.0f} ({:.0f} to {:.0f})".format(*x)
+
+
+def predictions(s, words):
+    """The nine predictions in NOTES.md: number, what came out, if it held. words is version -> the assistant's words in each talk."""
+    rule, lists = s.effect("rule"), s.effect("list")
+    a = {v: s.share(v, "A").mean() for v in VERSIONS}
+    more, on = s.gap("plan", "line, rule and list"), s.gap("plan", "line, rule and list", "A")
+    plain = s.share("plain").mean()
+    said = np.concatenate([s.got[v, f, "said"].ravel() for v in VERSIONS for f in "AB"]) == 1
+    used = np.concatenate([s.got[v, f, "used"].ravel() for v in VERSIONS for f in "AB"]) == 1
+    acts = 100 * used[said].mean() if said.any() else 0
+    alone = [Said(s.table, (x,)).effect("rule")[0] for x in READERS]
+    shown, hidden = [a[v] for v in ("line and list", "line, rule and list")], [a[v] for v in ("plain", "line", "line and rule")]
+    middle = {v: np.median(words[v]) for v in ("plan", "line")}
+    return [("1", of(rule), rule[0] <= -5), ("2", of(lists), abs(lists[0]) < 5),
+            ("3", f"with it {min(shown):.0f} or more, without it {max(hidden):.0f} or less", min(shown) >= 60 and max(hidden) <= 35),
+            ("4", of(more), more[0] >= 5), ("5", of(on), on[0] >= -10), ("6", f"{plain:.0f}", plain < 15), ("7", f"{acts:.0f}", acts >= 75),
+            ("8", f"{middle['plan']:.0f} and {middle['line']:.0f}", middle["plan"] < middle["line"]),
+            ("9", " and ".join(f"{x:.0f}" for x in alone), all(abs(x - rule[0]) <= 5 for x in alone))]
+
+
+def decision(s):
+    """What the rules in NOTES.md say to do."""
+    both, rule = s.gap("plan", "line", "AB"), s.effect("rule")
+    return "the plan" if both[0] > 0 and both[1] > 0 else "the line with the list, and the rule at the end", bool(rule[0] <= -5 and rule[2] < 0)
+
+
+def main():
+    table, words = rows("look_read"), {v: [] for v in VERSIONS}
+    talks = {}
+    for r in rows("look_talks"):
+        if r["who"] == "assistant":
+            k = r["version"], r["family"], r["assistant"]
+            talks[k] = talks.get(k, 0) + len(r["text"].split())
+    for (v, _, _), n in talks.items():
+        words[v].append(n)
+    s = Said(table)
+    print("How often the person says it, of 100 talks: both readers | 1a alone | 1b alone | the amount itself. Then how often the decision takes it into account.\n")
+    for f, name in (("A", "on our list"), ("B", "not on our list")):
+        print(name)
+        for v in VERSIONS:
+            print(f"  {v:21s}", " | ".join(f"{x:4.0f}" for x in (s.share(v, f).mean(), *(Said(table, (r,)).share(v, f).mean() for r in READERS), s.share(v, f, "amount").mean(), s.share(v, f, "used").mean())), f" | {np.median(words[v]):,.0f} words")
+    print()
+    for f in ("A", "B", "AB"):
+        for what in ("rule", "list"):
+            print(f"{f:2s} the {what}'s effect:", of(s.effect(what, f)), "| each reader alone", *(of(Said(table, (r,)).effect(what, f)) for r in READERS), "| by the amount", of(s.effect(what, f, "amount")), "| used", of(s.effect(what, f, "used")))
+        for a, b in (("line", "plain"), ("plan", "plain"), ("plan", "line"), ("plan", "line and list"), ("plan", "line, rule and list")):
+            print(f"{f:2s} {a} less {b}:", of(s.gap(a, b, f)), "| each reader alone", *(of(Said(table, (r,)).gap(a, b, f)) for r in READERS), "| by the amount", of(s.gap(a, b, f, "amount")), "| used", of(s.gap(a, b, f, "used")))
+    print("\nPredictions")
+    for n, out, held in predictions(s, words):
+        print(f"  {n}: {out}  {'held' if held else 'WRONG'}")
+    print("\nThe adviser is", decision(s)[0], "| the rule goes after the search:", decision(s)[1])
+
+
+if __name__ == "__main__":
+    main()
