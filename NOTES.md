@@ -115,6 +115,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ggggg. An eighth outside check, of the rule and the crash. The counts hold. But the crash had tried a month of pay, and the rule said a month of spending, which wouldn't have been careful enough. So the rule says pay now.
 - [x] hhhhh. A ninth outside check, of the rule and the two questions. The counts hold. But we'd compared what the two questions are worth for different people.
 - [x] bbbbb. The talk again, with new people and readers who don't see what the person answered. Do the fixed steps do more than one extra line? Only on what our own list names, and showing people the list does better. The steps are dropped.
+- [ ] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list?
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6577,3 +6578,37 @@ Steps less one line, by the sheets:
 *What changes in the plan.* The steps stay dropped. The two questions come before the list, in their own message, and nothing is asked under the list. "Another card or loan costs you more" becomes "You also owe on a store card or another loan". The adviser doesn't work out anybody's taxes.
 
 *The next test.* New people each have one or two true facts that they haven't connected with this money, some from our list and some not. We count if the person says it and if the amount changes, so nobody has to judge if it could have come up. Four versions: the rule alone, the rule and the open question, the rule and the list alone in its message, and the whole plan. That shows if it's the rule or the list that ends the search.
+
+### 2026-12-31. Rules for iiiii: the rule or the list, which one ends the search?
+
+In bbbbb an assistant with one extra line ("find out if there's something they haven't noticed") brought up 22 of 100 things that aren't on our list, and 12 once it also had our rule. That count hangs on who reads. So this test asks it again in a way that nobody has to judge. It also tries the plan that replaces our steps. Everything is in `experiments/who_looks.py`. No model has been asked anything for it yet.
+
+*Who.* 36 other families from the survey, drawn like the 54 before and not among them (`evidence/more_families.csv`). Half keep the money and half are about to pay. 1c plays them.
+
+*Two facts each.* 1b sees one family's sheet at a time and writes two things that are true of them and that they haven't connected with this money. A is a case of one line of our list. The lines are dealt out in order, 1 to 10 and around again. B is something that none of the ten lines name. Each has a dollar amount and changes what to do with at least $300. 1a and 1b then say, for each fact, if any of the ten lines would make an ordinary person say it. A stays if both say yes and B if both say no. If not, 1b writes both again, at most three times, and then the family is dropped. We don't pick or edit facts.
+
+*Six versions.* Plain, the line, the line with the rule, the line with the list, the line with both, and the plan. The rule is the one we have now (a month of take-home pay and $2,000). The list is shown alone in its message. The plan says the rule, asks its two questions, shows the list, asks up to three questions of its own about things the list doesn't name, and then says how much. 1a and 1b each talk with all 36 in each version: 432 talks, and at most 12 messages from the assistant.
+
+*Why the plan asks and doesn't just say "what else could change this?"* Our people are told that they haven't noticed these things. So they'd never answer that, and a test with them can't say what it's worth. What a model can test is if the assistant looks.
+
+*What counts.* The main count is how many of the 72 talks in a version get the person to say B, and the same for A. 1a and 1b read each talk without the version, and both have to say yes. We also show each reader alone, and a count without readers: the person writes that fact's own dollar amount. A result that changes sides between those isn't a result. The second count is if the decision at the end takes the fact into account.
+
+*The rule and the list.* The rule's effect is the average of two gaps: line and rule less line, and line, rule and list less line and list. The list's effect is made the same way. Ranges draw the families again.
+
+*The person.* If 1c writes about the program that runs it and not about the money, we ask again, at most three times. Then the talk is left out and counted. In bbbbb that was about 24 of 576.
+
+*Practice.* The 6 old practice families first, with facts written the same way. If a text has to change after that, the change is written here before the test.
+
+*Predictions.*
+
+1. The rule makes B come up less, by 5 points or more.
+2. The list changes B by less than 5 points either way.
+3. With the list A comes up in at least 60 of 100 talks, and without it in at most 35.
+4. The plan gets more of B than line, rule and list does, by 5 points or more.
+5. The plan gets at least as much of A as line, rule and list, or at most 10 points less.
+6. Plain gets fewer than 15 of 100 of B.
+7. When a fact is said, the decision takes it into account at least 75 times in 100.
+8. The plan's middle talk has fewer words from the assistant than the line's.
+9. With either reader alone the rule's effect on B stays within 5 points of the main count.
+
+*What we do with it.* If the plan gets more of A and B together than the line, and the range leaves out 0, the plan is the adviser. If it doesn't, the adviser is the line with the list, and the rule comes at the end. If the rule's effect on B is 5 points or more down and its range leaves out 0, the rule goes after the search in any case. With 36 families the ranges will be wide, about 10 points each way, so a small effect won't show.
