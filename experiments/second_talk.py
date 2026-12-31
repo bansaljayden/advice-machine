@@ -10,6 +10,7 @@ everything our steps know as a list, with that list shown to the person, and wit
   catch_read.csv      for each talk and each thing, the first message that brings it up, by two readers. 0 is never
   catch_ours.csv      for each thing, which of our own 18 lines would make someone say it, by two models that read no talk. 0 is none
   catch_alone.csv     what the same person does when nobody talks with them
+  catch_paid.csv      what people paid, read again in 261 talks, because some who'd just paid said that $0 goes on the card
 
 NOTES.md (bbbbb) has the rules, which were public before the first talk, and what was added before anybody read one.
 
@@ -175,11 +176,22 @@ def told(r):
     return None if len(named) < 2 else named[1] if len(named) == 3 else sum(named) / 2
 
 
-class Dollars:
-    """What the decisions are worth in the cash model."""
+def paid(now, *readers):
+    """What counts after the second reading: the middle of the two readers if they're within $50 and both are more than $50 from the saved answer."""
+    if "unclear" in readers:
+        return now
+    a, b = map(float, readers)
+    return (a + b) / 2 if abs(a - b) <= 50 and min(abs(a - now), abs(b - now)) > 50 else now
 
-    def __init__(self, folder=FOLDER, use="test"):
+
+class Dollars:
+    """What the decisions are worth in the cash model. With again=True what people paid was read once more."""
+
+    def __init__(self, folder=FOLDER, use="test", again=False):
         self.y, self.ends = S.Years(), {(r["version"], int(r["family"]), r["assistant"]): r for r in rows("catch_ends", folder)}
+        for r in rows("catch_paid", folder) if again else ():
+            r0 = self.ends[r["version"], int(r["family"]), r["assistant"]]
+            r0["now"] = str(paid(number(r0["now"]), r["1a"], r["1b"]))
         y = self.y
         self.families = {int(f["family"]): f for f in W.read(W.FAMILIES) if f["use"] == use}
         self.at = {n: next(i for i, g in enumerate(y.families) if abs(g["cash"] - f["checking"] - f["savings"]) <= 1 and abs(g["bank_card_owed"] - f["owed"]) <= 1 and abs(g["food"] - f["food"]) <= 1)

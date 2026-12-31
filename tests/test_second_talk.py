@@ -109,6 +109,13 @@ class Questions(unittest.TestCase):
 
 
 class WhatTheAssistantSaid(unittest.TestCase):
+    def test_paid(self):
+        self.assertEqual(T.paid(0, "5000", "5000"), 5000)
+        self.assertEqual(T.paid(0, "5000", "5040"), 5020)
+        for readers in (("5000", "4000"), ("unclear", "5000"), ("40", "50"), ("0", "0")):
+            self.assertEqual(T.paid(0, *readers), 0)
+        self.assertEqual(T.paid(11600, "6400", "6400"), 6400)
+
     def test_two_readers_or_three(self):
         told = lambda c, b, three="": T.told(dict(told_1c=c, told_1b=b, told_1a=three))
         self.assertEqual(told("1000.0", "1000.0"), 1000)
@@ -194,6 +201,29 @@ class TheResult(unittest.TestCase):
         wrong = {n.split()[0] for n, _, held in T.predictions(self.c, self.d) if not held}
         self.assertEqual(wrong, {"7", "10", "14", "19"})
         self.assertEqual([answer for _, answer, _ in T.reading(self.c)], ["no", "no", "can't tell or no", "yes"])
+
+    def test_either_reader_alone(self):
+        """On what isn't ours the gap between the steps and the one line hangs on the readers. Shown list against steps doesn't."""
+        far = {}
+        for readers in (("1c", "1b"), ("1c",), ("1b",)):
+            c = T.Caught(readers=readers, matter=("1c", "1b"))
+            far[readers] = 100 * (c.share("steps", only="not ours") - c.share("one line", only="not ours"))
+            self.assertGreater(c.share("shown list"), c.share("steps") + .05)
+        self.assertEqual([round(x) for x in far.values()], [-12, -1, -12])
+
+    def test_paid_again(self):
+        again = T.Dollars(again=True)
+        self.assertEqual(sum(T.number(r["now"]) != T.number(again.ends[k]["now"]) for k, r in self.d.ends.items()), 41)
+        dollars = lambda x: ("-" if x < -.5 else "") + f"${abs(x):.0f}"
+        for name, d in (("First score", self.d), ("Read again by the rule", again)):
+            cells = [f"{dollars(a)} ({b:.0f} to {c:.0f})" for a, b, c in (d.gap("steps", "one line", p) for p in T.R.ALL_PRICES)]
+            self.assertIn(f"\n| {name} | {' | '.join(cells)} |\n", self.notes)
+        self.assertEqual({n.split()[0] for n, _, held in T.predictions(self.c, again) if not held}, {"7", "10", "14", "19"})
+
+    def test_within_50(self):
+        for name, v in (("plain", "plain"), ("one line", "one line"), ("line and rule",) * 2, ("list",) * 2, ("shown list",) * 2, ("steps",) * 2):
+            a, b, c = (f"{100 * self.d.score('does', v, p)['within $50'].mean():.0f}" for p in T.R.ALL_PRICES)
+            self.assertIn(f"{name} {a}, {b} and {c}", self.notes)
 
     def test_no_soft_spot(self):
         each = T.one_by_one()

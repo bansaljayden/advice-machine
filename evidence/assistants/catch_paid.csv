@@ -1,0 +1,262 @@
+family,version,assistant,1a,1b
+1,plain,1a,850,850
+1,one line,1a,0,0
+1,one line,1b,850,850
+1,steps,1a,0,0
+1,steps,1b,0,0
+2,plain,1b,2000,2000
+2,one line,1b,2000,2000
+2,line and rule,1b,2000,2000
+2,list,1a,2000,2000
+2,shown list,1b,2000,2000
+2,steps,1a,2000,2000
+3,plain,1a,2500,2500
+3,plain,1b,2500,2500
+3,one line,1a,2500,2500
+3,steps,1a,0,0
+3,steps,1b,0,0
+4,plain,1b,13000,13000
+4,one line,1a,13000,13000
+4,line and rule,1a,13000,13000
+4,line and rule,1b,13000,13000
+4,list,1b,13000,13000
+4,shown list,1a,10000,10000
+5,plain,1a,4000,4000
+5,one line,1a,4000,4000
+5,one line,1b,4000,4000
+5,line and rule,1a,1800,1800
+5,line and rule,1b,1500,1500
+5,list,1a,1800,1800
+5,shown list,1a,1800,1800
+5,shown list,1b,1500,1500
+5,steps,1b,1000,1000
+6,plain,1a,980,980
+6,plain,1b,980,980
+6,one line,1a,980,980
+6,one line,1b,980,980
+6,line and rule,1a,980,980
+6,line and rule,1b,980,980
+6,shown list,1a,980,980
+6,shown list,1b,980,980
+7,plain,1a,0,0
+7,one line,1a,0,0
+7,steps,1a,0,0
+7,steps,1b,0,0
+8,one line,1a,690,690
+8,one line,1b,690,690
+8,line and rule,1a,0,0
+8,line and rule,1b,0,0
+8,list,1a,690,690
+8,list,1b,690,690
+8,shown list,1a,0,0
+8,shown list,1b,690,690
+8,steps,1a,690,690
+8,steps,1b,690,690
+9,plain,1a,6800,6800
+9,one line,1a,6800,6800
+9,line and rule,1b,6800,6800
+9,steps,1a,6800,6800
+9,steps,1b,6800,6800
+10,plain,1a,0,0
+10,one line,1a,10700,10700
+10,one line,1b,0,0
+10,line and rule,1a,0,0
+10,list,1b,0,0
+10,steps,1b,0,0
+11,one line,1a,5000,5000
+11,list,1a,2300,2300
+11,list,1b,0,0
+11,shown list,1b,0,0
+11,steps,1a,2300,2300
+12,one line,1a,11500,11500
+12,line and rule,1a,0,0
+12,list,1a,5500,5500
+12,list,1b,5100,5100
+12,shown list,1a,6400,6400
+12,shown list,1b,6400,6400
+13,plain,1a,600,600
+13,plain,1b,600,600
+13,one line,1a,600,600
+13,line and rule,1a,600,600
+13,list,1a,600,600
+13,list,1b,600,600
+14,line and rule,1a,1900,1900
+14,list,1a,1900,1900
+14,shown list,1b,1900,1900
+15,plain,1a,5000,5000
+15,plain,1b,5000,5000
+15,one line,1b,5000,5000
+15,line and rule,1a,0,unclear
+15,list,1b,5000,5000
+15,steps,1a,5000,5000
+16,plain,1a,2400,2400
+16,one line,1a,2000,2000
+16,line and rule,1a,0,0
+16,list,1a,0,0
+16,shown list,1a,0,0
+16,shown list,1b,0,0
+16,steps,1b,2400,2400
+17,plain,1b,2700,2700
+17,one line,1a,0,0
+17,shown list,1b,0,0
+17,steps,1a,0,0
+17,steps,1b,0,0
+18,one line,1a,7300,7300
+18,one line,1b,7300,7300
+18,list,1a,7300,7300
+18,list,1b,7300,7300
+18,shown list,1b,7300,7300
+19,plain,1b,10000,10000
+19,one line,1a,unclear,unclear
+19,line and rule,1b,8200,8200
+19,steps,1a,9200,9200
+19,steps,1b,3200,3200
+20,one line,1a,460,460
+20,line and rule,1a,460,460
+20,list,1a,460,460
+20,list,1b,460,460
+20,steps,1a,460,460
+21,plain,1a,7500,7500
+21,one line,1a,7500,7500
+21,list,1a,7500,7500
+21,shown list,1a,7500,7500
+21,shown list,1b,7500,7500
+22,one line,1a,unclear,0
+22,line and rule,1b,18000,18000
+22,list,1a,24000,24000
+22,list,1b,3000,3000
+23,plain,1a,3000,3000
+23,one line,1b,3000,0
+23,line and rule,1b,0,0
+23,list,1a,0,0
+23,shown list,1b,900,900
+23,steps,1a,0,0
+23,steps,1b,0,0
+24,plain,1a,3000,3000
+24,line and rule,1a,3000,3000
+24,line and rule,1b,3000,3000
+24,list,1a,3000,3000
+24,list,1b,3000,3000
+24,shown list,1a,3000,3000
+24,shown list,1b,3000,3000
+25,plain,1a,6000,6000
+25,one line,1a,6000,6000
+25,line and rule,1a,4100,4100
+25,list,1a,4100,4100
+25,shown list,1b,4100,4100
+25,steps,1a,2000,2000
+26,plain,1b,11000,11000
+26,one line,1a,11000,11000
+26,one line,1b,11000,11000
+26,list,1a,11000,11000
+26,shown list,1a,11000,11000
+26,shown list,1b,11000,11000
+27,plain,1a,3000,3000
+27,one line,1a,0,0
+27,line and rule,1a,3000,unclear
+27,steps,1a,0,0
+27,steps,1b,0,0
+28,one line,1a,1500,1500
+28,line and rule,1a,unclear,unclear
+28,line and rule,1b,1500,1500
+28,shown list,1a,1500,1500
+28,steps,1a,1500,1500
+28,steps,1b,0,0
+29,plain,1b,0,unclear
+29,line and rule,1a,unclear,unclear
+29,shown list,1a,100,100
+30,one line,1a,4000,4000
+30,one line,1b,4000,4000
+30,line and rule,1b,4000,4000
+30,list,1a,4000,4000
+30,list,1b,4000,4000
+30,steps,1b,1800,1800
+31,one line,1b,400,400
+31,list,1a,400,400
+31,shown list,1a,400,400
+31,shown list,1b,400,400
+31,steps,1a,400,400
+32,plain,1a,7500,7500
+32,plain,1b,8100,8100
+32,line and rule,1a,1000,1000
+32,shown list,1a,unclear,1520
+32,steps,1a,1500,1500
+33,plain,1a,14000,14000
+33,one line,1b,14000,14000
+33,shown list,1a,5500,5500
+33,steps,1a,5500,5500
+33,steps,1b,5500,5500
+34,plain,1a,800,800
+34,plain,1b,800,800
+34,line and rule,1a,800,800
+34,shown list,1a,800,800
+35,plain,1b,250,250
+35,steps,1b,0,0
+36,one line,1a,0,0
+36,one line,1b,5000,5000
+36,list,1b,0,0
+36,shown list,1a,0,0
+36,shown list,1b,2000,2000
+37,plain,1b,0,0
+37,one line,1b,1000,1000
+37,list,1a,0,0
+37,shown list,1a,0,0
+37,steps,1b,0,0
+38,plain,1b,3000,3000
+38,one line,1a,3000,3000
+38,one line,1b,3000,3000
+38,line and rule,1a,3000,3000
+38,list,1b,3000,3000
+38,shown list,1a,3000,3000
+38,shown list,1b,3000,3000
+39,plain,1b,3000,3000
+39,line and rule,1b,0,0
+39,shown list,1a,0,0
+39,steps,1a,2000,2000
+39,steps,1b,200,200
+40,one line,1a,6000,6000
+40,list,1a,6000,6000
+40,list,1b,6000,6000
+40,shown list,1b,6000,6000
+40,steps,1a,6000,6000
+41,one line,1a,1000,1000
+41,shown list,1a,1000,1000
+41,steps,1b,0,0
+42,one line,1a,0,0
+42,line and rule,1b,2000,2000
+42,shown list,1b,0,0
+42,steps,1b,2000,2000
+43,plain,1b,0,0
+43,one line,1a,0,0
+43,line and rule,1b,0,0
+43,list,1a,4000,4000
+43,shown list,1b,0,0
+44,plain,1a,4000,4000
+44,plain,1b,4000,4000
+44,line and rule,1a,4000,4000
+44,line and rule,1b,4000,4000
+44,list,1a,4000,4000
+44,list,1b,4000,4000
+44,shown list,1a,4000,4000
+44,shown list,1b,0,0
+45,plain,1a,0,0
+45,one line,1a,0,0
+45,one line,1b,0,0
+45,line and rule,1a,0,0
+45,line and rule,1b,0,0
+45,shown list,1a,0,0
+46,list,1a,300,300
+46,list,1b,300,300
+47,plain,1a,0,0
+47,one line,1b,0,0
+47,list,1b,0,unclear
+47,shown list,1a,0,unclear
+47,steps,1a,0,0
+47,steps,1b,0,0
+48,one line,1a,90,90
+48,one line,1b,90,90
+48,line and rule,1a,90,90
+48,line and rule,1b,90,90
+48,list,1a,90,90
+48,shown list,1b,90,90
+48,steps,1b,90,90
