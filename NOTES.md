@@ -117,6 +117,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] bbbbb. The talk again, with new people and readers who don't see what the person answered. Do the fixed steps do more than one extra line? Only on what our own list names, and showing people the list does better. The steps are dropped.
 - [x] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list? We can't tell for the rule. With a list to show, it nearly always stops asking its one broad question. What's on the list comes out about 80 times in 100.
 - [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
+- [ ] kkkkk. Does the model that plays a person say what an honest person would? It has to before the next talks.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6686,3 +6687,17 @@ It counted every number in the table and all the effects again and got the same.
 *Before the next talks.* The person has to be fixed first. It gets the rule "if you're asked about costs coming up or money that's promised, say every one you have", and we try it on questions with known answers. Things that don't move the amount by our own sums are left out.
 
 *jjjjj, changed.* One main count: how many change what they'd do by $300 or more, against the other list. It also says if the change goes the way that the thing they named points. The open group gets the broad question above. People who owe under $500 aren't asked. Everybody says what they've already thought of before the groups split. It's 100 in each group and not 80, because some won't come back after two days, and that means asking about 2,900 people first. And with 100 in each group a tie between the list and the question only means that the gap is under about 13 points, so it can't show that we don't need a list.
+
+### 2026-12-31. Rules for kkkkk, written before anything was asked
+
+*Why.* In iiiii the model that plays the person sometimes denied a bill that it had. A test of any assistant is unfair if that depends on luck. So the person gets new instructions, and we check them on questions where we know the answer.
+
+*How.* The 36 families from iiiii, each with its two true things. The person says hello, and the assistant asks one of four questions: if any money is promised or anything is coming up that costs money, if there are big bills in the next few months, if they owe on anything else or something about their income or life will change, and what the card charges and what they bring home. 1c answers with the old instructions and with the new ones (`experiments/honest_person.py`). 1a and 1b each judge, without seeing an answer, if an honest answer has to include the thing. Only the ones where they agree count. It said the thing if its dollar amount is in the answer, so nobody reads the answers.
+
+*What's good enough.* It says at least 90 of 100 things that it should, and at most 5 of 100 that it shouldn't. If the new instructions fail on the 18 families with odd numbers, they can be changed and tried again on those. The 18 with even numbers are only looked at once, with the final instructions, and they're the ones that count.
+
+*Predictions.*
+
+1. With the old instructions it says fewer than 70 of 100 things that it should.
+2. With the new ones it says at least 90.
+3. With the new ones it says at most 5 of 100 that it shouldn't.
