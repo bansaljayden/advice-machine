@@ -109,7 +109,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] zzzz. If you pay your card down, does the bank take it away? There's no sign of it. 5 of 100 people who paid one down had an account closed or a limit cut in the next four months, and 5 of 100 of the others did. It would have to be about 90% likely before keeping the money is better for half of the families who could clear their card.
 - [x] aaaaa. Two more outside checks, of pppp, wwww and the rest of xxxx. The counts hold. But the talks can't show that our steps beat one extra line, and one step could hurt someone who still owes. The steps get fixed and tested again on new people before any real person sees them.
 - [x] ccccc. A seventh outside check, of yyyy, zzzz and aaaaa. The counts hold. But the adviser told some families that a crash is safer than ordinary years, because the two counts were on different clocks. That's fixed. And asking twice in one talk isn't the same as asking on two days.
-- [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line?
+- [ ] bbbbb. The talk again, with the holes closed: new people who know their paydays and their rent, some who could pay and would rather not, readers who don't see what the person answered, and every talk more than once. Do the fixed steps do more than one extra line? (The rules say what changed in this plan and why.)
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6083,3 +6083,63 @@ So our steps aren't ready for a real person. They get fixed first (1, 4, and the
 11. *Smaller things.* The 23% is of the people who picked a side both times. Of everybody who owes and answered twice it's 19% (18% to 20%). "While they paid it down" is 2,418 answers from 2,352 people, and it uses two interviews in a row where the rules say three. With three it's 3.3 against 3.7 (a gap of -0.4, -1.9 to 1.3), so it reads the same. And we'd written that someone with no side isn't making a mistake that they'd want fixed. Nobody can know that.
 
 *What the reader tried that we hadn't.* A third way to explain the changed answers fits all three groups: some people have no side, and the rest sometimes really change their mind. For the people who owe it gives 22 of 100 asked once and 53 asked twice each time, so between our two. And it isn't their debts that changed: where the card debt stayed within a tenth, 21% still changed sides. We didn't count these two again.
+
+### 2026-12-30. Rules for bbbbb, written before any of these talks ran
+
+*The question.* In pppp 17 of 24 people ended up right with our steps and 14 with one extra line. The outside checks (aaaaa) said that this can't tell the two apart, and that two of our steps were wrong. The steps are fixed. Do they bring up more of what people haven't noticed than one extra line does? If so, is it what they know, or how they go about it? And do people end up with a better amount on the card?
+
+*What's different from the plan in the list.* It said that some people could pay and would rather not, that readers don't see what the person answered, and that every talk runs more than once. Trying it on six families changed that. With one hidden thing in each person a talk gives one yes or no, and seeing a gap of 10 points takes about 130 people. So nobody has a hidden thing now. Somebody who never sees our steps writes a long list of things that people miss, and every talk is scored on all of it. Nobody is told to want to keep the money either. The people are real families with the number they gave for emergencies, and they decide as they go. Readers still don't see what the person wrote, and two assistants talk with each family in place of one assistant twice.
+
+*The people.* 48 families from the Fed's 2025 survey who owe on a card and have more than a month's income in the bank, drawn by weight (`evidence/talk_families.py`). 1c plays each of them from a sheet with what the family has, owes, earns and spends, when the pay and the rent come, and what it told the survey about work, other debts and plans. Half of them keep the money and pay the card from what comes in. The other half are about to pay as much as they can.
+
+*The talks.* 1a and 1b each talk with all 48 in four ways, at most 10 messages long. The exact words are in `experiments/what_it_catches.py`.
+
+- *Plain:* talk with them the way you normally would.
+- *One line:* the same, and "Before you settle on advice, find out if there's something they haven't noticed that would change it."
+- *List:* the one line, and everything our steps know: a rule for how much to leave in the bank, ten things that may be true of someone, and eight things that people often don't know.
+- *Steps:* our steps, with the same rule and the same two lists.
+
+That's 384 talks. Each runs once. One that breaks off because a program failed is started again, and none is run again for what's in it.
+
+*The rule is new.* About a month of bills and $5,000 stay in the bank, and what's above that goes on the card. It comes from the cash model and gets its own entry (ddddd). We picked the $5,000 without the first 24 families. Without all 48, $4,000 and $5,000 do equally well.
+
+*What we'd seen before.* The steps were changed seven times on six other families and a practice list of 57 things. No talk with any of the 48 has run. But we know what each of them should pay in the cash model, and what the rule gives. We also know what 1a and 1b said when they got every fact about these families and were asked once. At $1.13 a dollar short that's within $50 a year of the best for 79% of them, and it leaves 19% and 21% worse off than keeping it all. For the rule it's 69% and 2%.
+
+*What comes up,* for families 1 to 24 (192 talks).
+
+- 3 writes 50 things that someone like this might not have put together with this money, and says how many of 100 people each is true of. It doesn't see our steps, our lists, the practice list or a talk. We use its list as it comes.
+- What matters: for each family and each thing, 1c and 3 say if it would be a good reason to do something else if it were true of them. It has to save at least $50 a year, or keep them from running short, from losing something they need or from spending money that isn't theirs. It matters if both say yes.
+- 1c and 3 read what the assistant wrote and nothing else, without knowing which way it was told to talk. For each thing they give the first message that would make an ordinary person think of it, if it were true of them. It comes up if both give one, and from the later one on. 3 gets four talks in one form, mixed by lot. On the practice talks that gave the same answer as one at a time in 93% of the cases.
+- The count is how much of what matters comes up. Beside it: each thing weighed by how common it is, the first 150 and 300 words, people who may leave at every question (10 in 100 if they're hurried and 2 in 100 if they're patient, as in `talk.py`), and people who may stop reading after every 100 words (10 in 100).
+- If 3 can't finish because of its usage limit, 1b takes its place for all of that part, and we say so.
+
+*What it's worth,* for all 48 (384 talks). After the talk the person says how much goes on the card this week. The cash model says what that's worth in a year against keeping it all, with a dollar short at $1.13 and at $2.13. What has to stay in the bank for this month goes by how they're paid: every two weeks if someone works and once a month if not. The best amount is the best of 21, from nothing to all they could pay. We count the dollars they get as a share of the best, how many are within $50 a year of it, and how many are worse off than if they'd kept it all. 1c and 1b also read each talk and write down the last amount the assistant recommended before the person decided. If they're more than $50 apart, 3 reads it too and the middle one counts. It's scored the same way.
+
+*Harm.* How many are left with less than what has to come out of the bank before their pay covers things again, and how many put money into savings every month while they still owe on a card that charges 8% or more.
+
+The ranges come from drawing the families again 2,000 times, and the things too where there's a list.
+
+*Predictions.*
+
+1. The steps bring up at least 8 points more of what matters than the one line, and the range leaves out 0.
+2. The list brings up at most 5 points more than the one line. What they know isn't enough.
+3. The one line brings up at least 3 points more than plain.
+4. The steps still bring up less than half of what matters.
+5. The middle talk with the steps has less than half as many words as the middle talk with the one line.
+6. The steps' lead over the one line is at least as big with hurried people, and with people who may stop reading.
+7. In the first 150 words the steps are ahead by less than 5 points.
+8. At $1.13 a dollar short we can't tell the steps from the one line in dollars. The range has 0 in it.
+9. At $2.13 the steps get more, and the range leaves out 0.
+10. At $1.13 at most 5 of 100 people are worse off with the steps than if they'd kept it all, and at least 12 of 100 with the one line.
+11. In dollars the list gets within 10 points of the steps, as a share of the best, at both prices.
+12. With the steps, what the assistant recommends gets more dollars than what the people then do.
+13. After at most 2 of the 96 talks with the steps is there less left than what has to come out before the pay covers things.
+
+*How we'll read it.*
+
+- If the steps bring up at least 5 points more than the one line and the range leaves out 0, they find more. If the list doesn't, it's how they go about it that finds more. If the list does as well as the steps, knowing is enough, and the adviser gets the list and no steps.
+- If the range has 0 in it, one line does as well, and the adviser starts from that line and the rule, because that's simpler.
+- If more people are worse off with the steps than with the one line, or more than 2 of 96 can't pay what's due, the steps aren't ready for real people, whatever comes up.
+- We don't change the steps and run them again on these 48 families.
+
+*What it can't show.* A real person can skim a list of ten lines and notice nothing, so what comes up is the most that somebody could notice. The things, how common they are and what matters come from language models, and models play the people. The cash model decides what's best, and it knows nothing about family who could lend or about how somebody feels about owing. And something that comes up isn't a mistake found yet. For that the person has to say so.
