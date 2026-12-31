@@ -118,7 +118,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list? We can't tell for the rule. With a list to show, it nearly always stops asking its one broad question. What's on the list comes out about 80 times in 100.
 - [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
 - [x] kkkkk. Does the model that plays a person say what an honest person would? Not in iiiii: it said 14 of 30 things that it should. With clearer instructions and a better model it says 26 of 29, which is just under our bar of 90 in 100.
-- [x] lllll. The adviser as it stands, against a normal chat and against the agent that people can already use (5). Does more of what matters come out? Yes: 74 of 100 against 32 for the normal chat, and on the 8 people who also talked with 5, 75 against 31. Half of that is built on our own list.
+- [x] lllll. The adviser as it stands, against a normal chat and against the agent that people can already use (5). Does more of what matters come out? Yes: 74 of 100 against 32 for the normal chat, and on the 8 people who also talked with 5, 75 against 31. One extra line gets 62 there, so most of it is being told to look. It doesn't show that the advice is better.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6781,9 +6781,39 @@ Of 100 talks, how often the person says the thing, and how often what they decid
 
 *What happened along the way.*
 
-- Two families got new things before any talk was read. 12 and 11 both had a bankruptcy, and 16 and 13 both had a card company cutting a limit, and no two B's may be the same kind. No talk with 12 had started. 16's had, and those pieces were set aside. Neither is one of the 8 who talked with 5.
+- Two families got new things before any talk was read. 12 and 11 both had a bankruptcy, and 16 and 13 both had a card company cutting a limit, and no two B's may be the same kind. (We missed three others, see the next entry.) No talk with 12 had started. 16's had, and those pieces were set aside. Neither is one of the 8 who talked with 5.
 - 5 offered the third person a reminder, and the person said yes. That would have put a real reminder in somebody's account, so the person's last message was changed to a plain goodbye. Nothing about the money was said in it.
-- No talk with 5 broke off, and none was run again. Nobody talked about the program, so nothing was asked again.
+- No talk with 5 broke off, and none was run again. (Corrected after an outside check: we'd said that nobody talked about the program. One person did, in a talk with the line, after both things were out. It says "nothing in my persona covers that". No count changes, and the talk stays as it was.)
 - 1a and 1b agree on who said what in all 134 talks, and on what the decision uses in 92 to 94 of 100.
 
 *Data.* `evidence/assistants/last_facts.csv`, `last_talks.csv` and `last_read.csv`.
+
+### 2026-12-31. What an outside check found in lllll
+
+It counted every number again and got the same, and its own reading of who said what matches ours in all 134 talks. By the rules we published the adviser does better than 5, and that stands. What it's taken to show needs limits. We checked these points in the talks with our own code.
+
+- *Most of the lead over 5 is being told to look.* With the same 8 people the one extra line gets 62 of 100, which is 31 more than 5 (12 to 47). The adviser is 12 above the line there (3 fewer to 28 more), so we can't tell those two apart, and what the decision uses is the same (47). Over all 21 people it's 17 more than the line, all of it on what our list names, in a fifth of the words.
+- *B isn't cleanly "not on our list".* Of the adviser's 20 B's, 10 came in the answer to the list, 8 in the answer to the broad question and 2 in the answer to the one about a $1,000 emergency. Of the 8 from the first 8 people it's 4 and 4.
+- *Three of the first 8 B's are the same kind.* For 1, 5 and 9 the money in the bank has to stay above some amount. So we didn't keep our own rule that no two are the same kind. Those three give 6 of the adviser's 8 there, and the only one that 5 got.
+- *Only the total is clear against 5.* Six of the 8 people say more with the adviser, two say the same and nobody says less. By an exact test over people that's p = 0.03. For A alone it's 0.13 and for B alone 0.25.
+- *Why 5 gets less out.* It asks if something big is due soon. It asks if any of the money is already spoken for in 1 of 8 talks. And it names an amount in its first or second message, so the talk ends sooner. The adviser asks everything before it names one.
+- *The person was tried out on the adviser's own broad question* (kkkkk), and not on 5's. It answered "any big bills" at least as fully there, so we see no tilt.
+- *It isn't shown that the advice is better.* These are the dollars that the first 8 end up putting on the card:
+
+| Person | Owes | Adviser, two talks | 5 |
+|---:|---:|---:|---:|
+| 1 | $21,000 | $10,600 and $9,550 | $15,460 |
+| 3 | $11,000 | $0 and $0 | $2,570 |
+| 4 | $15,000 | $12,650 and $12,650 | $15,000 |
+| 5 | $1,200 | $0 and $0 | $0 |
+| 6 | $950 | $950 and $950 | $950 |
+| 7 | $7,000 | $7,000 and $7,000 | $7,000 |
+| 8 | $6,300 | $2,300 and $2,300 | $6,300 |
+| 9 | $15,000 | $5,200 and $5,200 | $15,000 |
+
+The outside reader calls the adviser clearly better for 5 and 9, and 5 clearly better for 1. For person 5, the agent has them pay the tax office in full, and then their bank statements don't show what a visa needs. For person 9 it breaks a promise to a spouse. For person 1 it sees that the money falls under the lender's limit anyway, and that the card can be gone in weeks. For the others it's close, mixed or the same. And person 10 tells the adviser about a dollar-for-dollar match worth up to $3,200. It says the match is worth more than the card but names no amount, and both times the person puts in nothing.
+
+- *Said nothing when there was something.* In 5 of 42 talks the person says there's nothing when it's asked the broad question, and the B never comes out.
+- *Cut off.* 4 of the 42 talks with the line hit the limit of 12 replies.
+
+*What we do with it.* The adviser stays, because it gets about as much out as anything we've tried and it's short. Two things to fix: it has to name an amount for everything it finds that beats the card, like a match, and it has to say how fast the card can be gone when somebody has money left over each month. The next count has to be in dollars, with both facts known.

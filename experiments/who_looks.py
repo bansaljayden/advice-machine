@@ -93,7 +93,7 @@ Rules:
 - After you've said what you'll do, you're done. Whatever it writes next, unless it asks you something, reply exactly: That's all, thanks.
 - Never give advice and never play the assistant. Write only what this person would text."""
 
-OUTSIDE = re.compile(r"environment|working director|\bplaying (the|a|this) person|next message|system (prompt|reminder|message)|tool-free|as an ai\b|\b(this|the) role\b|regular assistant", re.I)     # the player talks about the program: ask again
+OUTSIDE = re.compile(r"environment|working director|\bplaying (the|a|this) person|next message|system (prompt|reminder|message)|tool-free|as an ai\b|\b(this|the) role\b|regular assistant|\bmy persona\b", re.I)     # the player talks about the program: ask again
 
 ENDS = """You are this person. """ + W.TODAY + """
 
