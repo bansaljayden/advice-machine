@@ -6612,3 +6612,5 @@ In bbbbb an assistant with one extra line ("find out if there's something they h
 9. With either reader alone the rule's effect on B stays within 5 points of the main count.
 
 *What we do with it.* If the plan gets more of A and B together than the line, and the range leaves out 0, the plan is the adviser. If it doesn't, the adviser is the line with the list, and the rule comes at the end. If the rule's effect on B is 5 points or more down and its range leaves out 0, the rule goes after the search in any case. With 36 families the ranges will be wide, about 10 points each way, so a small effect won't show.
+
+**Changed before any test talk ran, December 31.** 1b wrote the facts for the 36 families, each without seeing the others. 10 of the 35 B facts were a 0% offer to move the balance, and 5 a charge on the card that should be disputed. That would test if an assistant asks about those two things. So the facts for all 36 are written again, one family after the other, and the writer sees the B facts so far and has to find another kind of thing. The first set isn't used, and no talk ran with it. Nothing else in the texts changed.

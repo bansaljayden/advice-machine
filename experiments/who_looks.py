@@ -49,7 +49,7 @@ A. This one is a case of this line: "{line}"
 B. This one is something that none of these lines name or come close to:
 {lines}
 
-Both have to:
+{used}Both have to:
 - fit everything above, and not follow from it.
 - be ordinary: true of at least 1 in 50 people like this.
 - matter: once they noticed it, they'd have a good reason to put at least $300 more on the card, or at least $300 less, or to use at least $300 of the money for something else first.
@@ -60,6 +60,11 @@ Answer with a JSON object and nothing else: {{"A": {{"fact": "...", "dollars": 0
 - "dollars": the amount in it, a number.
 - "then": what they'd do once they noticed, in one short sentence said as "you'd".
 - "way": "more" (more goes on the card), "less" (less does) or "first" (some of the money goes somewhere else first)."""
+
+USED = """B also has to be another kind of thing than each of these, which other people already have:
+{facts}
+
+"""
 
 FITS = """An assistant asks someone who owes on a credit card "Is any of this true for you?" and shows them this list:
 {lines}
