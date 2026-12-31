@@ -116,6 +116,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] hhhhh. A ninth outside check, of the rule and the two questions. The counts hold. But we'd compared what the two questions are worth for different people.
 - [x] bbbbb. The talk again, with new people and readers who don't see what the person answered. Do the fixed steps do more than one extra line? Only on what our own list names, and showing people the list does better. The steps are dropped.
 - [ ] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list?
+- [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
 
@@ -6616,3 +6617,25 @@ In bbbbb an assistant with one extra line ("find out if there's something they h
 **Changed before any test talk ran, December 31.** 1b wrote the facts for the 36 families, each without seeing the others. 10 of the 35 B facts were a 0% offer to move the balance, and 5 a charge on the card that should be disputed. That would test if an assistant asks about those two things. So the facts for all 36 are written again, one family after the other, and the writer sees the B facts so far and has to find another kind of thing. The first set isn't used, and no talk ran with it. Nothing else in the texts changed.
 
 **After the practice, before the test.** All 72 talks with the 6 practice families ran. 1a and 1b agree on whether the person said a fact in 143 of 144, and nobody gave one away unasked in the talks where B came up. No text changed. The predictions stay as they were, though in the practice no version with the list got a B except the plan, once.
+
+### 2026-12-31. jjjjj: the smallest test with real people that would teach us something
+
+This is a plan and some sums. Nobody has been asked anything.
+
+*Why a small one first.* Every talk so far is with a model that plays a person. It can show if an assistant asks. It can't show if a real person reads ten lines, sees themselves in one, and does something else because of it. That's one screen and five minutes, so it doesn't need the whole adviser.
+
+*Who.* Adults who owe on a credit card and have more than a month's income in the bank. About 10 of 100 families are like that, so finding 240 means asking about 2,350 people two questions first.
+
+*What they do.* They say what they plan to do with the money and the card, in dollars. Then chance puts them in one of three groups of 80. One sees our list ("Is any of this true for you?"). One sees a list just as long about money in general, with nothing that could change this choice. One is asked "What else could change this?" and writes what they like. Then all of them say again what they'd do. For each thing they tick or write they say if they'd thought of it together with this money before. Two days later they're asked once more.
+
+*What counts.*
+
+1. How many tick something that's true and that they hadn't put together with this money. With 80 people it's known to about 10 points either way.
+2. How many change what they'd do by at least $300, against the group with the other list. Some change only because they're asked twice. If 10 of 100 do that and 30 with our list, 59 in each group are enough to see it in 8 of 10 tests. If it's 20 and 40, 79 are.
+3. How many of those say the same two days later.
+
+*What it would settle.* If hardly anybody ticks something new, the list only works on made-up people, and the adviser needs another way in. If people tick things and change nothing, the list finds facts but not mistakes. If the open question does as well as the list, we don't need a list.
+
+*What it can't.* People say what they'd do, and nobody sees what they do. And it doesn't compare whole talks. That's the bigger test, asked on two days before and two after. If a talk turns 20 of 100 it takes 57 to 91 people in each group, and if it turns 10 it's 154 to 295.
+
+*Before anybody is asked.* An adult has to agree to run it, the questions and what we expect are public first, people are told what it's for and can stop at any time, and no names, banks or account numbers are asked for.
