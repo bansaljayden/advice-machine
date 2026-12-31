@@ -1,10 +1,12 @@
-"""They keep the savings because a lender might say no when they need money. What does the adviser ask them, what does it
-tell them, and what if they're right?
+"""They keep the savings because a card might not be there when they need money. What does the adviser ask them, what does
+it tell them, and what if they're right?
 
-evidence/if_they_asked.csv has what people guessed and what they got when they asked. Then the made-up years run again
-with no card at all, to see what paying does for a family that can't count on one. evidence/reasons.csv says who was
-turned down for credit in the past year, got less than they asked for, or didn't ask because they expected a no.
-NOTES.md (wwww) has the rules and what came after them. All of this came after.
+There are two worries in that. A lender might say no to a new card: evidence/if_they_asked.csv has what people guessed
+and what they got when they asked. Or the bank takes the card away because they paid it: evidence/cut_off.csv has how
+often that happened to people who paid one down, and to people who didn't. Then the made-up years run again with no card
+at all, and with a card that's gone from the day they pay. evidence/reasons.csv says who was turned down for credit in
+the past year, got less than they asked for, or didn't ask because they expected a no. NOTES.md (wwww and zzzz) has the
+rules and what came after them.
 
 The adviser asks ASK, says tell_them(), and asks once more. If it's still under 50, it does the sums with no card.
 
@@ -24,6 +26,7 @@ EVIDENCE = os.path.join(S.ROOT, "evidence")
 ASK = "If you asked for a new credit card this year, what's the chance they'd say yes, from 0 to 100?"
 HOW_SURE = {"said under 50%": (0, "gave it less than 50"), "said 50% to 79%": (50, "gave it 50 to 79"), "said 80% or more": (80, "gave it 80 or more")}
 NO_CARD = dict(lose=1.0)     # the card is gone from the first day, so everything has to come out of the bank
+AFTER_PAYING = "the four months after they paid"
 
 
 def they_got(name):
@@ -41,6 +44,16 @@ def tell_them(guess):
             f"When they asked for a card, {got} out of 100 got one. What would you say now?")
 
 
+def after_paying(all_of_it=False):
+    """Of 100 people, how many said within four months that a lender had closed an account or cut a limit: the ones who paid a card down, and others who owed as much and didn't."""
+    who = "owes nothing any more" if all_of_it else "paid it down"
+    with open(os.path.join(EVIDENCE, "cut_off.csv"), encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["when"] == AFTER_PAYING and r["what"] == "something new: a closed account or a lower limit"]
+    paid = next(r for r in rows if r["who"] == who)
+    others = next(r for r in rows if r["who"] == "the others" and r["people"] == paid["people"])
+    return round(100 * float(paid["value"])), round(100 * float(others["value"]))
+
+
 def might_be_turned_down(y):
     """Who was turned down in the past year, got less than they asked for, or didn't ask because they expected a no."""
     with open(os.path.join(EVIDENCE, "reasons.csv"), encoding="utf-8", newline="") as f:
@@ -54,6 +67,25 @@ def what_paying_does(y, among):
     cash, move = np.maximum(0, y.cash - F.spoken_for(y)[F.SPOKEN_FOR[1]]), y.most()
     years = [y.share(y.plan(m, cash=np.maximum(0, cash - m))[0], among) for m in (np.zeros_like(move), move)]
     return *years, *(y.share(N.price_says_pay(y, price), among) for price in (N.PRICE, N.BEFORE))
+
+
+def how_much(y, among, price=N.PRICE):
+    """Of 41 amounts from nothing to the most, how many do best with nothing, with some of it, and with the most."""
+    costs = np.array([price * N.short(y, part * y.most()) - N.interest(y, part * y.most()) for part in np.linspace(0, 1, 41)])
+    best = costs.argmin(0)
+    return [y.share(which, among) for which in (best == 0, (best > 0) & (best < 40), best == 40)]
+
+
+def if_paying_costs_it(y, gone, among, price=N.PRICE):
+    """The card stays as it is if they keep the money. If they pay, there's a chance that it's gone from that day. How many still do better paying, for each chance from 0 to 100 in 100? gone: the same years with no card."""
+    keep, move = np.zeros_like(y.extra), y.most()
+    stays, goes = (N.interest(after, move) - N.interest(y, keep) - price * (N.short(after, move) - N.short(y, keep)) for after in (y, gone))
+    return [y.share((1 - k / 100) * stays + k / 100 * goes > 1e-9, among) for k in range(101)]
+
+
+def up_to(better):
+    """The highest chance at which at least half of them still do better paying."""
+    return max((k for k, share in enumerate(better) if share >= 0.5), default=None)
 
 
 def main():
@@ -70,6 +102,15 @@ def main():
     for name, g in groups.items():
         for way, years in ways.items():
             print("  {}, {}: {:.1%} and {:.1%}, {:.0%} and {:.0%}".format(name, way, *what_paying_does(years, g)))
+    print("\nWhat's best at $1.13 with no card at all: nothing, some of it, the most")
+    for name, g in groups.items():
+        print("  {}: {:.0%}, {:.0%}, {:.0%}".format(name, *how_much(ways["with no card at all"], g)))
+    print("\nIf the bank takes the card because they paid. Of 100 people who paid one down it happened to {}, and to {} of the others. If they paid all of it: {} and {}".format(*after_paying(), *after_paying(True)))
+    gone = ways["with no card at all"]
+    for name, g in groups.items():
+        better = if_paying_costs_it(y, gone, g)
+        print("  {}: short in {:.1%} of years if they keep it and {:.1%} if they pay and it's gone. Better paying at $1.13 if it's certain {:.0%}, and at least half of them up to a chance of {} in 100".format(
+            name, what_paying_does(y, g)[0], what_paying_does(gone, g)[1], better[-1], up_to(better)))
 
 
 def everyone():

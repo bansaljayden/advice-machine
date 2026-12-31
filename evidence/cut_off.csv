@@ -1,0 +1,37 @@
+when,who,what,people,others,value,low,high
+the four months after they paid,paid it down,something new: a closed account or a lower limit,994,2494,0.04985,0.03207,0.06905
+the four months after they paid,the others,something new: a closed account or a lower limit,994,2494,0.04914,0.03691,0.0615
+the four months after they paid,the gap,something new: a closed account or a lower limit,994,2494,0.0007,-0.02135,0.02397
+the four months after they paid,paid it down,something new: a closed account,994,2494,0.03914,0.02227,0.05799
+the four months after they paid,the others,something new: a closed account,994,2494,0.03377,0.02382,0.04469
+the four months after they paid,the gap,something new: a closed account,994,2494,0.00537,-0.01437,0.02603
+the four months after they paid,paid it down,something new: a lower limit,994,2494,0.01242,0.00609,0.01975
+the four months after they paid,the others,something new: a lower limit,994,2494,0.0196,0.01196,0.02884
+the four months after they paid,the gap,something new: a lower limit,994,2494,-0.00718,-0.0181,0.00404
+the four months after they paid,owes nothing any more,something new: a closed account or a lower limit,419,2494,0.02366,0.01074,0.03845
+the four months after they paid,the others,something new: a closed account or a lower limit,419,2494,0.05248,0.03769,0.06875
+the four months after they paid,"the gap, owes nothing any more",something new: a closed account or a lower limit,419,2494,-0.02882,-0.04954,-0.00831
+the four months after they paid,owes nothing any more,something new: a closed account,419,2494,0.01824,0.00748,0.03117
+the four months after they paid,the others,something new: a closed account,419,2494,0.0382,0.02467,0.05286
+the four months after they paid,"the gap, owes nothing any more",something new: a closed account,419,2494,-0.01996,-0.03755,-0.00134
+the four months after they paid,owes nothing any more,something new: a lower limit,419,2494,0.00542,0.0,0.01301
+the four months after they paid,the others,something new: a lower limit,419,2494,0.01869,0.01036,0.0299
+the four months after they paid,"the gap, owes nothing any more",something new: a lower limit,419,2494,-0.01327,-0.026,-0.00204
+the four months in which they paid,paid it down,something new: a closed account or a lower limit,2418,6504,0.03699,0.02805,0.0468
+the four months in which they paid,the others,something new: a closed account or a lower limit,2418,6504,0.04432,0.03828,0.05079
+the four months in which they paid,the gap,something new: a closed account or a lower limit,2418,6504,-0.00733,-0.01848,0.00356
+the four months in which they paid,paid it down,something new: a closed account,2418,6504,0.02797,0.02008,0.03614
+the four months in which they paid,the others,something new: a closed account,2418,6504,0.03133,0.02608,0.03711
+the four months in which they paid,the gap,something new: a closed account,2418,6504,-0.00335,-0.01269,0.00618
+the four months in which they paid,paid it down,something new: a lower limit,2418,6504,0.0129,0.00752,0.01958
+the four months in which they paid,the others,something new: a lower limit,2418,6504,0.01656,0.01322,0.02038
+the four months in which they paid,the gap,something new: a lower limit,2418,6504,-0.00366,-0.0101,0.00378
+the past year,has a card and owes nothing,a closed account or a lower limit,2345,,0.02512,0.01715,0.03441
+the past year,has a card and owes nothing,a closed account,2345,,0.01845,0.01185,0.0261
+the past year,has a card and owes nothing,a lower limit,2345,,0.00667,0.00331,0.01128
+the past year,"has a card and owes under $1,000",a closed account or a lower limit,3522,,0.04662,0.03932,0.05429
+the past year,"has a card and owes under $1,000",a closed account,3522,,0.03913,0.03217,0.04628
+the past year,"has a card and owes under $1,000",a lower limit,3522,,0.0107,0.00752,0.01429
+the past year,"has a card and owes $1,000 or more",a closed account or a lower limit,10475,,0.09632,0.0898,0.1032
+the past year,"has a card and owes $1,000 or more",a closed account,10475,,0.0689,0.06314,0.07484
+the past year,"has a card and owes $1,000 or more",a lower limit,10475,,0.0402,0.03599,0.04469
