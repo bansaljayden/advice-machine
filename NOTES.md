@@ -6439,3 +6439,14 @@ In dollars a year, paid every two weeks, the rule gets $112 less than 1a at $0.5
 If no card would work, $5,000 on top is the best single amount. It's worth $34 a year more than $2,000, and 1, 5 and 23 of 100 are worse off and not 4, 20 and 44. If a card would work, knowing what being short costs is worth $34 a year over the rule. All of that comes from paying more, and more families are then worse off. So in dollars neither question is ahead. We still ask about the card first, because that one keeps people from getting hurt.
 
 We picked the pay version after seeing all of this. The talks in bbbbb use the first version of the rule and stay as they are.
+
+### 2026-12-30. Who reads bbbbb, settled before anybody reads a talk for what comes up
+
+The rules say that 3 reads the talks beside 1c, says with 1c what matters, and settles the recommended amounts where 1c and 1b are more than $50 apart. That's about 160 questions to 3, and we want to use it less. So it only writes the list of 50 things, which has to come from a model that gives no advice here and plays nobody. The rest changes like this:
+
+- 1b takes 3's place as the second reader, for what comes up and for what matters. The rules name it as the stand-in, and it read the practice talks too. It gets one talk at a time, like 1c.
+- 1a is the third reader for the 62 talks where the recommended amount differs.
+
+What's lost is a reader from outside. 1b gave half of the advice, so it reads its own talks among the others, and 1a does too. Neither is told who wrote a talk or which way it was told to talk. We'll count what comes up in 1a's talks and in 1b's apart, so that a soft spot for its own words would show.
+
+So far two readers have written down the recommended amounts, and nobody has read a talk for what comes up. No result has been counted.

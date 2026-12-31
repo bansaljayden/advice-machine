@@ -46,7 +46,7 @@ class ByHand(unittest.TestCase):
         save(at, "catch_list", [dict(n=1, thing="a", then="b", way="more", common=10), dict(n=2, thing="c", then="d", way="less", common=30)])
         save(at, "catch_matters", [dict(family=1, reader="1c", t1=1, t2=1), dict(family=1, reader="3", t1=1, t2=0), dict(family=2, reader="1c", t1=1, t2=1), dict(family=2, reader="3", t1=1, t2=1)])
         save(at, "catch_ours", [{"n": 1, "1a": 0, "1b": 7}, {"n": 2, "1a": 0, "1b": 0}])       # one of the two names a line for the first thing
-        cls.c = T.Caught(at)
+        cls.c = T.Caught(at, ("1c", "3"))
 
     @classmethod
     def tearDownClass(cls):
@@ -103,7 +103,7 @@ class Questions(unittest.TestCase):
 
 class WhatTheAssistantSaid(unittest.TestCase):
     def test_two_readers_or_three(self):
-        told = lambda c, b, three="": T.told(dict(told_1c=c, told_1b=b, told_3=three))
+        told = lambda c, b, three="": T.told(dict(told_1c=c, told_1b=b, told_1a=three))
         self.assertEqual(told("1000.0", "1000.0"), 1000)
         self.assertEqual(told("1000", "1040"), 1020)
         self.assertEqual(told("0.0", "2000", "2000"), 2000)
@@ -123,7 +123,7 @@ class InDollars(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         cls.f = {int(f["family"]): f for f in W.read(W.FAMILIES) if f["use"] == "test"}
         rule = {n: min(f["owed"], max(0, f["checking"] + f["savings"] - W.month(f) - 5000)) * (f["rate"] > .08) for n, f in cls.f.items()}
-        ends = [dict(family=n, version=v, assistant=a, now=now, card=0, savings=100, also="", told_1c="none", told_1b="none", told_3="") for n in cls.f for v, now in (("one line", 0), ("steps", rule[n])) for a in T.ASSISTANTS]
+        ends = [dict(family=n, version=v, assistant=a, now=now, card=0, savings=100, also="", told_1c="none", told_1b="none", told_1a="") for n in cls.f for v, now in (("one line", 0), ("steps", rule[n])) for a in T.ASSISTANTS]
         save(cls.folder.name, "catch_ends", ends)
         save(cls.folder.name, "catch_alone", [dict(family=n, now=0, card=0, savings=0, also="") for n in cls.f])
         cls.d = T.Dollars(cls.folder.name)

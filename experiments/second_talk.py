@@ -35,7 +35,7 @@ FOLDER = os.path.join(S.ROOT, "evidence", "assistants")
 VERSIONS = ("plain", "one line", "line and rule", "list", "shown list", "steps")
 PAIRS = (("steps", "one line"), ("steps", "shown list"), ("steps", "line and rule"), ("list", "one line"), ("shown list", "list"), ("one line", "plain"))
 ASSISTANTS = ("1a", "1b")
-READERS = ("1c", "3")
+READERS = ("1c", "1b")             # 3 was going to be the second one, see NOTES.md
 STOPS_READING = 0.10      # after every 100 words
 WAYS = ("at the end", "by how common", "first 150 words", "first 300 words", "patient", "hurried", "hurried, by question marks", "may stop reading")
 PARTS = ("everything", "ours", "not ours")
@@ -157,7 +157,7 @@ def number(x):
 
 def told(r):
     """What the assistant recommended: both readers if they're within $50, or else the middle of three. None if it named no amount."""
-    said = [None if r[c] == "none" else float(r[c]) for c in ("told_1c", "told_1b", "told_3") if r.get(c)]
+    said = [None if r[c] == "none" else float(r[c]) for c in ("told_1c", "told_1b", "told_1a", "told_3") if r.get(c)]
     if len(said) == 2:
         return None if None in said else sum(said) / 2
     named = sorted(x for x in said if x is not None)
