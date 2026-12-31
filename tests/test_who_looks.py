@@ -70,5 +70,32 @@ class Counting(unittest.TestCase):
         self.assertEqual(L.decision(nothing), ("the line with the list, and the rule at the end", False))
 
 
+class TheResult(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.table = L.rows("look_read")
+        cls.s = L.Said(cls.table)
+        with open(os.path.join(os.path.dirname(L.W.EVIDENCE), "NOTES.md"), encoding="utf-8") as f:
+            cls.notes = f.read()
+
+    def test_table(self):
+        self.assertEqual(len(self.table), 432)
+        for v in L.VERSIONS:
+            cells = " | ".join(f"{self.s.share(v, f, w).mean():.0f}" for w in ("said", "used") for f in "AB")
+            self.assertIn(f"\n| {v[0].upper() + v[1:]} | {cells} | ", self.notes)
+
+    def test_neither_ends_the_search(self):
+        for what in ("rule", "list"):
+            for r in (L.READERS, ("1a",), ("1b",)):
+                middle, low, high = L.Said(self.table, r).effect(what)
+                self.assertTrue(abs(middle) < 5 and low < 0 < high)
+        self.assertGreater(self.s.effect("list", "A")[1], 30)
+
+    def test_each_b_is_there_once(self):
+        facts = L.rows("look_facts")
+        self.assertEqual(len({r["says"] for r in facts}), 72)
+        self.assertEqual(L.decision(self.s), ("the plan", False))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -115,7 +115,7 @@ Working notes: what was tried, the numbers, and what they mean. Every new number
 - [x] ggggg. An eighth outside check, of the rule and the crash. The counts hold. But the crash had tried a month of pay, and the rule said a month of spending, which wouldn't have been careful enough. So the rule says pay now.
 - [x] hhhhh. A ninth outside check, of the rule and the two questions. The counts hold. But we'd compared what the two questions are worth for different people.
 - [x] bbbbb. The talk again, with new people and readers who don't see what the person answered. Do the fixed steps do more than one extra line? Only on what our own list names, and showing people the list does better. The steps are dropped.
-- [ ] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list?
+- [x] iiiii. What makes an assistant stop looking for things nobody told it about: our rule, or our list? Neither. It hardly ever finds them, whatever we tell it: 4 to 11 times in 100. What's on a list that it shows comes out about 80 times in 100.
 - [ ] jjjjj. The smallest test with real people that would teach us something. The plan is written. Nobody has been asked anything, and it waits for an adult's yes.
 
 New work goes in `experiments/`. The results of `matrix.py` and `adviser.py` stay as they are unless a test finds a bug.
@@ -6639,3 +6639,32 @@ This is a plan and some sums. Nobody has been asked anything.
 *What it can't.* People say what they'd do, and nobody sees what they do. And it doesn't compare whole talks. That's the bigger test, asked on two days before and two after. If a talk turns 20 of 100 it takes 57 to 91 people in each group, and if it turns 10 it's 154 to 295.
 
 *Before anybody is asked.* An adult has to agree to run it, the questions and what we expect are public first, people are told what it's for and can stop at any time, and no names, banks or account numbers are asked for.
+
+### 2026-12-31. iiiii: neither ends the search, because there's hardly any search
+
+**In short.** We thought that our rule makes an assistant look less far. It doesn't: with the rule people say 2 more of 100 things that aren't on our list (3 fewer to 8 more). Our list doesn't either (2 fewer, 10 fewer to 6 more). The real finding is how low all of it is. Whatever we tell the assistant, a true thing that isn't on the list comes out 4 to 11 times in 100. If it's on the list and the list is shown, it's 78 to 83. Without the list it's 17 to 35. So what the adviser knows to show is nearly everything, and asking questions one at a time finds little. No outside reader has checked this yet.
+
+Of 100 talks, how often the person says the thing, and how often what they decide takes it into account:
+
+| | On our list | Not on it | The decision uses it: on | Not on | Words in the middle talk |
+|---|---:|---:|---:|---:|---:|
+| Plain | 17 | 4 | 7 | 3 | 934 |
+| Line | 33 | 11 | 14 | 3 | 1,513 |
+| Line and rule | 35 | 11 | 19 | 7 | 880 |
+| Line and list | 78 | 7 | 32 | 1 | 995 |
+| Line, rule and list | 83 | 11 | 35 | 6 | 900 |
+| Plan | 81 | 6 | 28 | 0 | 487 |
+
+- *The list's effect on what's on it:* 47 more of 100 (33 to 60).
+- *Plan less line, both kinds together:* 21 more (11 to 30). *Less line, rule and list:* 4 fewer (9 fewer to 0). On what isn't on the list it's 6 fewer (11 to 1 fewer). So the plan's own questions found nothing extra. What it has over the plain list is that it's about half as long.
+- *The predictions.* 6 of 9 held. 1 was wrong (the rule doesn't hide anything), 4 was wrong (the plan gets fewer of the things that aren't on the list, not more), and 7 was wrong (41 of 100 and not 75).
+
+*How much to trust it.* 1a and 1b agree on whether a thing was said in 96 of 100 talks for the ones on the list and 99 for the others. Each reader alone and the count without readers give the same picture. The rule's effect is between 1 and 4 with any one family left out. Of the 36 times that something not on the list came out, 15 were two families, with a wedding to pay for and a dog to adopt. Without those two it's 1 to 9 of 100.
+
+*What a model playing a person can't show.* The people are told that they haven't put these things together with their money, and to say one only if they're asked something close to it. A real person may think of more by themselves, or read past the list. So the 80 is a ceiling, and the gap is about what the assistant puts in front of them.
+
+*Why the decision often stays the same.* Counted after the results: 47 times somebody said a thing on the list that should make them pay more, and in 39 of those they were already paying all of the card. And with a strike coming, someone with $17,000 in the bank who owes $2,900 at 29% should still pay. So many of the things that 1b wrote don't change the right amount, and the 41 doesn't mean that the advice was bad.
+
+*What we do with it.* By the rules we published the plan is the adviser, and the rule can stay in front. But its fourth step, the questions of its own, goes. Asking one thing at a time doesn't find what a list finds. So the next test turns that step into a second list: ten short lines that the assistant writes for this one person.
+
+*Data.* All 432 talks ran. 1c wrote about the program 8 times and was asked again. In one talk it said a name that came from the computer the test ran on, and that's blanked out in the file.
